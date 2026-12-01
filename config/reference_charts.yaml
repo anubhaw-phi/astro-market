@@ -1,0 +1,37 @@
+# Reference Charts Configuration
+# UTC datetime is the strict source of truth for all calculations.
+# Local time, timezones, and historical notes are preserved for human auditing.
+
+charts:
+  - id: "nse"
+    name: "National Stock Exchange of India (NSE)"
+    datetime_utc: "1994-11-03T04:25:00Z"
+    datetime_local_doc: "1994-11-03 09:55:00 IST"
+    timezone_doc: "Asia/Kolkata"
+    latitude: 18.9220
+    longitude: 72.8347
+    time_confidence: "high"
+    source: "NSE trading began 09:55 IST on 3 November 1994 at Worli, Mumbai (Official NSE archives & financial astrology literature)."
+    historical_tz_notes: "Standard IST (+05:30) in effect since 1906."
+
+  - id: "bse"
+    name: "Bombay Stock Exchange (BSE)"
+    datetime_utc: "1875-07-09T06:38:44Z"
+    datetime_local_doc: "1875-07-09 11:30:00 Bombay Time"
+    timezone_doc: "Bombay Time (UTC+04:51:16)"
+    latitude: 18.9297
+    longitude: 72.8335
+    time_confidence: "low"
+    source: "Deed of association signed 9 July 1875 in Bombay. Exact minute of formal signing is unrecorded in primary archives; 11:30 AM Bombay Time is standard convention among financial astrologers (B.V. Raman / K.N. Rao notes)."
+    historical_tz_notes: "Pre-1906 Bombay Local Mean Time (LMT / Bombay Time) offset UTC+04:51:16. BSE time is low confidence due to lack of recorded minute in founding records."
+
+  - id: "india_independence"
+    name: "Dominion / Republic of India Independence"
+    datetime_utc: "1947-08-14T18:30:00Z"
+    datetime_local_doc: "1947-08-15 00:00:00 IST"
+    timezone_doc: "Asia/Kolkata"
+    latitude: 28.6139
+    longitude: 77.2090
+    time_confidence: "high"
+    source: "Midnight stroke declaration at Constitution Hall, Parliament House, New Delhi on August 15, 1947 IST (Constituent Assembly Debates)."
+    historical_tz_notes: "Standard IST (+05:30). Note: Indian War Time (+06:30) had ceased in 1945."

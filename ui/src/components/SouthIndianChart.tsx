@@ -1,0 +1,243 @@
+import React from 'react';
+import type { AstroState } from '../types/astro';
+import {
+  getPlanetChartAbbr,
+  getSouthCellLayout,
+  getSouthPlanetFontSize,
+} from '../utils/chartLayout';
+
+interface Props {
+  state: AstroState;
+  lang: 'en' | 'hi';
+  showDegrees?: boolean;
+  rahuKetuExaltation?: string;
+  id?: string;
+  compact?: boolean;
+  highlightedPlanets?: Set<string>;
+  centerLabel?: string;
+}
+
+const EXALT_MAP: Record<string, number> = {
+  sun: 1,
+  moon: 2,
+  mars: 10,
+  mercury: 6,
+  jupiter: 4,
+  venus: 12,
+  saturn: 7,
+};
+
+const DEBIL_MAP: Record<string, number> = {
+  sun: 7,
+  moon: 8,
+  mars: 4,
+  mercury: 12,
+  jupiter: 10,
+  venus: 6,
+  saturn: 1,
+};
+
+const SOUTH_SIGN_POSITIONS: Record<number, { r: number; c: number; nameEn: string; nameHi: string }> = {
+  12: { r: 0, c: 0, nameEn: 'Pisces', nameHi: 'मीन' },
+  1:  { r: 0, c: 1, nameEn: 'Aries', nameHi: 'मेष' },
+  2:  { r: 0, c: 2, nameEn: 'Taurus', nameHi: 'वृषभ' },
+  3:  { r: 0, c: 3, nameEn: 'Gemini', nameHi: 'मिथुन' },
+  4:  { r: 1, c: 3, nameEn: 'Cancer', nameHi: 'कर्क' },
+  5:  { r: 2, c: 3, nameEn: 'Leo', nameHi: 'सिंह' },
+  6:  { r: 3, c: 3, nameEn: 'Virgo', nameHi: 'कन्या' },
+  7:  { r: 3, c: 2, nameEn: 'Libra', nameHi: 'तुला' },
+  8:  { r: 3, c: 1, nameEn: 'Scorpio', nameHi: 'वृश्चिक' },
+  9:  { r: 3, c: 0, nameEn: 'Sagittarius', nameHi: 'धनु' },
+  10: { r: 2, c: 0, nameEn: 'Capricorn', nameHi: 'मकर' },
+  11: { r: 1, c: 0, nameEn: 'Aquarius', nameHi: 'कुंभ' },
+};
+
+interface OccupantItem {
+  planet: string;
+  nameLabel: string;
+  degLabel: string;
+  fullLabel: string;
+}
+
+export const SouthIndianChart: React.FC<Props> = ({
+  state,
+  lang,
+  showDegrees = true,
+  rahuKetuExaltation = 'none',
+  id = 'south-indian-chart',
+  compact = false,
+  highlightedPlanets,
+  centerLabel,
+}) => {
+  const ascRashi = state.ascendant_rashi;
+
+  // Configure node exaltation if selected
+  const activeExalt = { ...EXALT_MAP };
+  const activeDebil = { ...DEBIL_MAP };
+  if (rahuKetuExaltation === 'taurus_scorpio') {
+    activeExalt.rahu = 2; activeDebil.rahu = 8;
+    activeExalt.ketu = 8; activeDebil.ketu = 2;
+  } else if (rahuKetuExaltation === 'gemini_sagittarius') {
+    activeExalt.rahu = 3; activeDebil.rahu = 9;
+    activeExalt.ketu = 9; activeDebil.ketu = 3;
+  }
+
+  // Group planets by sign (1 to 12)
+  const signOccupants: Record<number, OccupantItem[]> = {};
+  for (let s = 1; s <= 12; s++) {
+    signOccupants[s] = [];
+  }
+
+  Object.values(state.grahas).forEach((g) => {
+    const abbr = getPlanetChartAbbr(g.planet, lang);
+    let dignSymbol = '';
+    if (activeExalt[g.planet] === g.rashi) dignSymbol = '↑';
+    else if (activeDebil[g.planet] === g.rashi) dignSymbol = '↓';
+
+    let nameLabel = `${abbr}${dignSymbol}`;
+    if (g.retrograde) nameLabel += '(R)';
+    if (g.combust) nameLabel += '(C)';
+    if (g.vargottama) nameLabel += '(V)';
+
+    const degLabel = g.deg_dms === '—' || g.degree === null || g.degree === undefined
+      ? '—'
+      : `${Math.floor(g.degree % 30)}°`;
+    const fullLabel = `${g.planet.toUpperCase()}: ${g.deg_dms} in Sign ${g.rashi}`;
+    signOccupants[g.rashi].push({ planet: g.planet, nameLabel, degLabel, fullLabel });
+  });
+
+  return (
+    <div
+      className="chart-container"
+      id={id}
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        width: '100%',
+        maxWidth: compact ? '100%' : '556px',
+        padding: compact ? '0' : 'var(--space-2)',
+        background: compact ? 'transparent' : 'var(--surface)',
+        border: compact ? 'none' : '1px solid var(--border)',
+        borderRadius: compact ? '0' : 'var(--radius)',
+        boxSizing: 'border-box',
+      }}
+    >
+      <svg
+        viewBox="0 0 400 400"
+        width="100%"
+        height="100%"
+        style={{
+          width: '100%',
+          aspectRatio: '1 / 1',
+          display: 'block',
+        }}
+      >
+        {/* Outer Square */}
+        <rect x="2" y="2" width="396" height="396" fill="none" stroke="var(--chart-line)" strokeWidth="1.25" />
+
+        {/* 4x4 Grid Lines */}
+        <line x1="100" y1="2" x2="100" y2="398" stroke="var(--chart-line)" strokeWidth="1" />
+        <line x1="200" y1="2" x2="200" y2="398" stroke="var(--chart-line)" strokeWidth="1" />
+        <line x1="300" y1="2" x2="300" y2="398" stroke="var(--chart-line)" strokeWidth="1" />
+
+        <line x1="2" y1="100" x2="398" y2="100" stroke="var(--chart-line)" strokeWidth="1" />
+        <line x1="2" y1="200" x2="398" y2="200" stroke="var(--chart-line)" strokeWidth="1" />
+        <line x1="2" y1="300" x2="398" y2="300" stroke="var(--chart-line)" strokeWidth="1" />
+
+        {/* Central Blank Area (2x2) */}
+        <rect x="100" y="100" width="200" height="200" fill="var(--surface-2)" />
+        <text
+          x="200"
+          y="200"
+          fill="var(--text)"
+          fillOpacity={0.7}
+          fontSize="13"
+          fontWeight="600"
+          textAnchor="middle"
+          dominantBaseline="middle"
+        >
+          {centerLabel || (lang === 'hi' ? 'दक्षिण भारतीय कुण्डली' : 'SOUTH INDIAN CHART')}
+        </text>
+
+        {/* Render 12 Fixed Sign Cells */}
+        {Object.entries(SOUTH_SIGN_POSITIONS).map(([signStr, pos]) => {
+          const s = Number(signStr);
+          const occupants = signOccupants[s] || [];
+          const total = occupants.length;
+          const isLagna = s === ascRashi;
+          const cellX = pos.c * 100;
+          const cellY = pos.r * 100;
+          const houseFromRef = (((s - ascRashi) % 12) + 12) % 12 + 1;
+
+          const { coords, baseFontSize } = getSouthCellLayout(cellX, cellY, total);
+
+          return (
+            <g key={s} data-sign={s} data-house={houseFromRef}>
+              {/* Ascendant Marker in Cell */}
+              {isLagna && (
+                <text
+                  x={cellX + 6}
+                  y={cellY + 16}
+                  fill="var(--chart-accent)"
+                  fontSize="10"
+                  fontWeight="700"
+                >
+                  {lang === 'hi' ? 'लग्न' : 'ASC'}
+                  {showDegrees ? ` ${state.ascendant_deg_dms === '—' ? '—' : `${Math.floor((state.ascendant_degree ?? 0) % 30)}°`}` : ''}
+                </text>
+              )}
+
+              {/* Bold Sign Number in Top-Right Corner */}
+              <text
+                x={cellX + 94}
+                y={cellY + 16}
+                fill="var(--text)"
+                fillOpacity={0.75}
+                fontSize="12"
+                fontWeight="700"
+                textAnchor="end"
+                className="tabular-nums"
+              >
+                {s}
+              </text>
+
+              {/* Non-overlapping Stacked Planet Occupants with side-by-side degree */}
+              {occupants.map((occ, idx) => {
+                const pt = coords[idx] || { x: cellX + 50, y: cellY + 50 };
+                const isShifted = highlightedPlanets?.has(occ.planet);
+                const nameWithShift = isShifted ? `${occ.nameLabel}*` : occ.nameLabel;
+                const label = total > 6
+                  ? nameWithShift
+                  : (showDegrees && occ.degLabel !== '—' ? `${nameWithShift} ${occ.degLabel}` : nameWithShift);
+                const fontSize = getSouthPlanetFontSize(total, baseFontSize, label);
+
+                return (
+                  <g key={idx}>
+                    <title>{occ.fullLabel}{isShifted ? ' (Shifted in Chalit)' : ''}</title>
+                    <text
+                      x={pt.x}
+                      y={pt.y}
+                      fill={isShifted ? 'var(--chart-accent)' : 'var(--chart-text)'}
+                      fontSize={fontSize}
+                      fontWeight="700"
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                    >
+                      {label}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+          );
+        })}
+      </svg>
+      {!compact && (
+        <div style={{ marginTop: 'var(--space-2)', fontSize: '11px', color: 'var(--text-muted)' }}>
+          {lang === 'hi' ? 'दक्षिण भारतीय (स्थिर राशि)' : 'South Indian Fixed Sign Chart'}
+        </div>
+      )}
+    </div>
+  );
+};

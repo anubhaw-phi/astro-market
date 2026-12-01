@@ -1,0 +1,50 @@
+# Default Settings Configuration for AstroEngine and Pipelines
+
+engine:
+  ayanamsa_default: "lahiri_chitra_paksha"
+  node_calc_default: "true_node" # "true_node" or "mean_node"
+  house_system_default: "whole_sign" # "whole_sign", "sripati", "placidus"
+  allow_moshier: false # If false, requires official Swiss Ephemeris data files (.se1)
+  ephe_path: "data/ephe"
+  rahu_ketu_drishti_enabled: false # Classical 5th, 7th, 9th drishti for Rahu/Ketu toggle
+  conjunction_orb_degrees: 10.0 # Default orb for general conjunctions
+  aspect_degree_orb: 3.2 # Default orb for degree-based aspect perfections
+
+dasha:
+  year_length_days: 365.25 # Default solar year (365.25), optional 360.0 (Savana)
+
+snapshots:
+  # Daily feature snapshot points
+  - id: "utc_00"
+    name: "00:00 UTC Snapshot"
+    utc_time: "00:00:00"
+    description: "Daily midnight UTC global reference point"
+  - id: "nse_open"
+    name: "NSE Market Open"
+    utc_time: "03:45:00"
+    description: "09:15 IST / 03:45 UTC Indian market open snapshot"
+  - id: "ist_noon"
+    name: "IST Noon"
+    utc_time: "06:30:00"
+    description: "12:00 IST / 06:30 UTC Indian solar noon snapshot"
+  - id: "nse_close"
+    name: "NSE Market Close"
+    utc_time: "10:00:00"
+    description: "15:30 IST / 10:00 UTC Indian market close snapshot"
+  - id: "us_close"
+    name: "US Market Close"
+    utc_time: "21:00:00"
+    description: "16:00 EST / 21:00 UTC (or 20:00 EDT) US market close snapshot"
+
+combustion_orbs_deg:
+  # Classical Vedic combustion orbs (separation in degrees from Sun)
+  mars: 17.0
+  mercury_direct: 14.0
+  mercury_retrograde: 12.0
+  jupiter: 11.0
+  venus_direct: 10.0
+  venus_retrograde: 8.0
+  saturn: 15.0
+  moon: 12.0
+  rahu: null # Rahu cannot be combust
+  ketu: null # Ketu cannot be combust

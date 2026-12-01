@@ -1,0 +1,15 @@
+# Template for Personal Default Kundali (Commit this file, DO NOT commit personal_default.yaml)
+# Copy this file to config/personal_default.yaml and fill in your details.
+# Run 'uv run python scripts/seed_default_kundali.py' to load it into data/app.db.
+
+name: "Example Person"
+date: "1990-01-01"            # YYYY-MM-DD
+time: "12:00:00"               # HH:MM:SS (24-hour format)
+place_name: "New Delhi, India"
+lat: 28.6139
+lon: 77.2090
+timezone: "Asia/Kolkata"       # IANA timezone (e.g. Asia/Kolkata, America/New_York)
+time_known: true              # Set to false if birth time is approximate or unknown
+gender: "unspecified"          # "male", "female", or "unspecified"
+ayanamsa_id: "lahiri_chitra_paksha"
+node_calc: "true_node"         # "true_node" or "mean_node"

@@ -1,0 +1,76 @@
+# Python & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+env/
+venv/
+ENV/
+
+# Data & Ephemeris & App Database
+data/ephe/*.se1
+data/duckdb/*.duckdb*
+data/market/*.duckdb*
+data/events/
+*.parquet
+books/
+*.pdf
+kundali*.json
+*kundali*.txt
+*.jhd
+data/app.db*
+data/places.db*
+*.db*
+*.sqlite*
+data/corpus/owned/
+data/vector_store/
+
+# Personal Config (Private)
+config/personal_default.yaml
+
+# Node / UI
+ui/node_modules/
+ui/dist/
+ui/.vite/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.hypothesis/
+tests/golden/*.json
+tests/golden/*.pdf
+tests/golden/*.png
+tests/golden/pdfs/
+tests/private/
+
+# IDE & OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Environment & Cache (Private)
+.env
+data/.geonames_cache/
+screenshots/
+docs/screens/
