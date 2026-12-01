@@ -1,181 +1,158 @@
 # Astro-Market Research Engine
 
-A local-first, high-precision Vedic Astrology & Quantitative Market Research Engine running locally on macOS (Apple Silicon native). Built with Swiss Ephemeris (`pyswisseph`), PyJHora oracle validation, FastAPI backend, React + TypeScript frontend, DuckDB feature tables, SQLite application storage, and partitioned Parquet event logs.
+A local-first Vedic Astrology Workbench & Quantitative Market Research Engine powered by Swiss Ephemeris (`pyswisseph`), PyJHora validation, FastAPI, DuckDB, SQLite, and React 19 + Vite + TypeScript.
 
 ---
 
-## 1. Project Overview & Two Modes
-
-The system operates on **one unified astrological engine with two specialized modes**:
-
-| | **Human Mode** (Kundali Workbench) | **Market Mode** (Quantitative Research) |
-|---|---|---|
-| **Purpose** | Help read, analyze, compare, and print Vedic birth charts | Empirically study financial markets with astro + technical indicators |
-| **Screens** | Kundali Workbench, Vargas (D1..D60), Dashas, Ashtakavarga, Transits/Gochar, Strength (Shadbala & Bhava Bala), Yogas & Doshas, Chakras (Sarvatobhadra & Kota), Varshaphal, Synastry/Compare (6 views), Print/PDF Export | Interactive price charts with astro overlays, forward astro calendar, Sarvatobhadra by date, mundane ingresses & eclipses, backtest hypothesis lab, trade journal |
-| **Philosophy** | Classical textual fidelity (cited verses from BPHS, Phaladeepika, Saravali, Mansagari); zero invented astrology | Statistics first: preregistered hypotheses, circular permutation nulls, $N_{\text{eff}}$, cumulative Benjamini-Hochberg FDR correction. "No edge" is an accepted and verified result. |
-
----
-
-## 2. What Is Implemented
-
-### A. Core Astronomical & Natal Calculation Engine (`src/astro/`)
-- **AstroEngine Facade (`src/astro/core.py`, `src/astro/core_chart.py`)**: High-precision Swiss Ephemeris calculations for all 9 classical Grahas (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu) plus Lagna (Ascendant).
-- **Lunar Nodes**: Configurable Mean Node vs. True Node. Mean node strictly retrograde; True node tracks physical motion; neither node can be combust; Ketu is mathematically locked to Rahu + 180° with equal speed.
-- **House Systems**: Whole-Sign houses as natal default; Sripati Bhava Chalit cusps, spans (Arambha, Madhya, Sandhi), and planet shift directions (`src/astro/bhava_chalit.py`).
-- **5-Limb Vedic Panchanga (`src/astro/panchanga_s5.py`)**: Vara, Tithi, Nakshatra, Yoga, Karana (complete 60-part classical cycle), plus Masa, Samvatsara, Ritu, Ayana, solar sankrantis, and accurate sunrise/sunset.
-- **Divisional Charts (Shodashavarga D1..D60, `src/astro/vargas.py`)**: All 16 Parashari divisional charts (D1, D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D27, D30, D40, D45, D60) with Vargottama detection, divisional dignity evaluation, and 20-point Vimshopaka Bala calculation.
-- **Ashtakavarga System (`src/astro/ashtakavarga.py`)**: Complete 8-body Bhinna Ashtakavarga (BAV), Sarvashtakavarga (SAV, grand sum 337 bindus), 8x12 Prastara contributor matrices, Trikona Shodhana, Ekadhipatya Shodhana, and Shodhya Pindas.
-- **Dasha Systems (`src/astro/dasha.py`, `src/astro/dasha_systems.py`)**:
-  - **Vimshottari Dasha**: Full 6-level rational integer hierarchy (MD > AD > PD > SD > Pranadasha > Dehadasha) with exact parent-sum continuity and configurable year length (365.25d Solar vs. 360d Savana).
-  - **Yogini Dasha**: Complete 36-year repeating 8-goddess cycle (Mangala to Sankata) with sub-periods.
-  - **Jaimini Chara Dasha**: K.N. Rao method with directional rashi progression.
-  - **Ashtottari Dasha**: 108-year cycle applicability evaluation.
-- **Planetary Strength (`src/astro/shadbala.py`)**: Classical 6-fold Shadbala (Sthana Bala, Dik Bala, Kala Bala, Chesta Bala, Naisargika Bala, Drik Bala) in Virupas and Rupas, minimum requirements ratio, strength rankings, and 12-house Bhava Bala.
-- **Classical Yogas & Doshas (`src/astro/yogas.py`)**: Evaluates canonical yogas (Gaja Kesari, Vipareeta, Neecha Bhanga, Parivartana, Raja, Dhana, etc.) cited from BPHS, Phaladeepika, and Saravali; evaluates classical doshas (Manglik, Kalasarpa, Sade Sati) with classical cancellation conditions.
-- **Chakras (`src/astro/chakra/`)**:
-  - **Sarvatobhadra Chakra**: 81-cell (9x9) nakshatra-rashi-vowel grid, 3-ray vedha calculations (front, left, right), and 9 sensitive star evaluations including Abhijit.
-  - **Kota Chakra**: 4 concentric fortress rings (Stambha, Durgantara, Prakaara, Baahya), Kota Lord and Kota Paala calculation.
-- **Varshaphal / Annual Solar Return (`src/astro/varshaphal.py`)**: Solar return epoch search via root-finding, Varsha Lagna, Varsha Moon, Muntha, Varsheshwara (Panchadhikari evaluation), Mudda Dasha, and Tajika Yogas (Ithasala, Ishrafa, Kamboola).
-- **Jaimini Karakas & Arudha Padas (`src/astro/karakas.py`, `src/astro/arudhas.py`)**: 7 and 8 Chara Karakas, Sthira Karakas, and Arudha Padas (A1..A12, AL, UL) with classical rider exceptions.
-
-### B. Synastry & Chart Comparison Workbench (`src/astro/compare.py`, `ui/src/components/CompareTab.tsx`)
-- **6 Dedicated Comparison Views**:
-  1. **Charts View**: Dual side-by-side North/South Indian charts (max 420px, responsive stack under 800px) with independent 16-varga selectors and planet position tables.
-  2. **Placements View**: "Chart B in Chart A's houses" and "Chart A in Chart B's houses" tables with reference chart headings and zero bare "House" labels.
-  3. **Aspects View**: Inter-chart Parashari Drishti table with exact angular separation and orb filters, plus mutual house placement table.
-  4. **Dashas View**: Side-by-side Vimshottari MD > AD > PD > SD as-of lineage and next 2 upcoming Mahadashas.
-  5. **Ashtakavarga View**: Side-by-side North Indian SAV/BAV wheels in own-Lagna frames, total bindu verification (SAV = 337), and house-by-house difference toggle.
-  6. **Strength View**: Side-by-side Shadbala bars in Rupas with minimum requirement markers, virupas, ratio, rank, and Bhava Bala.
-- **Compare Markdown Exporter (`src/export/markdown.py`)**:
-  - **Full Profile**: Comprehensive export with 35 detailed sections per chart (>300k characters, 168 tables, 0 errors).
-  - **Reading Profile**: Streamlined LLM-ready format strictly adhering to $\le 100\text{k}$ characters hard cap (96.9k synthetic, 98.5k long names) with collapsed varga sign matrices, active dasha lineage, and 0 table defects across 92 tables.
-  - **Custom Profile**: Checklist selector exporting only user-selected analytical groups.
-  - **SHARE Profile**: Anonymizes native names and places (0 grep leaks for private identifiers).
-
-### C. PDF & Print Engine (`src/export/pdf_service.py`, `ui/src/components/PrintPageView.tsx`)
-- Headless Chromium PDF export via Playwright.
-- Three export presets: **Basic** (5 pages), **Custom** (3 pages), **All** (11–13 pages).
-- Full Devanagari text shaping via HarfBuzz / Noto Sans Devanagari font.
-- Print-optimized CSS with strict page-break control and zero table cell text clipping.
-
-### D. Offline Geocoding & Local Database (`data/`)
-- **Offline Place Search (`data/places.db`)**: 25 MB SQLite database derived from GeoNames with latitude, longitude, and historical timezone mappings.
-- **Local Application Database (`data/app.db`)**: SQLite storage for saved kundalis, tags, custom folders, and atomic hot backup/restore.
-
-### E. Quantitative Market Research Engine (`src/market/`, `src/events/`)
-- **Partitioned Parquet Event Ledger (1900–2050)**: Pre-computed ingress, station, eclipse, and aspect events.
-- **Multi-Snapshot Daily Feature Tables (DuckDB)**: 00:00 UTC, IST Noon, NSE Open (03:45 UTC), NSE Close (10:00 UTC), US Close (21:00 UTC).
-- **Statistical Funnel & Preregistration (`docs/PREREGISTRATION.md`)**:
-  - Look-ahead guards and circular/block permutation null baselines.
-  - Cumulative Benjamini-Hochberg False Discovery Rate (BH-FDR) tracker.
-  - 30% locked hold-out sample untouched during rule discovery.
-
----
-
-## 3. Known Bugs, Variants, and Unverified Items `[?]`
-
-In accordance with project principles, items lacking physical reference verification or mathematical proof remain marked `[?]`:
-
-1. **Market Predictability Finding**:
-   - **Result**: In rigorous backtests across 3,392 classical and technical rule combinations (Moon phases, tithis, ingresses, eclipses, aspect perfections on gold, silver, WTI, DXY, and Nifty from 2007 to present), **0 rules survive FDR correction**. No predictive edge exists in naive astrological market rules. Market features remain strictly exploratory.
-2. **Ashtottari Dasha Applicability**:
-   - Classical variant exists regarding whether Rahu must be in a Kendra/Trikona from Lagnesha (`rahu_kendra_trikona`) or not in Lagna (`rahu_non_kendra`). Flagged `[?]` pending owner review.
-3. **Shodhya Pinda Multipliers**:
-   - Classical texts cite two variations of rashi/graha multipliers for final Shodhya Pinda calculation. Labeled `[?]` pending owner golden chart sign-off.
-4. **14 Higher Divisional Charts (D2..D60)**:
-   - D1 and D9 are fully verified against AstroSage goldens. The remaining 14 vargas match PyJHora 100% across all coordinates, but await physical golden owner review.
-5. **Allahabad 1889 Timezone Offset**:
-   - Historical offset transition between LMT (+05:21:00) and Madras Time (+05:21:10) documented in `docs/TIMEZONES.md`.
-6. **Shadbala Standards**:
-   - Engine calculates classical 6-component virupas and rupas deterministically, labeled `"engine values; Shadbala unverified"` against manual classical goldens.
-
----
-
-## 4. Setup & Running Locally
+## 1. Quick Start (Fresh Clone)
 
 ### Prerequisites
-- macOS on Apple Silicon (`arm64`)
-- Python 3.11+
-- [uv](https://docs.astral.sh/uv/) (`brew install uv`)
-- Node.js 20+
+- Python `>= 3.11` (see [`pyproject.toml`](pyproject.toml))
+- [`uv`](https://docs.astral.sh/uv/) (`brew install uv` on macOS)
+- Node.js `20+` and `npm`
 
 ### One-Time Setup
 ```bash
-# 1. Install backend dependencies in virtual environment
-uv sync --all-extras
+git clone https://github.com/anubhaw-phi/astro-market.git
+cd astro-market
 
-# 2. Verify environment and architecture
-uv run python scripts/check_env.py
+# 1. Optional environment file (set ALLOW_MOSHIER=true if not copying .se1 ephemeris files)
+cp .env.example .env
 
-# 3. Download Swiss Ephemeris data files (.se1) to data/ephe/
-uv run python scripts/download_ephemeris.py
+# 2. Install Python dependencies into .venv (includes FastAPI, pyswisseph, duckdb, playwright)
+uv sync
+
+# 3. Install headless Chromium (required for PDF export endpoints)
+uv run playwright install chromium
 
 # 4. Install frontend dependencies
 npm --prefix ui install
 ```
 
-### Starting the Application
+### Start Backend & Frontend
 ```bash
-# Terminal 1: Backend API (FastAPI on http://127.0.0.1:8000)
+# Terminal 1 — FastAPI backend (http://127.0.0.1:8000, Swagger UI at /docs)
 uv run uvicorn src.api.main:app --reload --host 127.0.0.1 --port 8000
 
-# Terminal 2: Frontend Verification Dashboard (Vite on http://localhost:5173)
+# Terminal 2 — React/Vite frontend (http://localhost:5173, proxies /api -> http://127.0.0.1:8000)
 npm --prefix ui run dev
 ```
 
----
-
-## 5. Running the Test Suite
-
-The test suite consists of **285 automated tests** across unit, property, regression, and Playwright E2E suites:
-
+Verify the backend health endpoint:
 ```bash
-# Run all tests
-uv run pytest
-
-# Run Compare & Markdown defect verification tests
-uv run pytest tests/unit/test_compare_export_profiles.py tests/unit/test_compare_markdown_defects.py
-
-# Run all Compare synastry suite tests (38 tests)
-uv run pytest tests/unit/test_compare_*.py
-
-# Run Playwright E2E layout tests (requires frontend running)
-uv run pytest tests/e2e/
+curl -s http://127.0.0.1:8000/api/v1/health
 ```
 
 ---
 
-## 6. Project Architecture & Directory Structure
+## 2. LLM Agent & Developer Bootstrap Reference
+
+Use this section when an agent or developer needs to understand runtime state, verification commands, and conventions without scanning the entire repository.
+
+### Gitignored Local Data & Runtime Behavior
+Binary databases, personal charts, and ephemeris `.se1` assets are intentionally excluded in `.gitignore`. On a fresh clone:
+
+| Path | Gitignored? | Behavior on Fresh Clone | Action Needed |
+| :--- | :---: | :--- | :--- |
+| `data/app.db` | Yes | Auto-created with empty tables (`kundalis`, `folders`, `tags`, `settings`, `trade_journals`, `trades`) via `src/storage/app_db.py` (`APP_DB_PATH` override supported). | None to boot; create charts in UI or restore a SQLite backup via `/api/v1/kundalis/restore`. |
+| `data/duckdb/astro_features.duckdb` | Yes | Auto-initialized from `sql/schema.sql` via `src/storage/duckdb_store.py`. | None to boot. |
+| `data/ephe/*.se1` | Yes | API routes instantiate `AstroEngine(..., allow_moshier=True)`, falling back automatically to Swiss Ephemeris analytical Moshier mode when `.se1` files are absent. | Optional: set `ALLOW_MOSHIER=true` in `.env` for direct scripts with default constructor, or place `.se1` files into `data/ephe/`. |
+| `data/places.db` | Yes | Offline GeoNames SQLite DB (`PLACES_DB_PATH` override supported). When absent, `GET /api/v1/places` returns HTTP `503`. | Copy `data/places.db` for city autocomplete, or enter latitude/longitude manually (`GET /api/v1/places/timezone` still works via `timezonefinder`). |
+| `data/market/market.duckdb` | Yes | Created on demand when ingesting OHLCV series in `src/market/ingest.py`. | Optional, only needed for market backtesting routes. |
+| `config/personal_default.yaml` | Yes | Optional private default chart config (template at `config/personal_default.example.yaml`). | Optional. |
+
+### Verification Commands
+```bash
+# Backend import & router count check
+uv run python -c "from src.api.main import app; print('routes:', len(app.routes))"
+
+# Frontend TypeScript check + production bundle (runs tsc -b && vite build)
+npm --prefix ui run build
+
+# Optional static lint report via oxlint (exits non-zero on pre-existing React effect/hook rules)
+npm --prefix ui run lint
+```
+
+### Date & Export Conventions
+- **Global Date Format**: `DD-MM-YYYY` (`DD-MM-YYYY HH:MM:SS` for timestamps) is enforced across all UI screens, date/datetime inputs (`ui/src/components/DateInputs.tsx`, `ui/src/utils/timezone.ts`), rendered HTML/PDF exports (`src/export/pdf_service.py`), Markdown exports (`src/export/markdown.py`), and Mundane local timestamps (`src/astro/mundane.py`).
+- **API Input Formats**: Chart calculation payloads accept ISO datetimes cleanly on `/api/v1/chart`; frontend inputs present `DD-MM-YYYY` to the user and serialize appropriately.
+- **LLM-Ready Markdown Exports**: `export_chart_to_markdown` emits YAML frontmatter fields (`date_format: 'DD-MM-YYYY'`, `datetime_format: 'DD-MM-YYYY HH:MM:SS'`, `date_format_note`), and both single-chart and comparison Markdown exports include explicit `Date Format Convention` metadata notes.
+
+---
+
+## 3. Application Modes & Screens
+
+The UI runs from a single top navigation bar (`ui/src/components/Header.tsx`, `ui/src/App.tsx`):
+
+| Mode / Area | Features |
+| :--- | :--- |
+| **Astrology Workbench** | **Overview** (D1, D9, Gochar / Bhava Chalit switcher, planetary positions, bhavas, dignity & 5-fold maitri, Jaimini karakas, special lagnas, upagrahas, complete Ashtakavarga BAV/SAV/Prastara/Shodhana/Pinda), **Dashas** (Vimshottari 6-level, Yogini, Jaimini Chara, Ashtottari), **Vargas** (D1..D60 + Vimshopaka Bala), **Strength** (Shadbala & Bhava Bala), **Yogas** (classical yogas & doshas), **Varshaphal** (annual Tajika solar return), **Chakras** (Sarvatobhadra & Kota), **Compare** (6-view synastry comparison + Markdown/PDF), **Export / Print** (HTML/PDF & LLM Markdown profiles) |
+| **Panchang** | Daily 5-limb Panchanga (Tithi, Nakshatra, Yoga, Karana, Vara), sunrise/sunset, muhurat windows, monthly calendar, CSV export |
+| **Mundane** | Top-level tabbed workbench (`ui/src/components/MundaneTab.tsx` + `src/astro/mundane.py`) for **12 Sun Ingresses (Sankrantis)**, **Solar/Lunar Eclipses**, and **Lunations (New/Full)** with observer location selection, North/South Indian chart rendering, and 9-graha tables |
+| **Market** | Market feature exploration, hypothesis backtesting (`src/market/`), and trade journal (`ui/src/components/TradeJournal.tsx`) |
+
+---
+
+## 4. API Overview
+
+FastAPI mounts all routers under `/api/v1` in [`src/api/main.py`](src/api/main.py):
+
+- Core calculation & charts: `chart.py`, `vargas.py`, `dashas.py`, `ashtakavarga.py`, `strength.py`, `yogas.py`, `varshaphal.py`, `chakras.py`, `transits.py`
+- Time, places & mundane: `panchang.py`, `mundane.py`, `places.py`, `events.py`, `reference.py`, `health.py`
+- Persistence, comparison & exports: `kundalis.py`, `compare.py`, `export.py`
+- Market research: `daily_features.py`, `trades.py`
+
+Run the backend and open `http://127.0.0.1:8000/docs` for the interactive OpenAPI schema.
+
+---
+
+## 5. Repository Structure
 
 ```text
-├── config/             # Reference chart configurations & defaults
-├── data/
-│   ├── app.db          # Local SQLite database for saved kundalis & folders
-│   ├── ephe/           # Swiss Ephemeris ephemeris files (*.se1)
-│   ├── events/         # Partitioned Parquet event ledger (1900-2050)
-│   ├── duckdb/         # Multi-snapshot daily astro feature tables
-│   └── places.db       # Offline GeoNames search database (25 MB)
-├── docs/               # Architecture specs, formulas, verification logs
-│   ├── FORMULAS.md     # Classical astrological formulas and citations
-│   ├── PROJECT_CONTEXT.md # Working rules and current project context
-│   ├── PREREGISTRATION.md # Quantitative backtest preregistrations
-│   ├── VERIFICATION.md # Comprehensive verification registry & table audits
-│   └── roadmap.md      # Milestone log and implementation history
-├── scripts/            # Verification, ingestion, and maintenance scripts
+├── .env.example                 # Example environment variables (EPHE_PATH, ALLOW_MOSHIER, API_HOST/PORT)
+├── pyproject.toml               # Python >= 3.11 project & dependencies (managed via uv)
+├── uv.lock                      # Locked Python dependency graph
+├── config/
+│   ├── default_settings.yaml    # Engine defaults (ayanamsa, node mode, dasha year days)
+│   ├── personal_default.example.yaml
+│   └── reference_charts.yaml    # Public benchmark charts (NSE, BSE, India Independence)
+├── sql/
+│   └── schema.sql               # Portable DuckDB feature table schema
 ├── src/
-│   ├── api/            # FastAPI routes, schemas, and REST endpoints
-│   ├── astro/          # Core astrological engine, dashas, vargas, strength
-│   │   └── chakra/     # Sarvatobhadra & Kota Chakra implementations
-│   ├── export/         # Markdown, SVG, and Playwright PDF export services
-│   ├── market/         # Quantitative market models and trade journal
-│   └── storage/        # SQLite app.db and DuckDB store adapters
-├── tests/              # 285 automated tests (unit, e2e, property, regression)
-└── ui/                 # React 18 + Vite + TypeScript frontend workbench
+│   ├── api/                     # FastAPI app (`main.py`), Pydantic `schemas.py`, and `routes/`
+│   ├── astro/                   # Ephemeris facade, dashas, vargas, ashtakavarga, shadbala, yogas,
+│   │                            # varshaphal, panchang, mundane, compare, bhava_chalit, chakra/
+│   ├── core/                    # Low-level Swiss Ephemeris helpers & base types
+│   ├── events/                  # Astronomical event generator & store
+│   ├── export/                  # Markdown, SVG (`chart_svg.py`), and Playwright PDF (`pdf_service.py`)
+│   ├── market/                  # Quantitative DSL, ingestion, backtest engine, sweeper, journal
+│   └── storage/                 # SQLite (`app_db.py`), GeoNames (`places_db.py`), DuckDB (`duckdb_store.py`)
+└── ui/                          # React 19 + Vite 8 + TypeScript 6 workbench
+    ├── index.html
+    ├── package.json
+    ├── vite.config.ts           # Proxies `/api/*` to http://127.0.0.1:8000
+    └── src/
+        ├── App.tsx
+        ├── components/          # Overview, Dashas, Vargas, Strength, Yogas, Varshaphal, Chakras,
+        │                        # Compare, Panchang, Mundane, Market, DateInputs, North/South charts
+        ├── i18n/                # English & Hindi translations
+        ├── services/api.ts
+        ├── styles/tokens.css
+        ├── types/astro.ts
+        └── utils/               # chartLayout.ts, timezone.ts (DD-MM-YYYY formatters & IANA zones)
 ```
+
+---
+
+## 6. Known Calculation Notes & Scope `[?]`
+
+Items awaiting external physical/owner validation or marked exploratory remain tagged `[?]`:
+1. **Market Research (`src/market/`)**: Empirical historical backtests across 3,392 classical/technical rule combinations found **0 rules surviving FDR correction**; market analytics are strictly exploratory.
+2. **Engine Variants**: Ashtottari Dasha applicability (`rahu_kendra_trikona` vs `rahu_non_kendra`), Shodhya Pinda multiplier conventions, Shadbala component baselines, and higher divisional charts (`D2..D60`) remain marked `[?]` unless verified against an external owner reference chart.
 
 ---
 
 ## 7. Credits & Licenses
-- **Swiss Ephemeris**: Planetary ephemeris computations powered by Swiss Ephemeris (`pyswisseph`).
-- **GeoNames**: Geographical city data and administrative coordinates provided by [GeoNames](https://www.geonames.org/) under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- **PyJHora**: Oracle cross-validation and benchmark comparisons.
+- **Swiss Ephemeris**: Planetary computations powered by Swiss Ephemeris (`pyswisseph`).
+- **GeoNames**: Geographical city coordinates licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **PyJHora**: Reference cross-validation library.
