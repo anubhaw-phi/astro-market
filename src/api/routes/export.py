@@ -194,6 +194,7 @@ def export_markdown(
             sex=req.sex,
             profile=req.profile,
             lang=req.lang,
+            include_validation_tags=req.include_validation_tags,
         )
         content_hash = get_markdown_sha256(md_content)
 

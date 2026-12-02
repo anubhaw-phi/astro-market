@@ -417,7 +417,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
             onClick={() => canExpand && toggleNodeExpand(node, parentKey)}
             style={{
               cursor: canExpand ? 'pointer' : 'default',
-              background: isRunning ? 'rgba(var(--accent-rgb, 59, 130, 246), 0.08)' : (isExpanded ? 'var(--surface-2)' : 'transparent'),
+              background: isRunning ? 'var(--accent-subtle)' : (isExpanded ? 'var(--surface-2)' : 'transparent'),
               borderLeft: isRunning ? '3px solid var(--accent)' : '3px solid transparent',
               borderBottom: '1px solid var(--border)',
             }}
@@ -449,7 +449,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                     fontSize: '9.5px',
                     padding: '1px 5px',
                     borderRadius: '3px',
-                    background: 'var(--surface-3, rgba(0,0,0,0.05))',
+                    background: 'var(--surface-3)',
                     color: 'var(--text-muted)',
                     fontFamily: 'monospace',
                   }}
@@ -466,7 +466,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                     padding: '1px 5px',
                     borderRadius: '10px',
                     background: 'var(--accent)',
-                    color: '#fff',
+                    color: 'var(--accent-text)',
                     marginLeft: '4px',
                     letterSpacing: '0.5px',
                   }}
@@ -1083,8 +1083,8 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                   padding: '6px 14px',
                   fontSize: '11.5px',
                   fontWeight: 600,
-                  background: isMarkdownRefused ? 'var(--surface-3, #ccc)' : 'var(--accent)',
-                  color: isMarkdownRefused ? 'var(--text-muted)' : 'var(--accent-text, #fff)',
+                  background: isMarkdownRefused ? 'var(--surface-3)' : 'var(--accent)',
+                  color: isMarkdownRefused ? 'var(--text-muted)' : 'var(--accent-text)',
                   border: 'none',
                   borderRadius: 'var(--radius)',
                   cursor: isMarkdownRefused ? 'not-allowed' : 'pointer',

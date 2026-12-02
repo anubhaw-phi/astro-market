@@ -123,6 +123,17 @@ textarea {
   color: var(--text);
 }
 
+select option,
+select optgroup {
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+select optgroup {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--accent);

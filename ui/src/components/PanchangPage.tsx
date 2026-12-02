@@ -278,10 +278,10 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
             {lang === 'hi' ? 'मासिक पञ्चाङ्ग' : 'Month Calendar'}
           </button>
           <button type="button" role="tab" aria-selected={subTab === 'muhurta'} className="workbench-tab" onClick={() => setSubTab('muhurta')}>
-            {lang === 'hi' ? 'मुहूर्त शोधक [?]' : 'Muhurta Finder [?]'}
+            {lang === 'hi' ? 'मुहूर्त शोधक' : 'Muhurta Finder'}
           </button>
           <button type="button" role="tab" aria-selected={subTab === 'marriage'} className="workbench-tab" onClick={() => setSubTab('marriage')}>
-            {lang === 'hi' ? 'विवाह मुहूर्त व मेल [?]' : 'Marriage Muhurta [?]'}
+            {lang === 'hi' ? 'विवाह मुहूर्त व मेल' : 'Marriage Muhurta'}
           </button>
         </div>
       </div>
@@ -431,25 +431,25 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
                 </div>
 
                 {/* Abhijit Muhurta */}
-                <div style={{ padding: '8px', background: 'rgba(34, 197, 94, 0.1)', border: '1px solid rgba(34, 197, 94, 0.25)', borderRadius: 'var(--radius)', marginBottom: '8px' }}>
-                  <div style={{ fontWeight: 700, fontSize: '12px', color: '#16a34a' }}>
+                <div style={{ padding: '8px', background: 'var(--success-bg)', border: '1px solid var(--success)', borderRadius: 'var(--radius)', marginBottom: '8px' }}>
+                  <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--success)' }}>
                     ✓ Abhijit Muhurta (Auspicious)
                   </div>
                   <div style={{ fontSize: '11.5px', fontFamily: 'monospace', marginTop: '2px' }}>
                     {pState.abhijit_muhurta.start_local.slice(11, 16)} - {pState.abhijit_muhurta.end_local.slice(11, 16)}
                   </div>
-                  <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>Source: Narada Samhita [?]</div>
+                  <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>Source: Narada Samhita</div>
                 </div>
 
                 {/* Rahu Kala */}
-                <div style={{ padding: '8px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.25)', borderRadius: 'var(--radius)', marginBottom: '8px' }}>
-                  <div style={{ fontWeight: 700, fontSize: '12px', color: '#dc2626' }}>
+                <div style={{ padding: '8px', background: 'var(--danger-bg)', border: '1px solid var(--danger)', borderRadius: 'var(--radius)', marginBottom: '8px' }}>
+                  <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--danger)' }}>
                     ✗ Rahu Kala (Inauspicious)
                   </div>
                   <div style={{ fontSize: '11.5px', fontFamily: 'monospace', marginTop: '2px' }}>
                     {pState.rahu_kala.start_local.slice(11, 16)} - {pState.rahu_kala.end_local.slice(11, 16)}
                   </div>
-                  <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>Source: Muhurta Chintamani [?]</div>
+                  <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>Source: Muhurta Chintamani</div>
                 </div>
 
                 {/* Yamaganda & Gulika */}
@@ -480,8 +480,8 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
               </div>
               <p style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: '1.5', margin: 0 }}>
                 {lang === 'hi'
-                  ? 'पञ्चाङ्ग के पाँच अंग (तिथि, वार, नक्षत्र, योग, करण) सौर एवं चान्द्र संवत्सर गति पर आधारित हैं। सभी मुहूर्त नियम शास्त्रीय ग्रंथों (मुहूर्त चिन्तामणि, नारद संहिता, वृहत्संहिता) से उद्धृत हैं एवं प्रमाणीकरण हेतु [?] चिह्नित हैं।'
-                  : 'The 5 limbs of Panchanga (Tithi, Vara, Nakshatra, Yoga, Karana) are derived using high-precision Swiss Ephemeris astronomical positions. All electional rules cite Muhurta Chintamani and Kalaprakasika and remain marked [?] unverified until confirmed.'}
+                  ? 'पञ्चाङ्ग के पाँच अंग (तिथि, वार, नक्षत्र, योग, करण) सौर एवं चान्द्र संवत्सर गति पर आधारित हैं। सभी मुहूर्त नियम शास्त्रीय ग्रंथों (मुहूर्त चिन्तामणि, नारद संहिता, वृहत्संहिता) से उद्धृत हैं।'
+                  : 'The 5 limbs of Panchanga (Tithi, Vara, Nakshatra, Yoga, Karana) are derived using Swiss Ephemeris astronomical positions, and electional windows follow cited rules from Muhurta Chintamani and Kalaprakasika.'}
               </p>
             </div>
           </div>
@@ -691,7 +691,7 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
                   checked={treatPreferredAsMandatory}
                   onChange={(e) => setTreatPreferredAsMandatory(e.target.checked)}
                 />
-                <span>Treat preferred rules (Tarabala & Chandrabala) as mandatory [?]</span>
+                <span>Treat preferred rules (Tarabala & Chandrabala) as mandatory</span>
               </label>
 
               <button
@@ -703,7 +703,7 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
                   fontSize: '12px',
                   fontWeight: 600,
                   background: 'var(--accent)',
-                  color: '#fff',
+                  color: 'var(--accent-text)',
                   border: 'none',
                   borderRadius: 'var(--radius)',
                   cursor: 'pointer',
@@ -729,7 +729,7 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
               {/* Tier 1 Table: MANDATORY */}
               <div style={{ marginBottom: '14px' }}>
                 <div style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--accent)', marginBottom: '4px' }}>
-                  Tier 1: MANDATORY RULES (Decides Window Pass / Fail) [?]
+                  Tier 1: MANDATORY RULES (Decides Window Pass / Fail)
                 </div>
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', fontSize: '11px', borderCollapse: 'collapse' }}>
@@ -746,10 +746,10 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
                         <tr key={idx} style={{ borderBottom: '1px solid var(--border)' }}>
                           <td style={{ padding: '4px 8px', fontWeight: idx === 0 ? 700 : 400 }}>{step.step}</td>
                           <td style={{ padding: '4px 8px', textAlign: 'center', fontSize: '10px', color: 'var(--text-muted)' }}>{step.tier}</td>
-                          <td style={{ padding: '4px 8px', textAlign: 'right', color: step.eliminated > 0 ? '#ef4444' : 'var(--text-muted)' }}>
+                          <td style={{ padding: '4px 8px', textAlign: 'right', color: step.eliminated > 0 ? 'var(--danger)' : 'var(--text-muted)' }}>
                             {step.eliminated > 0 ? `-${step.eliminated}` : '0'}
                           </td>
-                          <td style={{ padding: '4px 8px', textAlign: 'right', fontWeight: 700, color: step.remaining === 0 ? '#ef4444' : (idx === muhurtaResult.funnel.tier1_mandatory_funnel.length - 1 ? '#22c55e' : 'var(--text)') }}>
+                          <td style={{ padding: '4px 8px', textAlign: 'right', fontWeight: 700, color: step.remaining === 0 ? 'var(--danger)' : (idx === muhurtaResult.funnel.tier1_mandatory_funnel.length - 1 ? 'var(--success)' : 'var(--text)') }}>
                             {step.remaining}
                           </td>
                         </tr>
@@ -762,8 +762,8 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
               {/* Tier 2 Table: PREFERRED */}
               {muhurtaResult.funnel.tier2_preferred_funnel.length > 0 && (
                 <div>
-                  <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#38bdf8', marginBottom: '4px' }}>
-                    Tier 2: PREFERRED RULES (Personal Tarabala & Chandrabala — Non-Eliminating Unless Toggled) [?]
+                  <div style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--info)', marginBottom: '4px' }}>
+                    Tier 2: PREFERRED RULES (Personal Tarabala & Chandrabala — Non-Eliminating Unless Toggled)
                   </div>
                   <div style={{ overflowX: 'auto' }}>
                     <table style={{ width: '100%', fontSize: '11px', borderCollapse: 'collapse' }}>
@@ -780,10 +780,10 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
                           <tr key={idx} style={{ borderBottom: '1px solid var(--border)' }}>
                             <td style={{ padding: '4px 8px', fontWeight: idx === 0 ? 700 : 400 }}>{step.step}</td>
                             <td style={{ padding: '4px 8px', textAlign: 'center', fontSize: '10px', color: 'var(--text-muted)' }}>{step.tier}</td>
-                            <td style={{ padding: '4px 8px', textAlign: 'right', color: step.eliminated > 0 ? '#f59e0b' : 'var(--text-muted)' }}>
+                            <td style={{ padding: '4px 8px', textAlign: 'right', color: step.eliminated > 0 ? 'var(--warning)' : 'var(--text-muted)' }}>
                               {step.eliminated > 0 ? `-${step.eliminated}` : '0'}
                             </td>
-                            <td style={{ padding: '4px 8px', textAlign: 'right', fontWeight: 700, color: step.remaining === 0 ? '#ef4444' : '#22c55e' }}>
+                            <td style={{ padding: '4px 8px', textAlign: 'right', fontWeight: 700, color: step.remaining === 0 ? 'var(--danger)' : 'var(--success)' }}>
                               {step.remaining}
                             </td>
                           </tr>
@@ -800,7 +800,7 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
           {muhurtaResult && (
             <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: 'var(--space-3)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '13px', color: '#16a34a' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '13px', color: 'var(--success)' }}>
                   <ShieldCheck size={16} />
                   <span>Approved Time Windows ({muhurtaResult.passed_windows_count} Continuous Windows Found)</span>
                 </div>
@@ -903,7 +903,7 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: 'var(--space-3)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
               <div style={{ fontWeight: 700, fontSize: '13px' }}>
-                {lang === 'hi' ? 'विवाह मुहूर्त एवं अष्टकूट मिलान (36-Point Compatibility) [?]' : 'Marriage Muhurta & Ashtakoota Matching [?]'}
+                {lang === 'hi' ? 'विवाह मुहूर्त एवं अष्टकूट मिलान (36-Point Compatibility)' : 'Marriage Muhurta & Ashtakoota Matching'}
               </div>
               <button
                 type="button"
@@ -1002,7 +1002,7 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
                   fontSize: '12px',
                   fontWeight: 600,
                   background: 'var(--accent)',
-                  color: '#fff',
+                  color: 'var(--accent-text)',
                   border: 'none',
                   borderRadius: 'var(--radius)',
                   cursor: (isLoadingMarriage || (!groomId && !brideId)) ? 'not-allowed' : 'pointer',

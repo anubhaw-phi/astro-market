@@ -104,7 +104,8 @@ export const AshtakavargaWorkbench: React.FC<Props> = ({
     );
   }
 
-  const activeChartMode = activeSubTab === 'prastara' && chartMode === 'SAV' ? selectedPlanet : chartMode;
+  const prastaraTargets = data.planets?.lagna?.prastara ? [...PLANETS, 'lagna'] : PLANETS;
+  const activeChartMode = chartMode;
   const selectedBindus: number[] =
     activeChartMode === 'SAV'
       ? data.sav
@@ -136,7 +137,9 @@ export const AshtakavargaWorkbench: React.FC<Props> = ({
             onChange={(e) => {
               const val = e.target.value;
               setChartMode(val);
-              if (PLANETS.includes(val)) setSelectedPlanet(val);
+              if (val !== 'SAV' && data.planets?.[val]) {
+                setSelectedPlanet(val);
+              }
             }}
             style={{ fontSize: '11.5px', padding: '3px 8px', background: 'var(--surface)' }}
           >
@@ -174,7 +177,10 @@ export const AshtakavargaWorkbench: React.FC<Props> = ({
           role="tab"
           aria-selected={activeSubTab === 'sav'}
           className="workbench-tab"
-          onClick={() => setActiveSubTab('sav')}
+          onClick={() => {
+            setActiveSubTab('sav');
+            setChartMode('SAV');
+          }}
         >
           {lang === 'hi' ? 'समुदाय (SAV)' : 'Samudaya (SAV)'}
         </button>
@@ -184,7 +190,12 @@ export const AshtakavargaWorkbench: React.FC<Props> = ({
           role="tab"
           aria-selected={activeSubTab === 'bav'}
           className="workbench-tab"
-          onClick={() => setActiveSubTab('bav')}
+          onClick={() => {
+            setActiveSubTab('bav');
+            if (chartMode === 'SAV') {
+              setChartMode(selectedPlanet);
+            }
+          }}
         >
           {lang === 'hi' ? 'भिन्न (BAV)' : 'Bhinna (BAV)'}
         </button>
@@ -196,7 +207,7 @@ export const AshtakavargaWorkbench: React.FC<Props> = ({
           className="workbench-tab"
           onClick={() => {
             setActiveSubTab('prastara');
-            if (chartMode === 'SAV' || chartMode === 'lagna') {
+            if (chartMode === 'SAV' || (!data.planets?.[chartMode]?.prastara)) {
               setChartMode(selectedPlanet);
             }
           }}
@@ -346,7 +357,7 @@ export const AshtakavargaWorkbench: React.FC<Props> = ({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
                 <div className="segmented-group" role="group" aria-label={lang === 'hi' ? 'प्रस्तार ग्रह चुनें' : 'Select Planet for Prastara'}>
-                  {PLANETS.map((p) => (
+                  {prastaraTargets.map((p) => (
                     <button
                       key={p}
                       type="button"

@@ -218,6 +218,7 @@ def export_chart_to_markdown(
     lang: str = "en",       # "en" or "en+hi"
     pre_1906_setting: str = "local_mean_time",
     time_source: Optional[str] = None,
+    include_validation_tags: bool = False,
 ) -> str:
     """Generates a complete, deterministic, LLM-ready Markdown report.
     
@@ -225,6 +226,7 @@ def export_chart_to_markdown(
     """
     is_share = (profile.lower() == "share")
     bilingual = include_hindi or ("hi" in lang.lower())
+    v_tag = " [?]" if include_validation_tags else ""
 
     # Build Core Chart State
     from src.astro.core_chart import build_core_chart_state
@@ -305,9 +307,9 @@ def export_chart_to_markdown(
         f"rahu_ketu_exaltation: {rahu_ketu_exaltation}",
         f"year_length_days: {year_length_days}",
         f"house_system: {house_system}",
-        f"chara_variant: {chara_variant}",
-        "mudda_start_rule: sun_fixed [?]",
-        "sarvatobhadra_sensitive_stars: 28_star [?]",
+        "chara_variant: {chara_variant}".format(chara_variant=chara_variant),
+        f"mudda_start_rule: sun_fixed{v_tag}",
+        f"sarvatobhadra_sensitive_stars: 28_star{v_tag}",
         f"ephemeris_mode: {state.ephemeris_mode}",
         f"engine_version: {state.engine_version}",
     ]
@@ -320,8 +322,13 @@ def export_chart_to_markdown(
         "",
         "# Vedic Horoscope & Comprehensive Celestial State Analysis",
         "",
-        "> Textual claims are not validated. Items marked [?] are unverified.",
-        "",
+    ])
+    if include_validation_tags:
+        lines.extend([
+            "> Textual claims are not validated. Items marked [?] are unverified.",
+            "",
+        ])
+    lines.extend([
         "## Subject & Session Metadata",
         "- **Date Format Convention**: All dates in this document follow `DD-MM-YYYY` (Day-Month-Year, 24-hour time; e.g., `13-02-1995` = 13 February 1995).",
         f"- **Subject Name**: {rep_name}",
@@ -372,8 +379,8 @@ def export_chart_to_markdown(
         "   - 15. [Classical Arudha Padas](#15-classical-arudha-padas)",
         "   - 16. [All 16 Divisional Charts (Shodashavarga D1..D60)](#16-all-16-divisional-charts-shodashavarga-d1d60)",
         "   - 17. [Varga-by-Planet Summary Matrix & Vimshopaka Bala](#17-varga-by-planet-summary-matrix--vimshopaka-bala)",
-        "   - 18. [Planetary & House Strength (Shadbala & Bhava Bala)](#18-planetary--house-strength-shadbala--bhava-bala-)",
-        "   - 19. [Classical Yogas & Doshas](#19-classical-yogas--doshas-source-cited-)",
+        "   - 18. [Planetary & House Strength (Shadbala & Bhava Bala)](#18-planetary--house-strength-shadbala--bhava-bala)",
+        "   - 19. [Classical Yogas & Doshas](#19-classical-yogas--doshas-source-cited)",
         "   - 20. [Avakhada Chakra & Natal Attributes](#20-avakhada-chakra--natal-attributes)",
         "   - 21. [Natal Dasha Balances & Mahadasha Lineage (At birth)](#21-natal-dasha-balances--mahadasha-lineage-at-birth)",
         "2. [PART II: AS-OF TRANSIT & PROGRESSION STATE](#part-ii-as-of-transit--progression-state-as-of-evaluation)",
@@ -384,7 +391,7 @@ def export_chart_to_markdown(
         "   - 25. [Sade Sati & Dhayya Timeline & Current Phase](#25-sade-sati--dhayya-timeline--current-phase)",
         "   - 26. [Double Transit of Jupiter & Saturn](#26-double-transit-of-jupiter--saturn)",
         "   - 27. [Transit Planets vs Natal BAV Bindus](#27-transit-planets-vs-natal-bav-bindus)",
-        "   - 28. [Sarvatobhadra Chakra (As-Of)](#28-sarvatobhadra-chakra-as-of-)",
+        "   - 28. [Sarvatobhadra Chakra (As-Of)](#28-sarvatobhadra-chakra-as-of)",
         "   - 29. [Kota Chakra (As-Of)](#29-kota-chakra-as-of)",
         "   - 30. [Varshaphal (Annual Solar Return for Year Containing As-Of)](#30-varshaphal-annual-solar-return-for-year-containing-as-of)",
         "3. [APPENDIX: ASHTAKAVARGA COMPREHENSIVE REPOSITORY](#appendix-ashtakavarga-comprehensive-repository)",
@@ -898,11 +905,11 @@ def export_chart_to_markdown(
 
     lines.extend([
         "",
-        "## 18. Planetary & House Strength (Shadbala & Bhava Bala) [?]",
-        "> Source: BPHS Chapters 27–30 (Shadbala & Bhava Bala Traditional Formulations)",
+        f"## 18. Planetary & House Strength (Shadbala & Bhava Bala){v_tag}",
+        "> Source: BPHS Chapters 27–30 (Minimums: Sun 6.5, Moon 6.0, Mars 5.0, Mercury 7.0, Jupiter 6.5, Venus 5.5, Saturn 5.0 Rupas; Sun/Moon Cheshta is folded into doubled Ayana/Paksha within Kaala Bala).",
         "",
         "### 18.1 Six-Fold Planetary Strength (Shadbala Sub-Components)",
-        "| Planet | Sthana | Dig | Kaala | Chesta | Naisargika | Drik | Total (Virupas) | Rupas | Min Req | Ratio | Rank | Ishta | Kashta | Status |",
+        "| Planet | Sthana | Dig | Kaala | Chesta | Naisargika | Drik | Total (Virupas) | Rupas | Min Req | Strength % | Rank | Ishta | Kashta | Status |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ])
     for p_name in ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn"]:
@@ -910,19 +917,19 @@ def export_chart_to_markdown(
         sthana = f"{p_res.sthana_bala.total_sthana_bala:.2f}"
         dig = f"{p_res.dig_bala:.2f}"
         kaala = f"{p_res.kaala_bala.total_kaala_bala:.2f}"
-        chesta = f"{p_res.chesta_bala:.2f}"
+        chesta = "—" if p_name in ("sun", "moon") else f"{p_res.chesta_bala:.2f}"
         nais = f"{p_res.naisargika_bala:.2f}"
         drik = f"{p_res.drik_bala:.2f}"
         tot = f"{p_res.total_shadbala:.2f}"
         rup = f"{p_res.shadbala_rupas:.2f}"
         req = f"{p_res.minimum_requirement:.1f}"
-        rat = f"{p_res.ratio:.2f}"
+        pct_str = f"{p_res.strength_pct:.0f}%"
         rnk = str(p_res.relative_rank)
         ishta = f"{p_res.ishta_phala:.2f}"
         kashta = f"{p_res.kashta_phala:.2f}"
-        status = "Strong" if p_res.ratio >= 1.0 else "Deficit"
+        status = "Strong" if p_res.strength_pct >= 100.0 else "Deficit"
         lines.append(
-            f"| {p_name.capitalize():<7} | {sthana:<6} | {dig:<5} | {kaala:<5} | {chesta:<6} | {nais:<10} | {drik:<5} | {tot:<15} | {rup:<5} | {req:<7} | {rat:<5} | {rnk:<4} | {ishta:<5} | {kashta:<6} | {status:<7} |"
+            f"| {p_name.capitalize():<7} | {sthana:<6} | {dig:<5} | {kaala:<5} | {chesta:<6} | {nais:<10} | {drik:<5} | {tot:<15} | {rup:<5} | {req:<7} | {pct_str:<10} | {rnk:<4} | {ishta:<5} | {kashta:<6} | {status:<7} |"
         )
 
     lines.extend([
@@ -938,12 +945,61 @@ def export_chart_to_markdown(
             f"| H{b.bhava:<4} | {b.ruler.capitalize():<7} | {b.bhavadhipati_bala:<12.2f} | {b.bhavdig_bala:<7.2f} | {b.bhavdrishti_bala:<11.2f} | {b.total_bhava_bala:<15.2f} | {b.bhava_rupas:<5.2f} | {b.relative_rank:<4} |"
         )
 
+    if sb_report.nodal_strengths:
+        lines.extend([
+            "",
+            "### 18.3 Chaya Graha (Nodal) Strength Assessment (Rahu & Ketu)",
+            "> Per BPHS Ch. 27, Rahu and Ketu are mathematical shadow points (Chaya Grahas) without physical mass or declination, so classical Virupa Shadbala applies strictly to the 7 Grahas (Sun–Saturn). This 0–100% Composite Nodal Potency Index evaluates 4 classical Parashari pillars and intentionally excludes D60 and higher Vargas due to sub-degree birth-time and mean/true node sensitivity (evaluated separately in Vimshopaka Bala).",
+            "",
+            "| Node | D1 Sign & House | Nakshatra / Pada | Dispositor (45%) | D1 Dignity (20%) | House & SAV (20%) | D9 & Drishti (15%) | Composite % | Tier |",
+            "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- |",
+        ])
+        for n_name in ("rahu", "ketu"):
+            ns = sb_report.nodal_strengths.get(n_name)
+            if not ns:
+                continue
+            p_by_key = {p.key: p for p in ns.pillars}
+            p1 = p_by_key["dispositor_shadbala"]
+            p2 = p_by_key["d1_dignity"]
+            p3 = p_by_key["house_sav"]
+            p4 = p_by_key["d9_drishti"]
+            lines.append(
+                f"| {n_name.capitalize():<4} | {ns.d1_sign} (H{ns.house_num}) | {ns.nakshatra_name} P{ns.pada} "
+                f"| {p1.raw_score:.0f}/100 → +{p1.weighted_points:.1f} ({p1.summary}) "
+                f"| {p2.raw_score:.0f}/100 → +{p2.weighted_points:.1f} ({ns.d1_sign_dignity}) "
+                f"| {p3.raw_score:.0f}/100 → +{p3.weighted_points:.1f} (SAV {ns.house_sav}/337) "
+                f"| {p4.raw_score:.0f}/100 → +{p4.weighted_points:.1f} (D9 {ns.d9_sign}, {ns.d9_dignity}) "
+                f"| **{ns.composite_pct}%** | {ns.tier} |"
+            )
+        lines.extend([
+            "",
+            "#### Nodal Audit Details & Formula Breakdown",
+        ])
+        for n_name in ("rahu", "ketu"):
+            ns = sb_report.nodal_strengths.get(n_name)
+            if not ns:
+                continue
+            asp_txt = ", ".join(ns.aspects_and_conjunctions) if ns.aspects_and_conjunctions else "None"
+            links_txt = ", ".join(ns.arudha_and_special_links) if ns.arudha_and_special_links else "None"
+            pts_sum = " + ".join(f"{p.weighted_points:.1f}" for p in ns.pillars)
+            lines.extend([
+                f"- **{n_name.capitalize()} ({ns.composite_pct}% — {ns.tier})**: `{pts_sum} = {ns.composite_pct}%` | "
+                f"Dispositor: {ns.dispositor_name.capitalize()} ({ns.dispositor_strength_pct:.0f}%, H{ns.dispositor_house}, {ns.dispositor_dignity}"
+                f"{', Neecha Bhanga' if ns.dispositor_neecha_bhanga else ''}{', Combust' if ns.dispositor_combust else ''}) | "
+                f"D9: {ns.d9_sign} ({ns.d9_dignity}) | Aspects/Conjunctions: {asp_txt}",
+                f"  - *Result Tendency*: **{ns.result_tendency}** — {ns.tendency_reason}",
+                f"  - *Functional Role*: {ns.functional_role} | *Nakshatra Lord*: {ns.nakshatra_lord_summary} | *Arudha/Special Lagna Links*: {links_txt}",
+            ])
+        lines.extend([
+            "- **Formula & Guidance**: Dispositor Shadbala & Dignity (`45%`, BPHS Ch. 34 v. 16) + D1 Sign Dignity (`20%`, BPHS Ch. 47 vv. 34–36) + House Placement & SAV Capacity (`20%`, BPHS Ch. 34 v. 17 & Ch. 47 v. 73) + D9 Navamsha & Graha Drishti (`15%`, BPHS Ch. 47 v. 38). Treat this composite index as a structured decision aid alongside the Dispositor's own Shadbala and Ishta/Kashta Phala during Rahu/Ketu Dasha periods.",
+        ])
+
     # 19. Classical Yogas & Doshas
     yd_report = evaluate_chart_yogas_and_doshas(state)
 
     lines.extend([
         "",
-        "## 19. Classical Yogas & Doshas (Source Cited) [?]",
+        f"## 19. Classical Yogas & Doshas (Source Cited){v_tag}",
         "> Note: All yoga effects are classical textual claims (textual claim, not validated). No subjective scores or predictions.",
         f"> Catalog: {yd_report.total_canonical_evaluated} canonical evaluated, {yd_report.skipped_yogas_count} unverified PyJHora functions skipped.",
         "",
@@ -1336,8 +1392,8 @@ def export_chart_to_markdown(
             is_day_birth=is_day_birth,
         )
         lines.extend([
-            "### 22.4 Ashtottari Dasha Applicability Check [?]",
-            f"- **Applicability Status**: {'APPLICABLE [?]' if asht_applicable else 'NOT APPLICABLE [?]'}",
+            f"### 22.4 Ashtottari Dasha Applicability Check{v_tag}",
+            f"- **Applicability Status**: {('APPLICABLE' if asht_applicable else 'NOT APPLICABLE')}{v_tag}",
             f"- **Classical Rule**: {asht_reason} (Source: BPHS Ch. 46 v. 14)",
             "",
         ])
@@ -1492,7 +1548,7 @@ def export_chart_to_markdown(
 
         lines.extend([
             "",
-            f"## 28. Sarvatobhadra Chakra (As-Of) [?] (As-Of: {as_of_dt_local.strftime('%Y-%m-%d %H:%M:%S')} {state.timezone})",
+            f"## 28. Sarvatobhadra Chakra (As-Of){v_tag} (As-Of: {as_of_dt_local.strftime('%Y-%m-%d %H:%M:%S')} {state.timezone})",
             "> Source: Narapatijayacharya Svarodaya & Mansagari (81-Cell Nakshatra-Rashi Grid)",
             "",
             "### 28.1 81-Cell Sarvatobhadra Grid (9x9 Matrix)",
@@ -1529,7 +1585,7 @@ def export_chart_to_markdown(
             "| :--- | :---: | :---: | :--- | :---: |",
         ])
         for s_key, s_data in sbc_state.get("special_nakshatras", {}).items():
-            aff_str = "Yes [?]" if s_data.get("is_afflicted") else "No [?]"
+            aff_str = ("Yes" if s_data.get("is_afflicted") else "No") + v_tag
             lines.append(
                 f"| {s_key.capitalize():<15} | {s_data.get('offset', 0):<6} | {s_data.get('nakshatra_id', 0):<12} | {s_data.get('nakshatra_name', ''):<14} | {aff_str:<25} |"
             )
@@ -1547,7 +1603,7 @@ def export_chart_to_markdown(
             f"- **Janma Nakshatra**: {kota_state.get('janma_nakshatra_name')} (ID: {kota_state.get('janma_nakshatra_id')})",
             f"- **Kota Lord (Durgadhipati)**: {kota_state.get('kota_lord', '').capitalize()}",
             f"- **Kota Paala (Durgapaala)**: {kota_state.get('kota_paala', '').capitalize()}",
-            f"- **Siege Assessment**: {kota_state.get('siege_status', '').capitalize()} [?]",
+            f"- **Siege Assessment**: {kota_state.get('siege_status', '').capitalize()}{v_tag}",
             "",
             "| Fortress Layer | Total Stars | Planetary Occupants | Classical Strategic Meaning |",
             "| :--- | :---: | :--- | :--- |",
@@ -1708,7 +1764,9 @@ def export_chart_to_markdown(
         "- **Mudda Dasha Lord Rule**: sun_fixed (AstroSage 2026 golden convention)",
         "- **Sarvatobhadra Sensitive Stars**: 28-star system (Abhijit counted; 28th Abhishekha)",
         f"- **Vimshottari Year Basis**: {year_length_days:.2f} days per solar year",
-        "- **Ephemeris Kernel**: Swiss Ephemeris (pyswisseph native arm64)",
+        "- **Shadbala Standard**: BPHS Ch. 27 vv. 32–33 (Sun 6.5, Moon 6.0, Mars 5.0, Mercury 7.0, Jupiter 6.5, Venus 5.5, Saturn 5.0 Rupas)",
+        "- **Ephemeris Kernel**: Swiss Ephemeris (`pyswisseph`)",
+        "- **Methodology & Scope Note**: Classical yogas, doshas, chakras, and electional rules are presented as deterministic implementations of cited primary texts without empirical predictive claims.",
     ])
 
     lines.append("")

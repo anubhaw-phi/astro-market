@@ -2,10 +2,12 @@
 
 :root,
 [data-theme="light"] {
+  color-scheme: light;
   /* LIGHT Theme (warm, yellowish-white) */
   --bg: #FAF6E9;
   --surface: #FFFDF5;
   --surface-2: #F3EDD8;
+  --surface-3: #E8E0C8;
   --border: #DDD3B5;
   --text: #211D12;
   --text-muted: #6B6350;
@@ -16,6 +18,12 @@
   --danger-text: #FFFFFF;
   --success: #0F5132;
   --success-bg: #D4EDDA;
+  --warning: #854D0E;
+  --warning-bg: rgba(234, 179, 8, 0.15);
+  --warning-border: #CA8A04;
+  --info: #0369A1;
+  --info-bg: rgba(59, 130, 246, 0.10);
+  --info-border: rgba(59, 130, 246, 0.25);
 
   /* Line drawing / Chart ink */
   --chart-line: #211D12;
@@ -57,10 +65,12 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   /* DARK Theme (blackish, standard) */
   --bg: #0E0E0E;
   --surface: #161616;
   --surface-2: #1E1E1E;
+  --surface-3: #262626;
   --border: #2C2C2C;
   --text: #E7E5E0;
   --text-muted: #9A978F;
@@ -71,6 +81,12 @@
   --danger-text: #FFFFFF;
   --success: #6EE7B7;
   --success-bg: #132E23;
+  --warning: #FCD34D;
+  --warning-bg: rgba(234, 179, 8, 0.14);
+  --warning-border: #D97706;
+  --info: #38BDF8;
+  --info-bg: rgba(56, 189, 248, 0.12);
+  --info-border: rgba(56, 189, 248, 0.30);
 
   /* Line drawing / Chart ink */
   --chart-line: #E7E5E0;

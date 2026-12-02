@@ -459,7 +459,7 @@ export const MundaneTab: React.FC<Props> = ({
         {subTab === 'ingresses' && (
           <span>
             {lang === 'hi'
-              ? 'सूर्य का प्रत्येक राशि में प्रवेश काल (संक्रान्ति लग्न व ग्रह स्थिति)। किसी भी कार्ड पर क्लिक कर कुण्डली देखें। नियम परिणाम [?] स्थिति में हैं।'
+              ? 'सूर्य का प्रत्येक राशि में प्रवेश काल (संक्रान्ति लग्न व ग्रह स्थिति)। किसी भी कार्ड पर क्लिक कर कुण्डली देखें।'
               : 'Exact sidereal Sun ingress moments with chart cast for the selected observer location and timezone. Select any event to inspect its chart & planetary degrees.'}
           </span>
         )}

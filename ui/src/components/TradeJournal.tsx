@@ -226,9 +226,9 @@ export const TradeJournal: React.FC<Props> = ({ lang, kundalis }) => {
             style={{
               fontSize: '10.5px',
               padding: '2px 8px',
-              background: 'rgba(34, 197, 94, 0.1)',
-              color: '#16a34a',
-              border: '1px solid rgba(34, 197, 94, 0.2)',
+              background: 'var(--success-bg)',
+              color: 'var(--success)',
+              border: '1px solid var(--success)',
               borderRadius: 'var(--radius)',
               display: 'inline-flex',
               alignItems: 'center',
@@ -252,7 +252,7 @@ export const TradeJournal: React.FC<Props> = ({ lang, kundalis }) => {
             fontSize: '12px',
             fontWeight: 600,
             background: 'var(--accent)',
-            color: '#fff',
+            color: 'var(--accent-text)',
             border: 'none',
             borderRadius: 'var(--radius)',
             cursor: 'pointer',
@@ -303,7 +303,7 @@ export const TradeJournal: React.FC<Props> = ({ lang, kundalis }) => {
             {activeMeta && (
               <span style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
                 <strong>Total Trades: {activeMeta.total_trades}</strong> | Discovery: {activeMeta.discovery_count} |{' '}
-                <span style={{ color: '#eab308', fontWeight: 600 }}>Holdout: {activeMeta.holdout_count} (30% locked)</span>
+                <span style={{ color: 'var(--warning)', fontWeight: 600 }}>Holdout: {activeMeta.holdout_count} (30% locked)</span>
               </span>
             )}
           </div>
@@ -320,9 +320,9 @@ export const TradeJournal: React.FC<Props> = ({ lang, kundalis }) => {
                 padding: '5px 12px',
                 fontSize: '11.5px',
                 fontWeight: 600,
-                background: 'rgba(59, 130, 246, 0.1)',
-                color: '#2563eb',
-                border: '1px solid rgba(59, 130, 246, 0.2)',
+                background: 'var(--info-bg)',
+                color: 'var(--info)',
+                border: '1px solid var(--info-border)',
                 borderRadius: 'var(--radius)',
                 cursor: 'pointer',
               }}
@@ -371,7 +371,7 @@ export const TradeJournal: React.FC<Props> = ({ lang, kundalis }) => {
               fontSize: '12px',
               fontWeight: 600,
               background: 'var(--accent)',
-              color: '#fff',
+              color: 'var(--accent-text)',
               border: 'none',
               borderRadius: 'var(--radius)',
               cursor: 'pointer',
@@ -507,15 +507,15 @@ export const TradeJournal: React.FC<Props> = ({ lang, kundalis }) => {
                         <td style={{ padding: '6px', textAlign: 'right', fontWeight: 600 }}>{t.q_value.toFixed(4)}</td>
                         <td style={{ padding: '6px', textAlign: 'center' }}>
                           {t.survives_fdr ? (
-                            <span style={{ padding: '2px 6px', background: '#22c55e', color: '#fff', borderRadius: '4px', fontSize: '10px', fontWeight: 700 }}>
+                            <span style={{ padding: '2px 6px', background: 'var(--success-bg)', color: 'var(--success)', border: '1px solid var(--success)', borderRadius: '4px', fontSize: '10px', fontWeight: 700 }}>
                               VALIDATED
                             </span>
                           ) : t.is_underpowered ? (
-                            <span style={{ padding: '2px 6px', background: 'rgba(234, 179, 8, 0.1)', color: '#eab308', borderRadius: '4px', fontSize: '10px' }}>
+                            <span style={{ padding: '2px 6px', background: 'var(--warning-bg)', color: 'var(--warning)', border: '1px solid var(--warning-border)', borderRadius: '4px', fontSize: '10px' }}>
                               Underpowered
                             </span>
                           ) : (
-                            <span style={{ padding: '2px 6px', background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', borderRadius: '4px', fontSize: '10px' }}>
+                            <span style={{ padding: '2px 6px', background: 'var(--danger-bg)', color: 'var(--danger)', border: '1px solid var(--danger)', borderRadius: '4px', fontSize: '10px' }}>
                               No Edge
                             </span>
                           )}
@@ -581,11 +581,11 @@ export const TradeJournal: React.FC<Props> = ({ lang, kundalis }) => {
                 </thead>
                 <tbody>
                   {analysisData.categories?.[selectedCategory]?.map((b: any) => (
-                    <tr key={b.bucket} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+                    <tr key={b.bucket} style={{ borderBottom: '1px solid var(--border)' }}>
                       <td style={{ padding: '6px', fontWeight: 600 }}>{b.bucket}</td>
                       <td style={{ padding: '6px', textAlign: 'right' }}>{b.n}</td>
-                      <td style={{ padding: '6px', textAlign: 'right', color: '#16a34a' }}>{b.wins}</td>
-                      <td style={{ padding: '6px', textAlign: 'right', color: '#ef4444' }}>{b.losses}</td>
+                      <td style={{ padding: '6px', textAlign: 'right', color: 'var(--success)' }}>{b.wins}</td>
+                      <td style={{ padding: '6px', textAlign: 'right', color: 'var(--danger)' }}>{b.losses}</td>
                       <td style={{ padding: '6px', textAlign: 'right' }}>
                         <strong>{(b.win_rate * 100).toFixed(1)}%</strong>{' '}
                         <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
@@ -597,7 +597,7 @@ export const TradeJournal: React.FC<Props> = ({ lang, kundalis }) => {
                           padding: '6px',
                           textAlign: 'right',
                           fontWeight: 600,
-                          color: b.total_pnl >= 0 ? '#16a34a' : '#ef4444',
+                          color: b.total_pnl >= 0 ? 'var(--success)' : 'var(--danger)',
                         }}
                       >
                         ₹{b.total_pnl.toLocaleString('en-IN')}
@@ -609,9 +609,9 @@ export const TradeJournal: React.FC<Props> = ({ lang, kundalis }) => {
                             style={{
                               fontSize: '10px',
                               padding: '2px 6px',
-                              background: 'rgba(234, 179, 8, 0.1)',
-                              color: '#eab308',
-                              border: '1px solid rgba(234, 179, 8, 0.2)',
+                              background: 'var(--warning-bg)',
+                              color: 'var(--warning)',
+                              border: '1px solid var(--warning-border)',
                               borderRadius: '4px',
                             }}
                           >
@@ -622,9 +622,9 @@ export const TradeJournal: React.FC<Props> = ({ lang, kundalis }) => {
                             style={{
                               fontSize: '10px',
                               padding: '2px 6px',
-                              background: 'rgba(34, 197, 94, 0.1)',
-                              color: '#16a34a',
-                              border: '1px solid rgba(34, 197, 94, 0.2)',
+                              background: 'var(--success-bg)',
+                              color: 'var(--success)',
+                              border: '1px solid var(--success)',
                               borderRadius: '4px',
                             }}
                           >
@@ -844,7 +844,7 @@ export const TradeJournal: React.FC<Props> = ({ lang, kundalis }) => {
                     fontSize: '12px',
                     fontWeight: 700,
                     background: 'var(--accent)',
-                    color: '#fff',
+                    color: 'var(--accent-text)',
                     border: 'none',
                     borderRadius: 'var(--radius)',
                     cursor: 'pointer',

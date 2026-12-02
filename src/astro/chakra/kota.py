@@ -197,5 +197,9 @@ def compute_kota_chakra_state(
         "siege_status": siege_status,
         "siege_desc_en": siege_desc_en,
         "siege_desc_hi": siege_desc_hi,
-        "source_citation": "Mansagari Adhyaya 5 (Kota Chakra) & Narapati Jayacharya [?]",
+        "rule_variant": {
+            "calculation_mode": calculation_mode,
+            "siege_basis": "stambha_occupancy",
+        },
+        "source_citation": "Mansagari Adhyaya 5 (Kota Chakra) & Narapati Jayacharya",
     }

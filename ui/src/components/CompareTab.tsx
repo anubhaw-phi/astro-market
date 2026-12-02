@@ -184,11 +184,13 @@ export interface ComparePlanetStrength {
   val_a_virupas: number;
   val_a_req_rupas: number;
   val_a_ratio: number;
+  val_a_pct?: number;
   val_a_rank: number;
   val_b_rupas: number;
   val_b_virupas: number;
   val_b_req_rupas: number;
   val_b_ratio: number;
+  val_b_pct?: number;
   val_b_rank: number;
   diff_rupas: number;
   diff_virupas: number;
@@ -975,7 +977,7 @@ export const CompareTab: React.FC<Props> = ({ activeKundali, allKundalis, lang, 
                 </label>
               </div>
 
-              <div style={{ fontSize: '11px', color: '#b45309', display: 'flex', alignItems: 'center', gap: '5px' }}>
+              <div style={{ fontSize: '11px', color: 'var(--warning)', display: 'flex', alignItems: 'center', gap: '5px' }}>
                 <span>⚠️</span>
                 <span>
                   {lang === 'hi'
@@ -2015,7 +2017,7 @@ export const CompareTab: React.FC<Props> = ({ activeKundali, allKundalis, lang, 
           {activeView === 'strength' && compareData.strength_comparison && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               {/* Disclaimer Banner */}
-              <div style={{ padding: '8px 12px', background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', fontSize: '11px', color: '#b45309', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ padding: '8px 12px', background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', fontSize: '11px', color: 'var(--warning)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span>⚠️</span>
                 <span style={{ fontWeight: 600 }}>{compareData.strength_comparison.disclaimer}</span>
                 <span style={{ color: 'var(--text-muted)' }}>
@@ -2031,8 +2033,8 @@ export const CompareTab: React.FC<Props> = ({ activeKundali, allKundalis, lang, 
                   </h4>
                   <p style={{ margin: '2px 0 0 0', fontSize: '11px', color: 'var(--text-muted)' }}>
                     {lang === 'hi'
-                      ? 'प्रत्येक ग्रह का रूपा में सामर्थ्य (न्यूनतम आवश्यकता रेखांकित सहित), कुल विरूपा, अनुपात व पद'
-                      : 'Strength in Rupas with minimum requirement marked, plus total virupas, ratio, and rank.'}
+                      ? 'प्रत्येक ग्रह का रूपा में सामर्थ्य (न्यूनतम आवश्यकता रेखांकित सहित), कुल विरूपा, सामर्थ्य % व पद'
+                      : 'Strength in Rupas with minimum requirement marked, plus total virupas, strength %, and rank.'}
                   </p>
                 </div>
 
@@ -2091,7 +2093,7 @@ export const CompareTab: React.FC<Props> = ({ activeKundali, allKundalis, lang, 
                               />
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                              <span>Ratio: <strong style={{ color: isMet ? 'var(--accent)' : '#ef4444' }}>{p.val_a_ratio}x</strong></span>
+                              <span>Strength: <strong style={{ color: isMet ? 'var(--accent)' : '#ef4444' }}>{Math.round(p.val_a_pct ?? p.val_a_ratio * 100)}%</strong></span>
                               <span>Min req: {p.val_a_req_rupas} rupas</span>
                             </div>
                           </div>
@@ -2154,7 +2156,7 @@ export const CompareTab: React.FC<Props> = ({ activeKundali, allKundalis, lang, 
                               />
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                              <span>Ratio: <strong style={{ color: isMet ? 'var(--accent)' : '#ef4444' }}>{p.val_b_ratio}x</strong></span>
+                              <span>Strength: <strong style={{ color: isMet ? 'var(--accent)' : '#ef4444' }}>{Math.round(p.val_b_pct ?? p.val_b_ratio * 100)}%</strong></span>
                               <span>Min req: {p.val_b_req_rupas} rupas</span>
                             </div>
                           </div>

@@ -1,6 +1,6 @@
 """FastAPI routes for S7 Planetary & Bhava Strength (Shadbala, Bhava Bala, Ishta/Kashta)."""
 
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, Literal
 from datetime import datetime, timezone
 from dateutil import parser as dt_parser
 from fastapi import APIRouter, HTTPException, Depends, Query
@@ -17,12 +17,16 @@ def get_app_db() -> AppDatabase:
 
 
 def get_engine() -> AstroEngine:
-    return AstroEngine()
+    return AstroEngine(ephe_path="data/ephe", allow_moshier=True)
 
 
 @router.get("/kundalis/{kundali_id}/shadbala", response_model=ShadbalaReport)
 def get_kundali_shadbala(
     kundali_id: str,
+    shadbala_standard: Literal["bphs", "raman"] = Query(
+        "bphs",
+        description="Minimum requirement standard: 'bphs' (Sun=6.5 Rupas) or 'raman' (Sun=5.0 Rupas)",
+    ),
     db: AppDatabase = Depends(get_app_db),
     engine: AstroEngine = Depends(get_engine),
 ):
@@ -55,6 +59,7 @@ def get_kundali_shadbala(
         lat=k["lat"],
         lon=k["lon"],
         ayanamsa_id=ayanamsa_id,
+        shadbala_standard=shadbala_standard,
     )
 
     return report

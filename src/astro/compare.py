@@ -365,11 +365,13 @@ class ComparePlanetStrength(BaseModel):
     val_a_virupas: float
     val_a_req_rupas: float
     val_a_ratio: float
+    val_a_pct: float = 0.0
     val_a_rank: int
     val_b_rupas: float
     val_b_virupas: float
     val_b_req_rupas: float
     val_b_ratio: float
+    val_b_pct: float = 0.0
     val_b_rank: int
     diff_rupas: float
     diff_virupas: float
@@ -394,7 +396,7 @@ class CompareBhavaStrength(BaseModel):
 class CompareStrengthInfo(BaseModel):
     planets: List[ComparePlanetStrength]
     bhavas: List[CompareBhavaStrength]
-    disclaimer: str = "engine values; Shadbala unverified"
+    disclaimer: str = "BPHS Ch. 27–30 Shadbala & Bhava Bala calculations"
 
 
 class ChartCompareResult(BaseModel):
@@ -848,14 +850,14 @@ def build_compare_parameter_groups(
                     is_diff=is_diff,
                 ))
 
-                r_a_val = sb_a.planets[p].ratio
-                r_b_val = sb_b.planets[p].ratio
-                diff_str, is_diff = format_number_diff(r_a_val, r_b_val, precision=2)
+                pct_a_val = sb_a.planets[p].strength_pct
+                pct_b_val = sb_b.planets[p].strength_pct
+                diff_str, is_diff = format_number_diff(pct_a_val, pct_b_val, precision=1)
                 shadbala_rows.append(CompareRow(
-                    feature=f"{p_cap} Shadbala Ratio",
+                    feature=f"{p_cap} Shadbala Strength (%)",
                     value_type="number",
-                    val_a=round(r_a_val, 2),
-                    val_b=round(r_b_val, 2),
+                    val_a=round(pct_a_val, 1),
+                    val_b=round(pct_b_val, 1),
                     diff=diff_str,
                     is_diff=is_diff,
                 ))
@@ -1981,11 +1983,13 @@ def compare_two_charts(
                     val_a_virupas=round(p_a.total_shadbala, 2),
                     val_a_req_rupas=round(p_a.minimum_requirement, 2),
                     val_a_ratio=round(p_a.ratio, 2),
+                    val_a_pct=p_a.strength_pct,
                     val_a_rank=p_a.relative_rank,
                     val_b_rupas=round(p_b.shadbala_rupas, 2),
                     val_b_virupas=round(p_b.total_shadbala, 2),
                     val_b_req_rupas=round(p_b.minimum_requirement, 2),
                     val_b_ratio=round(p_b.ratio, 2),
+                    val_b_pct=p_b.strength_pct,
                     val_b_rank=p_b.relative_rank,
                     diff_rupas=round(p_b.shadbala_rupas - p_a.shadbala_rupas, 2),
                     diff_virupas=round(p_b.total_shadbala - p_a.total_shadbala, 2),
@@ -2025,7 +2029,7 @@ def compare_two_charts(
             strength_comp = CompareStrengthInfo(
                 planets=planet_strengths,
                 bhavas=bhava_strengths,
-                disclaimer="engine values; Shadbala unverified",
+                disclaimer="BPHS Ch. 27–30 Shadbala & Bhava Bala calculations",
             )
     except Exception:
         pass

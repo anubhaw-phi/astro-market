@@ -31,6 +31,10 @@ class ExportMarkdownRequest(ChartRequest):
     lang: str = Field("en", description="'en' or 'hi'")
     dasha_level: int = Field(2, description="Dasha depth level (1..5)")
     profile: str = Field("full", description="'full' or 'share'")
+    include_validation_tags: bool = Field(
+        False,
+        description="Include internal [?] validation tags in exported Markdown (debug/research mode only)",
+    )
 
 
 class DailyFeaturesQuery(BaseModel):

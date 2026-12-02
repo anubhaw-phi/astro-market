@@ -983,10 +983,11 @@ def build_print_document_html(
         ])
         for p_name in ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn"]:
             b = sb.planets[p_name]
+            chesta_cell = "—" if p_name in ("sun", "moon") else f"{b.chesta_bala:.1f}"
             html_parts.append(
                 f"<tr><td><strong>{_p_label(p_name, short_hi=True)}</strong></td>"
                 f"<td>{b.sthana_bala.total_sthana_bala:.1f}</td><td>{b.dig_bala:.1f}</td><td>{b.kaala_bala.total_kaala_bala:.1f}</td>"
-                f"<td>{b.chesta_bala:.1f}</td><td>{b.naisargika_bala:.1f}</td><td>{b.drik_bala:.1f}</td></tr>"
+                f"<td>{chesta_cell}</td><td>{b.naisargika_bala:.1f}</td><td>{b.drik_bala:.1f}</td></tr>"
             )
         html_parts.extend([
             "    </tbody>",
@@ -994,14 +995,14 @@ def build_print_document_html(
             "",
             f"  <div style='font-size:7.8pt; font-weight:700; margin-top:4px; margin-bottom:2px;'>{_t('Total Strengths & Ishta/Kashta Phalas', 'कुल षड्बल एवं इष्ट/कष्ट फल')}</div>",
             "  <table class='data-table'>",
-            f"    <thead><tr><th>{_t('Planet', 'ग्रह')}</th><th>{_t('Total Virupas', 'कुल विरूप')}</th><th>{_t('Rupas', 'रूप')}</th><th>{_t('Rank', 'क्रम')}</th><th>{_t('Ishta Phala', 'इष्ट फल')}</th><th>{_t('Kashta Phala', 'कष्ट फल')}</th></tr></thead>",
+            f"    <thead><tr><th>{_t('Planet', 'ग्रह')}</th><th>{_t('Total Virupas', 'कुल विरूप')}</th><th>{_t('Rupas', 'रूप')}</th><th>{_t('Min Req', 'अपेक्षित')}</th><th>{_t('Strength %', 'सामर्थ्य %')}</th><th>{_t('Rank', 'क्रम')}</th><th>{_t('Ishta Phala', 'इष्ट फल')}</th><th>{_t('Kashta Phala', 'कष्ट फल')}</th></tr></thead>",
             "    <tbody>",
         ])
         for p_name in ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn"]:
             b = sb.planets[p_name]
             html_parts.append(
                 f"<tr><td><strong>{_p_label(p_name, short_hi=True)}</strong></td>"
-                f"<td><strong>{b.total_shadbala:.1f}</strong></td><td>{b.shadbala_rupas:.2f}</td><td>#{b.relative_rank}</td>"
+                f"<td><strong>{b.total_shadbala:.1f}</strong></td><td>{b.shadbala_rupas:.2f}</td><td>{b.minimum_requirement:.1f}</td><td><strong>{b.strength_pct:.0f}%</strong></td><td>#{b.relative_rank}</td>"
                 f"<td>{b.ishta_phala:.1f}</td><td>{b.kashta_phala:.1f}</td></tr>"
             )
         html_parts.extend([
@@ -1022,6 +1023,41 @@ def build_print_document_html(
         html_parts.extend([
             "    </tbody>",
             "  </table>",
+        ])
+
+        if getattr(sb, "nodal_strengths", None):
+            html_parts.extend([
+                f"  <div class='section-header' style='margin-top:6px;'><span>{_t('18.3 Chaya Graha (Nodal) Strength Assessment', '18.3 छाया ग्रह (राहु-केतु) बल मूल्यांकन')}</span></div>",
+                "  <table class='data-table'>",
+                f"    <thead><tr><th>{_t('Node', 'ग्रह')}</th><th>{_t('D1 Sign / House', 'राशि / भाव')}</th><th>{_t('Dispositor (45%)', 'राशिस्वामी (45%)')}</th><th>{_t('D1 Dignity (20%)', 'D1 स्थिति (20%)')}</th><th>{_t('House & SAV (20%)', 'भाव व SAV (20%)')}</th><th>{_t('D9 & Drishti (15%)', 'D9 व दृष्टि (15%)')}</th><th>{_t('Composite %', 'समग्र %')}</th><th>{_t('Tier', 'स्तर')}</th></tr></thead>",
+                "    <tbody>",
+            ])
+            for n_name in ("rahu", "ketu"):
+                ns = sb.nodal_strengths.get(n_name)
+                if not ns:
+                    continue
+                p_by_key = {p.key: p for p in ns.pillars}
+                p1 = p_by_key["dispositor_shadbala"]
+                p2 = p_by_key["d1_dignity"]
+                p3 = p_by_key["house_sav"]
+                p4 = p_by_key["d9_drishti"]
+                html_parts.append(
+                    f"<tr><td><strong>{_p_label(n_name, short_hi=True)}</strong><br/><span style='font-size:6.8pt;color:#555;'>{ns.nakshatra_name} P{ns.pada}</span></td>"
+                    f"<td>{ns.d1_sign} (H{ns.house_num})</td>"
+                    f"<td>{p1.raw_score:.0f} → +{p1.weighted_points:.1f}<br/><span style='font-size:6.8pt;color:#555;'>{p1.summary}</span></td>"
+                    f"<td>{p2.raw_score:.0f} → +{p2.weighted_points:.1f} ({ns.d1_sign_dignity})</td>"
+                    f"<td>{p3.raw_score:.0f} → +{p3.weighted_points:.1f} (SAV {ns.house_sav})</td>"
+                    f"<td>{p4.raw_score:.0f} → +{p4.weighted_points:.1f} (D9 {ns.d9_sign})</td>"
+                    f"<td><strong>{ns.composite_pct}%</strong></td><td>{ns.tier}</td></tr>"
+                )
+            html_parts.extend([
+                "    </tbody>",
+                "  </table>",
+                f"  <div style='font-size:7pt; color:#444; margin-top:4px; line-height:1.35;'>"
+                f"{_t('Per BPHS Ch. 27, Rahu & Ketu are mathematical shadow points (Chaya Grahas), so classical Virupa Shadbala applies strictly to the 7 Grahas. Formula: Dispositor Shadbala 45% (BPHS 34.16) + D1 Dignity 20% (BPHS 47.34-36) + House & SAV 20% (BPHS 47.73) + D9 & Drishti 15% (BPHS 47.38); D60+ excluded due to sub-degree & mean/true node sensitivity. Use alongside Dispositor Shadbala & Ishta/Kashta during Rahu/Ketu Dashas.', 'बृहत्पाराशर होराशास्त्र अ. 27 के अनुसार राहु-केतु छाया ग्रह हैं, अतः पारंपरिक षड्बल केवल ७ ग्रहों पर लागू होता है। यह ४-स्तंभ सूचकांक (राशिस्वामी 45% + D1 स्थिति 20% + भाव/SAV 20% + D9/दृष्टि 15%) D60 से स्वतंत्र एक पारदर्शी सहायक मूल्यांकन है।')}</div>",
+            ])
+
+        html_parts.extend([
             f"  <div class='section-footer'>{footer_line}</div>",
             "</div>",
         ])
@@ -1772,12 +1808,12 @@ def build_compare_document_html(
         lines.append("<h3>Shadbala Breakdown (Six Classical Potencies)</h3>")
         lines.append("<table class='data-table'>")
         lines.append("<colgroup><col style='width: 16%'><col style='width: 14%'><col style='width: 14%'><col style='width: 14%'><col style='width: 14%'><col style='width: 14%'><col style='width: 14%'></colgroup>")
-        lines.append(f"<thead><tr><th>Graha</th><th>{lbl_a} Virupas</th><th>{lbl_a} Ratio</th><th>{lbl_a} Rank</th><th>{lbl_b} Virupas</th><th>{lbl_b} Ratio</th><th>{lbl_b} Rank</th></tr></thead><tbody>")
+        lines.append(f"<thead><tr><th>Graha</th><th>{lbl_a} Virupas</th><th>{lbl_a} Strength %</th><th>{lbl_a} Rank</th><th>{lbl_b} Virupas</th><th>{lbl_b} Strength %</th><th>{lbl_b} Rank</th></tr></thead><tbody>")
         for p in sc.planets:
             lines.append(
                 f"<tr><td><strong>{p.planet_label}</strong></td>"
-                f"<td>{p.val_a_virupas:.1f}</td><td>{p.val_a_ratio:.2f}</td><td>#{p.val_a_rank}</td>"
-                f"<td>{p.val_b_virupas:.1f}</td><td>{p.val_b_ratio:.2f}</td><td>#{p.val_b_rank}</td></tr>"
+                f"<td>{p.val_a_virupas:.1f}</td><td>{p.val_a_pct:.0f}%</td><td>#{p.val_a_rank}</td>"
+                f"<td>{p.val_b_virupas:.1f}</td><td>{p.val_b_pct:.0f}%</td><td>#{p.val_b_rank}</td></tr>"
             )
         lines.append("</tbody></table>")
 

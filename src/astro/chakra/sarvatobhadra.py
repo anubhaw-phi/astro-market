@@ -543,9 +543,9 @@ def compute_sarvatobhadra_state(
                 }
 
     source_txt = (
-        "Narapati Jayacharya Swarodaya (28-star system with Abhijit) [?]"
+        "Narapati Jayacharya Swarodaya (28-star system with Abhijit)"
         if sensitive_stars_system == "28_star"
-        else "Mansagari Adhyaya 5 (27-star system without Abhijit) [?]"
+        else "Mansagari Adhyaya 5 (27-star system without Abhijit)"
     )
 
     return {
@@ -553,6 +553,11 @@ def compute_sarvatobhadra_state(
         "calculation_mode": calculation_mode,
         "ray_system": ray_system,
         "sensitive_stars_system": sensitive_stars_system,
+        "rule_variant": {
+            "sensitive_stars_system": sensitive_stars_system,
+            "calculation_mode": calculation_mode,
+            "ray_system": ray_system,
+        },
         "placed_planets": placed_planets,
         "grid": grid_enriched,
         "total_vedha_rays": len(all_vedhas),

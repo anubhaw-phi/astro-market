@@ -323,11 +323,11 @@ export const NewKundaliDialog: React.FC<Props> = ({
                 data-testid="ambiguity-warning-box"
                 style={{
                   padding: '8px 10px',
-                  background: 'rgba(234, 179, 8, 0.15)',
-                  border: '1px solid #eab308',
+                  background: 'var(--warning-bg)',
+                  border: '1px solid var(--warning-border)',
                   borderRadius: 'var(--radius)',
                   fontSize: '11px',
-                  color: '#854d0e',
+                  color: 'var(--warning)',
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: '6px',

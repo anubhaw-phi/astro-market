@@ -22,7 +22,7 @@ def get_app_db() -> AppDatabase:
 
 
 def get_engine() -> AstroEngine:
-    return AstroEngine()
+    return AstroEngine(ephe_path="data/ephe", allow_moshier=True)
 
 
 # -----------------------------------------------------------------------------

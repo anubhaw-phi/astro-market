@@ -44,13 +44,27 @@ Bhava Bala (12 Houses):
 
 import math
 from datetime import datetime, date
-from typing import Dict, List, Optional, Set, Tuple, Any
+from typing import Dict, List, Optional, Set, Tuple, Any, Literal
 from pydantic import BaseModel, Field
 import swisseph as swe
 
-from src.astro.constants import RASHIS, RASHI_LORDS, GRAHAS
-from src.astro.dignity import NATURAL_FRIENDSHIP
-from src.astro.vargas import calculate_varga_sign
+from src.astro.constants import RASHIS, RASHI_LORDS, GRAHAS, NAKSHATRAS
+from src.astro.dignity import (
+    NATURAL_FRIENDSHIP,
+    MOOLATRIKONA,
+    EXALTATION_DEBILITATION,
+    calculate_planet_dignity,
+)
+from src.astro.drishti import get_sign_aspects_for_graha
+from src.astro.ashtakavarga import compute_ashtakavarga
+from src.astro.arudhas import compute_arudhas
+from src.astro.special_lagnas import compute_special_lagnas
+from src.astro.vargas import (
+    calculate_varga_sign,
+    EXALTATION_RASHIS,
+    DEBILITATION_RASHIS,
+    OWN_RASHIS,
+)
 from src.astro.time_utils import datetime_to_jd
 
 
@@ -81,8 +95,9 @@ NAISARGIKA_BALA = {
 }
 
 # Minimum Requirements in Rupas (and virupas = Rupas * 60)
-MINIMUM_REQUIREMENTS_RUPAS = {
-    "sun": 5.0,       # 300 virupas
+# BPHS Ch. 27 vv. 32-33 standard
+BPHS_MINIMUM_REQUIREMENTS_RUPAS = {
+    "sun": 6.5,       # 390 virupas
     "moon": 6.0,      # 360 virupas
     "mars": 5.0,      # 300 virupas
     "mercury": 7.0,   # 420 virupas
@@ -90,6 +105,14 @@ MINIMUM_REQUIREMENTS_RUPAS = {
     "venus": 5.5,     # 330 virupas
     "saturn": 5.0,    # 300 virupas
 }
+
+# B.V. Raman / PyJHora variant (Sun = 5.0 Rupas / 300 virupas)
+RAMAN_MINIMUM_REQUIREMENTS_RUPAS = {
+    **BPHS_MINIMUM_REQUIREMENTS_RUPAS,
+    "sun": 5.0,
+}
+
+MINIMUM_REQUIREMENTS_RUPAS = BPHS_MINIMUM_REQUIREMENTS_RUPAS
 
 # Saptavarga factors
 SAPTAVARGA_LIST = [1, 2, 3, 7, 9, 12, 30]
@@ -144,6 +167,7 @@ class GrahaShadbala(BaseModel):
     shadbala_rupas: float
     minimum_requirement: float
     ratio: float
+    strength_pct: float
     relative_rank: int
     ishta_phala: float
     kashta_phala: float
@@ -160,9 +184,48 @@ class BhavaBalaItem(BaseModel):
     relative_rank: int
 
 
+class NodalPillarBreakdown(BaseModel):
+    key: str
+    name: str
+    citation: str
+    weight_pct: int
+    raw_score: float
+    weighted_points: float
+    summary: str
+
+
+class NodalStrength(BaseModel):
+    planet: str
+    d1_rashi: int
+    d1_sign: str
+    house_num: int
+    nakshatra_name: str
+    pada: int
+    composite_pct: int
+    tier: str
+    pillars: List[NodalPillarBreakdown]
+    dispositor_name: str
+    dispositor_house: int
+    dispositor_strength_pct: float
+    dispositor_dignity: str
+    dispositor_neecha_bhanga: bool = False
+    dispositor_combust: bool = False
+    d1_sign_dignity: str
+    house_sav: int
+    d9_sign: str
+    d9_dignity: str
+    aspects_and_conjunctions: List[str] = Field(default_factory=list)
+    result_tendency: str
+    tendency_reason: str
+    functional_role: str
+    nakshatra_lord_summary: str
+    arudha_and_special_links: List[str] = Field(default_factory=list)
+
+
 class ShadbalaReport(BaseModel):
     planets: Dict[str, GrahaShadbala]
     bhavas: List[BhavaBalaItem]
+    nodal_strengths: Dict[str, NodalStrength] = Field(default_factory=dict)
     strongest_planet: str
     weakest_planet: str
     strongest_bhava: int
@@ -629,11 +692,13 @@ def calculate_shadbala(
     lat: float,
     lon: float,
     ayanamsa_id: str = "lahiri_chitra_paksha",
+    shadbala_standard: Literal["bphs", "raman"] = "bphs",
 ) -> ShadbalaReport:
     """Computes comprehensive 6-fold Shadbala for 7 planets and Bhava Bala for 12 houses.
     
     Classical dynamic Shadbala and Bhava Bala computation (BPHS).
     """
+    req_map = RAMAN_MINIMUM_REQUIREMENTS_RUPAS if shadbala_standard == "raman" else BPHS_MINIMUM_REQUIREMENTS_RUPAS
     grahas = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn"]
     all_bodies = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"]
     chart_rashis = {p: chart_state.grahas[p].rashi for p in all_bodies if p in chart_state.grahas}
@@ -661,9 +726,11 @@ def calculate_shadbala(
             v_rashi, _ = calculate_varga_sign(lon_p, v)
             lord = RASHI_LORDS[v_rashi]
             rel = _calculate_compound_friendship(p, lord, chart_rashis)
-            # Moolatrikona overrides in D1 for Saturn and Moon
-            if v == 1 and p == "saturn" and v_rashi == 11 and (lon_p % 30.0) <= 20.0:
-                rel = "moolatrikona"
+            # Moolatrikona overrides in D1 for all 7 planets (BPHS Ch. 3 vv. 51-54)
+            if v == 1 and p in MOOLATRIKONA:
+                mt_rashi, mt_start, mt_end = MOOLATRIKONA[p]
+                if v_rashi == mt_rashi and mt_start <= (lon_p % 30.0) < mt_end:
+                    rel = "moolatrikona"
 
             tot_v += SAPTAVARGA_POINTS.get(rel, 7.5)
         saptavargaja_balas[p] = round(tot_v, 2)
@@ -769,9 +836,18 @@ def calculate_shadbala(
     naisargika_balas = dict(NAISARGIKA_BALA)
 
     # Total Shadbala & Rupas
+    # Per BPHS Ch. 27 v. 18, Sun's doubled Ayana Bala and Moon's doubled Paksha Bala
+    # already substitute for Cheshta Bala inside Kaala Bala, so their Shadbala
+    # Cheshta Bala component is 0.0 (preserving component-sum parity) while their
+    # motional Cheshta values continue to feed Ishta/Kashta Phala.
+    ishta_chesta_balas = dict(chesta_balas)
+    chesta_balas["sun"] = 0.0
+    chesta_balas["moon"] = 0.0
+
     total_shadbala: Dict[str, float] = {}
     rupas: Dict[str, float] = {}
     ratios: Dict[str, float] = {}
+    strength_pcts: Dict[str, float] = {}
     ishta_phalas: Dict[str, float] = {}
     kashta_phalas: Dict[str, float] = {}
 
@@ -780,23 +856,25 @@ def calculate_shadbala(
             total_sthana[p]
             + dig_balas[p]
             + total_kaala[p]
+            + chesta_balas[p]
             + naisargika_balas[p]
             + drik_balas[p]
         )
-        if p not in ("sun", "moon"):
-            tot += chesta_balas[p]
         total_shadbala[p] = round(tot, 2)
         rupas[p] = round(tot / 60.0, 2)
-        ratios[p] = round(rupas[p] / MINIMUM_REQUIREMENTS_RUPAS[p], 2)
+        min_req = req_map[p]
+        exact_ratio = (tot / 60.0) / min_req
+        ratios[p] = round(exact_ratio, 2)
+        strength_pcts[p] = round(exact_ratio * 100.0, 1)
 
         # Ishta / Kashta
         och = ochcha_balas[p]
-        ch = chesta_balas[p]
+        ch = ishta_chesta_balas[p]
         ishta_phalas[p] = round(math.sqrt(max(0.0, och * ch)), 2)
         kashta_phalas[p] = round(math.sqrt(max(0.0, (60.0 - och) * (60.0 - ch))), 2)
 
-    # Relative Ranks (sorted by ratio descending)
-    sorted_planets = sorted(grahas, key=lambda p: ratios[p], reverse=True)
+    # Relative Ranks (sorted by strength_pct/ratio descending)
+    sorted_planets = sorted(grahas, key=lambda p: strength_pcts[p], reverse=True)
     ranks = {p: i + 1 for i, p in enumerate(sorted_planets)}
 
     planets_report: Dict[str, GrahaShadbala] = {}
@@ -829,8 +907,9 @@ def calculate_shadbala(
             drik_bala=drik_balas[p],
             total_shadbala=total_shadbala[p],
             shadbala_rupas=rupas[p],
-            minimum_requirement=MINIMUM_REQUIREMENTS_RUPAS[p],
+            minimum_requirement=req_map[p],
             ratio=ratios[p],
+            strength_pct=strength_pcts[p],
             relative_rank=ranks[p],
             ishta_phala=ishta_phalas[p],
             kashta_phala=kashta_phalas[p],
@@ -871,17 +950,508 @@ def calculate_shadbala(
     for r_idx, b_idx in enumerate(sorted_bhavas):
         bhava_items[b_idx].relative_rank = r_idx + 1
 
+    # -------------------------------------------------------------
+    # 6. Chaya Graha (Rahu & Ketu) Composite Potency Index
+    # -------------------------------------------------------------
+    nodal_strengths = _compute_nodal_strengths(
+        chart_state=chart_state,
+        chart_rashis=chart_rashis,
+        chart_lons=chart_lons,
+        lagna_rashi=lagna_rashi,
+        strength_pcts=strength_pcts,
+        ishta_phalas=ishta_phalas,
+        kashta_phalas=kashta_phalas,
+        dt_utc=dt_utc,
+        lat=lat,
+        lon=lon,
+    )
+
     return ShadbalaReport(
         planets=planets_report,
         bhavas=bhava_items,
+        nodal_strengths=nodal_strengths,
         strongest_planet=sorted_planets[0],
         weakest_planet=sorted_planets[-1],
         strongest_bhava=sorted_bhavas[0] + 1,
         weakest_bhava=sorted_bhavas[-1] + 1,
         rule_variants={
+            "shadbala_standard": "BPHS Ch. 27 vv. 32-33 (Sun=6.5)" if shadbala_standard == "bphs" else "B.V. Raman (Sun=5.0)",
             "saptavarga": "BPHS standard with Panchadha Maitri compound friendship",
-            "dig_bala": "Astronomical Midheaven (MC) / IC / Asc / Desc",
+            "dig_bala": "Equal-House cusps from Ascendant (Asc/IC/Desc/10th)",
             "ishta_kashta": "Classical product square root sqrt(Uchcha * Chesta)",
             "bhava_bala": "Bhavadhipati (Total Shadbala) + Bhavdig + Bhavdrishti",
         },
     )
+
+
+_RASHI_NAMES_EN = (
+    "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
+    "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
+)
+
+_DIGNITY_LABELS = {
+    "exalted": "Exalted",
+    "moolatrikona": "Moolatrikona",
+    "own_sign": "Own Sign",
+    "own": "Own Sign",
+    "adhi_mitra": "Great Friend",
+    "mitra": "Friend",
+    "sama": "Neutral",
+    "shatru": "Enemy",
+    "adhi_shatru": "Great Enemy",
+    "debilitated": "Debilitated",
+}
+
+_NODAL_DIGNITY_SCORES = {
+    "exalted": 100.0,
+    "moolatrikona": 100.0,
+    "own_sign": 90.0,
+    "own": 90.0,
+    "adhi_mitra": 80.0,
+    "mitra": 65.0,
+    "sama": 50.0,
+    "shatru": 35.0,
+    "adhi_shatru": 35.0,
+    "debilitated": 20.0,
+}
+
+
+def _clamp_score(val: float, lo: float = 0.0, hi: float = 100.0) -> float:
+    return max(lo, min(hi, val))
+
+
+def _has_neecha_bhanga(
+    planet: str,
+    chart_state: Any,
+    chart_rashis: Dict[str, int],
+    lagna_rashi: int,
+) -> bool:
+    """Checks the 5 canonical BPHS/Phaladeepika Neecha Bhanga cancellation rules."""
+    debil_info = EXALTATION_DEBILITATION.get(planet)
+    if not debil_info:
+        return False
+    exalt_sign, _, debil_sign = debil_info
+    if chart_rashis.get(planet) != debil_sign:
+        return False
+
+    moon_rashi = chart_rashis.get("moon", lagna_rashi)
+    kendras = (1, 4, 7, 10)
+
+    def _in_kendra(rashi: int) -> bool:
+        h_lagna = ((rashi - lagna_rashi) % 12) + 1
+        h_moon = ((rashi - moon_rashi) % 12) + 1
+        return h_lagna in kendras or h_moon in kendras
+
+    dispositor = RASHI_LORDS[debil_sign]
+    if _in_kendra(chart_rashis[dispositor]):
+        return True
+
+    exalt_lord = RASHI_LORDS[exalt_sign]
+    if _in_kendra(chart_rashis[exalt_lord]):
+        return True
+
+    # Dispositor aspects the debilitated planet
+    disp_rashi = chart_rashis[dispositor]
+    dist = ((debil_sign - disp_rashi) % 12) + 1
+    if any(off == dist for off, _ in get_sign_aspects_for_graha(dispositor, False)):
+        return True
+
+    # Planet exalted in this debilitation sign sits in Kendra from Lagna/Moon
+    for other_p, other_info in EXALTATION_DEBILITATION.items():
+        if other_p not in ("rahu", "ketu") and other_info[0] == debil_sign:
+            if other_p in chart_rashis and _in_kendra(chart_rashis[other_p]):
+                return True
+
+    # Debilitated planet is exalted in D9 Navamsha
+    if planet in chart_state.grahas:
+        d9_sign, _ = calculate_varga_sign(chart_state.grahas[planet].sidereal_lon, 9)
+        if d9_sign == exalt_sign:
+            return True
+
+    return False
+
+
+def _evaluate_nodal_dignity(
+    node: str,
+    rashi: int,
+    degree: float,
+    graha_rashis: Dict[str, int],
+) -> Tuple[str, str]:
+    """Evaluates Rahu/Ketu sign dignity using BPHS Exaltation/Own Sign + Panchadha Maitri."""
+    if rashi == EXALTATION_RASHIS.get(node):
+        return "exalted", "Exalted"
+    if rashi == DEBILITATION_RASHIS.get(node):
+        return "debilitated", "Debilitated"
+    if rashi in OWN_RASHIS.get(node, []):
+        return "own_sign", "Own Sign"
+    dig = calculate_planet_dignity(
+        planet=node,
+        rashi=rashi,
+        degree=degree,
+        graha_rashis=graha_rashis,
+        rahu_ketu_exaltation="taurus_scorpio",
+    )
+    return dig.dignity, _DIGNITY_LABELS.get(dig.dignity, dig.dignity.replace("_", " ").title())
+
+
+def _classify_functional_role(
+    house_num: int,
+    disp: str,
+    lagna_rashi: int,
+    conjunct_planets: List[str],
+    aspected_by_planets: List[str],
+) -> str:
+    """Derives BPHS Ch. 34 vv. 16-17 functional role from house placement and lordships."""
+    kendras = {1, 4, 7, 10}
+    trikonas = {1, 5, 9}
+    lord_houses: Dict[str, List[int]] = {p: [] for p in _SEVEN_GRAHAS}
+    for h in range(1, 13):
+        r = ((lagna_rashi - 1 + (h - 1)) % 12) + 1
+        lord_houses[RASHI_LORDS[r]].append(h)
+
+    def _is_yogakaraka(p: str) -> bool:
+        hs = set(lord_houses.get(p, []))
+        return bool(hs & {4, 7, 10}) and bool(hs & {5, 9})
+
+    def _is_kt_lord(p: str) -> bool:
+        return bool(set(lord_houses.get(p, [])) & (kendras | trikonas))
+
+    def _fmt_lords(p: str) -> str:
+        hs = lord_houses.get(p, [])
+        return "/".join(f"L{h}" for h in hs)
+
+    is_kt_house = house_num in (kendras | trikonas)
+    h_type = "Kendra" if house_num in kendras else "Trikona"
+    yk_conj = next((p for p in conjunct_planets if _is_yogakaraka(p)), None)
+    yk_asp = next((p for p in aspected_by_planets if _is_yogakaraka(p)), None)
+
+    if is_kt_house:
+        if _is_yogakaraka(disp):
+            return f"Yogakaraka Proxy (H{house_num} {h_type} + Yogakaraka Dispositor {disp.capitalize()} {_fmt_lords(disp)})"
+        if yk_conj:
+            return f"Yogakaraka Proxy (H{house_num} {h_type} + Conjunct Yogakaraka {yk_conj.capitalize()} {_fmt_lords(yk_conj)})"
+        if yk_asp:
+            return f"Yogakaraka Proxy (H{house_num} {h_type} + Aspected by Yogakaraka {yk_asp.capitalize()} {_fmt_lords(yk_asp)})"
+        if _is_kt_lord(disp):
+            return f"Raja-Yoga Axis (H{house_num} {h_type} + {disp.capitalize()} {_fmt_lords(disp)})"
+        if house_num in (3, 10, 11):
+            return f"Upachaya Growth Engine (H{house_num})"
+        return f"Angular / Dharmic Placement (H{house_num} {h_type})"
+
+    if house_num in (3, 6, 10, 11):
+        suffix = " (Upachaya-Dusthana)" if house_num == 6 else " (Upachaya)"
+        return f"Upachaya Growth Engine (H{house_num}{suffix})"
+    if house_num in (8, 12):
+        return f"Karmic / Transformative (H{house_num} Dusthana)"
+    return f"Resource & Speech Axis (H{house_num})"
+
+
+def _compute_nodal_strengths(
+    chart_state: Any,
+    chart_rashis: Dict[str, int],
+    chart_lons: Dict[str, float],
+    lagna_rashi: int,
+    strength_pcts: Dict[str, float],
+    ishta_phalas: Dict[str, float],
+    kashta_phalas: Dict[str, float],
+    dt_utc: Any,
+    lat: float,
+    lon: float,
+) -> Dict[str, NodalStrength]:
+    """Computes 4-pillar Chaya Graha (Rahu & Ketu) composite potency assessment."""
+    if "rahu" not in chart_state.grahas or "ketu" not in chart_state.grahas:
+        return {}
+
+    av_state = compute_ashtakavarga(ascendant_rashi=lagna_rashi, graha_rashis=chart_rashis)
+    moon_is_benefic, mercury_is_malefic, _ = _classify_paksha_benefics(chart_lons, chart_rashis)
+    benefics = {"jupiter", "venus"}
+    if moon_is_benefic:
+        benefics.add("moon")
+    if not mercury_is_malefic:
+        benefics.add("mercury")
+
+    d9_rashis: Dict[str, int] = {
+        p: calculate_varga_sign(g.sidereal_lon, 9)[0]
+        for p, g in chart_state.grahas.items()
+    }
+
+    arudhas_res = compute_arudhas(ascendant_rashi=lagna_rashi, graha_rashis=chart_rashis)
+    special_items: Dict[str, Any] = {}
+    try:
+        sp_res = compute_special_lagnas(
+            dt_utc=dt_utc,
+            lat=lat,
+            lon=lon,
+            asc_sidereal=chart_state.ascendant_sidereal,
+            moon_sidereal=chart_state.grahas["moon"].sidereal_lon,
+            sun_sidereal=chart_state.grahas["sun"].sidereal_lon,
+            ayanamsa_val=chart_state.ayanamsa_value,
+        )
+        special_items = sp_res.items
+    except Exception:
+        special_items = {}
+
+    arudha_checks = [
+        (1, "Arudha Lagna (AL)"),
+        (12, "Upapada Lagna (UL)"),
+        (7, "Dara Pada (A7)"),
+        (10, "Karma Pada (A10)"),
+    ]
+    special_checks = [
+        ("hora_lagna", "Hora Lagna (HL)"),
+        ("ghati_lagna", "Ghati Lagna (GL)"),
+        ("sri_lagna", "Sri Lagna (SL)"),
+    ]
+
+    nodal_results: Dict[str, NodalStrength] = {}
+    for node in ("rahu", "ketu"):
+        g = chart_state.grahas[node]
+        node_rashi = g.rashi
+        node_deg = g.degree
+        house_num = ((node_rashi - lagna_rashi) % 12) + 1
+        d1_sign = _RASHI_NAMES_EN[node_rashi - 1]
+        nak_raw = NAKSHATRAS[g.nakshatra - 1]
+        nak_name = nak_raw.replace("_", " ").title()
+
+        # Pillar 1: Dispositor Shadbala & Dignity (45%)
+        disp = RASHI_LORDS[node_rashi]
+        disp_g = chart_state.grahas[disp]
+        disp_rashi = disp_g.rashi
+        disp_house = ((disp_rashi - lagna_rashi) % 12) + 1
+        disp_str_pct = round(strength_pcts[disp], 1)
+        disp_dig_obj = calculate_planet_dignity(
+            planet=disp,
+            rashi=disp_rashi,
+            degree=disp_g.degree,
+            graha_rashis=chart_rashis,
+        )
+        disp_dig_code = disp_dig_obj.dignity
+        disp_dig_label = _DIGNITY_LABELS.get(disp_dig_code, disp_dig_code.title())
+        disp_nb = disp_dig_code == "debilitated" and _has_neecha_bhanga(disp, chart_state, chart_rashis, lagna_rashi)
+        disp_combust = bool(getattr(disp_g, "combust", False))
+
+        p1_base = min(100.0, disp_str_pct)
+        p1_mod = 0.0
+        p1_notes: List[str] = [f"{disp.capitalize()} {disp_str_pct:.0f}% (H{disp_house})"]
+        if disp_dig_code in ("exalted", "own_sign", "moolatrikona") or disp_nb:
+            p1_mod += 10.0
+            tag = "Neecha Bhanga" if disp_nb else disp_dig_label
+            p1_notes.append(f"{tag} (+10)")
+        elif disp_dig_code == "debilitated":
+            p1_mod -= 15.0
+            p1_notes.append("Debilitated (-15)")
+        if disp_combust:
+            p1_mod -= 15.0
+            p1_notes.append("Combust (-15)")
+        p1_raw = round(_clamp_score(p1_base + p1_mod), 1)
+
+        # Pillar 2: D1 Sign Dignity (20%)
+        d1_dig_code, d1_dig_label = _evaluate_nodal_dignity(node, node_rashi, node_deg, chart_rashis)
+        p2_raw = _NODAL_DIGNITY_SCORES.get(d1_dig_code, 50.0)
+
+        # Pillar 3: House Placement & SAV Potency (20%)
+        if house_num == 6:
+            h_mod = 10.0
+            h_label = "H6 Upachaya/Dusthana (+10 net)"
+        elif house_num in (3, 10, 11):
+            h_mod = 25.0
+            h_label = f"H{house_num} Upachaya (+25)"
+        elif house_num in (1, 4, 5, 7, 9):
+            h_mod = 20.0
+            h_label = f"H{house_num} Kendra/Trikona (+20)"
+        elif house_num in (8, 12):
+            h_mod = -15.0
+            h_label = f"H{house_num} Dusthana (-15)"
+        else:
+            h_mod = 0.0
+            h_label = f"H{house_num} Neutral (+0)"
+
+        house_sav = int(av_state.sav[node_rashi - 1])
+        sav_mod = 15.0 if house_sav >= 30 else (-10.0 if house_sav < 25 else 0.0)
+        sav_note = f"SAV {house_sav}/337 ({'+' + str(int(sav_mod)) if sav_mod > 0 else int(sav_mod)})"
+        p3_raw = round(_clamp_score(50.0 + h_mod + sav_mod), 1)
+
+        # Pillar 4: D9 Navamsa Dignity & Graha Drishti (15%)
+        d9_rashi = d9_rashis[node]
+        d9_sign = _RASHI_NAMES_EN[d9_rashi - 1]
+        d9_dig_code, d9_dig_label = _evaluate_nodal_dignity(node, d9_rashi, 0.0, d9_rashis)
+        d9_mod = 25.0 if d9_dig_code in ("exalted", "own_sign", "own") else (-15.0 if d9_dig_code == "debilitated" else 0.0)
+
+        aspect_mod = 0.0
+        aspects_list: List[str] = []
+        conj_planets: List[str] = []
+        aspect_planets: List[str] = []
+        ben_hits = 0
+        mal_hits = 0
+        for p in _SEVEN_GRAHAS:
+            p_r = chart_rashis[p]
+            is_ben = p in benefics
+            delta = 15.0 if is_ben else -10.0
+            delta_str = "+15" if is_ben else "-10"
+            if p_r == node_rashi:
+                aspect_mod += delta
+                aspects_list.append(f"{p.capitalize()} conjunction ({delta_str})")
+                conj_planets.append(p)
+                if is_ben:
+                    ben_hits += 1
+                else:
+                    mal_hits += 1
+            else:
+                dist = ((node_rashi - p_r) % 12) + 1
+                for off, asp_name in get_sign_aspects_for_graha(p, False):
+                    if off == dist:
+                        aspect_mod += delta
+                        ord_lbl = asp_name.split("_")[-1]
+                        aspects_list.append(f"{p.capitalize()} {ord_lbl} aspect ({delta_str})")
+                        aspect_planets.append(p)
+                        if is_ben:
+                            ben_hits += 1
+                        else:
+                            mal_hits += 1
+                        break
+
+        p4_raw = round(_clamp_score(50.0 + d9_mod + aspect_mod), 1)
+        d9_summary_parts = [f"D9 {d9_sign} ({d9_dig_label})"]
+        if aspects_list:
+            d9_summary_parts.append(", ".join(aspects_list))
+        else:
+            d9_summary_parts.append("No 7-graha aspects/conjunctions")
+
+        # Practitioner insight fields
+        disp_ishta = ishta_phalas.get(disp, 0.0)
+        disp_kashta = kashta_phalas.get(disp, 0.0)
+        disp_ik_diff = disp_ishta - disp_kashta
+        ik_polar = 1 if disp_ik_diff >= 3.0 else (-1 if disp_ik_diff <= -3.0 else 0)
+        net_tendency = ik_polar + (ben_hits - mal_hits)
+
+        if (disp_combust or (disp_dig_code == "debilitated" and not disp_nb)) or (mal_hits >= 2 and ben_hits == 0) or net_tendency <= -2:
+            result_tendency = "Turbulent / Friction-Prone"
+            outcome_tail = "unsettled or effort-heavy results requiring remedial care"
+        elif ik_polar < 0 or mal_hits > ben_hits:
+            result_tendency = "Disciplined / Effort-Driven"
+            outcome_tail = "constructive gains through sustained discipline and effort"
+        elif net_tendency >= 1 and (ik_polar > 0 or ben_hits > mal_hits):
+            result_tendency = "Grace / Benefic-Aligned"
+            outcome_tail = "smooth, supportive delivery aligned with dharmic ease"
+        else:
+            result_tendency = "Balanced / Mixed"
+            outcome_tail = "mixed delivery blending ease and effort"
+
+        disp_mod_note = "Neecha Bhanga" if disp_nb else ("Combust" if disp_combust else disp_dig_label)
+        asp_reason_part = f" + {', '.join(aspects_list[:2])}" if aspects_list else ""
+        tendency_reason = (
+            f"Dispositor {disp.capitalize()} ({disp_mod_note}, Ishta {disp_ishta:.1f} vs Kashta {disp_kashta:.1f})"
+            f"{asp_reason_part} → {outcome_tail}"
+        )
+
+        functional_role = _classify_functional_role(
+            house_num=house_num,
+            disp=disp,
+            lagna_rashi=lagna_rashi,
+            conjunct_planets=conj_planets,
+            aspected_by_planets=aspect_planets,
+        )
+
+        nak_lord = g.nakshatra_lord.lower()
+        if nak_lord in strength_pcts:
+            nak_lord_summary = (
+                f"{nak_name} (Pada {g.pada}) · Lord: {nak_lord.capitalize()} ({strength_pcts[nak_lord]:.0f}% Shadbala)"
+            )
+        elif nak_lord == node:
+            nak_lord_summary = f"{nak_name} (Pada {g.pada}) · Lord: {nak_lord.capitalize()} (Self-Ruled)"
+        else:
+            nak_lord_summary = f"{nak_name} (Pada {g.pada}) · Lord: {nak_lord.capitalize()} (Chaya Graha)"
+
+        arudha_links: List[str] = []
+        for h_idx, lbl in arudha_checks:
+            ar_item = arudhas_res.arudhas.get(h_idx)
+            if ar_item and ar_item.rashi == node_rashi:
+                arudha_links.append(f"Conjunct {lbl}")
+        for sp_key, lbl in special_checks:
+            sp_item = special_items.get(sp_key)
+            if sp_item and sp_item.rashi == node_rashi:
+                arudha_links.append(f"Conjunct {lbl}")
+
+        w1 = round(p1_raw * 0.45, 1)
+        w2 = round(p2_raw * 0.20, 1)
+        w3 = round(p3_raw * 0.20, 1)
+        w4 = round(p4_raw * 0.15, 1)
+        composite = max(0, min(100, round(p1_raw * 0.45 + p2_raw * 0.20 + p3_raw * 0.20 + p4_raw * 0.15)))
+
+        if composite >= 80:
+            tier = "Very Strong"
+        elif composite >= 65:
+            tier = "Strong"
+        elif composite >= 45:
+            tier = "Moderate"
+        else:
+            tier = "Weak / Afflicted"
+
+        pillars = [
+            NodalPillarBreakdown(
+                key="dispositor_shadbala",
+                name="Dispositor Shadbala & Dignity",
+                citation="BPHS Ch. 34 v. 16",
+                weight_pct=45,
+                raw_score=p1_raw,
+                weighted_points=w1,
+                summary=" · ".join(p1_notes),
+            ),
+            NodalPillarBreakdown(
+                key="d1_dignity",
+                name="D1 Sign Dignity",
+                citation="BPHS Ch. 47 vv. 34–36",
+                weight_pct=20,
+                raw_score=p2_raw,
+                weighted_points=w2,
+                summary=f"{d1_sign} ({d1_dig_label})",
+            ),
+            NodalPillarBreakdown(
+                key="house_sav",
+                name="House Placement & SAV Potency",
+                citation="BPHS Ch. 34 v. 17 & Ch. 47 v. 73",
+                weight_pct=20,
+                raw_score=p3_raw,
+                weighted_points=w3,
+                summary=f"{h_label} · {sav_note}",
+            ),
+            NodalPillarBreakdown(
+                key="d9_drishti",
+                name="D9 Navamsha Dignity & Graha Drishti",
+                citation="BPHS Ch. 47 v. 38",
+                weight_pct=15,
+                raw_score=p4_raw,
+                weighted_points=w4,
+                summary=" · ".join(d9_summary_parts),
+            ),
+        ]
+
+        nodal_results[node] = NodalStrength(
+            planet=node,
+            d1_rashi=node_rashi,
+            d1_sign=d1_sign,
+            house_num=house_num,
+            nakshatra_name=nak_name,
+            pada=g.pada,
+            composite_pct=composite,
+            tier=tier,
+            pillars=pillars,
+            dispositor_name=disp,
+            dispositor_house=disp_house,
+            dispositor_strength_pct=disp_str_pct,
+            dispositor_dignity=disp_dig_label,
+            dispositor_neecha_bhanga=disp_nb,
+            dispositor_combust=disp_combust,
+            d1_sign_dignity=d1_dig_label,
+            house_sav=house_sav,
+            d9_sign=d9_sign,
+            d9_dignity=d9_dig_label,
+            aspects_and_conjunctions=aspects_list,
+            result_tendency=result_tendency,
+            tendency_reason=tendency_reason,
+            functional_role=functional_role,
+            nakshatra_lord_summary=nak_lord_summary,
+            arudha_and_special_links=arudha_links,
+        )
+
+    return nodal_results

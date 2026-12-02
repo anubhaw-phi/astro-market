@@ -193,7 +193,7 @@ export const SarvatobhadraChakra: React.FC<Props> = ({
           <div style={{ fontWeight: 600, marginBottom: '4px' }}>
             {lang === 'hi' ? 'शास्त्रीय संदर्भ व वेध सूत्र' : 'Classical Citations & Vedha Rules'}:
           </div>
-          <div>• <strong>Narapati Jayacharya Swarodaya</strong> (Verses 1–55) & <strong>Mansagari</strong> Adhyaya 5 [?]</div>
+          <div>• <strong>Narapati Jayacharya Swarodaya</strong> (Verses 1–55) & <strong>Mansagari</strong> Adhyaya 5</div>
           <div>• <strong>Abhijit Boundaries</strong>: 276°40'00" to 280°53'20" (last 1/4 of Uttara Ashadha and first 1/15 of Shravana).</div>
           <div>• <strong>3 Rays (Tri-Rasmi Vedha)</strong>: Sammukha (straight), Vama (left diagonal), and Dakshina (right diagonal).</div>
         </div>
@@ -404,8 +404,8 @@ export const SarvatobhadraChakra: React.FC<Props> = ({
                       }}
                     >
                       {val.is_afflicted
-                        ? (lang === 'hi' ? 'वेध युक्त [?]' : 'Afflicted [?]')
-                        : (lang === 'hi' ? 'वेध मुक्त [?]' : 'Clear [?]')}
+                        ? (lang === 'hi' ? 'वेध युक्त' : 'Afflicted')
+                        : (lang === 'hi' ? 'वेध मुक्त' : 'Clear')}
                     </span>
                   </div>
                 </div>

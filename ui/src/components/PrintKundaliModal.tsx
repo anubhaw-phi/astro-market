@@ -483,7 +483,7 @@ export const PrintKundaliModal: React.FC<PrintKundaliModalProps> = ({
                     if (dashaTo) q.set('to', dashaTo);
                     window.open(`${API_BASE}/kundalis/${kundali.id}/dashas/export?${q.toString()}`, '_blank');
                   }}
-                  style={{ fontSize: '11px', padding: '4px 10px', background: 'var(--accent)', color: '#fff', border: 'none', borderRadius: 'var(--radius)' }}
+                  style={{ fontSize: '11px', padding: '4px 10px', background: 'var(--accent)', color: 'var(--accent-text)', border: 'none', borderRadius: 'var(--radius)' }}
                 >
                   Download Dasha CSV ({estimatedRows.toLocaleString()} rows)
                 </button>
@@ -515,8 +515,8 @@ export const PrintKundaliModal: React.FC<PrintKundaliModalProps> = ({
               padding: '6px 14px',
               fontSize: '12px',
               fontWeight: 700,
-              background: isRowLimitExceeded ? '#9ca3af' : 'var(--accent)',
-              color: '#ffffff',
+              background: isRowLimitExceeded ? 'var(--surface-3)' : 'var(--accent)',
+              color: isRowLimitExceeded ? 'var(--text-muted)' : 'var(--accent-text)',
               border: 'none',
               borderRadius: 'var(--radius)',
               cursor: (isGeneratingPdf || isRowLimitExceeded) ? 'not-allowed' : 'pointer',

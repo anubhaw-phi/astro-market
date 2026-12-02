@@ -267,9 +267,9 @@ export const CoreChartSection: React.FC<CoreChartSectionProps> = ({ coreChart, l
                           ? 'rgba(239, 68, 68, 0.15)'
                           : 'rgba(148, 163, 184, 0.15)',
                         color: d.dignity === 'exalted' || d.dignity === 'own_sign' || d.dignity === 'moolatrikona'
-                          ? 'var(--accent-positive, #16a34a)'
+                          ? 'var(--success)'
                           : d.dignity === 'debilitated' || d.dignity === 'adhi_shatru'
-                          ? 'var(--accent-negative, #dc2626)'
+                          ? 'var(--danger)'
                           : 'var(--text-muted)',
                       }}
                     >
@@ -295,7 +295,7 @@ export const CoreChartSection: React.FC<CoreChartSectionProps> = ({ coreChart, l
                   : (lang === 'hi' ? '८ चर कारक (राहु सहित)' : '8 Karakas (Including Rahu)')}
               </strong>
               {activeKarakas.tie_broken && (
-                <span style={{ marginLeft: '12px', color: '#eab308' }}>
+                <span style={{ marginLeft: '12px', color: 'var(--warning)' }}>
                   {lang === 'hi' ? '⚠️ समान अंश: शास्त्रीय क्रम से हल किया गया' : '⚠️ Tie explicitly resolved by canonical order'}
                 </span>
               )}
@@ -309,7 +309,7 @@ export const CoreChartSection: React.FC<CoreChartSectionProps> = ({ coreChart, l
                   borderRadius: '3px',
                   border: '1px solid var(--border-color)',
                   background: karakaScheme === '7_karakas' ? 'var(--accent-color)' : 'var(--bg-surface)',
-                  color: karakaScheme === '7_karakas' ? '#fff' : 'var(--text-muted)',
+                  color: karakaScheme === '7_karakas' ? 'var(--accent-text)' : 'var(--text-muted)',
                   cursor: 'pointer',
                 }}
               >
@@ -323,7 +323,7 @@ export const CoreChartSection: React.FC<CoreChartSectionProps> = ({ coreChart, l
                   borderRadius: '3px',
                   border: '1px solid var(--border-color)',
                   background: karakaScheme === '8_karakas' ? 'var(--accent-color)' : 'var(--bg-surface)',
-                  color: karakaScheme === '8_karakas' ? '#fff' : 'var(--text-muted)',
+                  color: karakaScheme === '8_karakas' ? 'var(--accent-text)' : 'var(--text-muted)',
                   cursor: 'pointer',
                 }}
               >

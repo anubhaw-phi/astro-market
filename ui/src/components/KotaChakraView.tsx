@@ -91,7 +91,7 @@ export const KotaChakraView: React.FC<Props> = ({
           <div style={{ fontWeight: 600, marginBottom: '4px' }}>
             {lang === 'hi' ? 'शास्त्रीय संदर्भ व कोटा चक्र नियम' : 'Classical Citations & Kota Rules'}:
           </div>
-          <div>• <strong>Mansagari Adhyaya 5</strong> (Kota Chakra & Durgadhipati Phala) [?]</div>
+          <div>• <strong>Mansagari Adhyaya 5</strong> (Kota Chakra & Durgadhipati Phala)</div>
           <div>• <strong>4 Concentric Quadrangles</strong>: Stambha (4 stars), Durgantara (8 stars), Prakaara (8 stars), Baahya (8 stars).</div>
           <div>• <strong>Kota Lord</strong>: Janma Rashi lord · <strong>Kota Paala</strong>: Janma Nakshatra Pada ruler.</div>
           <div>• <strong>Pravesha vs Nirgamana</strong>: Direct planets enter; retrogrades exit.</div>
@@ -140,7 +140,7 @@ export const KotaChakraView: React.FC<Props> = ({
             {lang === 'hi' ? 'दुर्ग स्थिति' : 'Fortress Status'}
           </div>
           <div style={{ fontSize: '14px', fontWeight: 700, textTransform: 'capitalize' }}>
-            {state?.siege_status || '—'} [?]
+            {state?.siege_status || '—'}
           </div>
         </div>
       </div>
