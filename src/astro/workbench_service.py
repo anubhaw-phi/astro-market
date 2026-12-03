@@ -327,6 +327,10 @@ def build_prediction_workbench(
         lon=lon,
         node_calc=node_calc,
     )
+    raw_ss = transit_state.current_sade_sati_status
+    sade_sati_label = (
+        raw_ss.phase_name_en if hasattr(raw_ss, "phase_name_en") else (str(raw_ss) if raw_ss else "None")
+    )
     varshaphal_report = calculate_varshaphal(
         natal_dt_utc=dt_utc,
         target_year=t_dt.year,
@@ -895,7 +899,7 @@ def build_prediction_workbench(
         b3_sub = _clamp(gochar_score)
         b3_pts = round(b3_sub * 0.25, 2)
         b3_reasons = [
-            f"Gochar & BAV ({transit_state.current_sade_sati_status}): {'; '.join(gochar_notes) if gochar_notes else 'steady transits without major affliction'}."
+            f"Gochar & BAV ({sade_sati_label}): {'; '.join(gochar_notes) if gochar_notes else 'steady transits without major affliction'}."
         ]
 
         # B4. Varshaphal Alignment (15%)
@@ -1063,7 +1067,7 @@ def build_prediction_workbench(
                 "sub_score": round(sum(life_area_scores[str(h)]["timing_breakdown"]["gochar_transit_bav"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
                 "points": round(sum(life_area_scores[str(h)]["timing_breakdown"]["gochar_transit_bav"]["points"] for h in range(1, 13)) / 12.0, 2),
                 "reasons": [
-                    f"Sade Sati: {transit_state.current_sade_sati_status}. Caution focus: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in caution_houses)}."
+                    f"Sade Sati: {sade_sati_label}. Caution focus: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in caution_houses)}."
                 ],
             },
             "varshaphal_alignment": {
@@ -1116,7 +1120,7 @@ def build_prediction_workbench(
                 for y in varshaphal_report.tajika_yogas[:4]
             ],
         },
-        "sade_sati_status": transit_state.current_sade_sati_status,
+        "sade_sati_status": sade_sati_label,
         "double_transits": list(double_transit_by_house.keys()),
     }
 

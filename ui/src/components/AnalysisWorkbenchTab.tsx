@@ -260,6 +260,30 @@ function scoreBg(pct: number): string {
   return 'var(--danger-bg)';
 }
 
+function grahaStrengthColor(planetId: string, pct: number): string {
+  const id = (planetId || '').toLowerCase();
+  if (id === 'rahu' || id === 'ketu') {
+    if (pct >= 65) return 'var(--success)';
+    if (pct >= 45) return 'var(--accent)';
+    return 'var(--danger)';
+  }
+  if (id === 'lagna') {
+    return scoreColor(pct);
+  }
+  // Classical 7 Grahas: BPHS Shadbala minimum threshold = 100%
+  if (pct >= 100) return 'var(--success)';
+  return 'var(--danger)';
+}
+
+function formatSadeSati(val: any): string {
+  if (!val) return 'None';
+  if (typeof val === 'string') return val;
+  if (typeof val === 'object') {
+    return val.phase_name_en || val.phase_code || 'Active';
+  }
+  return String(val);
+}
+
 function titleCase(s: string): string {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
 }
@@ -588,21 +612,25 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '14px',
+        gap: '12px',
         width: '100%',
+        flex: '1 1 0',
+        minHeight: 0,
       }}
     >
-      {/* ZONE 1: Top Life-Area Selector & Quantitative Verdict Strip */}
+      {/* FIXED HEADER: Workbench Title, Target Time & Life-Area Quick Focus Pills */}
       <section
-        aria-label="Life Area Selector and Verdict"
+        aria-label="Life Area Selector"
+        data-testid="workbench-sticky-header"
         style={{
           background: 'var(--surface)',
           border: '1px solid var(--border)',
           borderRadius: 'var(--radius)',
-          padding: '12px 14px',
+          padding: '10px 14px',
           display: 'flex',
           flexDirection: 'column',
-          gap: '12px',
+          gap: '10px',
+          flexShrink: 0,
         }}
       >
         {/* Header + Target Date Control */}
@@ -723,16 +751,36 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             );
           })}
         </div>
+      </section>
 
-        {/* Verdict Card Grid: Layer A Natal Promise | Layer B Active Timing | Deduplicated BPHS Alerts */}
+      {/* SCROLLABLE WORKBENCH BODY */}
+      <div
+        data-testid="workbench-scroll-body"
+        className="workbench-scroll"
+        style={{
+          flex: '1 1 0',
+          minHeight: 0,
+          overflowY: 'auto',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '14px',
+          paddingRight: '4px',
+        }}
+      >
+        {/* ZONE 1 VERDICT STRIP */}
+        <section
+          aria-label="Quantitative Verdict"
+          style={{
+            background: 'var(--surface)',
+            border: '1px solid var(--border)',
+            borderRadius: 'var(--radius)',
+            padding: '12px 14px',
+          }}
+        >
+        {/* Verdict Card Grid: Layer A Natal Promise | Layer B Active Timing | Dasha Fruits & Cautions */}
         <div
           data-testid="workbench-verdict-card"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-            gap: '12px',
-            alignItems: 'stretch',
-          }}
+          className="workbench-verdict-grid"
         >
           {/* Layer A Card */}
           <div
@@ -885,6 +933,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
           {/* Favorable Fruits & Caution Alerts Card */}
           <div
             data-testid="workbench-alerts-card"
+            className="workbench-alerts-card"
             style={{
               background: 'var(--surface-2)',
               border: '1px solid var(--border)',
@@ -1366,14 +1415,33 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                           </div>
                           <div style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
                             Lord: <strong>{titleCase(nlc.lord)}</strong> · H{nlc.house} · {nlc.dignity_tag} ·{' '}
-                            <span style={{ color: scoreColor(nlc.shadbala_pct), fontWeight: 700 }}>{nlc.shadbala_pct}%</span>
+                            <span style={{ color: grahaStrengthColor(nlc.lord, nlc.shadbala_pct), fontWeight: 700 }}>
+                              {nlc.shadbala_pct}%
+                            </span>
                           </div>
                         </td>
 
                         <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
-                          <strong className="tabular-nums" style={{ color: scoreColor(row.strength_pct) }}>
-                            {row.strength_pct}%
+                          <strong
+                            className="tabular-nums"
+                            style={{ color: grahaStrengthColor(row.id, row.strength_pct) }}
+                            title={
+                              row.id === 'rahu' || row.id === 'ketu'
+                                ? 'Chaya Graha Composite Strength (0–100 scale, Strong ≥ 65%)'
+                                : row.is_lagna
+                                  ? 'Bhava Bala Relative %'
+                                  : 'Shadbala % vs BPHS 100% minimum requirement'
+                            }
+                          >
+                            {row.id === 'rahu' || row.id === 'ketu'
+                              ? `${row.strength_pct}% / 100`
+                              : `${row.strength_pct}%`}
                           </strong>
+                          {row.id !== 'rahu' && row.id !== 'ketu' && !row.is_lagna && row.strength_pct < 100 && (
+                            <span style={{ fontSize: '10px', color: 'var(--danger)', marginLeft: '4px' }}>
+                              (&lt;100%)
+                            </span>
+                          )}
                           {row.ishta_phala !== null && row.kashta_phala !== null && (
                             <div className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
                               I:{row.ishta_phala} / K:{row.kashta_phala}
@@ -1542,7 +1610,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               Varsheshwara {titleCase(payload.timing_strip.varshaphal.varsheshwara)}
             </div>
             <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '3px' }}>
-              {payload.timing_strip.sade_sati_status}
+              Sade Sati: {formatSadeSati(payload.timing_strip.sade_sati_status)}
               {payload.timing_strip.double_transits.length > 0
                 ? ` · Double Transit: ${payload.timing_strip.double_transits.map((h) => `H${h}`).join(', ')}`
                 : ''}
@@ -1709,6 +1777,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
           </div>
         </div>
       </section>
+      </div>
 
       {/* Dasha Insights Modal (triggered from Active Timing & Varshaphal Strip) */}
       {dashaModalSystem && modalInsights && (

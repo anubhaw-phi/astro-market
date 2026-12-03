@@ -102,6 +102,7 @@ def test_workbench_api_endpoint_roundtrip(tmp_path):
         assert "chara" in body["timing_strip"]
         assert "yogini" in body["timing_strip"]
         assert "varshaphal" in body["timing_strip"]
+        assert isinstance(body["timing_strip"]["sade_sati_status"], str)
         assert "D9" in body["charts"]["shodashavarga"]
         assert "planets" in body["charts"]["transits"]
         assert "bav_by_planet" in body["charts"]
