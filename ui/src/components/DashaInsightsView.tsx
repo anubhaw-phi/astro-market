@@ -88,16 +88,111 @@ const PLANET_META: Record<string, { label: string; glyph: string }> = {
   ketu: { label: 'Ketu', glyph: '☋' },
 };
 
-interface Props {
-  insights: DashaInsightsPayload;
+interface InsightColumnProps {
+  kind: 'favorable' | 'caution';
+  items: DashaInsightCard[];
+  fillHeight: boolean;
 }
 
-export const DashaInsightsView: React.FC<Props> = ({ insights }) => {
+const InsightColumn: React.FC<InsightColumnProps> = ({ kind, items, fillHeight }) => {
+  const isFav = kind === 'favorable';
+  const colorVar = isFav ? 'var(--success)' : 'var(--danger)';
+  const bgVar = isFav ? 'var(--success-bg)' : 'var(--danger-bg)';
+  const prefix = isFav ? 'fruit' : 'warning';
+
+  return (
+    <div
+      data-testid={isFav ? 'dasha-favorable-fruits' : 'dasha-caution-warnings'}
+      style={{
+        background: bgVar,
+        border: `1px solid ${colorVar}`,
+        borderRadius: 'var(--radius-sm)',
+        padding: '10px',
+        display: 'flex',
+        flexDirection: 'column',
+        ...(fillHeight ? { minHeight: 0, height: '100%', overflow: 'hidden' } : {}),
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '12px', color: colorVar, marginBottom: '6px', flexShrink: 0 }}>
+        {isFav ? <CheckCircle2 size={14} /> : <AlertTriangle size={14} />}
+        <span>{isFav ? 'Favorable Fruits' : 'Caution / Risk Warnings'} ({items.length})</span>
+      </div>
+      <div
+        data-testid={isFav ? 'dasha-favorable-scroll' : 'dasha-caution-scroll'}
+        style={fillHeight ? { flex: '1 1 0', minHeight: 0, overflowY: 'auto', paddingRight: '4px' } : undefined}
+      >
+        {items.length === 0 ? (
+          <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+            {isFav ? 'No strong favorable triggers active in this configuration.' : 'No major caution warnings triggered.'}
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {items.map((card, idx) => (
+              <div
+                key={`${card.source_type}-${card.house}-${card.planet}-${idx}`}
+                data-testid={card.source_type === 'house' ? `${prefix}-house-${card.house}` : `${prefix}-graha-${card.planet}`}
+                style={{
+                  fontSize: '11px',
+                  background: 'var(--surface)',
+                  padding: '7px 9px',
+                  borderRadius: 'var(--radius-sm)',
+                  border: '1px solid var(--border)',
+                }}
+              >
+                {card.trigger_badges && card.trigger_badges.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '4px' }}>
+                    {card.trigger_badges.map((tb) => (
+                      <span
+                        key={tb}
+                        className="badge"
+                        style={{
+                          fontSize: '10px',
+                          background: bgVar,
+                          color: colorVar,
+                          borderColor: colorVar,
+                          fontWeight: 600,
+                        }}
+                      >
+                        {tb}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <div style={{ fontWeight: 700, color: 'var(--text)' }}>{card.reason}</div>
+                <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginBottom: '4px' }}>{card.rule_citation}</div>
+                <ul style={{ margin: 0, paddingLeft: '16px', color: 'var(--text)' }}>
+                  {card.items.slice(0, 3).map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+interface Props {
+  insights: DashaInsightsPayload;
+  fillHeight?: boolean;
+}
+
+export const DashaInsightsView: React.FC<Props> = ({ insights, fillHeight = false }) => {
   const chain = insights.chain || [];
   const isChara = insights.system === 'chara';
 
   return (
-    <div data-testid="dasha-insights-view" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+    <div
+      data-testid="dasha-insights-view"
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '10px',
+        ...(fillHeight ? { flex: '1 1 0', minHeight: 0, overflow: 'hidden' } : {}),
+      }}
+    >
       {/* Active Chain Pills */}
       {chain.length > 0 && (
         <div
@@ -107,10 +202,11 @@ export const DashaInsightsView: React.FC<Props> = ({ insights }) => {
             alignItems: 'center',
             flexWrap: 'wrap',
             gap: '6px',
-            padding: '8px 10px',
+            padding: '7px 10px',
             background: 'var(--surface)',
             border: '1px solid var(--border)',
             borderRadius: 'var(--radius-sm)',
+            flexShrink: 0,
           }}
         >
           <Sparkles size={13} color="var(--accent)" style={{ flexShrink: 0 }} />
@@ -139,7 +235,14 @@ export const DashaInsightsView: React.FC<Props> = ({ insights }) => {
       )}
 
       {/* Involved Planets / Signs Strip */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '8px',
+          ...(fillHeight ? { flexShrink: 0, maxHeight: '190px', overflowY: 'auto' } : {}),
+        }}
+      >
         {insights.lords.map((ld, idx) => {
           const meta = PLANET_META[ld.planet] || { label: ld.planet, glyph: '' };
           const isNode = ld.planet === 'rahu' || ld.planet === 'ketu';
@@ -215,128 +318,23 @@ export const DashaInsightsView: React.FC<Props> = ({ insights }) => {
       </div>
 
       {/* Deduplicated Favorable Fruits vs Caution Warnings */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '10px' }}>
-        <div
-          data-testid="dasha-favorable-fruits"
-          style={{
-            background: 'var(--success-bg)',
-            border: '1px solid var(--success)',
-            borderRadius: 'var(--radius-sm)',
-            padding: '10px',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '12px', color: 'var(--success)', marginBottom: '6px' }}>
-            <CheckCircle2 size={14} />
-            <span>Favorable Fruits ({insights.favorable_fruits.length})</span>
-          </div>
-          {insights.favorable_fruits.length === 0 ? (
-            <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>No strong favorable triggers active in this configuration.</div>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {insights.favorable_fruits.map((f, idx) => (
-                <div
-                  key={`${f.source_type}-${f.house}-${f.planet}-${idx}`}
-                  data-testid={f.source_type === 'house' ? `fruit-house-${f.house}` : `fruit-graha-${f.planet}`}
-                  style={{
-                    fontSize: '11px',
-                    background: 'var(--surface)',
-                    padding: '7px 9px',
-                    borderRadius: 'var(--radius-sm)',
-                    border: '1px solid var(--border)',
-                  }}
-                >
-                  {f.trigger_badges && f.trigger_badges.length > 0 && (
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '4px' }}>
-                      {f.trigger_badges.map((tb) => (
-                        <span
-                          key={tb}
-                          className="badge"
-                          style={{
-                            fontSize: '10px',
-                            background: 'var(--success-bg)',
-                            color: 'var(--success)',
-                            borderColor: 'var(--success)',
-                            fontWeight: 600,
-                          }}
-                        >
-                          {tb}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  <div style={{ fontWeight: 700, color: 'var(--text)' }}>{f.reason}</div>
-                  <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginBottom: '4px' }}>{f.rule_citation}</div>
-                  <ul style={{ margin: 0, paddingLeft: '16px', color: 'var(--text)' }}>
-                    {f.items.slice(0, 3).map((item, i) => (
-                      <li key={i}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div
-          data-testid="dasha-caution-warnings"
-          style={{
-            background: 'var(--danger-bg)',
-            border: '1px solid var(--danger)',
-            borderRadius: 'var(--radius-sm)',
-            padding: '10px',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '12px', color: 'var(--danger)', marginBottom: '6px' }}>
-            <AlertTriangle size={14} />
-            <span>Caution / Risk Warnings ({insights.caution_warnings.length})</span>
-          </div>
-          {insights.caution_warnings.length === 0 ? (
-            <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>No major caution warnings triggered.</div>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {insights.caution_warnings.map((w, idx) => (
-                <div
-                  key={`${w.source_type}-${w.house}-${w.planet}-${idx}`}
-                  data-testid={w.source_type === 'house' ? `warning-house-${w.house}` : `warning-graha-${w.planet}`}
-                  style={{
-                    fontSize: '11px',
-                    background: 'var(--surface)',
-                    padding: '7px 9px',
-                    borderRadius: 'var(--radius-sm)',
-                    border: '1px solid var(--border)',
-                  }}
-                >
-                  {w.trigger_badges && w.trigger_badges.length > 0 && (
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '4px' }}>
-                      {w.trigger_badges.map((tb) => (
-                        <span
-                          key={tb}
-                          className="badge"
-                          style={{
-                            fontSize: '10px',
-                            background: 'var(--danger-bg)',
-                            color: 'var(--danger)',
-                            borderColor: 'var(--danger)',
-                            fontWeight: 600,
-                          }}
-                        >
-                          {tb}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  <div style={{ fontWeight: 700, color: 'var(--text)' }}>{w.reason}</div>
-                  <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginBottom: '4px' }}>{w.rule_citation}</div>
-                  <ul style={{ margin: 0, paddingLeft: '16px', color: 'var(--text)' }}>
-                    {w.items.slice(0, 3).map((item, i) => (
-                      <li key={i}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
+          gap: '10px',
+          ...(fillHeight
+            ? {
+                flex: '1 1 0',
+                minHeight: 0,
+                gridAutoRows: 'minmax(160px, 1fr)',
+                overflow: 'hidden',
+              }
+            : {}),
+        }}
+      >
+        <InsightColumn kind="favorable" items={insights.favorable_fruits} fillHeight={fillHeight} />
+        <InsightColumn kind="caution" items={insights.caution_warnings} fillHeight={fillHeight} />
       </div>
     </div>
   );

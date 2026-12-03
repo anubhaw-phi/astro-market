@@ -1262,23 +1262,23 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
           }}
         >
           <div
+            data-testid="dasha-period-modal-card"
             onClick={(e) => e.stopPropagation()}
             style={{
               background: 'var(--surface-2)',
               border: '1px solid var(--border)',
               borderRadius: 'var(--radius-md)',
-              width: '920px',
-              maxWidth: '95vw',
-              maxHeight: '88vh',
-              overflowY: 'auto',
-              padding: 'var(--space-4)',
+              width: 'min(1040px, 95vw)',
+              height: 'min(88vh, 780px)',
+              overflow: 'hidden',
+              padding: 'clamp(12px, 2vw, 18px)',
               display: 'flex',
               flexDirection: 'column',
               gap: 'var(--space-3)',
               boxShadow: '0 14px 36px rgba(0,0,0,0.4)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', borderBottom: '1px solid var(--border)', paddingBottom: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', borderBottom: '1px solid var(--border)', paddingBottom: '10px', flexShrink: 0 }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '7px', fontWeight: 700, fontSize: '14.5px', color: 'var(--text)' }}>
                   <Sparkles size={15} color="var(--accent)" />
@@ -1316,7 +1316,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                 {periodInsightsError}
               </div>
             ) : periodInsights ? (
-              <DashaInsightsView insights={periodInsights} />
+              <DashaInsightsView insights={periodInsights} fillHeight />
             ) : null}
           </div>
         </div>
