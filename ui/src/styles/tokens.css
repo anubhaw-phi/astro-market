@@ -24,6 +24,9 @@
   --info: #0369A1;
   --info-bg: rgba(59, 130, 246, 0.10);
   --info-border: rgba(59, 130, 246, 0.25);
+  --highlight-bg: #FDE047;
+  --highlight-text: #1F1600;
+  --highlight-border: #CA8A04;
 
   /* Line drawing / Chart ink */
   --chart-line: #211D12;
@@ -87,6 +90,9 @@
   --info: #38BDF8;
   --info-bg: rgba(56, 189, 248, 0.12);
   --info-border: rgba(56, 189, 248, 0.30);
+  --highlight-bg: rgba(250, 204, 21, 0.26);
+  --highlight-text: #FEF08A;
+  --highlight-border: rgba(250, 204, 21, 0.60);
 
   /* Line drawing / Chart ink */
   --chart-line: #E7E5E0;

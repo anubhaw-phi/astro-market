@@ -123,6 +123,41 @@ const PLANET_META: Record<string, { label: string; glyph: string }> = {
 const BHAVA_TAGS = ['All', 'Kendra', 'Trikona', 'Upachaya', 'Dusthana', 'Maraka'] as const;
 const GRAHA_NATURES = ['All', 'Benefic', 'Malefic', 'Conditional'] as const;
 
+const escapeRegex = (str: string) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const HighlightText: React.FC<{ text: string; query: string }> = ({ text, query }) => {
+  const trimmed = query.trim();
+  if (!trimmed || !text) return <>{text}</>;
+  const regex = new RegExp(`(${escapeRegex(trimmed)})`, 'gi');
+  const parts = text.split(regex);
+  if (parts.length === 1) return <>{text}</>;
+  const needle = trimmed.toLowerCase();
+  return (
+    <>
+      {parts.map((part, idx) =>
+        part.toLowerCase() === needle ? (
+          <mark
+            key={idx}
+            data-testid="bphs-search-highlight"
+            style={{
+              background: 'var(--highlight-bg)',
+              color: 'var(--highlight-text)',
+              borderBottom: '1.5px solid var(--highlight-border)',
+              borderRadius: '2px',
+              padding: '0 2px',
+              fontWeight: 600,
+            }}
+          >
+            {part}
+          </mark>
+        ) : (
+          <React.Fragment key={idx}>{part}</React.Fragment>
+        )
+      )}
+    </>
+  );
+};
+
 export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lang = 'en' }) => {
   const [mode, setMode] = useState<'bhavas' | 'grahas'>('bhavas');
   const [query, setQuery] = useState<string>('');
@@ -607,8 +642,12 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                     >
                       H{b.house}
                     </span>
-                    <span style={{ fontWeight: 700, fontSize: '14px' }}>{b.sanskrit_name}</span>
-                    <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{b.bphs_chapters}</span>
+                    <span style={{ fontWeight: 700, fontSize: '14px' }}>
+                      <HighlightText text={b.sanskrit_name} query={query} />
+                    </span>
+                    <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+                      <HighlightText text={b.bphs_chapters} query={query} />
+                    </span>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
@@ -623,7 +662,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                           background: 'var(--surface)',
                         }}
                       >
-                        {tag}
+                        <HighlightText text={tag} query={query} />
                       </span>
                     ))}
                     <span
@@ -645,12 +684,15 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                       style={{ fontSize: '10.5px', background: 'var(--surface)', borderColor: 'var(--border)' }}
                     >
                       Sthira Karaka:{' '}
-                      {b.sthira_karakas
-                        .map((k) => {
-                          const m = PLANET_META[k] || { label: k, glyph: '' };
-                          return `${m.glyph} ${m.label}`;
-                        })
-                        .join(', ')}
+                      <HighlightText
+                        text={b.sthira_karakas
+                          .map((k) => {
+                            const m = PLANET_META[k] || { label: k, glyph: '' };
+                            return `${m.glyph} ${m.label}`;
+                          })
+                          .join(', ')}
+                        query={query}
+                      />
                     </span>
                   </div>
                 </div>
@@ -675,7 +717,9 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                       </div>
                       <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '12px', lineHeight: 1.55, color: 'var(--text)' }}>
                         {b.classical_significations.map((sig, i) => (
-                          <li key={i}>{sig}</li>
+                          <li key={i}>
+                            <HighlightText text={sig} query={query} />
+                          </li>
                         ))}
                       </ul>
                       <div style={{ borderTop: '1px solid var(--border)', paddingTop: '6px', fontSize: '11.5px' }}>
@@ -683,7 +727,9 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                           <HeartPulse size={12} color="var(--accent)" />
                           <span>Body Parts & Health:</span>
                         </div>
-                        <div style={{ color: 'var(--text)' }}>{b.body_parts_health.join(' · ')}</div>
+                        <div style={{ color: 'var(--text)' }}>
+                          <HighlightText text={b.body_parts_health.join(' · ')} query={query} />
+                        </div>
                       </div>
                     </div>
 
@@ -709,7 +755,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                             <span>Career & Business</span>
                           </div>
                           <div style={{ color: 'var(--text-muted)', paddingLeft: '17px' }}>
-                            {b.modern_era_domains.career_and_business.join(' · ')}
+                            <HighlightText text={b.modern_era_domains.career_and_business.join(' · ')} query={query} />
                           </div>
                         </div>
                         <div>
@@ -718,7 +764,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                             <span>Finance & Assets</span>
                           </div>
                           <div style={{ color: 'var(--text-muted)', paddingLeft: '17px' }}>
-                            {b.modern_era_domains.finance_and_assets.join(' · ')}
+                            <HighlightText text={b.modern_era_domains.finance_and_assets.join(' · ')} query={query} />
                           </div>
                         </div>
                         <div>
@@ -727,7 +773,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                             <span>Relationships & Family</span>
                           </div>
                           <div style={{ color: 'var(--text-muted)', paddingLeft: '17px' }}>
-                            {b.modern_era_domains.relationships_and_family.join(' · ')}
+                            <HighlightText text={b.modern_era_domains.relationships_and_family.join(' · ')} query={query} />
                           </div>
                         </div>
                         <div>
@@ -736,7 +782,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                             <span>Psychology & Lifestyle</span>
                           </div>
                           <div style={{ color: 'var(--text-muted)', paddingLeft: '17px' }}>
-                            {b.modern_era_domains.psychology_and_lifestyle.join(' · ')}
+                            <HighlightText text={b.modern_era_domains.psychology_and_lifestyle.join(' · ')} query={query} />
                           </div>
                         </div>
                       </div>
@@ -759,11 +805,13 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                         <span>Favorable Fruits</span>
                       </div>
                       <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', marginBottom: '5px' }}>
-                        <em>Trigger:</em> {b.favorable_triggers.criteria}
+                        <em>Trigger:</em> <HighlightText text={b.favorable_triggers.criteria} query={query} />
                       </div>
                       <ul style={{ margin: 0, paddingLeft: '16px', lineHeight: 1.45, color: 'var(--text)' }}>
                         {b.favorable_triggers.fruits.map((fr, i) => (
-                          <li key={i}>{fr}</li>
+                          <li key={i}>
+                            <HighlightText text={fr} query={query} />
+                          </li>
                         ))}
                       </ul>
                     </div>
@@ -782,11 +830,13 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                         <span>Unfavorable Warnings</span>
                       </div>
                       <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', marginBottom: '5px' }}>
-                        <em>Trigger:</em> {b.unfavorable_triggers.criteria}
+                        <em>Trigger:</em> <HighlightText text={b.unfavorable_triggers.criteria} query={query} />
                       </div>
                       <ul style={{ margin: 0, paddingLeft: '16px', lineHeight: 1.45, color: 'var(--text)' }}>
                         {b.unfavorable_triggers.warnings.map((wn, i) => (
-                          <li key={i}>{wn}</li>
+                          <li key={i}>
+                            <HighlightText text={wn} query={query} />
+                          </li>
                         ))}
                       </ul>
                     </div>
@@ -823,9 +873,11 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                       <span style={{ fontSize: '17px', color: 'var(--accent)' }}>{meta.glyph}</span>
                       <span style={{ fontWeight: 700, fontSize: '14px' }}>
-                        {meta.label} · {g.sanskrit_name}
+                        <HighlightText text={`${meta.label} · ${g.sanskrit_name}`} query={query} />
                       </span>
-                      <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{g.bphs_references}</span>
+                      <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+                        <HighlightText text={g.bphs_references} query={query} />
+                      </span>
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
@@ -839,13 +891,13 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                           fontWeight: 700,
                         }}
                       >
-                        {g.natural_nature}
+                        <HighlightText text={g.natural_nature} query={query} />
                       </span>
                       <span className="badge" style={{ fontSize: '10.5px', background: 'var(--surface)', borderColor: 'var(--border)' }}>
-                        {g.tatva} · {g.guna} · {g.caste_varna}
+                        <HighlightText text={`${g.tatva} · ${g.guna} · ${g.caste_varna}`} query={query} />
                       </span>
                       <span className="badge" style={{ fontSize: '10.5px', background: 'var(--surface)', borderColor: 'var(--border)' }}>
-                        Dir: {g.direction}
+                        Dir: <HighlightText text={g.direction} query={query} />
                       </span>
                       {g.sthira_karaka_for_houses.length > 0 ? (
                         <span className="badge" style={{ fontSize: '10.5px', background: 'var(--accent-subtle)', color: 'var(--accent)', borderColor: 'var(--accent)', fontWeight: 600 }}>
@@ -873,19 +925,19 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                     }}
                   >
                     <span>
-                      <strong style={{ color: 'var(--success)' }}>Exalted:</strong> {g.exaltation_sign} ({g.exaltation_peak_deg}°)
+                      <strong style={{ color: 'var(--success)' }}>Exalted:</strong> <HighlightText text={g.exaltation_sign} query={query} /> ({g.exaltation_peak_deg}°)
                     </span>
                     <span>
-                      <strong style={{ color: 'var(--accent)' }}>Moolatrikona:</strong> {g.moolatrikona_sign_range}
+                      <strong style={{ color: 'var(--accent)' }}>Moolatrikona:</strong> <HighlightText text={g.moolatrikona_sign_range} query={query} />
                     </span>
                     <span>
-                      <strong style={{ color: 'var(--text)' }}>Own Signs:</strong> {g.own_signs.join(', ')}
+                      <strong style={{ color: 'var(--text)' }}>Own Signs:</strong> <HighlightText text={g.own_signs.join(', ')} query={query} />
                     </span>
                     <span>
-                      <strong style={{ color: 'var(--danger)' }}>Debilitated:</strong> {g.debilitation_sign} ({g.debilitation_peak_deg}°)
+                      <strong style={{ color: 'var(--danger)' }}>Debilitated:</strong> <HighlightText text={g.debilitation_sign} query={query} /> ({g.debilitation_peak_deg}°)
                     </span>
                     <span>
-                      <strong style={{ color: 'var(--text)' }}>Gem/Color Ref:</strong> {g.gem_and_color}
+                      <strong style={{ color: 'var(--text)' }}>Gem/Color Ref:</strong> <HighlightText text={g.gem_and_color} query={query} />
                     </span>
                   </div>
 
@@ -908,7 +960,9 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                         </div>
                         <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '12px', lineHeight: 1.5, color: 'var(--text)' }}>
                           {g.classical_karakatwas.map((item, i) => (
-                            <li key={i}>{item}</li>
+                            <li key={i}>
+                              <HighlightText text={item} query={query} />
+                            </li>
                           ))}
                         </ul>
                         <div style={{ borderTop: '1px solid var(--border)', paddingTop: '6px', fontSize: '11.5px' }}>
@@ -916,7 +970,9 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                             <HeartPulse size={12} color="var(--accent)" />
                             <span>Body Parts & Ailments:</span>
                           </div>
-                          <div style={{ color: 'var(--text)' }}>{g.body_parts_and_ailments.join(' · ')}</div>
+                          <div style={{ color: 'var(--text)' }}>
+                            <HighlightText text={g.body_parts_and_ailments.join(' · ')} query={query} />
+                          </div>
                         </div>
                       </div>
 
@@ -936,7 +992,9 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                         </div>
                         <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '12px', lineHeight: 1.5, color: 'var(--text)' }}>
                           {g.modern_era_karakatwas.map((item, i) => (
-                            <li key={i}>{item}</li>
+                            <li key={i}>
+                              <HighlightText text={item} query={query} />
+                            </li>
                           ))}
                         </ul>
                       </div>
@@ -958,7 +1016,9 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                         </div>
                         <ul style={{ margin: 0, paddingLeft: '16px', lineHeight: 1.45, color: 'var(--text)' }}>
                           {g.strong_ishta_fruits.map((fr, i) => (
-                            <li key={i}>{fr}</li>
+                            <li key={i}>
+                              <HighlightText text={fr} query={query} />
+                            </li>
                           ))}
                         </ul>
                       </div>
@@ -978,7 +1038,9 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                         </div>
                         <ul style={{ margin: 0, paddingLeft: '16px', lineHeight: 1.45, color: 'var(--text)' }}>
                           {g.afflicted_kashta_warnings.map((wn, i) => (
-                            <li key={i}>{wn}</li>
+                            <li key={i}>
+                              <HighlightText text={wn} query={query} />
+                            </li>
                           ))}
                         </ul>
                       </div>
