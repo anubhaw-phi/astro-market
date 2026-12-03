@@ -764,18 +764,32 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               {Object.entries(activeVerdict.natal_breakdown).map(([k, p]) => (
-                <div key={k} style={{ fontSize: '11.5px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '2px' }}>
-                    <span style={{ color: 'var(--text-muted)' }}>{PILLAR_LABELS[k] || k}</span>
-                    <strong className="tabular-nums">{p.points} / {p.weight} pts ({p.sub_score}%)</strong>
+                <div
+                  key={k}
+                  style={{
+                    background: 'var(--surface)',
+                    border: '1px solid var(--border)',
+                    borderRadius: 'var(--radius-sm)',
+                    padding: '7px 9px',
+                    fontSize: '11.5px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '4px',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                    <span style={{ fontWeight: 600, color: 'var(--text)' }}>{PILLAR_LABELS[k] || k}</span>
+                    <strong className="tabular-nums" style={{ fontSize: '11px', color: scoreColor(p.sub_score) }}>
+                      {p.points} / {p.weight} pts ({p.sub_score}%)
+                    </strong>
                   </div>
-                  <div style={{ height: '5px', background: 'var(--surface)', borderRadius: '3px', overflow: 'hidden' }}>
+                  <div style={{ height: '5px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
                     <div style={{ width: `${p.sub_score}%`, height: '100%', background: scoreColor(p.sub_score) }} />
                   </div>
                   {p.reasons[0] && (
-                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>{p.reasons[0]}</div>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.35 }}>{p.reasons[0]}</div>
                   )}
                 </div>
               ))}
@@ -822,18 +836,32 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               {Object.entries(activeVerdict.timing_breakdown).map(([k, p]) => (
-                <div key={k} style={{ fontSize: '11.5px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '2px' }}>
-                    <span style={{ color: 'var(--text-muted)' }}>{PILLAR_LABELS[k] || k}</span>
-                    <strong className="tabular-nums">{p.points} / {p.weight} pts ({p.sub_score}%)</strong>
+                <div
+                  key={k}
+                  style={{
+                    background: 'var(--surface)',
+                    border: '1px solid var(--border)',
+                    borderRadius: 'var(--radius-sm)',
+                    padding: '7px 9px',
+                    fontSize: '11.5px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '4px',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                    <span style={{ fontWeight: 600, color: 'var(--text)' }}>{PILLAR_LABELS[k] || k}</span>
+                    <strong className="tabular-nums" style={{ fontSize: '11px', color: scoreColor(p.sub_score) }}>
+                      {p.points} / {p.weight} pts ({p.sub_score}%)
+                    </strong>
                   </div>
-                  <div style={{ height: '5px', background: 'var(--surface)', borderRadius: '3px', overflow: 'hidden' }}>
+                  <div style={{ height: '5px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
                     <div style={{ width: `${p.sub_score}%`, height: '100%', background: scoreColor(p.sub_score) }} />
                   </div>
                   {p.reasons[0] && (
-                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>{p.reasons[0]}</div>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.35 }}>{p.reasons[0]}</div>
                   )}
                 </div>
               ))}
@@ -853,8 +881,8 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               gap: '8px',
             }}
           >
-            <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', flexShrink: 0 }}>
-              Deduplicated Dasha Fruits & Caution Warnings
+            <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700, flexShrink: 0 }}>
+              Dasha Fruits &amp; Cautions
             </div>
 
             <div className="workbench-alerts-wrap">
@@ -868,17 +896,32 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                       <div
                         key={`fav-${i}`}
                         style={{
-                          padding: '6px 8px',
+                          padding: '7px 9px',
                           borderRadius: 'var(--radius-sm)',
                           background: 'var(--success-bg)',
                           border: '1px solid var(--border)',
                           fontSize: '11.5px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '3px',
                         }}
                       >
-                        <div style={{ fontWeight: 700, color: 'var(--success)' }}>
-                          {card.dasha_system ? `[${card.dasha_system}] ` : ''}{card.house_name || card.scope} · {card.rule_citation}
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                          <strong style={{ color: 'var(--success)', fontSize: '12px' }}>
+                            {card.house_name || card.scope}
+                          </strong>
+                          {card.dasha_system && (
+                            <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
+                              {card.dasha_system}
+                            </span>
+                          )}
                         </div>
-                        <div style={{ color: 'var(--text)', marginTop: '2px' }}>{card.items?.[0] || card.reason}</div>
+                        <div style={{ color: 'var(--text)', lineHeight: 1.4 }}>{card.items?.[0] || card.reason}</div>
+                        {card.rule_citation && (
+                          <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '1px' }}>
+                            {card.rule_citation}
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -893,17 +936,32 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                       <div
                         key={`warn-${i}`}
                         style={{
-                          padding: '6px 8px',
+                          padding: '7px 9px',
                           borderRadius: 'var(--radius-sm)',
                           background: 'var(--danger-bg)',
                           border: '1px solid var(--border)',
                           fontSize: '11.5px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '3px',
                         }}
                       >
-                        <div style={{ fontWeight: 700, color: 'var(--danger)' }}>
-                          {card.dasha_system ? `[${card.dasha_system}] ` : ''}{card.house_name || card.scope} · {card.rule_citation}
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                          <strong style={{ color: 'var(--danger)', fontSize: '12px' }}>
+                            {card.house_name || card.scope}
+                          </strong>
+                          {card.dasha_system && (
+                            <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
+                              {card.dasha_system}
+                            </span>
+                          )}
                         </div>
-                        <div style={{ color: 'var(--text)', marginTop: '2px' }}>{card.items?.[0] || card.reason}</div>
+                        <div style={{ color: 'var(--text)', lineHeight: 1.4 }}>{card.items?.[0] || card.reason}</div>
+                        {card.rule_citation && (
+                          <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '1px' }}>
+                            {card.rule_citation}
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>

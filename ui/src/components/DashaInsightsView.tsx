@@ -158,13 +158,13 @@ const InsightColumn: React.FC<InsightColumnProps> = ({ kind, items, fillHeight }
                     ))}
                   </div>
                 )}
-                <div style={{ fontWeight: 700, color: 'var(--text)' }}>{card.reason}</div>
-                <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginBottom: '4px' }}>{card.rule_citation}</div>
+                <div style={{ fontWeight: 700, color: 'var(--text)', marginBottom: '3px' }}>{card.reason}</div>
                 <ul style={{ margin: 0, paddingLeft: '16px', color: 'var(--text)' }}>
                   {card.items.slice(0, 3).map((item, i) => (
                     <li key={i}>{item}</li>
                   ))}
                 </ul>
+                <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '4px' }}>{card.rule_citation}</div>
               </div>
             ))}
           </div>
