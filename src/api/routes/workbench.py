@@ -26,6 +26,9 @@ def _compute_workbench_response(
     target_dt_str: Optional[str],
     db: AppDatabase,
     engine: AstroEngine,
+    transit_lat: Optional[float] = None,
+    transit_lon: Optional[float] = None,
+    transit_tz: Optional[str] = None,
 ):
     record = db.get_kundali(kundali_id)
     if not record:
@@ -63,6 +66,9 @@ def _compute_workbench_response(
         ayanamsa_id=ayanamsa_id,
         node_calc=node_calc,
         engine=engine,
+        transit_lat=transit_lat,
+        transit_lon=transit_lon,
+        transit_tz=transit_tz,
     )
 
 
@@ -71,6 +77,9 @@ def _compute_workbench_response(
 def get_kundali_workbench(
     kundali_id: str,
     target_datetime: Optional[str] = Query(None, description="Optional ISO target datetime (defaults to now UTC)"),
+    transit_lat: Optional[float] = Query(None, ge=-90.0, le=90.0),
+    transit_lon: Optional[float] = Query(None, ge=-180.0, le=180.0),
+    transit_tz: Optional[str] = Query(None),
     db: AppDatabase = Depends(get_app_db),
     engine: AstroEngine = Depends(get_engine),
 ):
@@ -80,6 +89,9 @@ def get_kundali_workbench(
         target_dt_str=target_datetime,
         db=db,
         engine=engine,
+        transit_lat=transit_lat,
+        transit_lon=transit_lon,
+        transit_tz=transit_tz,
     )
 
 
@@ -88,6 +100,9 @@ def get_kundali_workbench(
 def get_workbench_query(
     kundali_id: str = Query(..., description="Kundali profile UUID"),
     target_datetime: Optional[str] = Query(None, description="Optional ISO target datetime (defaults to now UTC)"),
+    transit_lat: Optional[float] = Query(None, ge=-90.0, le=90.0),
+    transit_lon: Optional[float] = Query(None, ge=-180.0, le=180.0),
+    transit_tz: Optional[str] = Query(None),
     db: AppDatabase = Depends(get_app_db),
     engine: AstroEngine = Depends(get_engine),
 ):
@@ -97,4 +112,7 @@ def get_workbench_query(
         target_dt_str=target_datetime,
         db=db,
         engine=engine,
+        transit_lat=transit_lat,
+        transit_lon=transit_lon,
+        transit_tz=transit_tz,
     )

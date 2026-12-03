@@ -250,6 +250,9 @@ def build_prediction_workbench(
     ayanamsa_id: str = "lahiri_chitra_paksha",
     node_calc: str = "mean_node",
     engine: Optional[Any] = None,
+    transit_lat: Optional[float] = None,
+    transit_lon: Optional[float] = None,
+    transit_tz: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Computes the complete Single-Glance Prediction Workbench payload."""
     if dt_utc.tzinfo is None:
@@ -257,6 +260,9 @@ def build_prediction_workbench(
     t_dt = target_dt_utc or datetime.now(timezone.utc)
     if t_dt.tzinfo is None:
         t_dt = t_dt.replace(tzinfo=timezone.utc)
+    t_lat = transit_lat if transit_lat is not None else lat
+    t_lon = transit_lon if transit_lon is not None else lon
+    t_tz = transit_tz or active_tz
 
     asc_rashi = chart_state.ascendant_rashi
     grahas = chart_state.grahas
@@ -323,8 +329,8 @@ def build_prediction_workbench(
         natal_lagna_rashi=asc_rashi,
         natal_moon_rashi=grahas["moon"].rashi,
         natal_ashtakavarga=ashtakavarga,
-        lat=lat,
-        lon=lon,
+        lat=t_lat,
+        lon=t_lon,
         node_calc=node_calc,
     )
     raw_ss = transit_state.current_sade_sati_status
@@ -1122,6 +1128,7 @@ def build_prediction_workbench(
         },
         "sade_sati_status": sade_sati_label,
         "double_transits": list(double_transit_by_house.keys()),
+        "transit_location": {"lat": t_lat, "lon": t_lon, "tz": t_tz},
     }
 
     return {

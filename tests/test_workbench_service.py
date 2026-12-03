@@ -110,8 +110,17 @@ def test_workbench_api_endpoint_roundtrip(tmp_path):
 
         alias_res = client.get(
             "/api/workbench",
-            params={"kundali_id": kundali["id"], "target_datetime": "2026-06-15T12:00:00Z"},
+            params={
+                "kundali_id": kundali["id"],
+                "target_datetime": "2026-06-15T12:00:00Z",
+                "transit_lat": 19.076,
+                "transit_lon": 72.8777,
+                "transit_tz": "Asia/Kolkata",
+            },
         )
         assert alias_res.status_code == 200
+        alias_body = alias_res.json()
+        assert alias_body["timing_strip"]["transit_location"]["lat"] == 19.076
+        assert alias_body["timing_strip"]["transit_location"]["lon"] == 72.8777
     finally:
         app.dependency_overrides.clear()

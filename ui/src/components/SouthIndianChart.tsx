@@ -18,6 +18,9 @@ interface Props {
   savBySign?: number[];
   bavBySign?: number[];
   planetBavByPlanet?: Record<string, number>;
+  overlayTransitState?: AstroState;
+  overlayTransitBav?: Record<string, number>;
+  overlayNadiHits?: Record<string, string[]>;
 }
 
 function southBinduColors(val: number, mode: 'sav' | 'bav'): { bg: string; border: string; text: string } {
@@ -68,6 +71,7 @@ interface OccupantItem {
   nameLabel: string;
   degLabel: string;
   fullLabel: string;
+  isTransit?: boolean;
 }
 
 export const SouthIndianChart: React.FC<Props> = ({
@@ -82,6 +86,9 @@ export const SouthIndianChart: React.FC<Props> = ({
   savBySign,
   bavBySign,
   planetBavByPlanet,
+  overlayTransitState,
+  overlayTransitBav,
+  overlayNadiHits,
 }) => {
   const ascRashi = state.ascendant_rashi;
 
@@ -102,23 +109,30 @@ export const SouthIndianChart: React.FC<Props> = ({
     signOccupants[s] = [];
   }
 
-  Object.values(state.grahas).forEach((g) => {
-    const abbr = getPlanetChartAbbr(g.planet, lang);
-    let dignSymbol = '';
-    if (activeExalt[g.planet] === g.rashi) dignSymbol = '↑';
-    else if (activeDebil[g.planet] === g.rashi) dignSymbol = '↓';
+  const pushSignGrahas = (grahaMap: AstroState['grahas'], isTransit: boolean) => {
+    Object.values(grahaMap).forEach((g) => {
+      const abbr = getPlanetChartAbbr(g.planet, lang);
+      let dignSymbol = '';
+      if (activeExalt[g.planet] === g.rashi) dignSymbol = '↑';
+      else if (activeDebil[g.planet] === g.rashi) dignSymbol = '↓';
 
-    let nameLabel = `${abbr}${dignSymbol}`;
-    if (g.retrograde) nameLabel += '(R)';
-    if (g.combust) nameLabel += '(C)';
-    if (g.vargottama) nameLabel += '(V)';
+      let nameLabel = `${isTransit ? 'T·' : ''}${abbr}${dignSymbol}`;
+      if (g.retrograde) nameLabel += '(R)';
+      if (g.combust) nameLabel += '(C)';
+      if (g.vargottama) nameLabel += '(V)';
 
-    const degLabel = g.deg_dms === '—' || g.degree === null || g.degree === undefined
-      ? '—'
-      : `${Math.floor(g.degree % 30)}°`;
-    const fullLabel = `${g.planet.toUpperCase()}: ${g.deg_dms} in Sign ${g.rashi}`;
-    signOccupants[g.rashi].push({ planet: g.planet, nameLabel, degLabel, fullLabel });
-  });
+      const degLabel = g.deg_dms === '—' || g.degree === null || g.degree === undefined
+        ? '—'
+        : `${Math.floor(g.degree % 30)}°`;
+      const fullLabel = `${isTransit ? 'TRANSIT ' : ''}${g.planet.toUpperCase()}: ${g.deg_dms} in Sign ${g.rashi}`;
+      signOccupants[g.rashi].push({ planet: g.planet, nameLabel, degLabel, fullLabel, isTransit });
+    });
+  };
+
+  pushSignGrahas(state.grahas, false);
+  if (overlayTransitState) {
+    pushSignGrahas(overlayTransitState.grahas, true);
+  }
 
   return (
     <div
@@ -252,12 +266,12 @@ export const SouthIndianChart: React.FC<Props> = ({
                 );
               })()}
 
-              {/* Non-overlapping Stacked Planet Occupants with optional colored BAV Box */}
+              {/* Non-overlapping Stacked Planet Occupants with optional colored BAV Box & Overlay/Nadi Pills */}
               {occupants.map((occ, idx) => {
                 const pt = coords[idx] || { x: cellX + 50, y: cellY + 50 };
-                const isShifted = highlightedPlanets?.has(occ.planet);
+                const isShifted = !occ.isTransit && highlightedPlanets?.has(occ.planet);
                 const nameWithShift = isShifted ? `${occ.nameLabel}*` : occ.nameLabel;
-                const pBav = planetBavByPlanet?.[occ.planet];
+                const pBav = occ.isTransit ? overlayTransitBav?.[occ.planet] : planetBavByPlanet?.[occ.planet];
                 const hasBav = typeof pBav === 'number';
                 const label = total > 6
                   ? nameWithShift
@@ -271,18 +285,51 @@ export const SouthIndianChart: React.FC<Props> = ({
                 const textX = hasBav ? pt.x - (boxW + gap) / 2 : pt.x;
                 const boxCenterX = pt.x + (estTextW + gap) / 2;
                 const bavStyle = hasBav ? southBinduColors(pBav, 'bav') : null;
+                const nadiKey = occ.isTransit ? `transit:${occ.planet}` : `natal:${occ.planet}`;
+                const nadiHits = overlayNadiHits?.[nadiKey];
+                const isNadiHit = Boolean(nadiHits && nadiHits.length > 0);
+                const pillW = (hasBav ? estTextW + gap + boxW : estTextW) + 8;
+                const pillH = Math.max(boxH, fontSize * 1.15) + 3;
 
                 return (
-                  <g key={idx}>
+                  <g key={idx} data-testid={occ.isTransit ? `south-transit-${occ.planet}` : undefined}>
                     <title>
                       {occ.fullLabel}
                       {isShifted ? ' (Shifted in Chalit)' : ''}
-                      {hasBav ? ` · Transit BAV: ${pBav}/8` : ''}
+                      {hasBav ? ` · ${occ.isTransit ? 'Transit' : 'Natal'} BAV: ${pBav}/8` : ''}
+                      {isNadiHit ? ` · Nadi ±3°: ${nadiHits!.join('; ')}` : ''}
                     </title>
+                    {(occ.isTransit || isNadiHit) && (
+                      <>
+                        {isNadiHit && (
+                          <rect
+                            x={pt.x - pillW / 2 - 1.5}
+                            y={pt.y - pillH / 2 - 1.5}
+                            width={pillW + 3}
+                            height={pillH + 3}
+                            rx="4"
+                            fill="none"
+                            stroke="var(--accent)"
+                            strokeOpacity="0.5"
+                            strokeWidth="2.2"
+                          />
+                        )}
+                        <rect
+                          x={pt.x - pillW / 2}
+                          y={pt.y - pillH / 2}
+                          width={pillW}
+                          height={pillH}
+                          rx="3"
+                          fill={occ.isTransit ? 'rgba(6, 182, 212, 0.14)' : 'var(--accent-subtle)'}
+                          stroke={isNadiHit ? 'var(--accent)' : '#06b6d4'}
+                          strokeWidth={isNadiHit ? 1.25 : 0.9}
+                        />
+                      </>
+                    )}
                     <text
                       x={textX}
                       y={pt.y}
-                      fill={isShifted ? 'var(--chart-accent)' : 'var(--chart-text)'}
+                      fill={isShifted ? 'var(--chart-accent)' : occ.isTransit ? 'var(--info)' : 'var(--chart-text)'}
                       fontSize={fontSize}
                       fontWeight="700"
                       textAnchor="middle"
@@ -291,7 +338,7 @@ export const SouthIndianChart: React.FC<Props> = ({
                       {label}
                     </text>
                     {hasBav && bavStyle && (
-                      <g data-testid={`south-planet-bav-${occ.planet}`}>
+                      <g data-testid={`south-${occ.isTransit ? 'transit' : 'planet'}-bav-${occ.planet}`}>
                         <rect
                           x={boxCenterX - boxW / 2}
                           y={pt.y - boxH / 2}

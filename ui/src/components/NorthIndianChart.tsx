@@ -18,6 +18,9 @@ interface Props {
   savBySign?: number[];
   bavBySign?: number[];
   planetBavByPlanet?: Record<string, number>;
+  overlayTransitState?: AstroState;
+  overlayTransitBav?: Record<string, number>;
+  overlayNadiHits?: Record<string, string[]>;
 }
 
 function getNorthSavCoord(house: number, numPlanets: number): { x: number; y: number } {
@@ -74,6 +77,7 @@ interface OccupantItem {
   nameLabel: string;
   degLabel: string;
   fullLabel: string;
+  isTransit?: boolean;
 }
 
 export const NorthIndianChart: React.FC<Props> = ({
@@ -88,6 +92,9 @@ export const NorthIndianChart: React.FC<Props> = ({
   savBySign,
   bavBySign,
   planetBavByPlanet,
+  overlayTransitState,
+  overlayTransitBav,
+  overlayNadiHits,
 }) => {
   const effectiveAscRashi = state.ascendant_rashi;
 
@@ -108,36 +115,47 @@ export const NorthIndianChart: React.FC<Props> = ({
     houseOccupants[h] = [];
   }
 
-  Object.values(state.grahas).forEach((g) => {
-    const abbr = getPlanetChartAbbr(g.planet, lang);
-    let dignSymbol = '';
-    if (activeExalt[g.planet] === g.rashi) dignSymbol = '↑';
-    else if (activeDebil[g.planet] === g.rashi) dignSymbol = '↓';
+  const pushGrahaList = (grahaMap: AstroState['grahas'], isTransit: boolean) => {
+    Object.values(grahaMap).forEach((g) => {
+      const abbr = getPlanetChartAbbr(g.planet, lang);
+      let dignSymbol = '';
+      if (activeExalt[g.planet] === g.rashi) dignSymbol = '↑';
+      else if (activeDebil[g.planet] === g.rashi) dignSymbol = '↓';
 
-    let nameLabel = `${abbr}${dignSymbol}`;
-    if (g.retrograde) nameLabel += '(R)';
-    if (g.combust) nameLabel += '(C)';
-    if (g.vargottama) nameLabel += '(V)';
+      let nameLabel = `${isTransit ? 'T·' : ''}${abbr}${dignSymbol}`;
+      if (g.retrograde) nameLabel += '(R)';
+      if (g.combust) nameLabel += '(C)';
+      if (g.vargottama) nameLabel += '(V)';
 
-    const degLabel = g.deg_dms === '—' || g.degree === null || g.degree === undefined
-      ? '—'
-      : `${Math.floor(g.degree % 30)}°`;
+      const degLabel = g.deg_dms === '—' || g.degree === null || g.degree === undefined
+        ? '—'
+        : `${Math.floor(g.degree % 30)}°`;
 
-    const destHouse = g.house >= 1 && g.house <= 12
-      ? g.house
-      : ((((g.house - 1) % 12) + 12) % 12) + 1;
+      const rawHouse = isTransit
+        ? (((g.rashi - effectiveAscRashi + 12) % 12) + 1)
+        : g.house;
+      const destHouse = rawHouse >= 1 && rawHouse <= 12
+        ? rawHouse
+        : ((((rawHouse - 1) % 12) + 12) % 12) + 1;
 
-    const fullLabel = `${g.planet.toUpperCase()}: ${g.deg_dms} in Sign ${g.rashi} (H${destHouse})`;
+      const fullLabel = `${isTransit ? 'TRANSIT ' : ''}${g.planet.toUpperCase()}: ${g.deg_dms} in Sign ${g.rashi} (H${destHouse})`;
 
-    if (houseOccupants[destHouse]) {
-      houseOccupants[destHouse].push({
-        planet: g.planet,
-        nameLabel,
-        degLabel,
-        fullLabel,
-      });
-    }
-  });
+      if (houseOccupants[destHouse]) {
+        houseOccupants[destHouse].push({
+          planet: g.planet,
+          nameLabel,
+          degLabel,
+          fullLabel,
+          isTransit,
+        });
+      }
+    });
+  };
+
+  pushGrahaList(state.grahas, false);
+  if (overlayTransitState) {
+    pushGrahaList(overlayTransitState.grahas, true);
+  }
 
   return (
     <div
@@ -205,7 +223,8 @@ export const NorthIndianChart: React.FC<Props> = ({
           });
           const fontSize = labels.reduce(
             (acc, lbl, idx) => {
-              const pBav = planetBavByPlanet?.[occupants[idx]?.planet];
+              const occ = occupants[idx];
+              const pBav = occ?.isTransit ? overlayTransitBav?.[occ.planet] : planetBavByPlanet?.[occ?.planet];
               const sizeLbl = typeof pBav === 'number' ? `${lbl} 88` : lbl;
               return Math.min(acc, getNorthPlanetFontSize(houseNum, total, sizeLbl));
             },
@@ -291,12 +310,12 @@ export const NorthIndianChart: React.FC<Props> = ({
                 </text>
               )}
 
-              {/* Non-overlapping Stacked Planet Occupants with optional colored BAV Box */}
+              {/* Non-overlapping Stacked Planet Occupants with optional colored BAV Box & Overlay/Nadi Pills */}
               {occupants.map((occ, idx) => {
                 const pt = layout.pts[idx] || { x: 200, y: 200 };
                 const label = labels[idx];
-                const isShifted = highlightedPlanets?.has(occ.planet);
-                const pBav = planetBavByPlanet?.[occ.planet];
+                const isShifted = !occ.isTransit && highlightedPlanets?.has(occ.planet);
+                const pBav = occ.isTransit ? overlayTransitBav?.[occ.planet] : planetBavByPlanet?.[occ.planet];
                 const hasBav = typeof pBav === 'number';
                 const boxW = Math.max(13, fontSize * 1.15);
                 const boxH = Math.max(11, fontSize * 0.95);
@@ -305,18 +324,51 @@ export const NorthIndianChart: React.FC<Props> = ({
                 const textX = hasBav ? pt.x - (boxW + gap) / 2 : pt.x;
                 const boxCenterX = pt.x + (estTextW + gap) / 2;
                 const bavStyle = hasBav ? binduColors(pBav, 'bav') : null;
+                const nadiKey = occ.isTransit ? `transit:${occ.planet}` : `natal:${occ.planet}`;
+                const nadiHits = overlayNadiHits?.[nadiKey];
+                const isNadiHit = Boolean(nadiHits && nadiHits.length > 0);
+                const pillW = (hasBav ? estTextW + gap + boxW : estTextW) + 8;
+                const pillH = Math.max(boxH, fontSize * 1.15) + 3;
 
                 return (
-                  <g key={idx}>
+                  <g key={idx} data-testid={occ.isTransit ? `north-transit-${occ.planet}` : undefined}>
                     <title>
                       {occ.fullLabel}
                       {isShifted ? ' (Shifted in Chalit)' : ''}
-                      {hasBav ? ` · Transit BAV: ${pBav}/8` : ''}
+                      {hasBav ? ` · ${occ.isTransit ? 'Transit' : 'Natal'} BAV: ${pBav}/8` : ''}
+                      {isNadiHit ? ` · Nadi ±3°: ${nadiHits!.join('; ')}` : ''}
                     </title>
+                    {(occ.isTransit || isNadiHit) && (
+                      <>
+                        {isNadiHit && (
+                          <rect
+                            x={pt.x - pillW / 2 - 1.5}
+                            y={pt.y - pillH / 2 - 1.5}
+                            width={pillW + 3}
+                            height={pillH + 3}
+                            rx="4"
+                            fill="none"
+                            stroke="var(--accent)"
+                            strokeOpacity="0.5"
+                            strokeWidth="2.2"
+                          />
+                        )}
+                        <rect
+                          x={pt.x - pillW / 2}
+                          y={pt.y - pillH / 2}
+                          width={pillW}
+                          height={pillH}
+                          rx="3"
+                          fill={occ.isTransit ? 'rgba(6, 182, 212, 0.14)' : 'var(--accent-subtle)'}
+                          stroke={isNadiHit ? 'var(--accent)' : '#06b6d4'}
+                          strokeWidth={isNadiHit ? 1.25 : 0.9}
+                        />
+                      </>
+                    )}
                     <text
                       x={textX}
                       y={pt.y}
-                      fill={isShifted ? 'var(--chart-accent)' : 'var(--chart-text)'}
+                      fill={isShifted ? 'var(--chart-accent)' : occ.isTransit ? 'var(--info)' : 'var(--chart-text)'}
                       fontSize={fontSize}
                       fontWeight="700"
                       textAnchor="middle"
@@ -325,7 +377,7 @@ export const NorthIndianChart: React.FC<Props> = ({
                       {label}
                     </text>
                     {hasBav && bavStyle && (
-                      <g data-testid={`north-planet-bav-${occ.planet}`}>
+                      <g data-testid={`north-${occ.isTransit ? 'transit' : 'planet'}-bav-${occ.planet}`}>
                         <rect
                           x={boxCenterX - boxW / 2}
                           y={pt.y - boxH / 2}

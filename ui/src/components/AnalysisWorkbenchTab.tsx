@@ -3,10 +3,12 @@ import {
   Activity,
   AlertTriangle,
   ArrowDownUp,
+  Calendar,
   CheckCircle2,
   Compass,
   Eye,
   Layers,
+  MapPin,
   RefreshCw,
   ShieldAlert,
   Sparkles,
@@ -381,12 +383,25 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
   // Zone 2 Chart A overlays
   const [showChalitOverlay, setShowChalitOverlay] = useState<boolean>(false);
   const [showSavOverlay, setShowSavOverlay] = useState<boolean>(true);
+  const [showChartABav, setShowChartABav] = useState<boolean>(false);
   const [localShowDegrees, setLocalShowDegrees] = useState<boolean>(showDegrees);
 
-  // Zone 2 Chart B mode + auto-switch toggle + Gochar BAV toggle
+  // Zone 2 Chart B mode + auto-switch toggle + Gochar Overlay & BAV toggles
   const [chartBMode, setChartBMode] = useState<string>('D9');
   const [autoMatchedVarga, setAutoMatchedVarga] = useState<boolean>(true);
   const [showGocharBav, setShowGocharBav] = useState<boolean>(true);
+  const [gocharOverlay, setGocharOverlay] = useState<boolean>(true);
+
+  // Transit Date/Time & Location Modal state
+  const [isTransitModalOpen, setIsTransitModalOpen] = useState<boolean>(false);
+  const [modalTransitDatetime, setModalTransitDatetime] = useState<string>('');
+  const [transitLat, setTransitLat] = useState<string>('');
+  const [transitLon, setTransitLon] = useState<string>('');
+  const [transitTz, setTransitTz] = useState<string>('Asia/Kolkata');
+  const [transitCityLabel, setTransitCityLabel] = useState<string>('Chart Location');
+  const [transitPlaceQuery, setTransitPlaceQuery] = useState<string>('');
+  const [transitPlaceResults, setTransitPlaceResults] = useState<Array<{ name: string; display_name?: string; country_code?: string; latitude?: number; longitude?: number; lat?: number; lon?: number; timezone?: string }>>([]);
+  const [isCustomTransitActive, setIsCustomTransitActive] = useState<boolean>(false);
 
   // Zone 3 sorting & Varga expansion
   const [grahaSortKey, setGrahaSortKey] = useState<'default' | 'house' | 'strength' | 'bav' | 'vargas'>('default');
@@ -404,11 +419,41 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
     setLocalShowDegrees(showDegrees);
   }, [showDegrees]);
 
-  const fetchWorkbench = async (customDt?: string) => {
+  useEffect(() => {
+    const q = transitPlaceQuery.trim();
+    if (q.length < 2) {
+      setTransitPlaceResults([]);
+      return;
+    }
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/v1/places?q=${encodeURIComponent(q)}&limit=8`);
+        if (res.ok) {
+          const data = await res.json();
+          setTransitPlaceResults(Array.isArray(data) ? data : []);
+        }
+      } catch {
+        // Ignore transient search errors
+      }
+    }, 220);
+    return () => clearTimeout(timer);
+  }, [transitPlaceQuery]);
+
+  const fetchWorkbench = async (
+    customDt?: string,
+    customLoc?: { lat?: string; lon?: string; tz?: string },
+  ) => {
     setLoading(true);
     setError(null);
     try {
-      const qs = customDt ? `?target_datetime=${encodeURIComponent(customDt)}` : '';
+      const params = new URLSearchParams();
+      if (customDt) params.set('target_datetime', customDt);
+      if (customLoc?.lat && customLoc?.lon) {
+        params.set('transit_lat', customLoc.lat);
+        params.set('transit_lon', customLoc.lon);
+      }
+      if (customLoc?.tz) params.set('transit_tz', customLoc.tz);
+      const qs = params.toString() ? `?${params.toString()}` : '';
       const res = await fetch(`/api/v1/kundalis/${kundali.id}/workbench${qs}`);
       if (!res.ok) {
         const text = await res.text();
@@ -506,6 +551,49 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
     });
     return map;
   }, [payload, chartBMode, showGocharBav]);
+
+  // Natal BAV map (0-8) for Chart A BAV ON/OFF toggle (classical 7 grahas only)
+  const natalBavMap = useMemo(() => {
+    if (!payload || !showChartABav) return undefined;
+    const map: Record<string, number> = {};
+    payload.graha_crux.forEach((row) => {
+      if (!row.is_lagna && row.id !== 'rahu' && row.id !== 'ketu' && typeof row.natal_bav === 'number') {
+        map[row.id] = row.natal_bav;
+      }
+    });
+    return map;
+  }, [payload, showChartABav]);
+
+  // Gochar AstroState for D1 + Gochar Overlay & Nadi +-3 degree proximity hits (Conj, 5th, 9th)
+  const gocharTransitState = useMemo(() => {
+    if (!payload) return undefined;
+    return buildOverlayAstroState(payload.charts.d1, {
+      mode: 'gochar',
+      transits: payload.charts.transits,
+    });
+  }, [payload]);
+
+  const nadiProximityHits = useMemo(() => {
+    const hits: Record<string, string[]> = {};
+    if (!payload || chartBMode !== 'GOCHAR' || !gocharOverlay) return hits;
+    const natalGrahas = Object.values(payload.charts.d1.grahas);
+    const transitPlanets = Object.values(payload.charts.transits.planets);
+    transitPlanets.forEach((tp) => {
+      natalGrahas.forEach((ng) => {
+        const orb = Math.abs((tp.degree_in_rashi % 30) - (ng.degree % 30));
+        if (orb > 3.0) return;
+        const dist = ((tp.house_from_lagna - ng.house + 12) % 12) + 1;
+        if (dist !== 1 && dist !== 5 && dist !== 9) return;
+        const aspectName = dist === 1 ? 'Conj' : dist === 5 ? '5th Nadi Trine' : '9th Nadi Trine';
+        const orbStr = orb.toFixed(1);
+        hits[`natal:${ng.planet}`] = hits[`natal:${ng.planet}`] || [];
+        hits[`natal:${ng.planet}`].push(`Tr ${titleCase(tp.planet)} ${Math.floor(tp.degree_in_rashi)}° (${aspectName} · ${orbStr}°)`);
+        hits[`transit:${tp.planet}`] = hits[`transit:${tp.planet}`] || [];
+        hits[`transit:${tp.planet}`].push(`Natal ${titleCase(ng.planet)} ${Math.floor(ng.degree)}° (${aspectName} · ${orbStr}°)`);
+      });
+    });
+    return hits;
+  }, [payload, chartBMode, gocharOverlay]);
 
   // Sorted Zone 3 Graha Rows (keep Lagna always pinned on top when default sort, or sort planets cleanly)
   const sortedGrahaRows = useMemo(() => {
@@ -1088,7 +1176,11 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 type="button"
                 data-testid="toggle-sav-overlay"
                 className="badge"
-                onClick={() => setShowSavOverlay((v) => !v)}
+                onClick={() => {
+                  const next = !showSavOverlay;
+                  setShowSavOverlay(next);
+                  if (next) setShowChartABav(false);
+                }}
                 style={{
                   cursor: 'pointer',
                   fontSize: '11px',
@@ -1103,7 +1195,11 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 type="button"
                 data-testid="toggle-deg-overlay"
                 className="badge"
-                onClick={() => setLocalShowDegrees((v) => !v)}
+                onClick={() => {
+                  const next = !localShowDegrees;
+                  setLocalShowDegrees(next);
+                  if (next) setShowChartABav(false);
+                }}
                 style={{
                   cursor: 'pointer',
                   fontSize: '11px',
@@ -1111,6 +1207,28 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 }}
               >
                 Deg {localShowDegrees ? 'ON' : 'OFF'}
+              </button>
+              <button
+                type="button"
+                data-testid="toggle-chart-a-bav"
+                className="badge"
+                onClick={() => {
+                  const next = !showChartABav;
+                  setShowChartABav(next);
+                  if (next) {
+                    setShowSavOverlay(false);
+                    setLocalShowDegrees(false);
+                  }
+                }}
+                style={{
+                  cursor: 'pointer',
+                  fontSize: '11px',
+                  background: showChartABav ? 'var(--accent-subtle)' : 'var(--surface-2)',
+                  color: showChartABav ? 'var(--accent)' : 'var(--text-muted)',
+                  borderColor: showChartABav ? 'var(--accent)' : 'var(--border)',
+                }}
+              >
+                BAV {showChartABav ? 'ON' : 'OFF'}
               </button>
             </div>
           </div>
@@ -1124,6 +1242,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 compact
                 highlightedPlanets={shiftedPlanetSet ?? (focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined)}
                 savBySign={showSavOverlay ? payload.charts.sav : undefined}
+                planetBavByPlanet={showChartABav ? natalBavMap : undefined}
               />
             ) : (
               <SouthIndianChart
@@ -1133,6 +1252,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 compact
                 highlightedPlanets={shiftedPlanetSet ?? (focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined)}
                 savBySign={showSavOverlay ? payload.charts.sav : undefined}
+                planetBavByPlanet={showChartABav ? natalBavMap : undefined}
               />
             )}
           </div>
@@ -1143,6 +1263,18 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 30+ Strong</span>
               <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 25–29 Moderate</span>
               <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ &lt;25 Deficit</span>
+            </div>
+          )}
+
+          {showChartABav && (
+            <div
+              data-testid="chart-a-bav-legend"
+              style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '11px', color: 'var(--text-muted)', flexWrap: 'wrap' }}
+            >
+              <span>Natal Planet BAV (0–8):</span>
+              <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 5+ Strong</span>
+              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 4 Neutral</span>
+              <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ ≤3 Weak</span>
             </div>
           )}
         </div>
@@ -1190,21 +1322,60 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               </select>
 
               {chartBMode === 'GOCHAR' && (
-                <button
-                  type="button"
-                  data-testid="toggle-gochar-bav"
-                  className="badge"
-                  onClick={() => setShowGocharBav((v) => !v)}
-                  style={{
-                    cursor: 'pointer',
-                    fontSize: '11px',
-                    background: showGocharBav ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                    color: showGocharBav ? 'var(--accent)' : 'var(--text-muted)',
-                    borderColor: showGocharBav ? 'var(--accent)' : 'var(--border)',
-                  }}
-                >
-                  BAV {showGocharBav ? 'ON' : 'OFF'}
-                </button>
+                <>
+                  <button
+                    type="button"
+                    data-testid="btn-open-transit-modal"
+                    className="badge"
+                    onClick={() => setIsTransitModalOpen(true)}
+                    style={{
+                      cursor: 'pointer',
+                      fontSize: '11px',
+                      background: isCustomTransitActive ? 'var(--accent-subtle)' : 'var(--surface-2)',
+                      color: isCustomTransitActive ? 'var(--accent)' : 'var(--text)',
+                      borderColor: isCustomTransitActive ? 'var(--accent)' : 'var(--border)',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                    }}
+                  >
+                    <Calendar size={11} />
+                    {isCustomTransitActive && modalTransitDatetime
+                      ? `${modalTransitDatetime.replace('T', ' ')} · ${transitCityLabel}`
+                      : 'Transit Time / Loc · Live'}
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="toggle-gochar-overlay"
+                    className="badge"
+                    onClick={() => setGocharOverlay((v) => !v)}
+                    title="Overlay Natal D1 planets with Transiting Gochar planets (cyan pills) and highlight Nadi ±3° Conjunction / 5th / 9th Trine hits"
+                    style={{
+                      cursor: 'pointer',
+                      fontSize: '11px',
+                      background: gocharOverlay ? 'var(--info-bg)' : 'var(--surface-2)',
+                      color: gocharOverlay ? 'var(--info)' : 'var(--text-muted)',
+                      borderColor: gocharOverlay ? 'var(--info)' : 'var(--border)',
+                    }}
+                  >
+                    Overlay: {gocharOverlay ? 'ON' : 'OFF'}
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="toggle-gochar-bav"
+                    className="badge"
+                    onClick={() => setShowGocharBav((v) => !v)}
+                    style={{
+                      cursor: 'pointer',
+                      fontSize: '11px',
+                      background: showGocharBav ? 'var(--accent-subtle)' : 'var(--surface-2)',
+                      color: showGocharBav ? 'var(--accent)' : 'var(--text-muted)',
+                      borderColor: showGocharBav ? 'var(--accent)' : 'var(--border)',
+                    }}
+                  >
+                    BAV {showGocharBav ? 'ON' : 'OFF'}
+                  </button>
+                </>
               )}
             </div>
 
@@ -1229,41 +1400,57 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
           <div style={{ maxWidth: '410px', width: '100%', margin: '0 auto' }}>
             {chartStyle === 'north' ? (
               <NorthIndianChart
-                state={chartBState}
+                state={chartBMode === 'GOCHAR' && gocharOverlay ? payload.charts.d1 : chartBState}
                 lang={lang}
                 showDegrees={localShowDegrees}
                 compact
                 highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
-                planetBavByPlanet={gocharPlanetBavMap}
+                planetBavByPlanet={chartBMode === 'GOCHAR' && !gocharOverlay ? gocharPlanetBavMap : undefined}
+                overlayTransitState={chartBMode === 'GOCHAR' && gocharOverlay ? gocharTransitState : undefined}
+                overlayTransitBav={chartBMode === 'GOCHAR' && gocharOverlay ? gocharPlanetBavMap : undefined}
+                overlayNadiHits={chartBMode === 'GOCHAR' && gocharOverlay ? nadiProximityHits : undefined}
               />
             ) : (
               <SouthIndianChart
-                state={chartBState}
+                state={chartBMode === 'GOCHAR' && gocharOverlay ? payload.charts.d1 : chartBState}
                 lang={lang}
                 showDegrees={localShowDegrees}
                 compact
                 highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
-                planetBavByPlanet={gocharPlanetBavMap}
+                planetBavByPlanet={chartBMode === 'GOCHAR' && !gocharOverlay ? gocharPlanetBavMap : undefined}
+                overlayTransitState={chartBMode === 'GOCHAR' && gocharOverlay ? gocharTransitState : undefined}
+                overlayTransitBav={chartBMode === 'GOCHAR' && gocharOverlay ? gocharPlanetBavMap : undefined}
+                overlayNadiHits={chartBMode === 'GOCHAR' && gocharOverlay ? nadiProximityHits : undefined}
               />
             )}
           </div>
 
-          {chartBMode === 'GOCHAR' && showGocharBav && (
+          {chartBMode === 'GOCHAR' && (showGocharBav || gocharOverlay) && (
             <div
               data-testid="gochar-bav-legend"
               style={{
                 display: 'flex',
-                justifyContent: 'center',
-                gap: '10px',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '3px',
                 fontSize: '11px',
                 color: 'var(--text-muted)',
-                flexWrap: 'wrap',
               }}
             >
-              <span>Box beside each transiting planet = BAV Bindus (0–8):</span>
-              <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 5+ Strong</span>
-              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 4 Neutral</span>
-              <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ ≤3 Weak</span>
+              {showGocharBav && (
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                  <span>Box beside each transiting planet = BAV Bindus (0–8):</span>
+                  <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 5+ Strong</span>
+                  <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 4 Neutral</span>
+                  <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ ≤3 Weak</span>
+                </div>
+              )}
+              {gocharOverlay && (
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                  <span style={{ color: 'var(--info)', fontWeight: 700 }}>T· Cyan Pill = Gochar Planet</span>
+                  <span style={{ color: 'var(--accent)', fontWeight: 700 }}>Glow Ring = Nadi ±3° (Conj / 5th / 9th Trine)</span>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -1791,6 +1978,219 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
       </section>
         </div>
       </div>
+
+      {/* Transit Date/Time & Location Modal (Chart B Gochar) */}
+      {isTransitModalOpen && (
+        <div
+          data-testid="transit-time-loc-modal"
+          role="dialog"
+          aria-modal="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(15, 23, 42, 0.55)',
+            zIndex: 95,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px',
+          }}
+          onClick={() => setIsTransitModalOpen(false)}
+        >
+          <div
+            style={{
+              width: 'min(480px, 95vw)',
+              background: 'var(--surface)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--radius)',
+              padding: '16px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <MapPin size={16} color="var(--accent)" />
+                <strong style={{ fontSize: '14px' }}>Transit Date, Time &amp; Location</strong>
+              </div>
+              <button
+                type="button"
+                aria-label="Close transit modal"
+                className="icon-btn"
+                onClick={() => setIsTransitModalOpen(false)}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '12px' }}>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <span style={{ fontWeight: 600 }}>Transit Date &amp; Time</span>
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  <input
+                    type="datetime-local"
+                    data-testid="modal-transit-datetime"
+                    value={modalTransitDatetime}
+                    onChange={(e) => setModalTransitDatetime(e.target.value)}
+                    style={{
+                      flex: 1,
+                      padding: '6px 8px',
+                      borderRadius: 'var(--radius-sm)',
+                      border: '1px solid var(--border)',
+                      background: 'var(--surface-2)',
+                      color: 'var(--text)',
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className="secondary-btn"
+                    onClick={() => {
+                      setModalTransitDatetime('');
+                      setTargetDatetimeInput('');
+                      setTransitLat('');
+                      setTransitLon('');
+                      setTransitTz('Asia/Kolkata');
+                      setTransitCityLabel('Chart Location');
+                      setTransitPlaceQuery('');
+                      setIsCustomTransitActive(false);
+                      setIsTransitModalOpen(false);
+                      fetchWorkbench();
+                    }}
+                  >
+                    Now (Reset)
+                  </button>
+                </div>
+              </label>
+
+              <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <span style={{ fontWeight: 600 }}>Search City / Location (Optional)</span>
+                <input
+                  type="text"
+                  data-testid="modal-transit-city-search"
+                  placeholder="Type city name (e.g., Mumbai, New York)..."
+                  value={transitPlaceQuery}
+                  onChange={(e) => setTransitPlaceQuery(e.target.value)}
+                  style={{
+                    padding: '6px 8px',
+                    borderRadius: 'var(--radius-sm)',
+                    border: '1px solid var(--border)',
+                    background: 'var(--surface-2)',
+                    color: 'var(--text)',
+                  }}
+                />
+                {transitPlaceResults.length > 0 && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '100%',
+                      left: 0,
+                      right: 0,
+                      zIndex: 100,
+                      background: 'var(--surface)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 'var(--radius-sm)',
+                      maxHeight: '160px',
+                      overflowY: 'auto',
+                      marginTop: '2px',
+                    }}
+                  >
+                    {transitPlaceResults.map((pl, idx) => {
+                      const pLat = pl.latitude ?? pl.lat ?? 0;
+                      const pLon = pl.longitude ?? pl.lon ?? 0;
+                      return (
+                        <button
+                          key={`${pl.name}-${idx}`}
+                          type="button"
+                          onClick={() => {
+                            setTransitLat(String(pLat));
+                            setTransitLon(String(pLon));
+                            if (pl.timezone) setTransitTz(pl.timezone);
+                            setTransitCityLabel(pl.name);
+                            setTransitPlaceQuery(pl.display_name || pl.name);
+                            setTransitPlaceResults([]);
+                          }}
+                          style={{
+                            width: '100%',
+                            justifyContent: 'flex-start',
+                            textAlign: 'left',
+                            padding: '6px 8px',
+                            border: 'none',
+                            borderBottom: '1px solid var(--border)',
+                            borderRadius: 0,
+                            fontSize: '11.5px',
+                          }}
+                        >
+                          {pl.display_name || `${pl.name}${pl.country_code ? `, ${pl.country_code}` : ''}`} ({pLat.toFixed(2)}, {pLon.toFixed(2)})
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px' }}>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                  <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}>Latitude</span>
+                  <input
+                    type="number"
+                    step="0.01"
+                    placeholder="Birth Lat"
+                    value={transitLat}
+                    onChange={(e) => setTransitLat(e.target.value)}
+                    style={{ padding: '5px 7px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text)' }}
+                  />
+                </label>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                  <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}>Longitude</span>
+                  <input
+                    type="number"
+                    step="0.01"
+                    placeholder="Birth Lon"
+                    value={transitLon}
+                    onChange={(e) => setTransitLon(e.target.value)}
+                    style={{ padding: '5px 7px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text)' }}
+                  />
+                </label>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                  <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}>Timezone</span>
+                  <input
+                    type="text"
+                    value={transitTz}
+                    onChange={(e) => setTransitTz(e.target.value)}
+                    style={{ padding: '5px 7px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text)' }}
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '4px' }}>
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => setIsTransitModalOpen(false)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="primary"
+                data-testid="btn-apply-transit-modal"
+                onClick={() => {
+                  const isoDt = modalTransitDatetime ? new Date(modalTransitDatetime).toISOString() : undefined;
+                  setTargetDatetimeInput(modalTransitDatetime);
+                  setIsCustomTransitActive(Boolean(modalTransitDatetime || (transitLat && transitLon)));
+                  setIsTransitModalOpen(false);
+                  fetchWorkbench(isoDt, transitLat && transitLon ? { lat: transitLat, lon: transitLon, tz: transitTz } : undefined);
+                }}
+              >
+                Apply Transit
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Dasha Insights Modal (triggered from Active Timing & Varshaphal Strip) */}
       {dashaModalSystem && modalInsights && (
