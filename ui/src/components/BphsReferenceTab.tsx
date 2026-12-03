@@ -14,8 +14,11 @@ import {
   ChevronDown,
   ChevronUp,
   X,
+  Calendar,
+  RotateCcw,
 } from 'lucide-react';
 import { API_BASE } from '../services/api';
+import { DashaInsightsView, type DashaInsightsPayload } from './DashaInsightsView';
 
 interface BphsReferenceTabProps {
   kundali?: any;
@@ -69,43 +72,6 @@ interface GrahaEntry {
   modern_era_karakatwas: string[];
   strong_ishta_fruits: string[];
   afflicted_kashta_warnings: string[];
-}
-
-interface DashaInsightEntry {
-  scope: string;
-  planet: string;
-  source_type: 'graha' | 'house';
-  house: number;
-  house_name?: string;
-  rule_citation: string;
-  reason: string;
-  items: string[];
-}
-
-interface DashaInsightsResponse {
-  active_dasha: {
-    mahadasha_lord?: string;
-    antardasha_lord?: string;
-    pratyantardasha_lord?: string | null;
-  };
-  lords: Array<{
-    scope: string;
-    planet: string;
-    sanskrit_name: string;
-    d1_house: number;
-    chalit_house: number;
-    chalit_shifted: boolean;
-    rashi_sign: string;
-    owned_houses: number[];
-    sav_bindus_occupied: number;
-    strength_pct: number;
-    ishta_phala: number;
-    kashta_phala: number;
-    combust: boolean;
-  }>;
-  favorable_fruits: DashaInsightEntry[];
-  caution_warnings: DashaInsightEntry[];
-  summary: string;
 }
 
 const PLANET_META: Record<string, { label: string; glyph: string }> = {
@@ -169,7 +135,10 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [dashaInsights, setDashaInsights] = useState<DashaInsightsResponse | null>(null);
+  const [dashaSystem, setDashaSystem] = useState<'vimshottari' | 'yogini' | 'chara'>('vimshottari');
+  const [dashaMaxLevel, setDashaMaxLevel] = useState<2 | 3 | 4>(3);
+  const [targetDatetime, setTargetDatetime] = useState<string>('');
+  const [dashaInsights, setDashaInsights] = useState<DashaInsightsPayload | null>(null);
   const [loadingInsights, setLoadingInsights] = useState<boolean>(false);
   const [showDashaPanel, setShowDashaPanel] = useState<boolean>(false);
 
@@ -206,7 +175,18 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
     }
     let cancelled = false;
     setLoadingInsights(true);
-    fetch(`${API_BASE}/kundalis/${kundali.id}/dasha-insights`)
+    const qs = new URLSearchParams({
+      kundali_id: kundali.id,
+      system: dashaSystem,
+      max_level: String(dashaMaxLevel),
+    });
+    if (targetDatetime) {
+      const parsed = new Date(targetDatetime);
+      if (!isNaN(parsed.getTime())) {
+        qs.set('target_datetime', parsed.toISOString());
+      }
+    }
+    fetch(`${API_BASE}/bphs-reference/dasha-insights?${qs.toString()}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!cancelled && data) setDashaInsights(data);
@@ -221,7 +201,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
     return () => {
       cancelled = true;
     };
-  }, [kundali?.id]);
+  }, [kundali?.id, dashaSystem, dashaMaxLevel, targetDatetime]);
 
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -491,7 +471,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
               )}
             </div>
 
-            {showDashaPanel && dashaInsights && (
+            {showDashaPanel && (
               <div
                 data-testid="bphs-dasha-insights-panel"
                 style={{
@@ -503,105 +483,108 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                   paddingTop: '10px',
                 }}
               >
-                {/* Active Lords Summary Pills */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                  {dashaInsights.lords.map((ld) => {
-                    const meta = PLANET_META[ld.planet] || { label: ld.planet, glyph: '' };
-                    return (
-                      <div
-                        key={`${ld.scope}-${ld.planet}`}
-                        style={{
-                          flex: '1 1 280px',
-                          background: 'var(--surface)',
-                          border: '1px solid var(--border)',
-                          borderRadius: 'var(--radius-sm)',
-                          padding: '8px 10px',
-                          fontSize: '11.5px',
-                        }}
+                {/* Dynamic Controls: Dasha System, Date/Time Picker, Depth Selector */}
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    gap: '10px',
+                    padding: '8px 10px',
+                    background: 'var(--surface)',
+                    border: '1px solid var(--border)',
+                    borderRadius: 'var(--radius-sm)',
+                  }}
+                >
+                  {/* System Switcher */}
+                  <div className="segmented-group" role="group" aria-label="Dasha System">
+                    {[
+                      { key: 'vimshottari' as const, label: 'Vimshottari' },
+                      { key: 'yogini' as const, label: 'Yogini' },
+                      { key: 'chara' as const, label: 'Chara Dasha' },
+                    ].map((s) => (
+                      <button
+                        key={s.key}
+                        type="button"
+                        data-testid={`bphs-dasha-sys-${s.key}`}
+                        className="segmented-btn"
+                        aria-pressed={dashaSystem === s.key}
+                        onClick={() => setDashaSystem(s.key)}
                       >
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                          <span style={{ fontWeight: 700 }}>
-                            {ld.scope}: {meta.glyph} {meta.label} ({ld.sanskrit_name})
-                          </span>
-                          <span className="badge" style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}>
-                            {ld.strength_pct}%
-                          </span>
-                        </div>
-                        <div style={{ color: 'var(--text-muted)', fontSize: '11px', display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                          <span>D1: H{ld.d1_house} ({ld.rashi_sign})</span>
-                          {ld.chalit_shifted && <span style={{ color: 'var(--warning)' }}>Chalit: H{ld.chalit_house}</span>}
-                          <span>Owned: {ld.owned_houses.length ? ld.owned_houses.map((h) => `H${h}`).join(', ') : 'Shadow Node'}</span>
-                          <span>SAV: {ld.sav_bindus_occupied}/337</span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* Fruits vs Warnings Columns */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '10px' }}>
-                  <div
-                    style={{
-                      background: 'var(--success-bg)',
-                      border: '1px solid var(--success)',
-                      borderRadius: 'var(--radius-sm)',
-                      padding: '10px',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '12px', color: 'var(--success)', marginBottom: '6px' }}>
-                      <CheckCircle2 size={14} />
-                      <span>Favorable Fruits ({dashaInsights.favorable_fruits.length})</span>
-                    </div>
-                    {dashaInsights.favorable_fruits.length === 0 ? (
-                      <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>No strong favorable triggers active right now.</div>
-                    ) : (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                        {dashaInsights.favorable_fruits.map((f, idx) => (
-                          <div key={idx} style={{ fontSize: '11px', background: 'var(--surface)', padding: '6px 8px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>
-                            <div style={{ fontWeight: 700, color: 'var(--text)' }}>{f.reason}</div>
-                            <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginBottom: '4px' }}>{f.rule_citation}</div>
-                            <ul style={{ margin: 0, paddingLeft: '16px', color: 'var(--text)' }}>
-                              {f.items.slice(0, 2).map((item, i) => (
-                                <li key={i}>{item}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    )}
+                        {s.label}
+                      </button>
+                    ))}
                   </div>
 
-                  <div
-                    style={{
-                      background: 'var(--danger-bg)',
-                      border: '1px solid var(--danger)',
-                      borderRadius: 'var(--radius-sm)',
-                      padding: '10px',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '12px', color: 'var(--danger)', marginBottom: '6px' }}>
-                      <AlertTriangle size={14} />
-                      <span>Caution / Risk Warnings ({dashaInsights.caution_warnings.length})</span>
-                    </div>
-                    {dashaInsights.caution_warnings.length === 0 ? (
-                      <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>No major caution warnings triggered.</div>
-                    ) : (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                        {dashaInsights.caution_warnings.map((w, idx) => (
-                          <div key={idx} style={{ fontSize: '11px', background: 'var(--surface)', padding: '6px 8px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>
-                            <div style={{ fontWeight: 700, color: 'var(--text)' }}>{w.reason}</div>
-                            <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginBottom: '4px' }}>{w.rule_citation}</div>
-                            <ul style={{ margin: 0, paddingLeft: '16px', color: 'var(--text)' }}>
-                              {w.items.slice(0, 2).map((item, i) => (
-                                <li key={i}>{item}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    )}
+                  {/* Depth Selector */}
+                  <div className="segmented-group" role="group" aria-label="Dasha Depth Level">
+                    {[
+                      { lvl: 2 as const, label: '2 Levels (MD · AD)' },
+                      { lvl: 3 as const, label: '3 Levels (MD · AD · PD)' },
+                      { lvl: 4 as const, label: '4 Levels (MD · AD · PD · SD)' },
+                    ].map((d) => (
+                      <button
+                        key={d.lvl}
+                        type="button"
+                        data-testid={`bphs-dasha-depth-${d.lvl}`}
+                        className="segmented-btn"
+                        aria-pressed={dashaMaxLevel === d.lvl}
+                        onClick={() => setDashaMaxLevel(d.lvl)}
+                      >
+                        {d.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Target Date / Time Picker + Now Reset */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto', flexWrap: 'wrap' }}>
+                    <Calendar size={13} color="var(--text-muted)" />
+                    <input
+                      type="datetime-local"
+                      data-testid="bphs-dasha-date-input"
+                      aria-label="Target Date and Time"
+                      value={targetDatetime}
+                      onChange={(e) => setTargetDatetime(e.target.value)}
+                      style={{
+                        height: '28px',
+                        fontSize: '11.5px',
+                        padding: '2px 8px',
+                      }}
+                    />
+                    <button
+                      type="button"
+                      data-testid="bphs-dasha-now-btn"
+                      onClick={() => setTargetDatetime('')}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        height: '28px',
+                        fontSize: '11px',
+                        padding: '0 9px',
+                        background: !targetDatetime ? 'var(--accent-subtle)' : 'var(--surface-2)',
+                        color: !targetDatetime ? 'var(--accent)' : 'var(--text)',
+                        borderColor: !targetDatetime ? 'var(--accent)' : 'var(--border)',
+                        fontWeight: !targetDatetime ? 700 : 500,
+                      }}
+                    >
+                      <RotateCcw size={11} />
+                      <span>{targetDatetime ? 'Reset to Now' : 'Current / Active Now'}</span>
+                    </button>
                   </div>
                 </div>
+
+                {loadingInsights ? (
+                  <div style={{ padding: 'var(--space-3)', textAlign: 'center', color: 'var(--text-muted)', fontSize: '12px' }}>
+                    Evaluating {dashaSystem} L1–L{dashaMaxLevel} period triggers...
+                  </div>
+                ) : dashaInsights ? (
+                  <DashaInsightsView insights={dashaInsights} />
+                ) : (
+                  <div style={{ padding: 'var(--space-2)', color: 'var(--text-muted)', fontSize: '12px' }}>
+                    Unable to evaluate insights for this date.
+                  </div>
+                )}
               </div>
             )}
           </div>

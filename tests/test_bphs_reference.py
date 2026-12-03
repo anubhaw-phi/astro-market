@@ -174,13 +174,14 @@ def test_evaluate_active_dasha_insights_real_chart():
         grahas_json=grahas,
     )
 
-    assert len(result["lords"]) == 2
+    assert len(result["lords"]) == 3
     assert result["active_dasha"]["mahadasha_lord"] == running.mahadasha_lord
     assert result["active_dasha"]["antardasha_lord"] == running.antardasha_lord
+    assert result["active_dasha"]["pratyantardasha_lord"] == running.pratyantardasha_lord
     assert len(result["favorable_fruits"]) + len(result["caution_warnings"]) > 0
 
     for entry in result["favorable_fruits"] + result["caution_warnings"]:
-        assert entry["scope"] in {"Mahadasha", "Antardasha"}
+        assert entry["scope"] in {"Mahadasha", "Antardasha", "Pratyantardasha"}
         assert entry["source_type"] in {"graha", "house"}
         assert "BPHS" in entry["rule_citation"]
         assert len(entry["items"]) >= 1
@@ -250,3 +251,176 @@ def test_evaluate_active_dasha_insights_chalit_shift_and_nodes():
     )
     assert res["lords"][1]["chalit_shifted"] is True
     assert res["lords"][1]["chalit_house"] == 8
+
+
+def test_dasha_house_deduplication_shared_house():
+    """Verify two active lords sharing H7 merge into a single H7 card without duplicates."""
+    bhavas = load_bhavas_bphs()
+    grahas = load_grahas_bphs()
+
+    # Cancer Lagna (4): H7 is Capricorn (10) owned by Saturn.
+    # Place MD Mercury in Capricorn (H7) AND AD Saturn owns H7 (Capricorn=10).
+    chart_data = {
+        "state": {
+            "ascendant_rashi": 4,
+            "grahas": {
+                "mercury": {"rashi": 10, "house": 7, "combust": False, "retrograde": False},
+                "saturn": {"rashi": 11, "house": 8, "combust": False, "retrograde": False},
+            },
+        },
+        "running_dasha": {
+            "mahadasha_lord": "mercury",
+            "antardasha_lord": "saturn",
+        },
+        "bhava_chalit": {
+            "shifted_planets": [
+                {"planet": "mercury", "chalit_house": 7},
+                {"planet": "saturn", "chalit_house": 8},
+            ]
+        },
+        "ashtakavarga": {
+            # rashi 10 (Capricorn/H7) has 31 bindus >= 28; rashi 11 (H8) has 22 bindus < 25
+            "sav": [28, 28, 28, 28, 28, 28, 28, 28, 28, 31, 22, 28]
+        },
+        "shadbala": {
+            "planets": {
+                "mercury": {"strength_pct": 122.0, "ishta_phala": 42.0, "kashta_phala": 14.0},
+                "saturn": {"strength_pct": 115.0, "ishta_phala": 38.0, "kashta_phala": 16.0},
+            },
+            "nodal_strengths": {},
+        },
+    }
+
+    res = evaluate_active_dasha_insights(chart_data, bhavas, grahas, system="vimshottari", max_level=2)
+
+    fav_house_nums = [c["house"] for c in res["favorable_fruits"] if c["source_type"] == "house"]
+    warn_house_nums = [c["house"] for c in res["caution_warnings"] if c["source_type"] == "house"]
+
+    # Every house appears at most once in Favorable and at most once in Caution
+    assert len(fav_house_nums) == len(set(fav_house_nums))
+    assert len(warn_house_nums) == len(set(warn_house_nums))
+
+    h7_favs = [c for c in res["favorable_fruits"] if c["source_type"] == "house" and c["house"] == 7]
+    assert len(h7_favs) == 1
+    badges_joined = " ".join(h7_favs[0]["trigger_badges"])
+    assert "Occupied by MD Mercury" in badges_joined
+    assert "Owned by AD Saturn" in badges_joined
+
+
+def test_dasha_depth_l1_to_l4_filtering():
+    """Verify max_level 1..4 returns exact MD..SD hierarchy and Nakshatra Lord data."""
+    engine = AstroEngine(ephe_path="data/ephe", allow_moshier=True)
+    dt_utc = datetime(1992, 5, 14, 10, 30, tzinfo=timezone.utc)
+    state = engine.get_state(dt=dt_utc, lat=19.076, lon=72.8777)
+
+    bhavas = load_bhavas_bphs()
+    grahas = load_grahas_bphs()
+    target = datetime(2026, 6, 1, 12, 0, tzinfo=timezone.utc)
+
+    for depth in (1, 2, 3, 4):
+        res = evaluate_active_dasha_insights(
+            chart_data={"state": state.model_dump()},
+            bhavas_json=bhavas,
+            grahas_json=grahas,
+            system="vimshottari",
+            max_level=depth,
+            target_dt_utc=target,
+        )
+        assert res["max_level"] == depth
+        assert len(res["chain"]) == depth
+        assert len(res["lords"]) == depth
+        assert [c["level"] for c in res["chain"]] == list(range(1, depth + 1))
+        assert all(ld.get("nakshatra_lord_summary") for ld in res["lords"])
+        if depth == 4:
+            assert res["chain"][3]["level_code"] == "SD"
+
+
+def test_vimshottari_yogini_chara_dasha_insights_and_api(tmp_path, monkeypatch):
+    """Verify Vimshottari, Yogini, and Chara Dasha evaluations and API routes."""
+    engine = AstroEngine(ephe_path="data/ephe", allow_moshier=True)
+    dt_utc = datetime(1992, 5, 14, 10, 30, tzinfo=timezone.utc)
+    state = engine.get_state(dt=dt_utc, lat=19.076, lon=72.8777)
+
+    bhavas = load_bhavas_bphs()
+    grahas = load_grahas_bphs()
+    target = datetime(2026, 6, 1, 12, 0, tzinfo=timezone.utc)
+
+    # 1. Yogini L1..L3
+    yog = evaluate_active_dasha_insights(
+        chart_data={"state": state.model_dump()},
+        bhavas_json=bhavas,
+        grahas_json=grahas,
+        system="yogini",
+        max_level=3,
+        target_dt_utc=target,
+    )
+    assert yog["system"] == "yogini"
+    assert len(yog["chain"]) == 3
+    assert yog["chain"][0]["raw_name"] in {
+        "Mangala", "Pingala", "Dhanya", "Bhramari", "Bhadrika", "Ulka", "Siddha", "Sankata"
+    }
+    assert len(yog["favorable_fruits"]) + len(yog["caution_warnings"]) > 0
+
+    # 2. Chara Dasha L1..L4 with Rashi Drishti, Chara Karakas, Bhava Bala & SAV
+    chara = evaluate_active_dasha_insights(
+        chart_data={"state": state.model_dump()},
+        bhavas_json=bhavas,
+        grahas_json=grahas,
+        system="chara",
+        max_level=4,
+        target_dt_utc=target,
+    )
+    assert chara["system"] == "chara"
+    assert len(chara["chain"]) == 4
+    assert chara["chain"][0]["sign_index"] in range(1, 13)
+    assert any(ld.get("bhava_rank") is not None for ld in chara["lords"])
+    assert len(chara["favorable_fruits"]) + len(chara["caution_warnings"]) > 0
+    # Verify deduplication in Chara houses
+    chara_fav_h = [c["house"] for c in chara["favorable_fruits"] if c["source_type"] == "house"]
+    chara_warn_h = [c["house"] for c in chara["caution_warnings"] if c["source_type"] == "house"]
+    assert len(chara_fav_h) == len(set(chara_fav_h))
+    assert len(chara_warn_h) == len(set(chara_warn_h))
+
+    # 3. API integration test with temporary SQLite DB
+    from src.storage.app_db import AppDatabase
+    db_file = tmp_path / "test_bphs_api.db"
+    db = AppDatabase(db_file)
+    rec = db.create_kundali(
+        name="Test Native",
+        local_datetime="1992-05-14T16:00:00",
+        timezone="Asia/Kolkata",
+        lat=19.076,
+        lon=72.8777,
+        place_name="Mumbai, India",
+    )
+    monkeypatch.setenv("APP_DB_PATH", str(db_file))
+    client = TestClient(app)
+
+    for sys_name in ("vimshottari", "yogini", "chara"):
+        r = client.get(
+            "/api/bphs-reference/dasha-insights",
+            params={
+                "kundali_id": rec["id"],
+                "system": sys_name,
+                "max_level": 4,
+                "target_datetime": "2026-06-01T12:00:00Z",
+            },
+        )
+        assert r.status_code == 200
+        body = r.json()
+        assert body["system"] == sys_name
+        assert body["max_level"] == 4
+        assert len(body["chain"]) == 4
+
+    # Lineage override endpoint test (e.g. clicking a specific row in DashaWorkbench)
+    r_lin = client.get(
+        "/api/v1/bphs-reference/dasha-insights",
+        params={
+            "kundali_id": rec["id"],
+            "system": "vimshottari",
+            "max_level": 3,
+            "lineage": "mercury,saturn,venus",
+        },
+    )
+    assert r_lin.status_code == 200
+    assert [c["planet"] for c in r_lin.json()["chain"]] == ["mercury", "saturn", "venus"]

@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronRight, ChevronDown, AlertCircle, Info, Download, Calendar, X, Clock } from 'lucide-react';
+import { ChevronRight, ChevronDown, AlertCircle, Info, Download, Calendar, X, Clock, Sparkles } from 'lucide-react';
 import { API_BASE } from '../services/api';
 import { formatDateDDMMYYYY, formatDateTimeDDMMYYYY } from '../utils/timezone';
 import { DateDDMMYYYYInput, DateTimeDDMMYYYYInput } from './DateInputs';
+import { DashaInsightsView, type DashaInsightsPayload } from './DashaInsightsView';
 
 interface DashaWorkbenchProps {
   kundali: any;
@@ -202,6 +203,71 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
   // Cache of lazily fetched children: key = node path joined by '>', val = child array
   const [lazyChildrenCache, setLazyChildrenCache] = useState<Record<string, any[]>>({});
   const [loadingNodeKey, setLoadingNodeKey] = useState<string | null>(null);
+
+  // Period Analysis Modal state
+  const [selectedInsightPeriod, setSelectedInsightPeriod] = useState<{
+    system: 'vimshottari' | 'yogini' | 'chara';
+    lineage: string[];
+    breadcrumb: string;
+    startStr: string;
+    endStr: string;
+    maxLevel: number;
+  } | null>(null);
+  const [periodInsights, setPeriodInsights] = useState<DashaInsightsPayload | null>(null);
+  const [loadingPeriodInsights, setLoadingPeriodInsights] = useState<boolean>(false);
+  const [periodInsightsError, setPeriodInsightsError] = useState<string | null>(null);
+
+  const openPeriodInsights = async (node: any, nodeKey: string) => {
+    if (!kundali?.id || system === 'ashtottari') return;
+    const rawLineage = (node.path && Array.isArray(node.path) && node.path.length > 0)
+      ? node.path.map((p: any) => String(p))
+      : nodeKey.split('>').filter(Boolean);
+    const maxLvl = Math.max(1, Math.min(4, Number(node.level || rawLineage.length || 1)));
+    const lineage = rawLineage.slice(0, maxLvl);
+    const sysTitle = system === 'vimshottari' ? 'Vimshottari' : system === 'yogini' ? 'Yogini' : 'Chara';
+    const crumbParts = lineage.map((seg: string, i: number) => {
+      const lbl = formatDashaLabel(seg, system, nameMode === 'hi' ? 'hi' : 'en');
+      const lvlCode = LEVEL_SHORT_CODES[i + 1] || `L${i + 1}`;
+      return `${lbl} ${lvlCode}`;
+    });
+    const startStr = formatDateTimeDDMMYYYY((node.start_local || node.start_utc || '').slice(0, 16));
+    const endStr = formatDateTimeDDMMYYYY((node.end_local || node.end_utc || '').slice(0, 16));
+
+    setSelectedInsightPeriod({
+      system,
+      lineage,
+      breadcrumb: `${sysTitle}: ${crumbParts.join(' > ')}`,
+      startStr,
+      endStr,
+      maxLevel: maxLvl,
+    });
+    setPeriodInsights(null);
+    setPeriodInsightsError(null);
+    setLoadingPeriodInsights(true);
+
+    try {
+      const qs = new URLSearchParams({
+        kundali_id: kundali.id,
+        system,
+        max_level: String(maxLvl),
+        lineage: lineage.join(','),
+      });
+      if (node.start_utc) {
+        qs.set('target_datetime', String(node.start_utc));
+      }
+      const res = await fetch(`${API_BASE}/bphs-reference/dasha-insights?${qs.toString()}`);
+      if (!res.ok) {
+        const errJ = await res.json().catch(() => null);
+        throw new Error(errJ?.detail || `HTTP ${res.status}`);
+      }
+      const payload = await res.json();
+      setPeriodInsights(payload);
+    } catch (err: any) {
+      setPeriodInsightsError(err.message || 'Failed to evaluate Dasha period');
+    } finally {
+      setLoadingPeriodInsights(false);
+    }
+  };
 
   // Export Modal state
   const [isExportOpen, setIsExportOpen] = useState<boolean>(false);
@@ -411,12 +477,21 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
       const code = node.level_code || LEVEL_SHORT_CODES[node.level] || '';
       const rowKey = `${system}-${depth}-${nodeKey}-${idx}-${node.start_utc || node.start || ''}`;
 
+      const canInspect = system !== 'ashtottari' && Number(node.level || 1) <= 4;
+
       return (
         <React.Fragment key={rowKey}>
           <tr
-            onClick={() => canExpand && toggleNodeExpand(node, parentKey)}
+            data-testid={`dasha-row-${system}-${nodeKey}`}
+            onClick={() => {
+              if (canInspect) {
+                openPeriodInsights(node, nodeKey);
+              } else if (canExpand) {
+                toggleNodeExpand(node, parentKey);
+              }
+            }}
             style={{
-              cursor: canExpand ? 'pointer' : 'default',
+              cursor: canInspect || canExpand ? 'pointer' : 'default',
               background: isRunning ? 'var(--accent-subtle)' : (isExpanded ? 'var(--surface-2)' : 'transparent'),
               borderLeft: isRunning ? '3px solid var(--accent)' : '3px solid transparent',
               borderBottom: '1px solid var(--border)',
@@ -433,15 +508,33 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
               }}
             >
               {canExpand ? (
-                isLoadingThis ? (
-                  <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>...</span>
-                ) : isExpanded ? (
-                  <ChevronDown size={14} />
-                ) : (
-                  <ChevronRight size={14} />
-                )
+                <button
+                  type="button"
+                  aria-label="Toggle sub-periods"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleNodeExpand(node, parentKey);
+                  }}
+                  style={{
+                    border: 'none',
+                    background: 'transparent',
+                    padding: '2px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    color: 'inherit',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {isLoadingThis ? (
+                    <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>...</span>
+                  ) : isExpanded ? (
+                    <ChevronDown size={14} />
+                  ) : (
+                    <ChevronRight size={14} />
+                  )}
+                </button>
               ) : (
-                <span style={{ width: '14px' }} />
+                <span style={{ width: '18px' }} />
               )}
               {code && (
                 <span
@@ -473,6 +566,35 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                 >
                   RUNNING
                 </span>
+              )}
+              {canInspect && (
+                <button
+                  type="button"
+                  data-testid={`inspect-dasha-${nodeKey}`}
+                  title="Inspect Fruits & Cautions"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openPeriodInsights(node, nodeKey);
+                  }}
+                  style={{
+                    marginLeft: 'auto',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    fontSize: '10px',
+                    fontWeight: 600,
+                    padding: '2px 7px',
+                    borderRadius: '10px',
+                    border: '1px solid var(--border)',
+                    background: 'var(--surface)',
+                    color: 'var(--accent)',
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  <Sparkles size={10} />
+                  <span>Inspect Fruits & Cautions</span>
+                </button>
               )}
             </td>
             <td style={{ padding: '6px 12px', fontFamily: 'var(--font-mono)', fontSize: '11px' }}>
@@ -767,15 +889,32 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                 ? `${lvlInfo?.code || lvl.level_code} · ${lvlInfo?.en} (${lvlInfo?.hi})`
                 : `${lvlInfo?.code || lvl.level_code} · ${lvlInfo?.en}`;
 
+              const canClickPill = lvl.level <= 4;
+              const pillNode = {
+                ...lvl,
+                path: data.running_path.slice(0, lvl.level).map((x: any) => x.lord),
+              };
               return (
                 <div
                   key={lvl.level}
+                  data-testid={`active-lineage-pill-L${lvl.level}`}
+                  role={canClickPill ? 'button' : undefined}
+                  tabIndex={canClickPill ? 0 : undefined}
+                  title={canClickPill ? 'Click to inspect BPHS Fruits & Caution Warnings' : undefined}
+                  onClick={() => canClickPill && openPeriodInsights(pillNode, pillNode.path.join('>'))}
+                  onKeyDown={(e) => {
+                    if (canClickPill && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault();
+                      openPeriodInsights(pillNode, pillNode.path.join('>'));
+                    }
+                  }}
                   style={{
                     padding: '6px 10px',
                     background: 'var(--surface-2)',
                     border: '1px solid var(--border)',
                     borderRadius: 'var(--radius)',
                     fontSize: '11px',
+                    cursor: canClickPill ? 'pointer' : 'default',
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-muted)', fontSize: '10px' }}>
@@ -1097,6 +1236,88 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                 <span>Download {exportFormat.toUpperCase()}</span>
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Dasha Period Analysis Modal (Fruits & Caution Warnings) */}
+      {selectedInsightPeriod && (
+        <div
+          data-testid="dasha-period-modal"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setSelectedInsightPeriod(null)}
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            width: '100vw',
+            height: '100vh',
+            background: 'rgba(0,0,0,0.58)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 10000,
+            padding: 'var(--space-3)',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: 'var(--surface-2)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--radius-md)',
+              width: '920px',
+              maxWidth: '95vw',
+              maxHeight: '88vh',
+              overflowY: 'auto',
+              padding: 'var(--space-4)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 'var(--space-3)',
+              boxShadow: '0 14px 36px rgba(0,0,0,0.4)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', borderBottom: '1px solid var(--border)', paddingBottom: '10px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '7px', fontWeight: 700, fontSize: '14.5px', color: 'var(--text)' }}>
+                  <Sparkles size={15} color="var(--accent)" />
+                  <span data-testid="dasha-modal-breadcrumb">{selectedInsightPeriod.breadcrumb}</span>
+                </div>
+                <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+                  {selectedInsightPeriod.startStr} → {selectedInsightPeriod.endStr} · Depth L1–L{selectedInsightPeriod.maxLevel}
+                </div>
+              </div>
+              <button
+                type="button"
+                data-testid="close-dasha-modal"
+                aria-label="Close period analysis"
+                onClick={() => setSelectedInsightPeriod(null)}
+                style={{
+                  background: 'var(--surface)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius-sm)',
+                  padding: '4px',
+                  cursor: 'pointer',
+                  color: 'var(--text)',
+                  display: 'flex',
+                }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            {loadingPeriodInsights ? (
+              <div style={{ padding: 'var(--space-4)', textAlign: 'center', color: 'var(--text-muted)', fontSize: '12.5px' }}>
+                Evaluating BPHS Houses, Shadbala, Ishta/Kashta & SAV triggers...
+              </div>
+            ) : periodInsightsError ? (
+              <div style={{ padding: 'var(--space-3)', color: 'var(--danger)', fontSize: '12px' }}>
+                {periodInsightsError}
+              </div>
+            ) : periodInsights ? (
+              <DashaInsightsView insights={periodInsights} />
+            ) : null}
           </div>
         </div>
       )}

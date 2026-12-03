@@ -1,7 +1,7 @@
 """FastAPI routes for BPHS Classical + Modern Knowledge Base and Active Dasha Insights."""
 
 from datetime import datetime, timezone
-from typing import Optional
+from typing import Literal, Optional
 
 from dateutil import parser as dt_parser
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -31,25 +31,15 @@ def get_engine() -> AstroEngine:
     return AstroEngine(ephe_path="data/ephe", allow_moshier=True)
 
 
-@router.get("/api/v1/bphs-reference")
-@router.get("/api/bphs-reference")
-def get_bphs_reference():
-    """Returns the structured BPHS 12 Bhavas and 9 Grahas reference datasets."""
-    try:
-        return load_bphs_reference()
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Failed to load BPHS reference: {exc}")
-
-
-@router.get("/api/v1/kundalis/{kundali_id}/dasha-insights")
-@router.get("/api/kundalis/{kundali_id}/dasha-insights")
-def get_kundali_dasha_insights(
+def _compute_kundali_dasha_insights(
     kundali_id: str,
-    as_of: Optional[str] = Query(None, description="Optional ISO UTC datetime for active Dasha evaluation"),
-    db: AppDatabase = Depends(get_app_db),
-    engine: AstroEngine = Depends(get_engine),
+    target_dt_str: Optional[str],
+    system: str,
+    max_level: int,
+    lineage_csv: Optional[str],
+    db: AppDatabase,
+    engine: AstroEngine,
 ):
-    """Evaluates active Vimshottari Mahadasha + Antardasha Fruits & Caution Warnings for a Kundali."""
     k = db.get_kundali(kundali_id)
     if not k:
         raise HTTPException(status_code=404, detail="Kundali not found")
@@ -58,7 +48,7 @@ def get_kundali_dasha_insights(
         dt_utc = dt_parser.parse(k["datetime_utc"])
         if dt_utc.tzinfo is None:
             dt_utc = dt_utc.replace(tzinfo=timezone.utc)
-        target_dt = dt_parser.parse(as_of) if as_of else datetime.now(timezone.utc)
+        target_dt = dt_parser.parse(target_dt_str) if target_dt_str else datetime.now(timezone.utc)
         if target_dt.tzinfo is None:
             target_dt = target_dt.replace(tzinfo=timezone.utc)
     except Exception as exc:
@@ -106,8 +96,79 @@ def get_kundali_dasha_insights(
         "ashtakavarga": av_state.model_dump(),
         "bhava_chalit": chalit_state.model_dump(),
     }
-    return evaluate_active_dasha_insights(
+
+    lineage_override = (
+        [part.strip() for part in lineage_csv.split(",") if part.strip()]
+        if lineage_csv
+        else None
+    )
+
+    result = evaluate_active_dasha_insights(
         chart_data=chart_payload,
         bhavas_json=load_bhavas_bphs(),
         grahas_json=load_grahas_bphs(),
+        system=system,
+        max_level=max_level,
+        target_dt_utc=target_dt,
+        lineage_override=lineage_override,
+    )
+    result["target_datetime"] = target_dt.isoformat()
+    return result
+
+
+@router.get("/api/v1/bphs-reference")
+@router.get("/api/bphs-reference")
+def get_bphs_reference():
+    """Returns the structured BPHS 12 Bhavas and 9 Grahas reference datasets."""
+    try:
+        return load_bphs_reference()
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Failed to load BPHS reference: {exc}")
+
+
+@router.get("/api/v1/bphs-reference/dasha-insights")
+@router.get("/api/bphs-reference/dasha-insights")
+def get_bphs_dasha_insights(
+    kundali_id: str = Query(..., description="Kundali profile UUID"),
+    target_datetime: Optional[str] = Query(None, description="ISO target datetime (defaults to now UTC)"),
+    as_of: Optional[str] = Query(None, description="Alias for target_datetime"),
+    system: Literal["vimshottari", "yogini", "chara", "all"] = Query("vimshottari"),
+    max_level: int = Query(3, ge=1, le=4, description="Dasha depth level (1=MD .. 4=SD)"),
+    lineage: Optional[str] = Query(None, description="Optional comma-separated lineage override (e.g., Mercury,Saturn,Venus)"),
+    db: AppDatabase = Depends(get_app_db),
+    engine: AstroEngine = Depends(get_engine),
+):
+    """Evaluates active/selected Dasha Fruits & Caution Warnings for Vimshottari, Yogini, or Chara."""
+    return _compute_kundali_dasha_insights(
+        kundali_id=kundali_id,
+        target_dt_str=target_datetime or as_of,
+        system=system,
+        max_level=max_level,
+        lineage_csv=lineage,
+        db=db,
+        engine=engine,
+    )
+
+
+@router.get("/api/v1/kundalis/{kundali_id}/dasha-insights")
+@router.get("/api/kundalis/{kundali_id}/dasha-insights")
+def get_kundali_dasha_insights(
+    kundali_id: str,
+    target_datetime: Optional[str] = Query(None, description="ISO target datetime (defaults to now UTC)"),
+    as_of: Optional[str] = Query(None, description="Alias for target_datetime"),
+    system: Literal["vimshottari", "yogini", "chara", "all"] = Query("vimshottari"),
+    max_level: int = Query(3, ge=1, le=4, description="Dasha depth level (1=MD .. 4=SD)"),
+    lineage: Optional[str] = Query(None, description="Optional comma-separated lineage override"),
+    db: AppDatabase = Depends(get_app_db),
+    engine: AstroEngine = Depends(get_engine),
+):
+    """Evaluates Vimshottari / Yogini / Chara Dasha Fruits & Caution Warnings for a Kundali."""
+    return _compute_kundali_dasha_insights(
+        kundali_id=kundali_id,
+        target_dt_str=target_datetime or as_of,
+        system=system,
+        max_level=max_level,
+        lineage_csv=lineage,
+        db=db,
+        engine=engine,
     )
