@@ -560,6 +560,11 @@ export default function App() {
                   className="workbench-main"
                   role="tabpanel"
                   aria-labelledby={activeTab === 'export' ? 'btn-open-export' : `workbench-tab-${activeTab}`}
+                  style={
+                    activeTab === 'bphs_ref'
+                      ? { overflowY: 'hidden', display: 'flex', flexDirection: 'column' }
+                      : undefined
+                  }
                 >
                   {isLoadingChart && (
                     <div style={{ padding: 'var(--space-4)', textAlign: 'center', color: 'var(--text-muted)' }}>

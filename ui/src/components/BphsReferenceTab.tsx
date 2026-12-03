@@ -89,6 +89,36 @@ const PLANET_META: Record<string, { label: string; glyph: string }> = {
 const BHAVA_TAGS = ['All', 'Kendra', 'Trikona', 'Upachaya', 'Dusthana', 'Maraka'] as const;
 const GRAHA_NATURES = ['All', 'Benefic', 'Malefic', 'Conditional'] as const;
 
+const FilterPillGroup: React.FC<{
+  options: readonly string[];
+  value: string;
+  onChange: (val: string) => void;
+}> = ({ options, value, onChange }) => (
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+    {options.map((opt) => {
+      const active = value === opt;
+      return (
+        <button
+          key={opt}
+          type="button"
+          onClick={() => onChange(opt)}
+          style={{
+            fontSize: '10.5px',
+            padding: '2px 9px',
+            borderRadius: '14px',
+            border: `1px solid ${active ? 'var(--accent)' : 'var(--border)'}`,
+            background: active ? 'var(--accent-subtle)' : 'var(--surface)',
+            color: active ? 'var(--accent)' : 'var(--text-muted)',
+            fontWeight: active ? 700 : 500,
+          }}
+        >
+          {opt}
+        </button>
+      );
+    })}
+  </div>
+);
+
 const escapeRegex = (str: string) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const HighlightText: React.FC<{ text: string; query: string }> = ({ text, query }) => {
@@ -125,7 +155,7 @@ const HighlightText: React.FC<{ text: string; query: string }> = ({ text, query 
 };
 
 export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lang = 'en' }) => {
-  const [mode, setMode] = useState<'bhavas' | 'grahas'>('bhavas');
+  const [mode, setMode] = useState<'both' | 'bhavas' | 'grahas'>('both');
   const [query, setQuery] = useState<string>('');
   const [bhavaTag, setBhavaTag] = useState<string>('All');
   const [grahaNature, setGrahaNature] = useState<string>('All');
@@ -285,10 +315,20 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
   }
 
   return (
-    <div className="workbench-section-stack" data-testid="bphs-reference-tab">
-      {/* Header & Controls Panel */}
-      <div className="panel">
-        <div className="panel-header" style={{ flexWrap: 'wrap', gap: '10px' }}>
+    <div
+      data-testid="bphs-reference-tab"
+      style={{
+        flex: '1 1 0',
+        minHeight: 0,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 'var(--space-2)',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Fixed Search Bar & Top Controls Row */}
+      <div className="panel" data-testid="bphs-fixed-toolbar" style={{ flexShrink: 0 }}>
+        <div className="panel-header" style={{ flexWrap: 'wrap', gap: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <BookOpen size={16} color="var(--accent)" />
             <span style={{ fontWeight: 700, fontSize: '13.5px' }}>
@@ -298,8 +338,17 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
             </span>
           </div>
 
-          {/* Toggle 12 Bhavas vs 9 Grahas */}
+          {/* Toggle Split Rows vs 12 Bhavas vs 9 Grahas */}
           <div className="segmented-group" role="group" aria-label="BPHS Reference Mode">
+            <button
+              type="button"
+              data-testid="bphs-mode-both"
+              className="segmented-btn"
+              aria-pressed={mode === 'both'}
+              onClick={() => setMode('both')}
+            >
+              {lang === 'hi' ? 'दोनों पंक्तियाँ' : 'Split Rows'}
+            </button>
             <button
               type="button"
               data-testid="bphs-mode-bhavas"
@@ -321,18 +370,19 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
           </div>
         </div>
 
-        {/* Search & Tag Filters */}
+        {/* Fixed Search Row */}
         <div
+          data-testid="bphs-search-row"
           style={{
-            padding: 'var(--space-3)',
+            padding: 'var(--space-2) var(--space-3)',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
             gap: '10px',
-            borderBottom: '1px solid var(--border)',
+            borderBottom: kundali?.id ? '1px solid var(--border)' : 'none',
           }}
         >
-          <div style={{ position: 'relative', flex: '1 1 260px', maxWidth: '460px' }}>
+          <div style={{ position: 'relative', flex: '1 1 260px', maxWidth: '520px' }}>
             <Search
               size={14}
               style={{
@@ -385,51 +435,10 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
             )}
           </div>
 
-          {/* Filter Pills */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-            {mode === 'bhavas'
-              ? BHAVA_TAGS.map((tag) => {
-                  const active = bhavaTag === tag;
-                  return (
-                    <button
-                      key={tag}
-                      type="button"
-                      onClick={() => setBhavaTag(tag)}
-                      style={{
-                        fontSize: '11px',
-                        padding: '4px 10px',
-                        borderRadius: '14px',
-                        border: `1px solid ${active ? 'var(--accent)' : 'var(--border)'}`,
-                        background: active ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                        color: active ? 'var(--accent)' : 'var(--text-muted)',
-                        fontWeight: active ? 700 : 500,
-                      }}
-                    >
-                      {tag}
-                    </button>
-                  );
-                })
-              : GRAHA_NATURES.map((nat) => {
-                  const active = grahaNature === nat;
-                  return (
-                    <button
-                      key={nat}
-                      type="button"
-                      onClick={() => setGrahaNature(nat)}
-                      style={{
-                        fontSize: '11px',
-                        padding: '4px 10px',
-                        borderRadius: '14px',
-                        border: `1px solid ${active ? 'var(--accent)' : 'var(--border)'}`,
-                        background: active ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                        color: active ? 'var(--accent)' : 'var(--text-muted)',
-                        fontWeight: active ? 700 : 500,
-                      }}
-                    >
-                      {nat}
-                    </button>
-                  );
-                })}
+          <div style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <span className="badge" style={{ background: 'var(--surface-2)', borderColor: 'var(--border)' }}>
+              {filteredBhavas.length}/12 Bhavas · {filteredGrahas.length}/9 Grahas
+            </span>
           </div>
         </div>
 
@@ -481,6 +490,8 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                   gap: '10px',
                   borderTop: '1px solid var(--border)',
                   paddingTop: '10px',
+                  maxHeight: '36vh',
+                  overflowY: 'auto',
                 }}
               >
                 {/* Dynamic Controls: Dasha System, Date/Time Picker, Depth Selector */}
@@ -591,9 +602,58 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
         )}
       </div>
 
-      {/* Cards Feed: 12 Bhavas */}
-      {mode === 'bhavas' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+      {/* Row-Wise Split Container: Independently Scrollable Bhava Row & Graha Row */}
+      <div
+        style={{
+          flex: '1 1 0',
+          minHeight: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 'var(--space-2)',
+          overflow: 'hidden',
+        }}
+      >
+        {/* Row 1: 12 Bhavas */}
+        {(mode === 'both' || mode === 'bhavas') && (
+          <div
+            data-testid="bphs-row-bhavas"
+            className="panel"
+            style={{
+              flex: '1 1 0',
+              minHeight: 0,
+              display: 'flex',
+              flexDirection: 'column',
+              overflow: 'hidden',
+            }}
+          >
+            <div
+              className="panel-header"
+              style={{
+                flexShrink: 0,
+                flexWrap: 'wrap',
+                gap: '8px',
+                background: 'var(--surface-2)',
+                borderBottom: '1px solid var(--border)',
+              }}
+            >
+              <span style={{ fontWeight: 700, fontSize: '12.5px', color: 'var(--text)' }}>
+                {lang === 'hi' ? `१२ भाव (${filteredBhavas.length}/12)` : `12 Bhavas — Houses (${filteredBhavas.length}/12)`}
+              </span>
+              <FilterPillGroup options={BHAVA_TAGS} value={bhavaTag} onChange={setBhavaTag} />
+            </div>
+
+            <div
+              data-testid="bphs-bhavas-scroll"
+              style={{
+                flex: '1 1 0',
+                minHeight: 0,
+                overflowY: 'auto',
+                padding: 'var(--space-2)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 'var(--space-2)',
+              }}
+            >
           {filteredBhavas.length === 0 ? (
             <div className="panel" style={{ padding: 'var(--space-4)', textAlign: 'center', color: 'var(--text-muted)' }}>
               No houses match "{query}". Try terms like "liquid cash", "software", "marriage", or "debt".
@@ -604,7 +664,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                 key={b.house}
                 data-testid={`bphs-bhava-card-${b.house}`}
                 className="panel"
-                style={{ overflow: 'hidden' }}
+                style={{ overflow: 'hidden', flexShrink: 0 }}
               >
                 {/* Card Header */}
                 <div
@@ -828,12 +888,51 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
               </div>
             ))
           )}
-        </div>
-      )}
+            </div>
+          </div>
+        )}
 
-      {/* Cards Feed: 9 Grahas */}
-      {mode === 'grahas' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+        {/* Row 2: 9 Grahas */}
+        {(mode === 'both' || mode === 'grahas') && (
+          <div
+            data-testid="bphs-row-grahas"
+            className="panel"
+            style={{
+              flex: '1 1 0',
+              minHeight: 0,
+              display: 'flex',
+              flexDirection: 'column',
+              overflow: 'hidden',
+            }}
+          >
+            <div
+              className="panel-header"
+              style={{
+                flexShrink: 0,
+                flexWrap: 'wrap',
+                gap: '8px',
+                background: 'var(--surface-2)',
+                borderBottom: '1px solid var(--border)',
+              }}
+            >
+              <span style={{ fontWeight: 700, fontSize: '12.5px', color: 'var(--text)' }}>
+                {lang === 'hi' ? `९ ग्रह (${filteredGrahas.length}/9)` : `9 Grahas — Planets (${filteredGrahas.length}/9)`}
+              </span>
+              <FilterPillGroup options={GRAHA_NATURES} value={grahaNature} onChange={setGrahaNature} />
+            </div>
+
+            <div
+              data-testid="bphs-grahas-scroll"
+              style={{
+                flex: '1 1 0',
+                minHeight: 0,
+                overflowY: 'auto',
+                padding: 'var(--space-2)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 'var(--space-2)',
+              }}
+            >
           {filteredGrahas.length === 0 ? (
             <div className="panel" style={{ padding: 'var(--space-4)', textAlign: 'center', color: 'var(--text-muted)' }}>
               No Grahas match "{query}".
@@ -846,7 +945,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                   key={g.planet}
                   data-testid={`bphs-graha-card-${g.planet}`}
                   className="panel"
-                  style={{ overflow: 'hidden' }}
+                  style={{ overflow: 'hidden', flexShrink: 0 }}
                 >
                   {/* Card Header */}
                   <div
@@ -1033,8 +1132,10 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
               );
             })
           )}
-        </div>
-      )}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 };
