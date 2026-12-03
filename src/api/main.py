@@ -27,6 +27,7 @@ from src.api.routes.strength import router as strength_router
 from src.api.routes.yogas import router as yogas_router
 from src.api.routes.varshaphal import router as varshaphal_router
 from src.api.routes.compare import router as compare_router
+from src.api.routes.bphs import router as bphs_router
 
 app = FastAPI(
     title="Astro-Market Research Engine API",
@@ -64,6 +65,7 @@ app.include_router(trades_router)
 app.include_router(strength_router)
 app.include_router(yogas_router)
 app.include_router(varshaphal_router)
+app.include_router(bphs_router)
 
 @app.get("/")
 def root():

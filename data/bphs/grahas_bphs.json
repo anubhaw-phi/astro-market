@@ -1,0 +1,400 @@
+[
+  {
+    "planet": "sun",
+    "sanskrit_name": "Surya",
+    "bphs_references": "BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 18, 32–33; Ch. 32 v. 14",
+    "natural_nature": "Malefic",
+    "tatva": "Agni (Fire)",
+    "guna": "Sattwa",
+    "caste_varna": "Kshatriya",
+    "direction": "East (Digbala in H10)",
+    "gem_and_color": "Ruby (Manikya) · Blood-Red / Saffron",
+    "exaltation_sign": "Aries",
+    "exaltation_peak_deg": 10.0,
+    "moolatrikona_sign_range": "Leo 0°–20°",
+    "own_signs": ["Leo"],
+    "debilitation_sign": "Libra",
+    "debilitation_peak_deg": 10.0,
+    "sthira_karaka_for_houses": [1, 9, 10],
+    "body_parts_and_ailments": [
+      "Heart, spine, right eye, bones, and pituitary vitality",
+      "High blood pressure, fevers, inflammation, migraines, and visual strain"
+    ],
+    "classical_karakatwas": [
+      "Atma (Soul), willpower, and self-luminance",
+      "Father, royal authority, and government patronage",
+      "Bones, heart vitality, and right eye",
+      "Temples, Shiva worship, open spaces, and administrative rank",
+      "Gold, copper, medicinal herbs, and courage"
+    ],
+    "modern_era_karakatwas": [
+      "C-suite executives, founders, government regulators, and public policy leaders",
+      "Central banks, sovereign debt, gold commodities, and solar/energy infrastructure",
+      "Personal leadership authority, core identity, and visible accountability",
+      "Cardiology/orthopedics, high-trust branding, and decisive vision"
+    ],
+    "strong_ishta_fruits": [
+      "Clear executive authority, respected reputation, and decisive leadership under pressure",
+      "Strong physical vitality, paternal/institutional backing, and career elevation",
+      "Confident authenticity without needing external validation"
+    ],
+    "afflicted_kashta_warnings": [
+      "Ego clashes with authorities/regulators, public criticism, or loss of sponsorship",
+      "Fatigue, cardiovascular/blood-pressure tension, eye strain, or burnout",
+      "Indecisive self-doubt or rigid pride causing missed partnerships"
+    ]
+  },
+  {
+    "planet": "moon",
+    "sanskrit_name": "Chandra",
+    "bphs_references": "BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 18, 32–33; Ch. 32 v. 15",
+    "natural_nature": "Conditional",
+    "tatva": "Jala (Water)",
+    "guna": "Sattwa",
+    "caste_varna": "Vaishya",
+    "direction": "North-West (Digbala in H4)",
+    "gem_and_color": "Natural Pearl (Moti) · Milky White / Silver",
+    "exaltation_sign": "Taurus",
+    "exaltation_peak_deg": 3.0,
+    "moolatrikona_sign_range": "Taurus 3°–30°",
+    "own_signs": ["Cancer"],
+    "debilitation_sign": "Scorpio",
+    "debilitation_peak_deg": 3.0,
+    "sthira_karaka_for_houses": [4],
+    "body_parts_and_ailments": [
+      "Mind, lungs, blood fluids, breasts, left eye, and lymphatic balance",
+      "Sleep disruption, fluid retention, anxiety, mood swings, and cold/respiratory issues"
+    ],
+    "classical_karakatwas": [
+      "Manas (Mind), emotional equanimity, and empathy",
+      "Mother, maternal nourishment, and domestic comfort",
+      "Water, oceans, pearls, silver, agriculture, and dairy",
+      "Public popularity, hospitality, and short voyages",
+      "Left eye and mental peace"
+    ],
+    "modern_era_karakatwas": [
+      "Consumer sentiment, UX empathy, hospitality, wellness, and food/beverage sectors",
+      "Liquid money velocity, retail investor psychology, and residential real estate",
+      "Caregiving professions, psychology, nursing, and audience community-building",
+      "Emotional intelligence, sleep recovery, and adaptive intuition"
+    ],
+    "strong_ishta_fruits": [
+      "Emotional poise, intuitive clarity, and deep psychological resilience",
+      "Strong public rapport, harmonious home life, and supportive maternal/team care",
+      "Consistent cash liquidity and restorative sleep"
+    ],
+    "afflicted_kashta_warnings": [
+      "Overthinking, mood volatility, insomnia, and reactive decision-making",
+      "Domestic stress, mother's health worries, or liquidity swings",
+      "Emotional fatigue when Paksha Bala is weak or close to Amavasya/Ketu"
+    ]
+  },
+  {
+    "planet": "mars",
+    "sanskrit_name": "Mangala (Kuja)",
+    "bphs_references": "BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 v. 16",
+    "natural_nature": "Malefic",
+    "tatva": "Agni (Fire)",
+    "guna": "Tamas",
+    "caste_varna": "Kshatriya",
+    "direction": "South (Digbala in H10)",
+    "gem_and_color": "Red Coral (Moonga) · Deep Crimson / Scarlet",
+    "exaltation_sign": "Capricorn",
+    "exaltation_peak_deg": 28.0,
+    "moolatrikona_sign_range": "Aries 0°–12°",
+    "own_signs": ["Aries", "Scorpio"],
+    "debilitation_sign": "Cancer",
+    "debilitation_peak_deg": 28.0,
+    "sthira_karaka_for_houses": [3, 6],
+    "body_parts_and_ailments": [
+      "Muscular strength, bone marrow, hemoglobin/blood, and head trauma resilience",
+      "Inflammation, cuts, burns, surgery, hypertension, and impulsive injuries"
+    ],
+    "classical_karakatwas": [
+      "Courage (Parakrama), stamina, and martial discipline",
+      "Younger brothers/siblings and landed real estate",
+      "Fire, metals, kitchens, weapons, and commanders",
+      "Logic, mechanical precision, and victory over enemies"
+    ],
+    "modern_era_karakatwas": [
+      "Engineering execution, DevOps, hardware/robotics, defense, and surgery",
+      "Real estate development, industrial manufacturing, logistics, and athletics",
+      "High-conviction trading execution, cybersecurity offense/defense, and crisis ops",
+      "Decisive grit, speed of shipping, and competitive edge"
+    ],
+    "strong_ishta_fruits": [
+      "Fearless execution, technical problem-solving, and decisive victory over rivals",
+      "Success in land/real estate deals, engineering builds, and physical stamina",
+      "Protective energy channeled constructively into disciplined goals"
+    ],
+    "afflicted_kashta_warnings": [
+      "Impulsive anger, rushed decisions, technical incidents, or legal/sibling friction",
+      "Physical cuts, fever, acute inflammation, or vehicle/machinery accidents",
+      "Aggression alienating allies or premature stop-loss breaches"
+    ]
+  },
+  {
+    "planet": "mercury",
+    "sanskrit_name": "Budha",
+    "bphs_references": "BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 vv. 16–18",
+    "natural_nature": "Conditional",
+    "tatva": "Prithvi (Earth)",
+    "guna": "Rajas",
+    "caste_varna": "Vaishya",
+    "direction": "North (Digbala in H1)",
+    "gem_and_color": "Emerald (Panna) · Leaf Green",
+    "exaltation_sign": "Virgo",
+    "exaltation_peak_deg": 15.0,
+    "moolatrikona_sign_range": "Virgo 15°–20°",
+    "own_signs": ["Gemini", "Virgo"],
+    "debilitation_sign": "Pisces",
+    "debilitation_peak_deg": 15.0,
+    "sthira_karaka_for_houses": [4, 10],
+    "body_parts_and_ailments": [
+      "Skin, peripheral nerves, speech organs, hands, and thyroid/respiratory agility",
+      "Nervous anxiety, allergies/eczema, speech fatigue, and cognitive scatteredness"
+    ],
+    "classical_karakatwas": [
+      "Buddhi (analytical intellect), speech, mathematics, and astrology",
+      "Commerce, accounting, writing, messengers, and diplomacy",
+      "Maternal uncles, young scholars, and wit/humor",
+      "Green gems, fine sculpture, and multi-lingual mastery"
+    ],
+    "modern_era_karakatwas": [
+      "Software engineering, data science, AI/LLMs, algorithmic trading, and fintech",
+      "SaaS products, journalism, APIs, accounting/audit, PR, and digital marketing",
+      "Contract precision, analytical debugging, and agile B2B communications",
+      "Pattern synthesis, documentation clarity, and multi-tasking agility"
+    ],
+    "strong_ishta_fruits": [
+      "Razor-sharp analysis, articulate writing/speaking, and profitable trade intuition",
+      "Smooth execution in software, quantitative modeling, and contract negotiation",
+      "Adaptability across technical and commercial domains"
+    ],
+    "afflicted_kashta_warnings": [
+      "Analysis paralysis, nervous restlessness, misread contracts, or data bugs",
+      "Miscommunication with clients/teams, skin sensitivity, or over-trading noise",
+      "Mental burnout from context-switching when combust or retrograde-afflicted"
+    ]
+  },
+  {
+    "planet": "jupiter",
+    "sanskrit_name": "Guru (Brihaspati)",
+    "bphs_references": "BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 vv. 15–17",
+    "natural_nature": "Benefic",
+    "tatva": "Akasha (Ether)",
+    "guna": "Sattwa",
+    "caste_varna": "Brahmin",
+    "direction": "North-East (Digbala in H1)",
+    "gem_and_color": "Yellow Sapphire (Pukhraj) · Golden Yellow",
+    "exaltation_sign": "Cancer",
+    "exaltation_peak_deg": 5.0,
+    "moolatrikona_sign_range": "Sagittarius 0°–10°",
+    "own_signs": ["Sagittarius", "Pisces"],
+    "debilitation_sign": "Capricorn",
+    "debilitation_peak_deg": 5.0,
+    "sthira_karaka_for_houses": [2, 5, 9, 10, 11],
+    "body_parts_and_ailments": [
+      "Liver, adipose tissue, pancreas/glycemic balance, arteries, and thighs",
+      "Weight gain, sluggish liver/lipids, diabetes tendency, or over-indulgence"
+    ],
+    "classical_karakatwas": [
+      "Jnana (higher wisdom), Dharma, Vedas, and ethical judgment",
+      "Wealth (Dhana), progeny (Putra), and noble counsel",
+      "Gurus, judges, temples, charity, and sacred rituals",
+      "Expansion, grace, and protective fortune"
+    ],
+    "modern_era_karakatwas": [
+      "Executive coaching, VC/capital allocation, judiciary/legal compliance, and higher ed",
+      "Long-horizon compounding wealth, institutional banking, and philanthropic trusts",
+      "Ethical AI governance, strategic mentorship, and macro-economic vision",
+      "Wisdom-backed optimism, generous networks, and reputation compounding"
+    ],
+    "strong_ishta_fruits": [
+      "Sound strategic judgment, protective luck, and respected mentor/advisor status",
+      "Sustainable wealth accumulation, joyful family/children milestones, and ethical poise",
+      "Broad expansion supported by goodwill and institutional backing"
+    ],
+    "afflicted_kashta_warnings": [
+      "Over-optimism, mispriced risk, blind faith in weak counterparties, or complacency",
+      "Legal/regulatory delays, liver/metabolic sluggishness, or weight gain",
+      "Value misalignment or strained mentorship dynamics"
+    ]
+  },
+  {
+    "planet": "venus",
+    "sanskrit_name": "Shukra",
+    "bphs_references": "BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 v. 18",
+    "natural_nature": "Benefic",
+    "tatva": "Jala (Water)",
+    "guna": "Rajas",
+    "caste_varna": "Brahmin",
+    "direction": "South-East (Digbala in H4)",
+    "gem_and_color": "Diamond / White Sapphire · Pure White / Pastel",
+    "exaltation_sign": "Pisces",
+    "exaltation_peak_deg": 27.0,
+    "moolatrikona_sign_range": "Libra 0°–15°",
+    "own_signs": ["Taurus", "Libra"],
+    "debilitation_sign": "Virgo",
+    "debilitation_peak_deg": 27.0,
+    "sthira_karaka_for_houses": [7],
+    "body_parts_and_ailments": [
+      "Reproductive system, kidneys, throat/skin luster, and endocrine balance",
+      "Urinary/renal sensitivity, hormonal imbalance, sugar cravings, and luxury fatigue"
+    ],
+    "classical_karakatwas": [
+      "Spouse, marriage, romance, and refined harmony",
+      "Conveyances, luxury garments, perfumes, gems, and music/arts",
+      "Diplomacy, ministerial counsel, and poetry",
+      "Physical beauty, comfort, and material abundance"
+    ],
+    "modern_era_karakatwas": [
+      "UI/UX design, consumer luxury brands, entertainment/media, fashion, and hospitality",
+      "Relationship diplomacy, M&A mediation, client experience, and beauty/wellness tech",
+      "Cash-flowing lifestyle assets, EVs/vehicles, and aesthetic product craftsmanship",
+      "Emotional grace, attraction capital, and collaborative harmony"
+    ],
+    "strong_ishta_fruits": [
+      "Harmonious relationships, magnetic design sensibility, and gracious diplomacy",
+      "Material comforts, aesthetic success, and lucrative partnership terms",
+      "Balanced enjoyment without losing strategic clarity"
+    ],
+    "afflicted_kashta_warnings": [
+      "Relationship friction, vanity spending, boundary compromises, or unmet romantic expectations",
+      "Kidney/hormonal strain or distraction via comfort-seeking and indulgence",
+      "Undervalued creative contracts when combust or heavily afflicted"
+    ]
+  },
+  {
+    "planet": "saturn",
+    "sanskrit_name": "Shani",
+    "bphs_references": "BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 v. 19",
+    "natural_nature": "Malefic",
+    "tatva": "Vayu (Air)",
+    "guna": "Tamas",
+    "caste_varna": "Shudra",
+    "direction": "West (Digbala in H7)",
+    "gem_and_color": "Blue Sapphire (Neelam) · Deep Indigo / Black",
+    "exaltation_sign": "Libra",
+    "exaltation_peak_deg": 20.0,
+    "moolatrikona_sign_range": "Aquarius 0°–20°",
+    "own_signs": ["Capricorn", "Aquarius"],
+    "debilitation_sign": "Aries",
+    "debilitation_peak_deg": 20.0,
+    "sthira_karaka_for_houses": [6, 8, 10, 12],
+    "body_parts_and_ailments": [
+      "Bones, knees, joints, teeth, chronic Vata balance, and longevity endurance",
+      "Arthritis, chronic fatigue, stiffness, melancholia, and slow-healing conditions"
+    ],
+    "classical_karakatwas": [
+      "Ayus (longevity), hard work, discipline, and patience",
+      "Servants, laborers, agriculture, iron, oil, and mines",
+      "Sorrow, detachment, delays, and karmic justice",
+      "Old age, austerity, and structural endurance"
+    ],
+    "modern_era_karakatwas": [
+      "Infrastructure engineering, cloud reliability, compliance/governance, and manufacturing",
+      "Commodities (steel, oil, mining), logistics, eldercare, and long-duration fixed income",
+      "Deep discipline, systematic process design, and compounding institutional durability",
+      "Karmic accountability, risk controls, and austere focus"
+    ],
+    "strong_ishta_fruits": [
+      "Unshakeable work ethic, enduring institutional career foundations, and patience",
+      "Fair karmic rewards after steady effort, reliable systems, and strong longevity",
+      "Disciplined risk management protecting capital through downturns"
+    ],
+    "afflicted_kashta_warnings": [
+      "Prolonged delays, heavy bureaucratic friction, isolation, or pessimistic inertia",
+      "Joint/knee/dental stiffness, chronic exhaustion, or slow recovery",
+      "Overbearing workload without timely recognition when weak in Shadbala"
+    ]
+  },
+  {
+    "planet": "rahu",
+    "sanskrit_name": "Rahu (North Lunar Node)",
+    "bphs_references": "BPHS Ch. 3 vv. 11–26; Ch. 27 (Shadow Point); Ch. 34 vv. 16–17; Ch. 47 vv. 34–38, 73",
+    "natural_nature": "Malefic",
+    "tatva": "Vayu (Air / Smoky Shadow)",
+    "guna": "Tamas",
+    "caste_varna": "Outcaste (Mlechha)",
+    "direction": "South-West",
+    "gem_and_color": "Hessonite Garnet (Gomed) · Smoky Umber / Ultraviolet",
+    "exaltation_sign": "Taurus",
+    "exaltation_peak_deg": 20.0,
+    "moolatrikona_sign_range": "Virgo / Gemini (classical variant)",
+    "own_signs": ["Aquarius"],
+    "debilitation_sign": "Scorpio",
+    "debilitation_peak_deg": 20.0,
+    "sthira_karaka_for_houses": [],
+    "body_parts_and_ailments": [
+      "Autonomic nervous arousal, allergies, toxins, and hard-to-diagnose conditions",
+      "Obsessive anxiety, insomnia, erratic appetite, and sensory over-stimulation"
+    ],
+    "classical_karakatwas": [
+      "Unconventional ambition, foreign lands, and paternal grandfather",
+      "Illusion (Maya), diplomacy, poisons/pharmaceuticals, and sudden reversals",
+      "Breaking taboos, mass crowds, and material appetite",
+      "Acting as agent/proxy of its sign dispositor and Yogakaraka links"
+    ],
+    "modern_era_karakatwas": [
+      "Deep tech, generative AI, crypto/web3, electronics, aviation, and biotech",
+      "Viral mass-media scale, cross-border arbitrage, venture disruption, and geopolitics",
+      "Non-traditional career leaps, unconventional growth hacks, and rapid scale",
+      "Disruptive innovation vs. hype bubbles and speculative obsession"
+    ],
+    "strong_ishta_fruits": [
+      "Rapid unconventional breakthroughs, global/foreign reach, and mass-scale leverage",
+      "Brilliant pattern foresight in emerging technology and non-linear opportunities",
+      "Constructive fulfillment of Yogakaraka Proxy / Upachaya mandates when dispositor is strong"
+    ],
+    "afflicted_kashta_warnings": [
+      "Speculative overreach, FOMO bubbles, deceptive counterparties, or sudden shocks",
+      "Restless dissatisfaction, insomnia, erratic pivots, and murky compliance risk",
+      "Amplifies dispositor weaknesses when dispositor Shadbala is low or combust"
+    ]
+  },
+  {
+    "planet": "ketu",
+    "sanskrit_name": "Ketu (South Lunar Node)",
+    "bphs_references": "BPHS Ch. 3 vv. 11–26; Ch. 27 (Shadow Point); Ch. 34 vv. 16–17; Ch. 47 vv. 34–38, 73",
+    "natural_nature": "Malefic",
+    "tatva": "Agni (Fire / Subtle Ether)",
+    "guna": "Tamas",
+    "caste_varna": "Outcaste (Mlechha)",
+    "direction": "North-West / Moksha Axis",
+    "gem_and_color": "Cat's Eye (Lehsunia) · Ash Grey / Multi-hued",
+    "exaltation_sign": "Scorpio",
+    "exaltation_peak_deg": 20.0,
+    "moolatrikona_sign_range": "Pisces / Sagittarius (classical variant)",
+    "own_signs": ["Scorpio"],
+    "debilitation_sign": "Taurus",
+    "debilitation_peak_deg": 20.0,
+    "sthira_karaka_for_houses": [],
+    "body_parts_and_ailments": [
+      "Subtle nerves, skin sensitivity, fevers, and phantom/idiopathic symptoms",
+      "Sudden cuts/accidents, low blood pressure, and psychosomatic detachment"
+    ],
+    "classical_karakatwas": [
+      "Moksha (spiritual liberation), renunciation, and intuitive insight",
+      "Maternal grandfather, asceticism, Jyotisha, and subtle mantras",
+      "Flags, banners, precision cutting/surgery, and hidden past-life mastery",
+      "Detachment from material noise and acting through its sign dispositor"
+    ],
+    "modern_era_karakatwas": [
+      "Compilers, micro-architecture, cybersecurity, precision surgery, and quantum/deep research",
+      "Minimalist design, spiritual retreats, esoteric Jyotisha/philosophy, and non-attachment",
+      "Zero-to-one debugging (finding invisible root causes) and independent mastery",
+      "Clean exits from misaligned roles and ego-free craftsmanship"
+    ],
+    "strong_ishta_fruits": [
+      "Surgical precision, sudden intuitive breakthroughs, and calm detachment under volatility",
+      "Mastery in specialized niche research, code debugging, or spiritual practice",
+      "Effortless alignment with Yogakaraka Proxy / Dharmic service when dispositor is strong"
+    ],
+    "afflicted_kashta_warnings": [
+      "Sudden detachment, missed material follow-through, self-doubt, or isolation",
+      "Unexplained delays, sudden exits/separations, or hard-to-diagnose somatic issues",
+      "Feeling invisible or unmotivated in worldly competitions when dispositor is weak"
+    ]
+  }
+]

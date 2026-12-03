@@ -1,0 +1,662 @@
+[
+  {
+    "house": 1,
+    "sanskrit_name": "Tanu Bhava",
+    "bphs_chapters": "BPHS Ch. 11 v. 2; Ch. 12 vv. 1–15; Ch. 32 v. 14",
+    "classification": ["Kendra", "Trikona"],
+    "sthira_karakas": ["sun"],
+    "bhavat_bhavam_house": 1,
+    "body_parts_health": [
+      "Head, cranium, brain, and facial structure",
+      "Overall physical constitution, vitality, and immunity",
+      "Complexion, stature, and nervous system tone"
+    ],
+    "classical_significations": [
+      "Physical body, appearance, complexion, and birth circumstances",
+      "Vitality, longevity foundation, and resistance to disease",
+      "Intelligence, temperament, self-respect, and personal dignity",
+      "Fame, social standing, and overall life trajectory",
+      "Happiness or sorrow arising from one's own nature and agency",
+      "Childhood environment and innate inclinations"
+    ],
+    "modern_era_domains": {
+      "career_and_business": [
+        "Personal brand, founder identity, and executive presence",
+        "Self-employment, solo consultancy, and autonomous leadership",
+        "First impressions in interviews, investor pitches, and public speaking"
+      ],
+      "finance_and_assets": [
+        "Human capital and direct earning capacity driven by personal skill",
+        "Core baseline stability enabling long-term compounding"
+      ],
+      "relationships_and_family": [
+        "Personal boundaries, attachment style, and self-awareness in partnerships",
+        "Autonomy vs. compromise dynamics with spouse and close kin"
+      ],
+      "psychology_and_lifestyle": [
+        "Mindset, identity, circadian health, and preventive fitness",
+        "Resilience under uncertainty, posture, and daily personal habits"
+      ]
+    },
+    "favorable_triggers": {
+      "criteria": "Lagna (H1) occupied/aspected by natural benefics, Lagnesha strong (Shadbala >= 100% and Ishta > Kashta) in Kendra/Trikona, and H1 SAV >= 28.",
+      "fruits": [
+        "Strong physical resilience, clear decision-making, and confident self-direction",
+        "Natural authority and credibility that attracts opportunities without over-exertion",
+        "Quick recovery from setbacks and sustained alignment between personal identity and work"
+      ]
+    },
+    "unfavorable_triggers": {
+      "criteria": "Lagnesha placed in H6/H8/H12, Shadbala < 100%, Kashta > Ishta, combust, or H1 SAV < 25 with malefic affliction.",
+      "warnings": [
+        "Low vitality, stress-induced fatigue, headaches, or chronic lifestyle depletion",
+        "Indecisiveness, imposter syndrome, or self-sabotage during high-visibility phases",
+        "Over-identification with setbacks causing scattered direction or burnout"
+      ]
+    }
+  },
+  {
+    "house": 2,
+    "sanskrit_name": "Dhana Bhava",
+    "bphs_chapters": "BPHS Ch. 11 v. 3; Ch. 13 vv. 1–12; Ch. 32 v. 15",
+    "classification": ["Panaphara", "Maraka"],
+    "sthira_karakas": ["jupiter"],
+    "bhavat_bhavam_house": 3,
+    "body_parts_health": [
+      "Face, right eye, mouth, teeth, tongue, and throat",
+      "Vocal cords, neck region, and food intake / digestion entry"
+    ],
+    "classical_significations": [
+      "Accumulated wealth, treasury, gold, gems, and fixed movable reserves",
+      "Speech, truthfulness, eloquence, and poetic or scholarly expression",
+      "Family lineage (Kutumba), early upbringing, and values",
+      "Food, nourishment, dietary habits, and hospitality",
+      "Right eye and facial expression",
+      "Primary education and early memory retention"
+    ],
+    "modern_era_domains": {
+      "career_and_business": [
+        "Pricing power, monetization strategy, revenue retention, and sales communication",
+        "Voice-led work: podcasts, advisory, teaching, negotiation, and copywriting",
+        "Banking, wealth management, treasury operations, and fintech"
+      ],
+      "finance_and_assets": [
+        "Liquid cash balances, checking/savings accounts, Treasury bills, and bullion",
+        "Net savings rate, emergency reserves, and liquid portfolio compounding",
+        "Inherited family wealth, retainers, and steady recurring income streams"
+      ],
+      "relationships_and_family": [
+        "Nuclear and extended family harmony, shared family values, and dinner-table culture",
+        "Tone of speech in resolving or escalating domestic disagreements"
+      ],
+      "psychology_and_lifestyle": [
+        "Sense of financial security, scarcity vs. abundance mindset, and culinary discipline",
+        "Verbal restraint, truth-alignment, and self-worth tied to net reserves"
+      ]
+    },
+    "favorable_triggers": {
+      "criteria": "H2 lord (Dhanesh) strong (Shadbala >= 100%, Ishta > Kashta), Jupiter well-placed, benefic influence on H2, and H2 SAV >= 28.",
+      "fruits": [
+        "Consistent growth in liquid cash, savings accumulation, and prudent capital preservation",
+        "Persuasive, respected speech aiding negotiations, sales, and advisory authority",
+        "Supportive family backing and stable nutritional/lifestyle rhythm"
+      ]
+    },
+    "unfavorable_triggers": {
+      "criteria": "Dhanesh in H6/H8/H12, Shadbala < 100%, Kashta > Ishta, combust, or H2 SAV < 25.",
+      "warnings": [
+        "Cash-flow leakage, impulsive spending, or depletion of liquid bank reserves",
+        "Harsh, misunderstood, or defensive speech triggering family or client friction",
+        "Dental, throat, dietary, or right-eye strain during high-pressure periods"
+      ]
+    }
+  },
+  {
+    "house": 3,
+    "sanskrit_name": "Sahaja Bhava",
+    "bphs_chapters": "BPHS Ch. 11 v. 4; Ch. 14 vv. 1–14; Ch. 32 v. 16",
+    "classification": ["Apoklima", "Upachaya"],
+    "sthira_karakas": ["mars"],
+    "bhavat_bhavam_house": 5,
+    "body_parts_health": [
+      "Arms, hands, shoulders, collarbone, and upper chest",
+      "Right ear, respiratory passages, and fine motor dexterity"
+    ],
+    "classical_significations": [
+      "Younger siblings, cousins, and close companions",
+      "Courage (Parakrama), enterprise, willpower, and self-effort",
+      "Short journeys, local travel, and physical dexterity",
+      "Communication, letters, writing, music, and fine arts",
+      "Servants, assistants, and immediate neighbors",
+      "Right ear and upper-limb strength"
+    ],
+    "modern_era_domains": {
+      "career_and_business": [
+        "Outbound sales, marketing campaigns, media publishing, and social media distribution",
+        "Software engineering execution, product shipping, UI craft, and documentation",
+        "Entrepreneurial hustle, cold outreach, logistics, and short-sprint consulting"
+      ],
+      "finance_and_assets": [
+        "Self-made active income earned through direct effort, commissions, and gigs",
+        "Digital content monetization, newsletters, and agile trading execution"
+      ],
+      "relationships_and_family": [
+        "Younger siblings, teammates, peers, and neighborhood community",
+        "Clear, timely messaging across email, Slack, and collaborative workflows"
+      ],
+      "psychology_and_lifestyle": [
+        "Bias toward action, grit, adaptability, and skill-building habits",
+        "Short domestic trips, daily commuting, and hand/upper-body fitness"
+      ]
+    },
+    "favorable_triggers": {
+      "criteria": "H3 lord strong (Shadbala >= 100%, Ishta > Kashta), Mars well-disposed, Upachaya growth activation, and H3 SAV >= 28.",
+      "fruits": [
+        "Decisive initiative, courageous risk-taking, and consistent execution under deadlines",
+        "High output in writing, coding, marketing, and peer collaboration",
+        "Constructive support from younger siblings or agile tactical teams"
+      ]
+    },
+    "unfavorable_triggers": {
+      "criteria": "H3 lord in H6/H8/H12, Shadbala < 100%, Kashta > Ishta, or H3 SAV < 25.",
+      "warnings": [
+        "Procrastination, hesitation before launching initiatives, or miscommunicated deliverables",
+        "Friction with younger siblings, peers, or neighbors over boundaries",
+        "Shoulder/wrist repetitive strain, travel delays, or ENT sensitivity"
+      ]
+    }
+  },
+  {
+    "house": 4,
+    "sanskrit_name": "Sukha Bhava",
+    "bphs_chapters": "BPHS Ch. 11 v. 5; Ch. 15 vv. 1–12; Ch. 32 v. 16",
+    "classification": ["Kendra"],
+    "sthira_karakas": ["moon", "mercury"],
+    "bhavat_bhavam_house": 7,
+    "body_parts_health": [
+      "Chest, heart, lungs, and ribcage",
+      "Emotional nervous baseline and somatic sense of safety"
+    ],
+    "classical_significations": [
+      "Mother, maternal care, and emotional contentment (Manasika Sukha)",
+      "Land, agricultural fields, dwellings, palaces, and fixed real estate",
+      "Vehicles, conveyances (chariots, horses, elephants)",
+      "Formal education, foundational learning, and academic diplomas",
+      "Hidden treasures, domestic peace, and moral heart",
+      "Public affection and sense of rootedness"
+    ],
+    "modern_era_domains": {
+      "career_and_business": [
+        "Remote work infrastructure, home office, real estate, and PropTech",
+        "EdTech, formal degrees/certifications, foundational R&D, and hardware/compute rigs",
+        "Supply-chain warehousing and domestic market operations"
+      ],
+      "finance_and_assets": [
+        "Residential property, REITs, land equity, vehicles, and capital equipment",
+        "Long-term fixed asset appreciation and balance-sheet collateral"
+      ],
+      "relationships_and_family": [
+        "Relationship with mother, nurturing figures, and domestic household peace",
+        "Creating a calm, restorative sanctuary at home"
+      ],
+      "psychology_and_lifestyle": [
+        "Emotional regulation, inner peace, sleep hygiene, and psychological safety",
+        "Deep study focus and belonging in one's hometown or residence"
+      ]
+    },
+    "favorable_triggers": {
+      "criteria": "H4 lord strong (Shadbala >= 100%, Ishta > Kashta), Moon/Mercury well-placed, benefics in H4, and H4 SAV >= 28.",
+      "fruits": [
+        "Emotional composure, domestic harmony, and maternal/family support",
+        "Favorable real-estate acquisition, vehicle upgrades, or serene remote-work setup",
+        "Strong completion of formal certifications and solid foundational knowledge"
+      ]
+    },
+    "unfavorable_triggers": {
+      "criteria": "H4 lord in H6/H8/H12, Shadbala < 100%, Kashta > Ishta, Moon afflicted, or H4 SAV < 25.",
+      "warnings": [
+        "Inner restlessness, sleep disruption, or domestic/property maintenance headaches",
+        "Unexpected repair expenses for home, vehicle, or computing infrastructure",
+        "Anxiety around mother's well-being or relocation turbulence"
+      ]
+    }
+  },
+  {
+    "house": 5,
+    "sanskrit_name": "Putra Bhava",
+    "bphs_chapters": "BPHS Ch. 11 v. 6; Ch. 16 vv. 1–26; Ch. 32 v. 17",
+    "classification": ["Trikona", "Panaphara"],
+    "sthira_karakas": ["jupiter"],
+    "bhavat_bhavam_house": 9,
+    "body_parts_health": [
+      "Upper abdomen, stomach, digestive fire, and solar plexus",
+      "Heart rhythm, spine upper-mid section, and reproductive creativity"
+    ],
+    "classical_significations": [
+      "Children, progeny, and lineage continuity",
+      "Sharp intellect (Buddhi), discrimination, and creative authorship",
+      "Purva Punya (stored past-life merit) and spontaneous good fortune",
+      "Mantras, spiritual sadhana, and devotion to Ishta Devata",
+      "Counselorship, royal advisory wisdom, and romance",
+      "Speculative intuition and artistic creation"
+    ],
+    "modern_era_domains": {
+      "career_and_business": [
+        "Product invention, proprietary IP, AI/algorithm design, and creative direction",
+        "Strategic advisory, mentoring, teaching, and thought leadership",
+        "Entertainment, gaming, sports, and design leadership"
+      ],
+      "finance_and_assets": [
+        "Equity investments, options/active portfolio alpha, venture bets, and angel investing",
+        "Royalties, licensing revenue, and intellectual property valuation"
+      ],
+      "relationships_and_family": [
+        "Children's growth and education, joyful romance, and creative dating",
+        "Mentorship bonds with students, apprentices, and followers"
+      ],
+      "psychology_and_lifestyle": [
+        "Playfulness, pattern recognition, contemplative practice, and creative flow",
+        "Confidence in original thinking vs. validation-seeking"
+      ]
+    },
+    "favorable_triggers": {
+      "criteria": "H5 lord strong (Shadbala >= 100%, Ishta > Kashta), Jupiter well-disposed, Trikona yoga active, and H5 SAV >= 28.",
+      "fruits": [
+        "Clarity of strategic judgment, timely intuition, and original IP creation",
+        "Disciplined investment gains and joyful milestones with children or creative projects",
+        "Deepened spiritual focus and respected advisory standing"
+      ]
+    },
+    "unfavorable_triggers": {
+      "criteria": "H5 lord in H6/H8/H12, Shadbala < 100%, Kashta > Ishta, combust, or H5 SAV < 25.",
+      "warnings": [
+        "Over-speculation risk, concentrated equity drawdowns, or misplaced judgment",
+        "Creative block, anxiety over children/mentees, or romantic misunderstandings",
+        "Gastric acidity, stress ulcers, or decision fatigue"
+      ]
+    }
+  },
+  {
+    "house": 6,
+    "sanskrit_name": "Ari Bhava",
+    "bphs_chapters": "BPHS Ch. 11 v. 7; Ch. 17 vv. 1–16; Ch. 32 vv. 16–19",
+    "classification": ["Upachaya", "Dusthana", "Apoklima"],
+    "sthira_karakas": ["mars", "saturn"],
+    "bhavat_bhavam_house": 11,
+    "body_parts_health": [
+      "Intestines, lower abdomen, kidneys, and metabolic elimination",
+      "Acute inflammation, immune defense, and stress-related ailments"
+    ],
+    "classical_significations": [
+      "Enemies, rivals, competitors, and litigation",
+      "Diseases, wounds, and physical recovery capacity",
+      "Debts (Rina), financial obligations, and theft",
+      "Service, daily labor, subordinates, and maternal uncle",
+      "Obstacles, hard testing, and disciplined victory over adversity",
+      "Pets and small domestic animals"
+    ],
+    "modern_era_domains": {
+      "career_and_business": [
+        "Competitive execution, SLA compliance, DevOps debugging, and QA testing",
+        "Healthcare, legal compliance, audit, cybersecurity, and dispute resolution",
+        "Full-time employment routines, team operations, and vendor management"
+      ],
+      "finance_and_assets": [
+        "Debt servicing, credit facilities, working-capital management, and tax audits",
+        "Outperforming market competitors and turning operational rigor into profit"
+      ],
+      "relationships_and_family": [
+        "Managing workplace politics, legal adversaries, and service staff fairly",
+        "Resolving chronic friction through clear contracts and boundaries"
+      ],
+      "psychology_and_lifestyle": [
+        "Grit, daily routines, hygiene, preventive health protocols, and crisis poise",
+        "Avoiding perfectionist burnout, anxiety loops, or petty conflict"
+      ]
+    },
+    "favorable_triggers": {
+      "criteria": "H6 lord strong or Vipareeta/Upachaya active (Shadbala >= 100%, Ishta > Kashta), Mars/Saturn well-channeled, and H6 SAV >= 28.",
+      "fruits": [
+        "Decisive victory over competitors, clean legal settlements, and debt payoff",
+        "High operational stamina, sharp troubleshooting, and resilient recovery from illness",
+        "Consistent rewards from structured daily execution and service excellence"
+      ]
+    },
+    "unfavorable_triggers": {
+      "criteria": "H6 lord afflicted, Shadbala < 100%, Kashta > Ishta, or weak Lagnesha with H6 SAV < 25.",
+      "warnings": [
+        "Mounting debt/interest burden, compliance penalties, or protracted disputes",
+        "Recurring digestive/inflammatory flare-ups or exhaustion from overwork",
+        "Workplace friction, vendor failures, or costly operational errors"
+      ]
+    }
+  },
+  {
+    "house": 7,
+    "sanskrit_name": "Yuvati Bhava",
+    "bphs_chapters": "BPHS Ch. 11 v. 8; Ch. 18 vv. 1–18; Ch. 32 v. 18",
+    "classification": ["Kendra", "Maraka"],
+    "sthira_karakas": ["venus"],
+    "bhavat_bhavam_house": 1,
+    "body_parts_health": [
+      "Pelvic region, lower back, kidneys, bladder, and reproductive organs",
+      "Hormonal balance and systemic equilibrium"
+    ],
+    "classical_significations": [
+      "Spouse, marriage, and lifelong committed partnership",
+      "Trade, commerce, merchants, and business contracts",
+      "Foreign travel, distant journeys, and public dealings",
+      "Sensual desire (Kama), diplomacy, and mutual reciprocity",
+      "Legal partnerships, allies, and open opponents",
+      "Physical stamina and Maraka sensitivity in old age"
+    ],
+    "modern_era_domains": {
+      "career_and_business": [
+        "B2B enterprise clients, co-founders, M&A negotiations, and strategic alliances",
+        "Customer-facing consulting, legal contracts, PR, and cross-border commerce",
+        "Retail demand, market liquidity, and marketplace platforms"
+      ],
+      "finance_and_assets": [
+        "Partnership equity splits, joint accounts, commercial retainers, and FX trade",
+        "Revenue from direct client contracts and negotiated terms"
+      ],
+      "relationships_and_family": [
+        "Marriage quality, spouse's wellbeing, and equitable give-and-take",
+        "Long-term business partners and trustworthy external advisors"
+      ],
+      "psychology_and_lifestyle": [
+        "Mirroring in relationships, diplomatic poise, and social adaptability",
+        "Balancing independence with mutual interdependence"
+      ]
+    },
+    "favorable_triggers": {
+      "criteria": "H7 lord strong (Shadbala >= 100%, Ishta > Kashta), Venus well-placed, benefics influencing H7, and H7 SAV >= 28.",
+      "fruits": [
+        "Harmonious marriage/partnership dynamics and high-trust client retention",
+        "Win-win contract negotiations, profitable B2B expansion, and smooth foreign deals",
+        "Strong public goodwill and balanced interpersonal reciprocity"
+      ]
+    },
+    "unfavorable_triggers": {
+      "criteria": "H7 lord in H6/H8/H12, Shadbala < 100%, Kashta > Ishta, Venus combust/afflicted, or H7 SAV < 25.",
+      "warnings": [
+        "Marital tension, misaligned expectations with co-founders, or contract disputes",
+        "Client churn, unfavorable terms in agreements, or partner-related stress",
+        "Lower-back, kidney, or reproductive-health sensitivity"
+      ]
+    }
+  },
+  {
+    "house": 8,
+    "sanskrit_name": "Randhra Bhava",
+    "bphs_chapters": "BPHS Ch. 11 v. 9; Ch. 19 vv. 1–14; Ch. 32 v. 19",
+    "classification": ["Dusthana", "Panaphara"],
+    "sthira_karakas": ["saturn"],
+    "bhavat_bhavam_house": 3,
+    "body_parts_health": [
+      "Chronic/latent vulnerabilities, excretory system, and reproductive organs",
+      "Surgical zones, trauma recovery, and deep nervous-system stress"
+    ],
+    "classical_significations": [
+      "Longevity (Ayus), chronic illness, and existential turning points",
+      "Hidden wealth, legacies, dowry, and unearned inheritance",
+      "Occult sciences, Jyotisha, Tantra, and secret knowledge",
+      "Sudden reverses, scandals, humiliations, and obstacles",
+      "Transformation, death/rebirth cycles, and deep psychological endurance",
+      "Partner's wealth (2nd from 7th)"
+    ],
+    "modern_era_domains": {
+      "career_and_business": [
+        "Deep R&D, cybersecurity, forensics, intelligence, quantitative research, and astrology",
+        "Turnaround management, restructuring, venture crisis response, and insurance",
+        "Backend architecture, cryptography, and hidden-pattern discovery"
+      ],
+      "finance_and_assets": [
+        "Other people's money (OPM), venture capital, insurance payouts, tax refunds, and inheritance",
+        "Tail-risk hedging, derivatives risk, and sudden liquidity shocks"
+      ],
+      "relationships_and_family": [
+        "Shared marital finances, in-laws, deep intimacy, and unspoken trust dynamics",
+        "Secrets, power asymmetries, and crisis resilience with partners"
+      ],
+      "psychology_and_lifestyle": [
+        "Shadow work, trauma healing, stoic endurance under sudden disruption",
+        "Research obsession vs. catastrophic anxiety or paranoia"
+      ]
+    },
+    "favorable_triggers": {
+      "criteria": "H8 lord strong (e.g. Vipareeta Raja Yoga or own sign, Shadbala >= 100%, Ishta > Kashta), Saturn steady, and H8 SAV >= 28.",
+      "fruits": [
+        "Breakthrough research insights, investigative mastery, and calm crisis navigation",
+        "Unexpected capital inflows via grants, insurance, tax settlements, or shared assets",
+        "Profound personal transformation and strong longevity resilience"
+      ]
+    },
+    "unfavorable_triggers": {
+      "criteria": "H8 lord weak (Shadbala < 100%, Kashta > Ishta), afflicting Lagna/Moon, or H8 SAV < 25.",
+      "warnings": [
+        "Sudden disruptions, unexpected tax/insurance liabilities, or tail-risk losses",
+        "Chronic health flare-ups, surgical interventions, or prolonged uncertainty",
+        "Trust breaches, hidden reputational leaks, or intense psychological overwhelm"
+      ]
+    }
+  },
+  {
+    "house": 9,
+    "sanskrit_name": "Dharma Bhava",
+    "bphs_chapters": "BPHS Ch. 11 v. 10; Ch. 20 vv. 1–16; Ch. 32 vv. 14–17",
+    "classification": ["Trikona", "Apoklima"],
+    "sthira_karakas": ["sun", "jupiter"],
+    "bhavat_bhavam_house": 5,
+    "body_parts_health": [
+      "Hips, thighs, arterial circulation, and sciatic pathways",
+      "Liver vitality and regenerative optimism"
+    ],
+    "classical_significations": [
+      "Dharma, righteousness, ethics, and philosophical worldview",
+      "Fortune (Bhagya), grace, and protective providence",
+      "Father, gurus, preceptors, and spiritual guides",
+      "Higher learning, scriptures, law, and university wisdom",
+      "Long-distance pilgrimages, overseas voyages, and temples",
+      "Charity, penance, and auspicious ceremonies"
+    ],
+    "modern_era_domains": {
+      "career_and_business": [
+        "Executive strategy, international expansion, academia, publishing, and law/policy",
+        "Venture thesis clarity, cross-border partnerships, and thought leadership",
+        "Mentorship from senior leaders, board advisors, and domain authorities"
+      ],
+      "finance_and_assets": [
+        "Long-horizon compounding wealth, global markets, grants, and fortunate timing",
+        "Philanthropic endowments and high-ROI educational investments"
+      ],
+      "relationships_and_family": [
+        "Relationship with father, mentors, spiritual teachers, and grandchildren",
+        "Shared moral values and long-range vision within family life"
+      ],
+      "psychology_and_lifestyle": [
+        "Optimism, ethical integrity, meaning-making, and international travel",
+        "Synthesizing disparate knowledge into coherent wisdom"
+      ]
+    },
+    "favorable_triggers": {
+      "criteria": "H9 lord strong (Shadbala >= 100%, Ishta > Kashta), Sun/Jupiter well-placed, Dharma-Karmadhipati yoga active, and H9 SAV >= 28.",
+      "fruits": [
+        "Timely tailwinds (Bhagya), protective grace, and doors opening via respected mentors",
+        "Success in higher studies, legal approvals, publishing, and international endeavors",
+        "Strong alignment between ethical conviction and long-term prosperity"
+      ]
+    },
+    "unfavorable_triggers": {
+      "criteria": "H9 lord in H6/H8/H12, Shadbala < 100%, Kashta > Ishta, or H9 SAV < 25.",
+      "warnings": [
+        "Friction with father, mentors, academic boards, or regulatory/visa delays",
+        "Dogmatic thinking, loss of confidence in long-term vision, or missed timing",
+        "Thigh/hip strain or exhaustion during long international travel"
+      ]
+    }
+  },
+  {
+    "house": 10,
+    "sanskrit_name": "Karma Bhava",
+    "bphs_chapters": "BPHS Ch. 11 v. 11; Ch. 21 vv. 1–14; Ch. 32 vv. 14–19",
+    "classification": ["Kendra", "Upachaya"],
+    "sthira_karakas": ["sun", "mercury", "jupiter", "saturn"],
+    "bhavat_bhavam_house": 7,
+    "body_parts_health": [
+      "Knees, patella, skeletal joints, and postural backbone",
+      "Occupational stamina under public accountability"
+    ],
+    "classical_significations": [
+      "Profession, livelihood (Jeevika), Karma, and worldly deeds",
+      "Royal authority, government patronage, rank, and honors",
+      "Public reputation (Kirti), prestige, and command over others",
+      "Commerce, administrative competence, and enduring achievements",
+      "Conduct in the public arena and paternal legacy"
+    ],
+    "modern_era_domains": {
+      "career_and_business": [
+        "Executive leadership, promotions, institutional roles, and government/enterprise contracts",
+        "Public track record, shipping flagship products, and market reputation",
+        "Industry authority, regulatory standing, and career inflection milestones"
+      ],
+      "finance_and_assets": [
+        "Primary career compensation, executive equity, corporate revenue scale",
+        "Asset value created through public brand trust and operational track record"
+      ],
+      "relationships_and_family": [
+        "Dynamic with bosses, regulators, boards, and public stakeholders",
+        "Balancing workaholic ambition against home responsibilities (10th vs 4th axis)"
+      ],
+      "psychology_and_lifestyle": [
+        "Sense of vocation, ambition, accountability, and social contribution",
+        "Knee/joint care and avoiding public burnout"
+      ]
+    },
+    "favorable_triggers": {
+      "criteria": "H10 lord strong (Shadbala >= 100%, Ishta > Kashta), Digbala planets in H10 (Sun/Mars), H10 Bhava Bala high, and H10 SAV >= 28.",
+      "fruits": [
+        "Career elevation, promotions, high-value enterprise mandates, and public recognition",
+        "Decisive execution capacity and durable institutional credibility",
+        "Smooth alignment with leadership, regulators, and industry peers"
+      ]
+    },
+    "unfavorable_triggers": {
+      "criteria": "H10 lord in H6/H8/H12, Shadbala < 100%, Kashta > Ishta, combust, or H10 SAV < 25.",
+      "warnings": [
+        "Career stagnation, workplace power struggles, or unwanted role changes",
+        "Public criticism, compliance scrutiny, or mismatched effort-to-recognition ratio",
+        "Knee pain, joint stiffness, or overwork fatigue"
+      ]
+    }
+  },
+  {
+    "house": 11,
+    "sanskrit_name": "Labha Bhava",
+    "bphs_chapters": "BPHS Ch. 11 v. 12; Ch. 22 vv. 1–10; Ch. 32 v. 17",
+    "classification": ["Upachaya", "Panaphara"],
+    "sthira_karakas": ["jupiter"],
+    "bhavat_bhavam_house": 9,
+    "body_parts_health": [
+      "Calves, shins, ankles, and left ear",
+      "Peripheral circulation and recovery vitality"
+    ],
+    "classical_significations": [
+      "Gains, income inflows (Labha), and fulfillment of desires",
+      "Elder siblings, noble friends, and influential networks",
+      "Secondary trade profits, surplus realizations, and honors",
+      "Left ear and calves/ankles",
+      "Growth over time (strongest Upachaya house)"
+    ],
+    "modern_era_domains": {
+      "career_and_business": [
+        "Distribution networks, SaaS recurring ARR, platform ecosystems, and community leverage",
+        "Scaling beyond solo hours via partnerships, affiliates, and alumni networks",
+        "Achieving OKRs, milestone payouts, and liquidity events"
+      ],
+      "finance_and_assets": [
+        "Gross income inflows, dividends, realized capital gains, bonuses, and cash flow velocity",
+        "Multi-channel income streams and scalable compounding"
+      ],
+      "relationships_and_family": [
+        "Elder siblings, professional associations, masterminds, and supportive patrons",
+        "Friendships that turn into commercial alliances"
+      ],
+      "psychology_and_lifestyle": [
+        "Goal-setting ambition, optimism about abundance, and long-horizon patience",
+        "Avoiding chasing validation or over-extending across too many circles"
+      ]
+    },
+    "favorable_triggers": {
+      "criteria": "H11 lord strong (Shadbala >= 100%, Ishta > Kashta), Dhana Yoga involving H11, Jupiter strong, and H11 SAV >= 30.",
+      "fruits": [
+        "Strong realized gains, milestone bonuses, and expanding multi-source cash flow",
+        "High-leverage introductions from elder siblings, mentors, and influential networks",
+        "Consistent realization of long-held career and financial ambitions"
+      ]
+    },
+    "unfavorable_triggers": {
+      "criteria": "H11 lord in H6/H8/H12, Shadbala < 100%, Kashta > Ishta, or H11 SAV < 25.",
+      "warnings": [
+        "Delayed receivables, lower-than-projected payouts, or unreliable acquaintances",
+        "Tension with elder siblings or group/network politics",
+        "Ankle/calf injuries or left-ear sensitivity"
+      ]
+    }
+  },
+  {
+    "house": 12,
+    "sanskrit_name": "Vyaya Bhava",
+    "bphs_chapters": "BPHS Ch. 11 v. 13; Ch. 23 vv. 1–14; Ch. 32 v. 19",
+    "classification": ["Dusthana", "Apoklima"],
+    "sthira_karakas": ["saturn"],
+    "bhavat_bhavam_house": 11,
+    "body_parts_health": [
+      "Feet, soles, left eye, and lymphatic/sleep architecture",
+      "Hospitalization recovery and subconscious nervous restoration"
+    ],
+    "classical_significations": [
+      "Expenditure (Vyaya), losses, charity, and relinquishment",
+      "Foreign lands, distant residence, and exile/retreat",
+      "Sleep, bed pleasures, isolation, and hospitals/ashrams",
+      "Final liberation (Moksha) and spiritual transcendence",
+      "Left eye and feet",
+      "Secret enemies and behind-the-scenes work"
+    ],
+    "modern_era_domains": {
+      "career_and_business": [
+        "Global/offshore clients, remote international careers, and multinational expansion",
+        "Stealth-mode R&D, institutional research, nonprofits, and wellness retreats",
+        "Cloud/compute CapEx, R&D burn rate, and behind-the-scenes architecture"
+      ],
+      "finance_and_assets": [
+        "Capital deployment, CapEx, charitable giving, taxes, subscriptions, and burn rate",
+        "Foreign remittances, offshore investments, and unhedged expense leakage"
+      ],
+      "relationships_and_family": [
+        "Intimate privacy, healthy solitude, and cross-border/long-distance relationships",
+        "Quiet service or support behind the scenes"
+      ],
+      "psychology_and_lifestyle": [
+        "Deep REM sleep, meditation, digital detox, and letting go of sunk costs",
+        "Escapism risk vs. genuine spiritual insight and restorative rest"
+      ]
+    },
+    "favorable_triggers": {
+      "criteria": "H12 lord well-placed (or Vipareeta Raja Yoga), benefics in H12, strong H12 SAV >= 28 for controlled CapEx, and sound sleep/overseas focus.",
+      "fruits": [
+        "Productive capital investment, profitable foreign/remote income, and peaceful sleep",
+        "Intentional charitable impact, deep meditation, and clean exit from draining commitments",
+        "Smooth international relocation or cross-border research success"
+      ]
+    },
+    "unfavorable_triggers": {
+      "criteria": "H12 lord weak (Shadbala < 100%, Kashta > Ishta), heavy malefic affliction on H12/Lagnesha, or H12 SAV < 25 with high H12 >> H11.",
+      "warnings": [
+        "Unplanned cash burn, sunk-cost losses, fines, or unbudgeted medical/travel costs",
+        "Insomnia, isolation stress, or feeling drained without visible ROI",
+        "Left-eye strain, foot/ankle fatigue, or hidden opposition"
+      ]
+    }
+  }
+]

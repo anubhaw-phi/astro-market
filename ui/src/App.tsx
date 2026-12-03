@@ -25,6 +25,7 @@ import { StrengthTab } from './components/StrengthTab';
 import { YogasTab } from './components/YogasTab';
 import { VarshaphalTab } from './components/VarshaphalTab';
 import { CompareTab } from './components/CompareTab';
+import { BphsReferenceTab } from './components/BphsReferenceTab';
 import { NewKundaliDialog } from './components/NewKundaliDialog';
 import { PrintPageView } from './components/PrintPageView';
 import { AlertTriangle, MapPin, Clock, Calendar, Pencil, FileDown } from 'lucide-react';
@@ -161,6 +162,7 @@ export default function App() {
     | 'varshaphal'
     | 'chakras'
     | 'compare'
+    | 'bphs_ref'
     | 'export';
 
   const [activeTab, setActiveTab] = useState<WorkbenchTab>('dashboard');
@@ -274,6 +276,7 @@ export default function App() {
     { key: 'varshaphal', labelEn: 'Varshaphal', labelHi: 'वर्षफल' },
     { key: 'chakras', labelEn: 'Chakras', labelHi: 'चक्र' },
     { key: 'compare', labelEn: 'Compare', labelHi: 'तुलना' },
+    { key: 'bphs_ref', labelEn: 'Jyotisha Reference', labelHi: 'ज्योतिष संदर्भ' },
   ];
 
   const handleNavigateFromDashboard = (tabKey: string) => {
@@ -620,6 +623,11 @@ export default function App() {
                 {/* Tab: Compare (Two Charts Descriptive Comparison) */}
                 {activeTab === 'compare' && activeKundali && (
                   <CompareTab key={`${activeKundali.id}-${activeKundali.local_datetime}-${activeKundali.lat}-${activeKundali.lon}`} activeKundali={activeKundali} allKundalis={kundalis} lang={lang} chartStyle={chartStyle} />
+                )}
+
+                {/* Tab: Jyotisha Reference (BPHS Classical + Modern 2026 KB) */}
+                {activeTab === 'bphs_ref' && (
+                  <BphsReferenceTab kundali={activeKundali} lang={lang} />
                 )}
 
                 {/* Tab: Chakras (Sarvatobhadra & Kota grouped cleanly) */}
