@@ -388,13 +388,13 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
           flex: '1 1 0',
           minHeight: 0,
           overflowY: 'auto',
-          paddingRight: '4px',
+          width: '100%',
         }}
       >
-        <div className="workbench-section-stack" style={{ paddingBottom: 'var(--space-2)' }}>
+        <div className="workbench-section-stack" style={{ paddingBottom: 'var(--space-2)', width: '100%' }}>
       {/* SUBTAB 1: COMPARATIVE BARS (Row 1: 7 Grahas + Rahu/Ketu | Row 2: 12 Bhavas) */}
       {activeSubTab === 'overview' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', maxWidth: '1320px', width: '100%' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', width: '100%' }}>
           {/* Row 1: Responsive 2-Column Layout (Col 1: 7 Planets, Col 2: Rahu & Ketu) */}
           <div
             data-testid="overview-row-1-grid"
@@ -574,7 +574,7 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
                   gap: '10px 16px',
                   padding: 'var(--space-3)',
                 }}
