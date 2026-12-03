@@ -561,7 +561,7 @@ export default function App() {
                   role="tabpanel"
                   aria-labelledby={activeTab === 'export' ? 'btn-open-export' : `workbench-tab-${activeTab}`}
                   style={
-                    activeTab === 'bphs_ref'
+                    activeTab === 'bphs_ref' || activeTab === 'strength'
                       ? { overflowY: 'hidden', display: 'flex', flexDirection: 'column' }
                       : undefined
                   }

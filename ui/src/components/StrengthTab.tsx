@@ -258,211 +258,286 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
   const maxHouseVirupas = Math.max(...data.bhavas.map((b: any) => b.total_bhava_bala), 1);
 
   return (
-    <div className="workbench-section-stack">
-      {/* Top Header & Unified Tablist */}
-      <div className="panel">
-        <div className="panel-header" style={{ flexWrap: 'wrap', gap: '8px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Shield size={15} color="var(--accent)" />
-            <span style={{ fontWeight: 700, fontSize: '13px' }}>
-              {lang === 'hi' ? 'षड्बल एवं भाव बल विश्लेषण' : 'Planetary & House Strength (Shadbala & Bhava Bala)'}
-            </span>
+    <div
+      data-testid="strength-tab-root"
+      style={{
+        flex: '1 1 0',
+        minHeight: 0,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 'var(--space-3)',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Fixed Header: Title + Subtabs + Info Banner + 4 KPI Cards */}
+      <div
+        data-testid="strength-fixed-header"
+        style={{
+          flexShrink: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 'var(--space-2)',
+        }}
+      >
+        {/* Top Header & Unified Tablist */}
+        <div className="panel">
+          <div className="panel-header" style={{ flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Shield size={15} color="var(--accent)" />
+              <span style={{ fontWeight: 700, fontSize: '13px' }}>
+                {lang === 'hi' ? 'षड्बल एवं भाव बल विश्लेषण' : 'Planetary & House Strength (Shadbala & Bhava Bala)'}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowInfo(!showInfo)}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', padding: '3px 8px', background: showInfo ? 'var(--accent-subtle)' : 'var(--surface)' }}
+            >
+              <Info size={13} />
+              <span>{lang === 'hi' ? 'षड्बल निर्देशिका' : 'Strength Guide'}</span>
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowInfo(!showInfo)}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', padding: '3px 8px', background: showInfo ? 'var(--accent-subtle)' : 'var(--surface)' }}
-          >
-            <Info size={13} />
-            <span>{lang === 'hi' ? 'षड्बल निर्देशिका' : 'Strength Guide'}</span>
-          </button>
+          <div className="workbench-tablist" role="tablist" aria-label="Strength Sections">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSubTab === 'overview'}
+              className="workbench-tab"
+              onClick={() => setActiveSubTab('overview')}
+            >
+              {lang === 'hi' ? 'षड्बल तुलना (अवलोकन)' : 'Comparative Strength'}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSubTab === 'planets'}
+              className="workbench-tab"
+              onClick={() => setActiveSubTab('planets')}
+            >
+              {lang === 'hi' ? 'षड्बल घटक (६ बल)' : 'Planet Components'}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSubTab === 'bhavas'}
+              className="workbench-tab"
+              onClick={() => setActiveSubTab('bhavas')}
+            >
+              {lang === 'hi' ? 'भाव बल (१२ भाव)' : 'Bhava Bala (12 Houses)'}
+            </button>
+          </div>
         </div>
 
-        <div className="workbench-tablist" role="tablist" aria-label="Strength Sections">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeSubTab === 'overview'}
-            className="workbench-tab"
-            onClick={() => setActiveSubTab('overview')}
-          >
-            {lang === 'hi' ? 'षड्बल तुलना (अवलोकन)' : 'Comparative Strength'}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeSubTab === 'planets'}
-            className="workbench-tab"
-            onClick={() => setActiveSubTab('planets')}
-          >
-            {lang === 'hi' ? 'षड्बल घटक (६ बल)' : 'Planet Components'}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeSubTab === 'bhavas'}
-            className="workbench-tab"
-            onClick={() => setActiveSubTab('bhavas')}
-          >
-            {lang === 'hi' ? 'भाव बल (१२ भाव)' : 'Bhava Bala (12 Houses)'}
-          </button>
+        {/* Info Panel (EN / HI) */}
+        {showInfo && (
+          <div className="info-banner-note" style={{ maxHeight: '24vh', overflowY: 'auto' }}>
+            <div style={{ fontWeight: 700, marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <HelpCircle size={14} />
+              <span>{lang === 'hi' ? 'षड्बल एवं भाव बल शास्त्रीय आधार' : 'Classical Shadbala & Bhava Bala Guide'}</span>
+            </div>
+            {lang === 'hi' ? (
+              <div>
+                षड्बल महर्षि पाराशर (बृहत्पाराशर होराशास्त्र, अध्याय २७-२९) द्वारा प्रतिपादित ग्रहों के ६ प्रकार के बलों (स्थान, दिग्, काल, चेष्टा, नैसर्गिक, दृग्) का योग है।
+                प्रत्येक ग्रह की न्यूनतम आवश्यकता (रूप में: सूर्य ६.५, चन्द्र ६.०, मंगल ५.०, बुध ७.०, गुरु ६.५, शुक्र ५.५, शनि ५.०) निर्धारित है; सामर्थ्य % = (रूप / न्यूनतम आवश्यकता) × १००। १००% या अधिक होने पर ग्रह पूर्ण बली माना जाता है। सूर्य एवं चन्द्र का चेष्टा बल उनके द्विगुणित अयन व पक्ष बल में समाहित रहता है।
+                भाव बल (अध्याय ३०) भावाधिपति बल, भाव दिग्बल एवं भाव दृष्टि बल का योग है।
+              </div>
+            ) : (
+              <div>
+                Shadbala represents the 6-fold source of planetary strength codified in Brihat Parashara Hora Shastra (BPHS Ch. 27–29): Sthana, Dig, Kaala, Chesta, Naisargika, and Drik.
+                Strength % = (Rupas / Minimum Requirement) × 100 (≥ 100% indicates adequate strength; BPHS Ch. 27 minimums: Sun 6.5, Moon 6.0, Mars 5.0, Mercury 7.0, Jupiter 6.5, Venus 5.5, Saturn 5.0 Rupas). Per BPHS Ch. 27 v. 18, Sun and Moon Cheshta Bala are already folded into doubled Ayana and Paksha Bala inside Kaala Bala. Bhava Bala (BPHS Ch. 30) sums Bhavadhipati, Bhavdig, and Bhavdrishti Bala.
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Chart Facts Bar */}
+        <div className="kpi-grid-4">
+          <div className="kpi-card">
+            <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'सर्वाधिक बली ग्रह' : 'Strongest Planet'}</div>
+            <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--accent)', textTransform: 'capitalize' }}>
+              {getPlanetLabel(data.strongest_planet, lang)} ({getStrengthPct(data.planets[data.strongest_planet]).toFixed(0)}%)
+            </div>
+          </div>
+          <div className="kpi-card">
+            <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'न्यूनतम बली ग्रह' : 'Weakest Planet'}</div>
+            <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'capitalize' }}>
+              {getPlanetLabel(data.weakest_planet, lang)} ({getStrengthPct(data.planets[data.weakest_planet]).toFixed(0)}%)
+            </div>
+          </div>
+          <div className="kpi-card">
+            <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'सर्वाधिक बली भाव' : 'Strongest House'}</div>
+            <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--accent)' }}>
+              {lang === 'hi' ? `भाव ${data.strongest_bhava}` : `House ${data.strongest_bhava}`} ({data.bhavas.find((b: any) => b.bhava === data.strongest_bhava)?.total_bhava_bala} v)
+            </div>
+          </div>
+          <div className="kpi-card">
+            <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'न्यूनतम बली भाव' : 'Weakest House'}</div>
+            <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-muted)' }}>
+              {lang === 'hi' ? `भाव ${data.weakest_bhava}` : `House ${data.weakest_bhava}`} ({data.bhavas.find((b: any) => b.bhava === data.weakest_bhava)?.total_bhava_bala} v)
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Info Panel (EN / HI) */}
-      {showInfo && (
-        <div className="info-banner-note">
-          <div style={{ fontWeight: 700, marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <HelpCircle size={14} />
-            <span>{lang === 'hi' ? 'षड्बल एवं भाव बल शास्त्रीय आधार' : 'Classical Shadbala & Bhava Bala Guide'}</span>
-          </div>
-          {lang === 'hi' ? (
-            <div>
-              षड्बल महर्षि पाराशर (बृहत्पाराशर होराशास्त्र, अध्याय २७-२९) द्वारा प्रतिपादित ग्रहों के ६ प्रकार के बलों (स्थान, दिग्, काल, चेष्टा, नैसर्गिक, दृग्) का योग है।
-              प्रत्येक ग्रह की न्यूनतम आवश्यकता (रूप में: सूर्य ६.५, चन्द्र ६.०, मंगल ५.०, बुध ७.०, गुरु ६.५, शुक्र ५.५, शनि ५.०) निर्धारित है; सामर्थ्य % = (रूप / न्यूनतम आवश्यकता) × १००। १००% या अधिक होने पर ग्रह पूर्ण बली माना जाता है। सूर्य एवं चन्द्र का चेष्टा बल उनके द्विगुणित अयन व पक्ष बल में समाहित रहता है।
-              भाव बल (अध्याय ३०) भावाधिपति बल, भाव दिग्बल एवं भाव दृष्टि बल का योग है।
-            </div>
-          ) : (
-            <div>
-              Shadbala represents the 6-fold source of planetary strength codified in Brihat Parashara Hora Shastra (BPHS Ch. 27–29): Sthana, Dig, Kaala, Chesta, Naisargika, and Drik.
-              Strength % = (Rupas / Minimum Requirement) × 100 (≥ 100% indicates adequate strength; BPHS Ch. 27 minimums: Sun 6.5, Moon 6.0, Mars 5.0, Mercury 7.0, Jupiter 6.5, Venus 5.5, Saturn 5.0 Rupas). Per BPHS Ch. 27 v. 18, Sun and Moon Cheshta Bala are already folded into doubled Ayana and Paksha Bala inside Kaala Bala. Bhava Bala (BPHS Ch. 30) sums Bhavadhipati, Bhavdig, and Bhavdrishti Bala.
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Chart Facts Bar */}
-      <div className="kpi-grid-4">
-        <div className="kpi-card">
-          <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'सर्वाधिक बली ग्रह' : 'Strongest Planet'}</div>
-          <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--accent)', textTransform: 'capitalize' }}>
-            {getPlanetLabel(data.strongest_planet, lang)} ({getStrengthPct(data.planets[data.strongest_planet]).toFixed(0)}%)
-          </div>
-        </div>
-        <div className="kpi-card">
-          <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'न्यूनतम बली ग्रह' : 'Weakest Planet'}</div>
-          <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'capitalize' }}>
-            {getPlanetLabel(data.weakest_planet, lang)} ({getStrengthPct(data.planets[data.weakest_planet]).toFixed(0)}%)
-          </div>
-        </div>
-        <div className="kpi-card">
-          <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'सर्वाधिक बली भाव' : 'Strongest House'}</div>
-          <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--accent)' }}>
-            {lang === 'hi' ? `भाव ${data.strongest_bhava}` : `House ${data.strongest_bhava}`} ({data.bhavas.find((b: any) => b.bhava === data.strongest_bhava)?.total_bhava_bala} v)
-          </div>
-        </div>
-        <div className="kpi-card">
-          <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'न्यूनतम बली भाव' : 'Weakest House'}</div>
-          <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-muted)' }}>
-            {lang === 'hi' ? `भाव ${data.weakest_bhava}` : `House ${data.weakest_bhava}`} ({data.bhavas.find((b: any) => b.bhava === data.weakest_bhava)?.total_bhava_bala} v)
-          </div>
-        </div>
-      </div>
-
-      {/* SUBTAB 1: COMPARATIVE BARS (7 Grahas + Rahu/Ketu Nodes + 12 Bhavas) */}
+      {/* Scrollable Body: Only Charts & Tables Scroll */}
+      <div
+        data-testid="strength-scroll-body"
+        style={{
+          flex: '1 1 0',
+          minHeight: 0,
+          overflowY: 'auto',
+          paddingRight: '4px',
+        }}
+      >
+        <div className="workbench-section-stack" style={{ paddingBottom: 'var(--space-2)' }}>
+      {/* SUBTAB 1: COMPARATIVE BARS (Row 1: 7 Grahas + Rahu/Ketu | Row 2: 12 Bhavas) */}
       {activeSubTab === 'overview' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
-          {/* Row 1: 7 Classical Planets Shadbala % */}
-          <div className="panel" data-testid="overview-planets-bars">
-            <div className="panel-header">
-              <span style={{ fontWeight: 700, fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <BarChart3 size={15} color="var(--accent)" />
-                {lang === 'hi' ? 'ग्रह षड्बल सामर्थ्य % (न्यूनतम आवश्यकता के सापेक्ष)' : 'Planetary Shadbala Strength % (vs Minimum Requirement)'}
-              </span>
-              <span className="badge">
-                {lang === 'hi' ? 'सीमा = 100%' : 'Threshold = 100%'}
-              </span>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: 'var(--space-3)' }}>
-              {[...planetsList]
-                .sort((a, b) => getStrengthPct(b) - getStrengthPct(a))
-                .map((p) => {
-                  const sPct = getStrengthPct(p);
-                  const pct = Math.min(100, Math.round((sPct / maxPct) * 100));
-                  const thresholdPct = Math.round((100.0 / maxPct) * 100);
-                  const isAdequate = sPct >= 100.0;
-
-                  return (
-                    <ComparativeBarRow
-                      key={p.planet}
-                      left={
-                        <span style={{ textTransform: 'capitalize' }}>
-                          {lang === 'hi'
-                            ? `क्रमांक ${p.relative_rank} — ${getPlanetLabel(p.planet, lang)}`
-                            : `Rank #${p.relative_rank} — ${getPlanetLabel(p.planet, lang)}`}
-                        </span>
-                      }
-                      right={`${sPct.toFixed(0)}% (${p.shadbala_rupas.toFixed(2)} / ${p.minimum_requirement.toFixed(1)} ${lang === 'hi' ? 'रूप' : 'Rupas'})`}
-                      barPct={pct}
-                      barColor={isAdequate ? 'var(--accent)' : 'var(--text-muted)'}
-                      thresholdLeftPct={thresholdPct}
-                      thresholdTitle={lang === 'hi' ? '100% न्यूनतम आवश्यकता' : '100% Minimum Requirement'}
-                    />
-                  );
-                })}
-            </div>
-          </div>
-
-          {/* Row 2: Rahu & Ketu (Chaya Grahas) on 100% Full Bar Scale */}
-          {data.nodal_strengths && (data.nodal_strengths.rahu || data.nodal_strengths.ketu) && (
-            <div className="panel" data-testid="overview-nodal-bars">
-              <div className="panel-header" style={{ flexWrap: 'wrap', gap: '8px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)', maxWidth: '1320px', width: '100%' }}>
+          {/* Row 1: Responsive 2-Column Layout (Col 1: 7 Planets, Col 2: Rahu & Ketu) */}
+          <div
+            data-testid="overview-row-1-grid"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))',
+              gap: 'var(--space-3)',
+              alignItems: 'stretch',
+            }}
+          >
+            {/* Col 1: 7 Classical Planets Shadbala % */}
+            <div className="panel" data-testid="overview-planets-bars" style={{ minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+              <div className="panel-header">
                 <span style={{ fontWeight: 700, fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <BarChart3 size={15} color="var(--accent)" />
-                  {lang === 'hi'
-                    ? 'छाया ग्रह सामर्थ्य % (राहु एवं केतु — १००% पैमाना)'
-                    : 'Chaya Graha Strength % (Rahu & Ketu — 100% Scale)'}
+                  {lang === 'hi' ? 'ग्रह षड्बल सामर्थ्य % (न्यूनतम आवश्यकता के सापेक्ष)' : 'Planetary Shadbala Strength % (vs Minimum Req)'}
                 </span>
                 <span className="badge">
-                  {lang === 'hi' ? 'पूर्ण बार = 100% · सबल सीमा ≥ 65%' : 'Full Bar = 100% · Strong ≥ 65%'}
+                  {lang === 'hi' ? 'सीमा = 100%' : 'Threshold = 100%'}
                 </span>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: 'var(--space-3)' }}>
-                {(['rahu', 'ketu'] as const)
-                  .map((k) => data.nodal_strengths[k])
-                  .filter(Boolean)
-                  .sort((a: any, b: any) => (b.composite_pct ?? 0) - (a.composite_pct ?? 0))
-                  .map((ns: any, idx: number) => {
-                    const pct = Math.min(100, Math.max(0, Number(ns.composite_pct ?? 0)));
-                    const nodeKey = String(ns.planet).toLowerCase();
-                    const meta = PLANET_META[nodeKey];
-                    const barColor =
-                      pct >= 65
-                        ? 'var(--success)'
-                        : pct >= 45
-                        ? 'var(--accent)'
-                        : 'var(--danger)';
+                {[...planetsList]
+                  .sort((a, b) => getStrengthPct(b) - getStrengthPct(a))
+                  .map((p) => {
+                    const sPct = getStrengthPct(p);
+                    const pct = Math.min(100, Math.round((sPct / maxPct) * 100));
+                    const thresholdPct = Math.round((100.0 / maxPct) * 100);
+                    const isAdequate = sPct >= 100.0;
 
                     return (
                       <ComparativeBarRow
-                        key={nodeKey}
-                        testId={`overview-nodal-row-${nodeKey}`}
+                        key={p.planet}
                         left={
-                          <>
-                            {meta?.glyph || ''} Rank #{idx + 1} — {getPlanetLabel(nodeKey, lang)}
-                            <span style={{ color: 'var(--text-muted)', fontWeight: 400, fontSize: '11px', marginLeft: '6px' }}>
-                              ({ns.d1_sign} · H{ns.house_num} · {lang === 'hi' ? 'स्वामी' : 'Dispositor'}: {getPlanetLabel(ns.dispositor_name, lang)})
-                            </span>
-                          </>
+                          <span style={{ textTransform: 'capitalize' }}>
+                            {lang === 'hi'
+                              ? `क्रमांक ${p.relative_rank} — ${getPlanetLabel(p.planet, lang)}`
+                              : `Rank #${p.relative_rank} — ${getPlanetLabel(p.planet, lang)}`}
+                          </span>
                         }
-                        right={`${pct.toFixed(0)}% / 100% (${ns.tier})`}
+                        right={`${sPct.toFixed(0)}% (${p.shadbala_rupas.toFixed(2)} / ${p.minimum_requirement.toFixed(1)} ${lang === 'hi' ? 'रूप' : 'Rupas'})`}
                         barPct={pct}
-                        barColor={barColor}
-                        thresholdLeftPct={65}
-                        thresholdTitle={lang === 'hi' ? '65% सबल सीमा' : '65% Strong Threshold'}
+                        barColor={isAdequate ? 'var(--accent)' : 'var(--text-muted)'}
+                        thresholdLeftPct={thresholdPct}
+                        thresholdTitle={lang === 'hi' ? '100% न्यूनतम आवश्यकता' : '100% Minimum Requirement'}
                       />
                     );
                   })}
               </div>
             </div>
-          )}
 
-          {/* Row 3: 12 Houses Bhava Bala on 100% Relative Strength Scale */}
+            {/* Col 2: Rahu & Ketu (Chaya Grahas) on 100% Full Bar Scale */}
+            {data.nodal_strengths && (data.nodal_strengths.rahu || data.nodal_strengths.ketu) && (
+              <div className="panel" data-testid="overview-nodal-bars" style={{ minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+                <div className="panel-header" style={{ flexWrap: 'wrap', gap: '8px' }}>
+                  <span style={{ fontWeight: 700, fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <BarChart3 size={15} color="var(--accent)" />
+                    {lang === 'hi'
+                      ? 'छाया ग्रह सामर्थ्य % (राहु एवं केतु — १००% पैमाना)'
+                      : 'Chaya Graha Strength % (Rahu & Ketu — 100% Scale)'}
+                  </span>
+                  <span className="badge">
+                    {lang === 'hi' ? 'पूर्ण बार = 100% · सबल ≥ 65%' : 'Full Bar = 100% · Strong ≥ 65%'}
+                  </span>
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', padding: 'var(--space-3)', flex: 1, justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {(['rahu', 'ketu'] as const)
+                      .map((k) => data.nodal_strengths[k])
+                      .filter(Boolean)
+                      .sort((a: any, b: any) => (b.composite_pct ?? 0) - (a.composite_pct ?? 0))
+                      .map((ns: any, idx: number) => {
+                        const pct = Math.min(100, Math.max(0, Number(ns.composite_pct ?? 0)));
+                        const nodeKey = String(ns.planet).toLowerCase();
+                        const meta = PLANET_META[nodeKey];
+                        const barColor =
+                          pct >= 65
+                            ? 'var(--success)'
+                            : pct >= 45
+                            ? 'var(--accent)'
+                            : 'var(--danger)';
+
+                        return (
+                          <div key={nodeKey} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                            <ComparativeBarRow
+                              testId={`overview-nodal-row-${nodeKey}`}
+                              left={
+                                <>
+                                  {meta?.glyph || ''} Rank #{idx + 1} — {getPlanetLabel(nodeKey, lang)}
+                                  <span style={{ color: 'var(--text-muted)', fontWeight: 400, fontSize: '11px', marginLeft: '6px' }}>
+                                    ({ns.d1_sign} · H{ns.house_num})
+                                  </span>
+                                </>
+                              }
+                              right={`${pct.toFixed(0)}% / 100% (${ns.tier})`}
+                              barPct={pct}
+                              barColor={barColor}
+                              thresholdLeftPct={65}
+                              thresholdTitle={lang === 'hi' ? '65% सबल सीमा' : '65% Strong Threshold'}
+                            />
+                            <div
+                              style={{
+                                fontSize: '11px',
+                                color: 'var(--text-muted)',
+                                background: 'var(--surface-2)',
+                                border: '1px solid var(--border)',
+                                borderRadius: 'var(--radius-sm)',
+                                padding: '5px 8px',
+                                display: 'flex',
+                                flexWrap: 'wrap',
+                                gap: '8px',
+                              }}
+                            >
+                              <span>
+                                <strong>{lang === 'hi' ? 'राशिस्वामी:' : 'Dispositor:'}</strong>{' '}
+                                {getPlanetLabel(ns.dispositor_name, lang)} ({ns.dispositor_strength_pct?.toFixed(0)}%, H{ns.dispositor_house})
+                              </span>
+                              {ns.result_tendency && (
+                                <span>
+                                  <strong>{lang === 'hi' ? 'प्रवृत्ति:' : 'Tendency:'}</strong> {ns.result_tendency}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                  </div>
+
+                  <div style={{ fontSize: '11px', color: 'var(--text-muted)', borderTop: '1px solid var(--border)', paddingTop: '8px' }}>
+                    {lang === 'hi'
+                      ? 'राहु-केतु का मूल्यांकन ४ पाराशरी स्तंभों (राशिस्वामी 45%, D1 20%, भाव/SAV 20%, D9/दृष्टि 15%) पर १००% पैमाने पर आधारित है।'
+                      : 'Evaluated on a 0–100% 4-pillar index (Dispositor 45%, D1 20%, House/SAV 20%, D9/Drishti 15%). View full breakdown in Planet Components.'}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Row 2: 12 Houses Bhava Bala with Separate Serial Rank & Clean House Box */}
           {Array.isArray(data.bhavas) && data.bhavas.length > 0 && (
-            <div className="panel" data-testid="overview-bhava-bars">
+            <div className="panel" data-testid="overview-bhava-bars" style={{ width: '100%' }}>
               <div className="panel-header" style={{ flexWrap: 'wrap', gap: '8px' }}>
                 <span style={{ fontWeight: 700, fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <Shield size={15} color="var(--accent)" />
@@ -496,7 +571,14 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
                 </div>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: 'var(--space-3)' }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
+                  gap: '10px 16px',
+                  padding: 'var(--space-3)',
+                }}
+              >
                 {[...data.bhavas]
                   .sort((a: any, b: any) =>
                     overviewBhavaOrder === 'rank'
@@ -505,26 +587,86 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
                   )
                   .map((b: any) => {
                     const relPct = Math.min(100, Math.max(0, (b.total_bhava_bala / maxHouseVirupas) * 100));
+                    const isTop3 = b.relative_rank <= 3;
                     const barColor =
-                      b.relative_rank <= 3
+                      isTop3
                         ? 'var(--success)'
                         : relPct >= 75
                         ? 'var(--accent)'
                         : 'var(--text-muted)';
 
                     return (
-                      <ComparativeBarRow
+                      <div
                         key={b.bhava}
-                        testId={`overview-bhava-row-${b.bhava}`}
-                        left={
-                          lang === 'hi'
-                            ? `रैंक #${b.relative_rank} — भाव ${b.bhava} (स्वामी: ${getPlanetLabel(b.ruler, lang)})`
-                            : `Rank #${b.relative_rank} — House ${b.bhava} (${getPlanetLabel(b.ruler, lang)} Lord)`
-                        }
-                        right={`${relPct.toFixed(0)}% / 100% (${b.total_bhava_bala.toFixed(1)} v · ${b.bhava_rupas.toFixed(2)} ${lang === 'hi' ? 'रूप' : 'Rupas'})`}
-                        barPct={relPct}
-                        barColor={barColor}
-                      />
+                        data-testid={`overview-bhava-row-${b.bhava}`}
+                        style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}
+                      >
+                        {/* Separate Serial Rank Badge */}
+                        <span
+                          data-testid={`overview-bhava-rank-${b.bhava}`}
+                          style={{
+                            minWidth: '34px',
+                            textAlign: 'right',
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '12.5px',
+                            fontWeight: 800,
+                            color: b.relative_rank === 1 ? 'var(--accent)' : isTop3 ? 'var(--success)' : 'var(--text-muted)',
+                            flexShrink: 0,
+                          }}
+                        >
+                          #{b.relative_rank}.
+                        </span>
+
+                        {/* Clean House Card Box */}
+                        <div
+                          style={{
+                            flex: 1,
+                            minWidth: 0,
+                            background: 'var(--surface-2)',
+                            border: `1px solid ${isTop3 ? 'var(--border)' : 'var(--border)'}`,
+                            borderRadius: 'var(--radius-sm)',
+                            padding: '7px 10px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '5px',
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px', fontSize: '12px', flexWrap: 'wrap' }}>
+                            <span style={{ fontWeight: 700, color: 'var(--text)' }}>
+                              {lang === 'hi' ? `भाव ${b.bhava}` : `House ${b.bhava}`}
+                              <span style={{ fontWeight: 500, fontSize: '11px', color: 'var(--text-muted)', marginLeft: '6px' }}>
+                                ({getPlanetLabel(b.ruler, lang)})
+                              </span>
+                            </span>
+                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px', color: 'var(--text)' }}>
+                              <strong>{relPct.toFixed(0)}%</strong>{' '}
+                              <span style={{ color: 'var(--text-muted)', fontSize: '10.5px' }}>
+                                ({b.total_bhava_bala.toFixed(1)} v · {b.bhava_rupas.toFixed(2)} {lang === 'hi' ? 'रूप' : 'R'})
+                              </span>
+                            </span>
+                          </div>
+
+                          <div
+                            style={{
+                              height: '9px',
+                              background: 'var(--surface)',
+                              border: '1px solid var(--border)',
+                              borderRadius: '4px',
+                              overflow: 'hidden',
+                            }}
+                          >
+                            <div
+                              style={{
+                                height: '100%',
+                                width: `${relPct}%`,
+                                background: barColor,
+                                borderRadius: '4px',
+                                transition: 'width 0.3s ease',
+                              }}
+                            />
+                          </div>
+                        </div>
+                      </div>
                     );
                   })}
               </div>
@@ -1336,6 +1478,8 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
           </div>
         </div>
       )}
+        </div>
+      </div>
     </div>
   );
 };
