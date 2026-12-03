@@ -352,33 +352,35 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
           </div>
         )}
 
-        {/* Chart Facts Bar */}
-        <div className="kpi-grid-4">
-          <div className="kpi-card">
-            <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'सर्वाधिक बली ग्रह' : 'Strongest Planet'}</div>
-            <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--accent)', textTransform: 'capitalize' }}>
-              {getPlanetLabel(data.strongest_planet, lang)} ({getStrengthPct(data.planets[data.strongest_planet]).toFixed(0)}%)
+        {/* Chart Facts Bar (omitted in Comparative Strength where all bars are already ranked) */}
+        {activeSubTab !== 'overview' && (
+          <div className="kpi-grid-4">
+            <div className="kpi-card">
+              <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'सर्वाधिक बली ग्रह' : 'Strongest Planet'}</div>
+              <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--accent)', textTransform: 'capitalize' }}>
+                {getPlanetLabel(data.strongest_planet, lang)} ({getStrengthPct(data.planets[data.strongest_planet]).toFixed(0)}%)
+              </div>
+            </div>
+            <div className="kpi-card">
+              <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'न्यूनतम बली ग्रह' : 'Weakest Planet'}</div>
+              <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'capitalize' }}>
+                {getPlanetLabel(data.weakest_planet, lang)} ({getStrengthPct(data.planets[data.weakest_planet]).toFixed(0)}%)
+              </div>
+            </div>
+            <div className="kpi-card">
+              <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'सर्वाधिक बली भाव' : 'Strongest House'}</div>
+              <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--accent)' }}>
+                {lang === 'hi' ? `भाव ${data.strongest_bhava}` : `House ${data.strongest_bhava}`} ({data.bhavas.find((b: any) => b.bhava === data.strongest_bhava)?.total_bhava_bala} v)
+              </div>
+            </div>
+            <div className="kpi-card">
+              <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'न्यूनतम बली भाव' : 'Weakest House'}</div>
+              <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-muted)' }}>
+                {lang === 'hi' ? `भाव ${data.weakest_bhava}` : `House ${data.weakest_bhava}`} ({data.bhavas.find((b: any) => b.bhava === data.weakest_bhava)?.total_bhava_bala} v)
+              </div>
             </div>
           </div>
-          <div className="kpi-card">
-            <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'न्यूनतम बली ग्रह' : 'Weakest Planet'}</div>
-            <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'capitalize' }}>
-              {getPlanetLabel(data.weakest_planet, lang)} ({getStrengthPct(data.planets[data.weakest_planet]).toFixed(0)}%)
-            </div>
-          </div>
-          <div className="kpi-card">
-            <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'सर्वाधिक बली भाव' : 'Strongest House'}</div>
-            <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--accent)' }}>
-              {lang === 'hi' ? `भाव ${data.strongest_bhava}` : `House ${data.strongest_bhava}`} ({data.bhavas.find((b: any) => b.bhava === data.strongest_bhava)?.total_bhava_bala} v)
-            </div>
-          </div>
-          <div className="kpi-card">
-            <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{lang === 'hi' ? 'न्यूनतम बली भाव' : 'Weakest House'}</div>
-            <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-muted)' }}>
-              {lang === 'hi' ? `भाव ${data.weakest_bhava}` : `House ${data.weakest_bhava}`} ({data.bhavas.find((b: any) => b.bhava === data.weakest_bhava)?.total_bhava_bala} v)
-            </div>
-          </div>
-        </div>
+        )}
       </div>
 
       {/* Scrollable Body: Only Charts & Tables Scroll */}
