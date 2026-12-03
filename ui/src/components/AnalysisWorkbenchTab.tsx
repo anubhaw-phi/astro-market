@@ -359,10 +359,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
   const [showSavOverlay, setShowSavOverlay] = useState<boolean>(true);
   const [localShowDegrees, setLocalShowDegrees] = useState<boolean>(showDegrees);
 
-  // Zone 2 Chart B mode + auto-switch toggle + Gochar BAV selector
+  // Zone 2 Chart B mode + auto-switch toggle + Gochar BAV toggle
   const [chartBMode, setChartBMode] = useState<string>('D9');
   const [autoMatchedVarga, setAutoMatchedVarga] = useState<boolean>(true);
-  const [gocharBavPlanet, setGocharBavPlanet] = useState<string>('auto');
+  const [showGocharBav, setShowGocharBav] = useState<boolean>(true);
 
   // Zone 3 sorting & Varga expansion
   const [grahaSortKey, setGrahaSortKey] = useState<'default' | 'house' | 'strength' | 'bav' | 'vargas'>('default');
@@ -471,24 +471,9 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
     });
   }, [payload, chartBMode]);
 
-  // Gochar BAV reference planet (Auto resolves to active Bhavesha / Lagna Lord) & per-planet Live Transit BAV map
-  const gocharBavResolvedPlanet = useMemo(() => {
-    if (!payload || gocharBavPlanet === 'off') return null;
-    const bavMap = payload.charts.bav_by_planet || {};
-    if (gocharBavPlanet !== 'auto' && bavMap[gocharBavPlanet]) {
-      return gocharBavPlanet;
-    }
-    const candidate = activeVerdict?.bhavesha?.toLowerCase() || 'jupiter';
-    return bavMap[candidate] ? candidate : 'jupiter';
-  }, [payload, activeVerdict, gocharBavPlanet]);
-
-  const gocharBavBySign = useMemo(() => {
-    if (!payload || chartBMode !== 'GOCHAR' || !gocharBavResolvedPlanet) return undefined;
-    return payload.charts.bav_by_planet?.[gocharBavResolvedPlanet];
-  }, [payload, chartBMode, gocharBavResolvedPlanet]);
-
+  // Per-planet Live Transit BAV map for transiting planets in Gochar Chart B
   const gocharPlanetBavMap = useMemo(() => {
-    if (!payload || chartBMode !== 'GOCHAR') return undefined;
+    if (!payload || chartBMode !== 'GOCHAR' || !showGocharBav) return undefined;
     const map: Record<string, number> = {};
     Object.values(payload.charts.transits.planets).forEach((tp) => {
       if (tp.planet !== 'rahu' && tp.planet !== 'ketu') {
@@ -496,7 +481,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
       }
     });
     return map;
-  }, [payload, chartBMode]);
+  }, [payload, chartBMode, showGocharBav]);
 
   // Sorted Zone 3 Graha Rows (keep Lagna always pinned on top when default sort, or sort planets cleanly)
   const sortedGrahaRows = useMemo(() => {
@@ -1157,33 +1142,21 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               </select>
 
               {chartBMode === 'GOCHAR' && (
-                <select
-                  data-testid="gochar-bav-planet-selector"
-                  aria-label="Gochar 12-house BAV planet"
-                  value={gocharBavPlanet}
-                  onChange={(e) => setGocharBavPlanet(e.target.value)}
+                <button
+                  type="button"
+                  data-testid="toggle-gochar-bav"
+                  className="badge"
+                  onClick={() => setShowGocharBav((v) => !v)}
                   style={{
-                    padding: '4px 7px',
-                    borderRadius: 'var(--radius-sm)',
-                    border: '1px solid var(--border)',
-                    background: 'var(--surface-2)',
-                    color: 'var(--text)',
-                    fontSize: '11.5px',
-                    fontWeight: 600,
+                    cursor: 'pointer',
+                    fontSize: '11px',
+                    background: showGocharBav ? 'var(--accent-subtle)' : 'var(--surface-2)',
+                    color: showGocharBav ? 'var(--accent)' : 'var(--text-muted)',
+                    borderColor: showGocharBav ? 'var(--accent)' : 'var(--border)',
                   }}
                 >
-                  <option value="auto">
-                    BAV: {gocharBavResolvedPlanet ? `${titleCase(gocharBavResolvedPlanet)} (Auto)` : 'Auto'}
-                  </option>
-                  <option value="sun">BAV: Sun</option>
-                  <option value="moon">BAV: Moon</option>
-                  <option value="mars">BAV: Mars</option>
-                  <option value="mercury">BAV: Mercury</option>
-                  <option value="jupiter">BAV: Jupiter</option>
-                  <option value="venus">BAV: Venus</option>
-                  <option value="saturn">BAV: Saturn</option>
-                  <option value="off">BAV Boxes: OFF</option>
-                </select>
+                  BAV {showGocharBav ? 'ON' : 'OFF'}
+                </button>
               )}
             </div>
 
@@ -1213,7 +1186,6 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 showDegrees={localShowDegrees}
                 compact
                 highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
-                bavBySign={gocharBavBySign}
                 planetBavByPlanet={gocharPlanetBavMap}
               />
             ) : (
@@ -1223,13 +1195,12 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 showDegrees={localShowDegrees}
                 compact
                 highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
-                bavBySign={gocharBavBySign}
                 planetBavByPlanet={gocharPlanetBavMap}
               />
             )}
           </div>
 
-          {chartBMode === 'GOCHAR' && (
+          {chartBMode === 'GOCHAR' && showGocharBav && (
             <div
               data-testid="gochar-bav-legend"
               style={{
@@ -1241,13 +1212,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 flexWrap: 'wrap',
               }}
             >
-              <span>
-                BAV Boxes ({gocharBavResolvedPlanet ? titleCase(gocharBavResolvedPlanet) : 'OFF'} · 0–8):
-              </span>
+              <span>Box beside each transiting planet = BAV Bindus (0–8):</span>
               <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 5+ Strong</span>
               <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 4 Neutral</span>
               <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ ≤3 Weak</span>
-              <span>· [n] Live Transit BAV</span>
             </div>
           )}
         </div>

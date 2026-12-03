@@ -252,27 +252,35 @@ export const SouthIndianChart: React.FC<Props> = ({
                 );
               })()}
 
-              {/* Non-overlapping Stacked Planet Occupants with side-by-side degree */}
+              {/* Non-overlapping Stacked Planet Occupants with optional colored BAV Box */}
               {occupants.map((occ, idx) => {
                 const pt = coords[idx] || { x: cellX + 50, y: cellY + 50 };
                 const isShifted = highlightedPlanets?.has(occ.planet);
                 const nameWithShift = isShifted ? `${occ.nameLabel}*` : occ.nameLabel;
                 const pBav = planetBavByPlanet?.[occ.planet];
-                const bavSuffix = typeof pBav === 'number' && pBav > 0 ? ` [${pBav}]` : '';
+                const hasBav = typeof pBav === 'number';
                 const label = total > 6
-                  ? `${nameWithShift}${bavSuffix}`
-                  : `${showDegrees && occ.degLabel !== '—' ? `${nameWithShift} ${occ.degLabel}` : nameWithShift}${bavSuffix}`;
-                const fontSize = getSouthPlanetFontSize(total, baseFontSize, label);
+                  ? nameWithShift
+                  : (showDegrees && occ.degLabel !== '—' ? `${nameWithShift} ${occ.degLabel}` : nameWithShift);
+                const sizeLbl = hasBav ? `${label} 88` : label;
+                const fontSize = getSouthPlanetFontSize(total, baseFontSize, sizeLbl);
+                const boxW = Math.max(13, fontSize * 1.15);
+                const boxH = Math.max(11, fontSize * 0.95);
+                const gap = 3;
+                const estTextW = label.length * fontSize * 0.54;
+                const textX = hasBav ? pt.x - (boxW + gap) / 2 : pt.x;
+                const boxCenterX = pt.x + (estTextW + gap) / 2;
+                const bavStyle = hasBav ? southBinduColors(pBav, 'bav') : null;
 
                 return (
                   <g key={idx}>
                     <title>
                       {occ.fullLabel}
                       {isShifted ? ' (Shifted in Chalit)' : ''}
-                      {typeof pBav === 'number' && pBav > 0 ? ` · Live Transit BAV: ${pBav}/8` : ''}
+                      {hasBav ? ` · Transit BAV: ${pBav}/8` : ''}
                     </title>
                     <text
-                      x={pt.x}
+                      x={textX}
                       y={pt.y}
                       fill={isShifted ? 'var(--chart-accent)' : 'var(--chart-text)'}
                       fontSize={fontSize}
@@ -282,6 +290,32 @@ export const SouthIndianChart: React.FC<Props> = ({
                     >
                       {label}
                     </text>
+                    {hasBav && bavStyle && (
+                      <g data-testid={`south-planet-bav-${occ.planet}`}>
+                        <rect
+                          x={boxCenterX - boxW / 2}
+                          y={pt.y - boxH / 2}
+                          width={boxW}
+                          height={boxH}
+                          rx="2.5"
+                          fill={bavStyle.bg}
+                          stroke={bavStyle.border}
+                          strokeWidth="0.85"
+                        />
+                        <text
+                          x={boxCenterX}
+                          y={pt.y + 0.5}
+                          fill={bavStyle.text}
+                          fontSize={Math.max(8, fontSize * 0.72)}
+                          fontWeight="800"
+                          textAnchor="middle"
+                          dominantBaseline="middle"
+                          className="tabular-nums"
+                        >
+                          {pBav}
+                        </text>
+                      </g>
+                    )}
                   </g>
                 );
               })}

@@ -199,14 +199,16 @@ export const NorthIndianChart: React.FC<Props> = ({
           const labels = occupants.map((occ) => {
             const shiftedMark = highlightedPlanets?.has(occ.planet) ? '*' : '';
             const nameWithShift = `${occ.nameLabel}${shiftedMark}`;
-            const pBav = planetBavByPlanet?.[occ.planet];
-            const bavSuffix = typeof pBav === 'number' && pBav > 0 ? ` [${pBav}]` : '';
             return total > 6
-              ? `${nameWithShift}${bavSuffix}`
-              : `${showDegrees && occ.degLabel !== '—' ? `${nameWithShift} ${occ.degLabel}` : nameWithShift}${bavSuffix}`;
+              ? nameWithShift
+              : (showDegrees && occ.degLabel !== '—' ? `${nameWithShift} ${occ.degLabel}` : nameWithShift);
           });
           const fontSize = labels.reduce(
-            (acc, lbl) => Math.min(acc, getNorthPlanetFontSize(houseNum, total, lbl)),
+            (acc, lbl, idx) => {
+              const pBav = planetBavByPlanet?.[occupants[idx]?.planet];
+              const sizeLbl = typeof pBav === 'number' ? `${lbl} 88` : lbl;
+              return Math.min(acc, getNorthPlanetFontSize(houseNum, total, sizeLbl));
+            },
             14.0
           );
 
@@ -289,17 +291,30 @@ export const NorthIndianChart: React.FC<Props> = ({
                 </text>
               )}
 
-              {/* Non-overlapping Stacked Planet Occupants with side-by-side degree */}
+              {/* Non-overlapping Stacked Planet Occupants with optional colored BAV Box */}
               {occupants.map((occ, idx) => {
                 const pt = layout.pts[idx] || { x: 200, y: 200 };
                 const label = labels[idx];
                 const isShifted = highlightedPlanets?.has(occ.planet);
+                const pBav = planetBavByPlanet?.[occ.planet];
+                const hasBav = typeof pBav === 'number';
+                const boxW = Math.max(13, fontSize * 1.15);
+                const boxH = Math.max(11, fontSize * 0.95);
+                const gap = 3;
+                const estTextW = label.length * fontSize * 0.54;
+                const textX = hasBav ? pt.x - (boxW + gap) / 2 : pt.x;
+                const boxCenterX = pt.x + (estTextW + gap) / 2;
+                const bavStyle = hasBav ? binduColors(pBav, 'bav') : null;
 
                 return (
                   <g key={idx}>
-                    <title>{occ.fullLabel}{isShifted ? ' (Shifted in Chalit)' : ''}</title>
+                    <title>
+                      {occ.fullLabel}
+                      {isShifted ? ' (Shifted in Chalit)' : ''}
+                      {hasBav ? ` · Transit BAV: ${pBav}/8` : ''}
+                    </title>
                     <text
-                      x={pt.x}
+                      x={textX}
                       y={pt.y}
                       fill={isShifted ? 'var(--chart-accent)' : 'var(--chart-text)'}
                       fontSize={fontSize}
@@ -309,6 +324,32 @@ export const NorthIndianChart: React.FC<Props> = ({
                     >
                       {label}
                     </text>
+                    {hasBav && bavStyle && (
+                      <g data-testid={`north-planet-bav-${occ.planet}`}>
+                        <rect
+                          x={boxCenterX - boxW / 2}
+                          y={pt.y - boxH / 2}
+                          width={boxW}
+                          height={boxH}
+                          rx="2.5"
+                          fill={bavStyle.bg}
+                          stroke={bavStyle.border}
+                          strokeWidth="0.85"
+                        />
+                        <text
+                          x={boxCenterX}
+                          y={pt.y + 0.5}
+                          fill={bavStyle.text}
+                          fontSize={Math.max(8, fontSize * 0.72)}
+                          fontWeight="800"
+                          textAnchor="middle"
+                          dominantBaseline="middle"
+                          className="tabular-nums"
+                        >
+                          {pBav}
+                        </text>
+                      </g>
+                    )}
                   </g>
                 );
               })}
