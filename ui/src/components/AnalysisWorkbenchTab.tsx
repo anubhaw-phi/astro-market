@@ -761,12 +761,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
           flex: '1 1 0',
           minHeight: 0,
           overflowY: 'auto',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '14px',
           paddingRight: '4px',
         }}
       >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
         {/* ZONE 1 VERDICT STRIP */}
         <section
           aria-label="Quantitative Verdict"
@@ -775,6 +773,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             border: '1px solid var(--border)',
             borderRadius: 'var(--radius)',
             padding: '12px 14px',
+            flexShrink: 0,
           }}
         >
         {/* Verdict Card Grid: Layer A Natal Promise | Layer B Active Timing | Dasha Fruits & Cautions */}
@@ -1273,6 +1272,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
       {/* ZONE 3: Full-Width Master 9-Graha + Lagna Falit Crux Table */}
       <section
         aria-label="Master Graha Falit Crux Table"
+        data-testid="master-graha-section"
         style={{
           background: 'var(--surface)',
           border: '1px solid var(--border)',
@@ -1281,7 +1281,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
           display: 'flex',
           flexDirection: 'column',
           gap: '10px',
-          overflow: 'hidden',
+          flexShrink: 0,
         }}
       >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
@@ -1508,6 +1508,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             data-testid="timing-card-vimshottari"
             onClick={() => setDashaModalSystem('vimshottari')}
             style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'stretch',
+              justifyContent: 'flex-start',
               textAlign: 'left',
               cursor: 'pointer',
               background: 'var(--surface)',
@@ -1537,6 +1541,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             data-testid="timing-card-chara"
             onClick={() => setDashaModalSystem('chara')}
             style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'stretch',
+              justifyContent: 'flex-start',
               textAlign: 'left',
               cursor: 'pointer',
               background: 'var(--surface)',
@@ -1566,6 +1574,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             data-testid="timing-card-yogini"
             onClick={() => setDashaModalSystem('yogini')}
             style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'stretch',
+              justifyContent: 'flex-start',
               textAlign: 'left',
               cursor: 'pointer',
               background: 'var(--surface)',
@@ -1701,10 +1713,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                       </td>
 
                       <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
-                        <div>{row.rashi_name}</div>
+                        <div>{titleCase(row.rashi_name)}</div>
                         <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                           {titleCase(row.lord)} (H{row.lord_house} ·{' '}
-                          <span style={{ color: scoreColor(row.lord_shadbala_pct), fontWeight: 700 }}>
+                          <span style={{ color: grahaStrengthColor(row.lord, row.lord_shadbala_pct), fontWeight: 700 }}>
                             {row.lord_shadbala_pct}%
                           </span>
                           )
@@ -1777,6 +1789,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
           </div>
         </div>
       </section>
+        </div>
       </div>
 
       {/* Dasha Insights Modal (triggered from Active Timing & Varshaphal Strip) */}
