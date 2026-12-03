@@ -1,0 +1,1697 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Activity,
+  AlertTriangle,
+  ArrowDownUp,
+  CheckCircle2,
+  Compass,
+  Eye,
+  Layers,
+  RefreshCw,
+  ShieldAlert,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import type { AstroState } from '../types/astro';
+import { NorthIndianChart } from './NorthIndianChart';
+import { SouthIndianChart } from './SouthIndianChart';
+import { DashaInsightsView, type DashaInsightsPayload } from './DashaInsightsView';
+
+interface BreakdownPillar {
+  weight: number;
+  sub_score: number;
+  points: number;
+  reasons: string[];
+}
+
+interface AlertCardItem {
+  scope: string;
+  planet: string;
+  source_type: 'graha' | 'house';
+  house: number;
+  house_name?: string;
+  trigger_badges?: string[];
+  rule_citation: string;
+  reason: string;
+  items: string[];
+  dasha_system?: string;
+}
+
+interface LifeAreaVerdict {
+  house: number;
+  bhavat_bhavam_house: number;
+  bhavesha: string;
+  sthira_karakas: string[];
+  domain_varga: string;
+  label: string;
+  label_hi: string;
+  bphs_name: string;
+  bphs_citation: string;
+  natal_promise_pct: number;
+  timing_favorability_pct: number;
+  timing_risk_pct: number;
+  natal_breakdown: Record<string, BreakdownPillar>;
+  timing_breakdown: Record<string, BreakdownPillar>;
+  favorable_alerts: AlertCardItem[];
+  caution_alerts: AlertCardItem[];
+  bphs_significations: string[];
+}
+
+interface NakLordCondition {
+  lord: string;
+  house: number;
+  dignity: string;
+  dignity_tag: string;
+  shadbala_pct: number;
+  ishta: number;
+  kashta: number;
+}
+
+interface GrahaCruxRow {
+  id: string;
+  name: string;
+  is_lagna: boolean;
+  rashi: number;
+  rashi_name: string;
+  deg_in_sign: number;
+  deg_dms: string;
+  d1_house: number;
+  chalit_house: number;
+  chalit_shifted: boolean;
+  owned_houses: number[];
+  badges: string[];
+  karaka: string;
+  dignity_key: string;
+  dignity_label: string;
+  panchadha_maitri: string;
+  baladi_avastha: string;
+  baladi_desc: string;
+  jagradadi_avastha: string;
+  nakshatra: string;
+  nakshatra_pada: number;
+  nakshatra_lord: string;
+  nakshatra_lord_condition: NakLordCondition;
+  strength_pct: number;
+  ishta_phala: number | null;
+  kashta_phala: number | null;
+  natal_bav: number | null;
+  varga_rollup: Record<string, string>;
+  strong_vargas_count: number;
+}
+
+interface BhavaCruxRow {
+  house: number;
+  label_short: string;
+  label_hi: string;
+  rashi: number;
+  rashi_name: string;
+  lord: string;
+  lord_shadbala_pct: number;
+  lord_house: number;
+  d1_occupants: string[];
+  chalit_occupants: string[];
+  bhava_bala: number;
+  bhava_rel_pct: number;
+  bhava_rank: number;
+  sav_bindus: number;
+  double_transit: {
+    active: boolean;
+    jupiter_aspect: string | null;
+    saturn_aspect: string | null;
+  };
+  graha_drishti: Array<{ planet: string; aspect: string; is_benefic: boolean }>;
+  rashi_drishti: Array<{ planet: string; rashi: number; house: number }>;
+  arudhas: string[];
+  special_lagnas: string[];
+}
+
+interface WorkbenchPayload {
+  target_datetime: string;
+  overview: LifeAreaVerdict;
+  life_areas: Record<string, LifeAreaVerdict>;
+  graha_crux: GrahaCruxRow[];
+  bhava_crux: BhavaCruxRow[];
+  timing_strip: {
+    target_datetime: string;
+    vimshottari: { system: string; chain: any[]; insights: DashaInsightsPayload };
+    chara: { system: string; chain: any[]; insights: DashaInsightsPayload };
+    yogini: { system: string; chain: any[]; insights: DashaInsightsPayload };
+    varshaphal: {
+      target_year: number;
+      varsha_lagna_rashi: number;
+      varsha_lagna_name: string;
+      muntha_rashi: number;
+      muntha_name: string;
+      muntha_house: number;
+      varsheshwara: string;
+      active_mudda_lord: string | null;
+      top_tajika_yogas: Array<{ name: string; planets: string[]; effect: string }>;
+    };
+    sade_sati_status: string;
+    double_transits: number[];
+  };
+  charts: {
+    d1: AstroState;
+    chalit_houses: Record<string, number>;
+    shifted_planets: string[];
+    sav: number[];
+    shodashavarga: Record<
+      string,
+      {
+        varga_name: string;
+        ascendant_rashi: number;
+        planets: Record<
+          string,
+          {
+            rashi: number;
+            house_from_lagna: number;
+            deg_in_varga: number;
+            deg_dms: string;
+            dignity?: string;
+            is_vargottama?: boolean;
+          }
+        >;
+      }
+    >;
+    transits: {
+      transit_lagna_rashi: number;
+      transit_lagna_deg: number;
+      current_sade_sati_status: string;
+      planets: Record<
+        string,
+        {
+          planet: string;
+          rashi: number;
+          rashi_name: string;
+          degree_in_rashi: number;
+          deg_dms: string;
+          retrograde: boolean;
+          house_from_lagna: number;
+          house_from_moon: number;
+          bav_bindus: number;
+          sav_bindus: number;
+        }
+      >;
+    };
+  };
+}
+
+interface Props {
+  kundali: {
+    id: string;
+    name: string;
+  };
+  lang: 'en' | 'hi';
+  chartStyle: 'north' | 'south';
+  showDegrees: boolean;
+}
+
+const PLANET_SHORT: Record<string, string> = {
+  sun: 'Su',
+  moon: 'Mo',
+  mars: 'Ma',
+  mercury: 'Me',
+  jupiter: 'Ju',
+  venus: 'Ve',
+  saturn: 'Sa',
+  rahu: 'Ra',
+  ketu: 'Ke',
+  lagna: 'Asc',
+};
+
+const CHART_B_OPTIONS: Array<{ key: string; label: string }> = [
+  { key: 'D9', label: 'D9 Navamsa (Soul / Spouse)' },
+  { key: 'GOCHAR', label: 'Gochar (Live Transits + BAV)' },
+  { key: 'D2', label: 'D2 Hora (Wealth)' },
+  { key: 'D3', label: 'D3 Drekkana (Siblings/Effort)' },
+  { key: 'D4', label: 'D4 Chaturthamsa (Assets/Home)' },
+  { key: 'D7', label: 'D7 Saptamsa (Intellect/Children)' },
+  { key: 'D10', label: 'D10 Dasamsa (Career/Status)' },
+  { key: 'D12', label: 'D12 Dwadasamsa (Lineage)' },
+  { key: 'D16', label: 'D16 Shodasamsa (Vehicles)' },
+  { key: 'D20', label: 'D20 Vimsamsa (Spirituality)' },
+  { key: 'D24', label: 'D24 Chaturvimsamsa (Learning)' },
+  { key: 'D30', label: 'D30 Trimsamsa (Adversities)' },
+  { key: 'D60', label: 'D60 Shashtiamsa (Karma Root)' },
+];
+
+const PILLAR_LABELS: Record<string, string> = {
+  bhava_strength: 'Bhava Strength (25%)',
+  bhavesha_strength: 'Bhavesha Strength (25%)',
+  sthira_karaka_strength: 'Sthira Karaka (20%)',
+  nakshatra_varga: 'Nak Lord & Varga (15%)',
+  ashtakavarga_capacity: 'Ashtakavarga SAV/BAV (15%)',
+  vimshottari_dasha: 'Vimshottari MD>AD>PD (45%)',
+  secondary_dashas: 'Chara + Yogini (15%)',
+  gochar_transit_bav: 'Gochar + Transit BAV (25%)',
+  varshaphal_alignment: 'Varshaphal Muntha/Lord (15%)',
+};
+
+function scoreColor(pct: number): string {
+  if (pct >= 68) return 'var(--success)';
+  if (pct >= 48) return 'var(--accent)';
+  return 'var(--danger)';
+}
+
+function scoreBg(pct: number): string {
+  if (pct >= 68) return 'var(--success-bg)';
+  if (pct >= 48) return 'var(--accent-subtle)';
+  return 'var(--danger-bg)';
+}
+
+function titleCase(s: string): string {
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+}
+
+function buildOverlayAstroState(
+  baseState: AstroState,
+  opts: {
+    mode: 'd1' | 'chalit' | 'varga' | 'gochar';
+    chalitHouses?: Record<string, number>;
+    vargaChart?: WorkbenchPayload['charts']['shodashavarga'][string];
+    transits?: WorkbenchPayload['charts']['transits'];
+  },
+): AstroState {
+  if (opts.mode === 'd1') {
+    return baseState;
+  }
+
+  if (opts.mode === 'chalit' && opts.chalitHouses) {
+    const nextGrahas: AstroState['grahas'] = {};
+    Object.entries(baseState.grahas).forEach(([p, g]) => {
+      const chHouse = opts.chalitHouses?.[p] ?? g.house;
+      const chRashi = (((baseState.ascendant_rashi - 1 + (chHouse - 1)) % 12) + 1);
+      nextGrahas[p] = {
+        ...g,
+        house: chHouse,
+        rashi: chRashi,
+      };
+    });
+    return { ...baseState, grahas: nextGrahas };
+  }
+
+  if (opts.mode === 'varga' && opts.vargaChart) {
+    const nextGrahas: AstroState['grahas'] = {};
+    Object.entries(baseState.grahas).forEach(([p, g]) => {
+      const vp = opts.vargaChart?.planets[p];
+      if (!vp) {
+        nextGrahas[p] = g;
+        return;
+      }
+      nextGrahas[p] = {
+        ...g,
+        rashi: vp.rashi,
+        house: vp.house_from_lagna,
+        degree: vp.deg_in_varga,
+        deg_dms: vp.deg_dms,
+        vargottama: Boolean(vp.is_vargottama),
+      };
+    });
+    return {
+      ...baseState,
+      ascendant_rashi: opts.vargaChart.ascendant_rashi,
+      grahas: nextGrahas,
+    };
+  }
+
+  if (opts.mode === 'gochar' && opts.transits) {
+    const nextGrahas: AstroState['grahas'] = {};
+    Object.entries(opts.transits.planets).forEach(([p, tp]) => {
+      const base = baseState.grahas[p];
+      if (!base) return;
+      nextGrahas[p] = {
+        ...base,
+        rashi: tp.rashi,
+        house: tp.house_from_lagna,
+        degree: tp.degree_in_rashi,
+        deg_dms: tp.deg_dms,
+        retrograde: tp.retrograde,
+        combust: false,
+        vargottama: false,
+      };
+    });
+    return {
+      ...baseState,
+      grahas: nextGrahas,
+    };
+  }
+
+  return baseState;
+}
+
+export const AnalysisWorkbenchTab: React.FC<Props> = ({
+  kundali,
+  lang,
+  chartStyle,
+  showDegrees,
+}) => {
+  const [payload, setPayload] = useState<WorkbenchPayload | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+  const [targetDatetimeInput, setTargetDatetimeInput] = useState<string>('');
+
+  // Zone 1 selection: 0 = Overview, 1..12 = House focus
+  const [selectedHouse, setSelectedHouse] = useState<number>(0);
+
+  // Zone 2 Chart A overlays
+  const [showChalitOverlay, setShowChalitOverlay] = useState<boolean>(false);
+  const [showSavOverlay, setShowSavOverlay] = useState<boolean>(true);
+  const [localShowDegrees, setLocalShowDegrees] = useState<boolean>(showDegrees);
+
+  // Zone 2 Chart B mode + auto-switch toggle
+  const [chartBMode, setChartBMode] = useState<string>('D9');
+  const [autoMatchedVarga, setAutoMatchedVarga] = useState<boolean>(true);
+
+  // Zone 3 sorting & Varga expansion
+  const [grahaSortKey, setGrahaSortKey] = useState<'default' | 'house' | 'strength' | 'bav' | 'vargas'>('default');
+  const [grahaSortDir, setGrahaSortDir] = useState<'asc' | 'desc'>('desc');
+  const [expandedVargaPlanet, setExpandedVargaPlanet] = useState<string | null>(null);
+
+  // Zone 4 sorting
+  const [bhavaSortKey, setBhavaSortKey] = useState<'house' | 'rank' | 'sav' | 'lord_str'>('house');
+  const [bhavaSortDir, setBhavaSortDir] = useState<'asc' | 'desc'>('asc');
+
+  // Dasha Inspection Modal from Timing Strip
+  const [dashaModalSystem, setDashaModalSystem] = useState<'vimshottari' | 'chara' | 'yogini' | null>(null);
+
+  useEffect(() => {
+    setLocalShowDegrees(showDegrees);
+  }, [showDegrees]);
+
+  const fetchWorkbench = async (customDt?: string) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const qs = customDt ? `?target_datetime=${encodeURIComponent(customDt)}` : '';
+      const res = await fetch(`/api/v1/kundalis/${kundali.id}/workbench${qs}`);
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(text || `HTTP ${res.status}`);
+      }
+      const data: WorkbenchPayload = await res.json();
+      setPayload(data);
+    } catch (err: any) {
+      setError(err?.message || 'Failed to load Prediction Workbench');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchWorkbench();
+  }, [kundali.id]);
+
+  // Active verdict (Overview or H1..H12)
+  const activeVerdict: LifeAreaVerdict | null = useMemo(() => {
+    if (!payload) return null;
+    if (selectedHouse === 0) return payload.overview;
+    return payload.life_areas[String(selectedHouse)] || payload.overview;
+  }, [payload, selectedHouse]);
+
+  // Auto-switch Chart B to domain Varga when selecting a Life Area pill (if autoMatchedVarga enabled)
+  const handleSelectLifeArea = (houseNum: number) => {
+    setSelectedHouse(houseNum);
+    if (!payload) return;
+    if (houseNum === 0) {
+      if (autoMatchedVarga) setChartBMode('D9');
+      return;
+    }
+    const targetArea = payload.life_areas[String(houseNum)];
+    if (targetArea && autoMatchedVarga) {
+      const v = targetArea.domain_varga === 'D1' ? 'D9' : targetArea.domain_varga;
+      if (CHART_B_OPTIONS.some((o) => o.key === v)) {
+        setChartBMode(v);
+      }
+    }
+  };
+
+  // Highlighted houses & planets for active Life Area
+  const focusHighlights = useMemo(() => {
+    if (!activeVerdict || selectedHouse === 0) {
+      return {
+        houses: new Set<number>(),
+        planets: new Set<string>(),
+      };
+    }
+    return {
+      houses: new Set<number>([activeVerdict.house, activeVerdict.bhavat_bhavam_house]),
+      planets: new Set<string>([activeVerdict.bhavesha, ...activeVerdict.sthira_karakas]),
+    };
+  }, [activeVerdict, selectedHouse]);
+
+  // Chart A AstroState (D1 or Chalit overlay)
+  const chartAState = useMemo(() => {
+    if (!payload) return null;
+    return buildOverlayAstroState(payload.charts.d1, {
+      mode: showChalitOverlay ? 'chalit' : 'd1',
+      chalitHouses: payload.charts.chalit_houses,
+    });
+  }, [payload, showChalitOverlay]);
+
+  const shiftedPlanetSet = useMemo(() => {
+    if (!payload || !showChalitOverlay) return undefined;
+    return new Set<string>(payload.charts.shifted_planets);
+  }, [payload, showChalitOverlay]);
+
+  // Chart B AstroState (D9 / Varga / Gochar)
+  const chartBState = useMemo(() => {
+    if (!payload) return null;
+    if (chartBMode === 'GOCHAR') {
+      return buildOverlayAstroState(payload.charts.d1, {
+        mode: 'gochar',
+        transits: payload.charts.transits,
+      });
+    }
+    const vChart = payload.charts.shodashavarga[chartBMode] || payload.charts.shodashavarga.D9;
+    return buildOverlayAstroState(payload.charts.d1, {
+      mode: 'varga',
+      vargaChart: vChart,
+    });
+  }, [payload, chartBMode]);
+
+  // Sorted Zone 3 Graha Rows (keep Lagna always pinned on top when default sort, or sort planets cleanly)
+  const sortedGrahaRows = useMemo(() => {
+    if (!payload) return [];
+    const rows = [...payload.graha_crux];
+    if (grahaSortKey === 'default') return rows;
+    const lagnaRow = rows.find((r) => r.is_lagna);
+    const bodyRows = rows.filter((r) => !r.is_lagna);
+    bodyRows.sort((a, b) => {
+      let va = 0;
+      let vb = 0;
+      if (grahaSortKey === 'house') {
+        va = a.d1_house;
+        vb = b.d1_house;
+      } else if (grahaSortKey === 'strength') {
+        va = a.strength_pct;
+        vb = b.strength_pct;
+      } else if (grahaSortKey === 'bav') {
+        va = a.natal_bav ?? -1;
+        vb = b.natal_bav ?? -1;
+      } else if (grahaSortKey === 'vargas') {
+        va = a.strong_vargas_count;
+        vb = b.strong_vargas_count;
+      }
+      return grahaSortDir === 'asc' ? va - vb : vb - va;
+    });
+    return lagnaRow ? [lagnaRow, ...bodyRows] : bodyRows;
+  }, [payload, grahaSortKey, grahaSortDir]);
+
+  // Sorted Zone 4 Bhava Rows
+  const sortedBhavaRows = useMemo(() => {
+    if (!payload) return [];
+    const rows = [...payload.bhava_crux];
+    rows.sort((a, b) => {
+      let va = 0;
+      let vb = 0;
+      if (bhavaSortKey === 'house') {
+        va = a.house;
+        vb = b.house;
+      } else if (bhavaSortKey === 'rank') {
+        va = a.bhava_rank;
+        vb = b.bhava_rank;
+      } else if (bhavaSortKey === 'sav') {
+        va = a.sav_bindus;
+        vb = b.sav_bindus;
+      } else if (bhavaSortKey === 'lord_str') {
+        va = a.lord_shadbala_pct;
+        vb = b.lord_shadbala_pct;
+      }
+      return bhavaSortDir === 'asc' ? va - vb : vb - va;
+    });
+    return rows;
+  }, [payload, bhavaSortKey, bhavaSortDir]);
+
+  const toggleGrahaSort = (key: typeof grahaSortKey) => {
+    if (grahaSortKey === key) {
+      setGrahaSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setGrahaSortKey(key);
+      setGrahaSortDir(key === 'house' ? 'asc' : 'desc');
+    }
+  };
+
+  const toggleBhavaSort = (key: typeof bhavaSortKey) => {
+    if (bhavaSortKey === key) {
+      setBhavaSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setBhavaSortKey(key);
+      setBhavaSortDir(key === 'sav' || key === 'lord_str' ? 'desc' : 'asc');
+    }
+  };
+
+  if (loading && !payload) {
+    return (
+      <div style={{ padding: 'var(--space-4)', textAlign: 'center', color: 'var(--text-muted)' }}>
+        {lang === 'hi' ? 'भविष्यवाणी पटल लोड हो रहा है...' : 'Synthesizing Single-Glance Prediction Workbench...'}
+      </div>
+    );
+  }
+
+  if (error && !payload) {
+    return (
+      <div
+        style={{
+          padding: 'var(--space-4)',
+          border: '1px solid var(--danger)',
+          borderRadius: 'var(--radius)',
+          background: 'var(--danger-bg)',
+          color: 'var(--danger)',
+        }}
+      >
+        {error}
+      </div>
+    );
+  }
+
+  if (!payload || !activeVerdict || !chartAState || !chartBState) return null;
+
+  const modalInsights = dashaModalSystem ? payload.timing_strip[dashaModalSystem].insights : null;
+
+  return (
+    <div
+      data-testid="prediction-workbench"
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '14px',
+        width: '100%',
+      }}
+    >
+      {/* ZONE 1: Top Life-Area Selector & Quantitative Verdict Strip */}
+      <section
+        aria-label="Life Area Selector and Verdict"
+        style={{
+          background: 'var(--surface)',
+          border: '1px solid var(--border)',
+          borderRadius: 'var(--radius)',
+          padding: '12px 14px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '12px',
+        }}
+      >
+        {/* Header + Target Date Control */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '10px',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Compass size={17} color="var(--accent)" />
+            <strong style={{ fontSize: '14px' }}>
+              {lang === 'hi' ? 'एक-दृष्टि भविष्यवाणी पटल' : 'Single-Glance Prediction Workbench'}
+            </strong>
+            <span className="badge" style={{ fontSize: '11px', background: 'var(--surface-2)' }}>
+              {kundali.name}
+            </span>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+            <input
+              type="datetime-local"
+              aria-label="Workbench target datetime"
+              value={targetDatetimeInput}
+              onChange={(e) => setTargetDatetimeInput(e.target.value)}
+              style={{
+                padding: '4px 8px',
+                borderRadius: 'var(--radius-sm)',
+                border: '1px solid var(--border)',
+                background: 'var(--surface-2)',
+                color: 'var(--text)',
+                fontSize: '12px',
+              }}
+            />
+            <button
+              type="button"
+              className="secondary-btn"
+              onClick={() => fetchWorkbench(targetDatetimeInput ? new Date(targetDatetimeInput).toISOString() : undefined)}
+              disabled={loading}
+              style={{ fontSize: '11.5px', padding: '4px 10px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+            >
+              <RefreshCw size={12} />
+              {loading ? 'Updating...' : 'Apply Time'}
+            </button>
+            <button
+              type="button"
+              className="secondary-btn"
+              onClick={() => {
+                setTargetDatetimeInput('');
+                fetchWorkbench();
+              }}
+              style={{ fontSize: '11.5px', padding: '4px 8px' }}
+            >
+              Now
+            </button>
+          </div>
+        </div>
+
+        {/* Life-Area Quick Focus Pills */}
+        <div
+          data-testid="life-area-pills"
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '6px',
+          }}
+        >
+          <button
+            type="button"
+            data-testid="life-area-pill-0"
+            onClick={() => handleSelectLifeArea(0)}
+            className="badge"
+            style={{
+              cursor: 'pointer',
+              padding: '5px 10px',
+              fontSize: '12px',
+              fontWeight: selectedHouse === 0 ? 700 : 500,
+              background: selectedHouse === 0 ? 'var(--accent)' : 'var(--surface-2)',
+              color: selectedHouse === 0 ? '#fff' : 'var(--text)',
+              borderColor: selectedHouse === 0 ? 'var(--accent)' : 'var(--border)',
+            }}
+          >
+            {lang === 'hi' ? 'समग्र (Overview)' : 'Overview'} · {payload.overview.natal_promise_pct}% / {payload.overview.timing_favorability_pct}%
+          </button>
+
+          {Array.from({ length: 12 }, (_, idx) => idx + 1).map((h) => {
+            const area = payload.life_areas[String(h)];
+            const isActive = selectedHouse === h;
+            const isMirror = selectedHouse !== 0 && activeVerdict.bhavat_bhavam_house === h;
+            return (
+              <button
+                key={h}
+                type="button"
+                data-testid={`life-area-pill-${h}`}
+                onClick={() => handleSelectLifeArea(h)}
+                className="badge"
+                title={`Natal Promise ${area.natal_promise_pct}% | Timing ${area.timing_favorability_pct}%`}
+                style={{
+                  cursor: 'pointer',
+                  padding: '5px 9px',
+                  fontSize: '11.5px',
+                  fontWeight: isActive ? 700 : 500,
+                  background: isActive
+                    ? 'var(--accent)'
+                    : isMirror
+                      ? 'var(--accent-subtle)'
+                      : 'var(--surface-2)',
+                  color: isActive ? '#fff' : 'var(--text)',
+                  borderColor: isActive || isMirror ? 'var(--accent)' : 'var(--border)',
+                }}
+              >
+                {lang === 'hi' ? area.label_hi : area.label}
+                {isMirror ? ' (BB)' : ''}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Verdict Card Grid: Layer A Natal Promise | Layer B Active Timing | Deduplicated BPHS Alerts */}
+        <div
+          data-testid="workbench-verdict-card"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+            gap: '12px',
+          }}
+        >
+          {/* Layer A Card */}
+          <div
+            style={{
+              background: 'var(--surface-2)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--radius-sm)',
+              padding: '10px 12px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '8px',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+              <div>
+                <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Layer A · Natal Promise
+                </div>
+                <strong style={{ fontSize: '14px' }}>
+                  {activeVerdict.bphs_name}
+                </strong>
+                {selectedHouse !== 0 && (
+                  <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                    Bhavesha: <strong>{titleCase(activeVerdict.bhavesha)}</strong> · Karakas:{' '}
+                    <strong>{activeVerdict.sthira_karakas.map(titleCase).join(', ')}</strong> · Mirror:{' '}
+                    <strong>H{activeVerdict.bhavat_bhavam_house}</strong>
+                  </div>
+                )}
+              </div>
+              <div
+                data-testid="natal-promise-score"
+                style={{
+                  padding: '6px 10px',
+                  borderRadius: 'var(--radius-sm)',
+                  background: scoreBg(activeVerdict.natal_promise_pct),
+                  color: scoreColor(activeVerdict.natal_promise_pct),
+                  fontWeight: 800,
+                  fontSize: '18px',
+                  fontVariantNumeric: 'tabular-nums',
+                }}
+              >
+                {activeVerdict.natal_promise_pct}%
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+              {Object.entries(activeVerdict.natal_breakdown).map(([k, p]) => (
+                <div key={k} style={{ fontSize: '11.5px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '2px' }}>
+                    <span style={{ color: 'var(--text-muted)' }}>{PILLAR_LABELS[k] || k}</span>
+                    <strong className="tabular-nums">{p.points} / {p.weight} pts ({p.sub_score}%)</strong>
+                  </div>
+                  <div style={{ height: '5px', background: 'var(--surface)', borderRadius: '3px', overflow: 'hidden' }}>
+                    <div style={{ width: `${p.sub_score}%`, height: '100%', background: scoreColor(p.sub_score) }} />
+                  </div>
+                  {p.reasons[0] && (
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>{p.reasons[0]}</div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Layer B Card */}
+          <div
+            style={{
+              background: 'var(--surface-2)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--radius-sm)',
+              padding: '10px 12px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '8px',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+              <div>
+                <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Layer B · Active Timing & Risk
+                </div>
+                <strong style={{ fontSize: '14px' }}>
+                  {selectedHouse === 0 ? 'Current Multi-System Activation' : `H${selectedHouse} Timing Momentum`}
+                </strong>
+                <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  Risk Pressure: <strong style={{ color: scoreColor(100 - activeVerdict.timing_risk_pct) }}>{activeVerdict.timing_risk_pct}%</strong>
+                </div>
+              </div>
+              <div
+                data-testid="timing-favorability-score"
+                style={{
+                  padding: '6px 10px',
+                  borderRadius: 'var(--radius-sm)',
+                  background: scoreBg(activeVerdict.timing_favorability_pct),
+                  color: scoreColor(activeVerdict.timing_favorability_pct),
+                  fontWeight: 800,
+                  fontSize: '18px',
+                  fontVariantNumeric: 'tabular-nums',
+                }}
+              >
+                {activeVerdict.timing_favorability_pct}%
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+              {Object.entries(activeVerdict.timing_breakdown).map(([k, p]) => (
+                <div key={k} style={{ fontSize: '11.5px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '2px' }}>
+                    <span style={{ color: 'var(--text-muted)' }}>{PILLAR_LABELS[k] || k}</span>
+                    <strong className="tabular-nums">{p.points} / {p.weight} pts ({p.sub_score}%)</strong>
+                  </div>
+                  <div style={{ height: '5px', background: 'var(--surface)', borderRadius: '3px', overflow: 'hidden' }}>
+                    <div style={{ width: `${p.sub_score}%`, height: '100%', background: scoreColor(p.sub_score) }} />
+                  </div>
+                  {p.reasons[0] && (
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>{p.reasons[0]}</div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Favorable Fruits & Caution Alerts Card */}
+          <div
+            style={{
+              background: 'var(--surface-2)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--radius-sm)',
+              padding: '10px 12px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '8px',
+              maxHeight: '300px',
+              overflowY: 'auto',
+            }}
+          >
+            <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              Deduplicated Dasha Fruits & Caution Warnings
+            </div>
+
+            {activeVerdict.favorable_alerts.length > 0 && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--success)', fontSize: '12px', fontWeight: 700 }}>
+                  <CheckCircle2 size={13} /> Favorable Fruits
+                </div>
+                {activeVerdict.favorable_alerts.map((card, i) => (
+                  <div
+                    key={`fav-${i}`}
+                    style={{
+                      padding: '6px 8px',
+                      borderRadius: 'var(--radius-sm)',
+                      background: 'var(--success-bg)',
+                      border: '1px solid var(--border)',
+                      fontSize: '11.5px',
+                    }}
+                  >
+                    <div style={{ fontWeight: 700, color: 'var(--success)' }}>
+                      {card.dasha_system ? `[${card.dasha_system}] ` : ''}{card.house_name || card.scope} · {card.rule_citation}
+                    </div>
+                    <div style={{ color: 'var(--text)', marginTop: '2px' }}>{card.items?.[0] || card.reason}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {activeVerdict.caution_alerts.length > 0 && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--danger)', fontSize: '12px', fontWeight: 700 }}>
+                  <AlertTriangle size={13} /> Caution / Risk Alerts
+                </div>
+                {activeVerdict.caution_alerts.map((card, i) => (
+                  <div
+                    key={`warn-${i}`}
+                    style={{
+                      padding: '6px 8px',
+                      borderRadius: 'var(--radius-sm)',
+                      background: 'var(--danger-bg)',
+                      border: '1px solid var(--border)',
+                      fontSize: '11.5px',
+                    }}
+                  >
+                    <div style={{ fontWeight: 700, color: 'var(--danger)' }}>
+                      {card.dasha_system ? `[${card.dasha_system}] ` : ''}{card.house_name || card.scope} · {card.rule_citation}
+                    </div>
+                    <div style={{ color: 'var(--text)', marginTop: '2px' }}>{card.items?.[0] || card.reason}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {activeVerdict.favorable_alerts.length === 0 && activeVerdict.caution_alerts.length === 0 && (
+              <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                No direct Dasha affliction or elevated trigger currently mapped to this Bhava; baseline *BPHS* significations apply:{' '}
+                {activeVerdict.bphs_significations.join(' · ')}.
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* MIDDLE WORKSPACE: Zone 2 (Dual Interactive Chart Viewer Left) + Zone 3 (Master 9-Graha + Lagna Crux Right) */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))',
+          gap: '14px',
+          alignItems: 'start',
+        }}
+      >
+        {/* ZONE 2: Dual Interactive Chart Viewer */}
+        <section
+          aria-label="Dual Interactive Chart Viewer"
+          style={{
+            background: 'var(--surface)',
+            border: '1px solid var(--border)',
+            borderRadius: 'var(--radius)',
+            padding: '12px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '12px',
+          }}
+        >
+          {/* Chart A Controls */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <Layers size={15} color="var(--accent)" />
+              <strong style={{ fontSize: '13px' }}>
+                Chart A: D1 Rashi {showChalitOverlay ? '(Chalit Shifts*)' : ''}
+              </strong>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                data-testid="toggle-chalit-overlay"
+                className="badge"
+                onClick={() => setShowChalitOverlay((v) => !v)}
+                style={{
+                  cursor: 'pointer',
+                  fontSize: '11px',
+                  background: showChalitOverlay ? 'var(--accent)' : 'var(--surface-2)',
+                  color: showChalitOverlay ? '#fff' : 'var(--text)',
+                  borderColor: showChalitOverlay ? 'var(--accent)' : 'var(--border)',
+                }}
+              >
+                Bhava Chalit {showChalitOverlay ? 'ON' : 'OFF'}
+              </button>
+              <button
+                type="button"
+                data-testid="toggle-sav-overlay"
+                className="badge"
+                onClick={() => setShowSavOverlay((v) => !v)}
+                style={{
+                  cursor: 'pointer',
+                  fontSize: '11px',
+                  background: showSavOverlay ? 'var(--accent-subtle)' : 'var(--surface-2)',
+                  color: showSavOverlay ? 'var(--accent)' : 'var(--text)',
+                  borderColor: showSavOverlay ? 'var(--accent)' : 'var(--border)',
+                }}
+              >
+                SAV Bindus
+              </button>
+              <button
+                type="button"
+                data-testid="toggle-deg-overlay"
+                className="badge"
+                onClick={() => setLocalShowDegrees((v) => !v)}
+                style={{
+                  cursor: 'pointer',
+                  fontSize: '11px',
+                  background: localShowDegrees ? 'var(--surface-2)' : 'transparent',
+                }}
+              >
+                Deg {localShowDegrees ? 'ON' : 'OFF'}
+              </button>
+            </div>
+          </div>
+
+          {/* Chart A SVG */}
+          <div style={{ maxWidth: '390px', width: '100%', margin: '0 auto' }}>
+            {chartStyle === 'north' ? (
+              <NorthIndianChart
+                state={chartAState}
+                lang={lang}
+                showDegrees={localShowDegrees}
+                compact
+                highlightedPlanets={shiftedPlanetSet ?? (focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined)}
+              />
+            ) : (
+              <SouthIndianChart
+                state={chartAState}
+                lang={lang}
+                showDegrees={localShowDegrees}
+                compact
+                highlightedPlanets={shiftedPlanetSet ?? (focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined)}
+              />
+            )}
+          </div>
+
+          {/* SAV Bindus Compact Ribbon when toggled ON */}
+          {showSavOverlay && (
+            <div
+              data-testid="sav-overlay-ribbon"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
+                gap: '4px',
+              }}
+            >
+              {payload.bhava_crux.map((b) => {
+                const isFocus = focusHighlights.houses.has(b.house);
+                return (
+                  <button
+                    key={b.house}
+                    type="button"
+                    onClick={() => handleSelectLifeArea(b.house)}
+                    style={{
+                      padding: '4px',
+                      borderRadius: 'var(--radius-sm)',
+                      border: `1px solid ${isFocus ? 'var(--accent)' : 'var(--border)'}`,
+                      background: isFocus ? 'var(--accent-subtle)' : 'var(--surface-2)',
+                      fontSize: '11px',
+                      textAlign: 'center',
+                      cursor: 'pointer',
+                      color: 'var(--text)',
+                    }}
+                  >
+                    <div style={{ fontWeight: 700 }}>H{b.house}</div>
+                    <div className="tabular-nums" style={{ color: b.sav_bindus >= 30 ? 'var(--success)' : b.sav_bindus < 25 ? 'var(--danger)' : 'var(--text-muted)' }}>
+                      {b.sav_bindus}v
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Divider + Chart B Controls */}
+          <div style={{ borderTop: '1px solid var(--border)', paddingTop: '10px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <Eye size={15} color="var(--accent)" />
+                <strong style={{ fontSize: '13px' }}>Chart B:</strong>
+                <select
+                  data-testid="chart-b-selector"
+                  value={chartBMode}
+                  onChange={(e) => {
+                    setAutoMatchedVarga(false);
+                    setChartBMode(e.target.value);
+                  }}
+                  style={{
+                    padding: '4px 8px',
+                    borderRadius: 'var(--radius-sm)',
+                    border: '1px solid var(--border)',
+                    background: 'var(--surface-2)',
+                    color: 'var(--text)',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                  }}
+                >
+                  {CHART_B_OPTIONS.map((opt) => (
+                    <option key={opt.key} value={opt.key}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <button
+                type="button"
+                className="badge"
+                onClick={() => setAutoMatchedVarga((v) => !v)}
+                title="Automatically match Varga chart when selecting a Life Area pill"
+                style={{
+                  cursor: 'pointer',
+                  fontSize: '11px',
+                  background: autoMatchedVarga ? 'var(--accent-subtle)' : 'var(--surface-2)',
+                  color: autoMatchedVarga ? 'var(--accent)' : 'var(--text-muted)',
+                  borderColor: autoMatchedVarga ? 'var(--accent)' : 'var(--border)',
+                }}
+              >
+                Auto-Sync {autoMatchedVarga ? 'ON' : 'OFF'}
+              </button>
+            </div>
+
+            <div style={{ maxWidth: '390px', width: '100%', margin: '0 auto' }}>
+              {chartStyle === 'north' ? (
+                <NorthIndianChart
+                  state={chartBState}
+                  lang={lang}
+                  showDegrees={localShowDegrees}
+                  compact
+                  highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
+                />
+              ) : (
+                <SouthIndianChart
+                  state={chartBState}
+                  lang={lang}
+                  showDegrees={localShowDegrees}
+                  compact
+                  highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
+                />
+              )}
+            </div>
+
+            {chartBMode === 'GOCHAR' && (
+              <div
+                data-testid="gochar-bav-strip"
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '5px',
+                  padding: '6px 8px',
+                  background: 'var(--surface-2)',
+                  borderRadius: 'var(--radius-sm)',
+                  border: '1px solid var(--border)',
+                  fontSize: '11px',
+                }}
+              >
+                <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Transit BAV (0–8):</span>
+                {Object.values(payload.charts.transits.planets).map((tp) => (
+                  <span key={tp.planet} className="badge" style={{ fontSize: '10.5px' }}>
+                    {PLANET_SHORT[tp.planet] || tp.planet} H{tp.house_from_lagna} · BAV {tp.bav_bindus}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* ZONE 3: Master 9-Graha + Lagna Falit Crux Table */}
+        <section
+          aria-label="Master Graha Falit Crux Table"
+          style={{
+            background: 'var(--surface)',
+            border: '1px solid var(--border)',
+            borderRadius: 'var(--radius)',
+            padding: '12px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '10px',
+            overflow: 'hidden',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+            <div>
+              <strong style={{ fontSize: '14px' }}>Master 9-Graha + Lagna Falit Crux</strong>
+              <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
+                Badges: ↑ Exalted · ↓ Debil · NB Neecha Bhanga · R Retro · C Combust · V Vargottama · Click a Graha row for Varga D2–D60 breakdown
+              </div>
+            </div>
+            {grahaSortKey !== 'default' && (
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => setGrahaSortKey('default')}
+                style={{ fontSize: '11px', padding: '3px 8px' }}
+              >
+                Reset Order
+              </button>
+            )}
+          </div>
+
+          <div style={{ overflowX: 'auto' }}>
+            <table
+              data-testid="master-graha-table"
+              style={{
+                width: '100%',
+                borderCollapse: 'collapse',
+                fontSize: '12px',
+              }}
+            >
+              <thead>
+                <tr style={{ borderBottom: '1px solid var(--border)', background: 'var(--surface-2)', textAlign: 'left' }}>
+                  <th style={{ padding: '7px 8px' }}>Graha & State</th>
+                  <th style={{ padding: '7px 8px' }}>Sign & Deg</th>
+                  <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleGrahaSort('house')}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                      D1→Chalit <ArrowDownUp size={11} />
+                    </span>
+                  </th>
+                  <th style={{ padding: '7px 8px' }}>Dignity / Maitri / Avastha</th>
+                  <th style={{ padding: '7px 8px' }}>Nakshatra & Lord Condition</th>
+                  <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleGrahaSort('strength')}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                      Strength / I:K <ArrowDownUp size={11} />
+                    </span>
+                  </th>
+                  <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleGrahaSort('bav')}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                      BAV <ArrowDownUp size={11} />
+                    </span>
+                  </th>
+                  <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleGrahaSort('vargas')}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                      Vargas <ArrowDownUp size={11} />
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedGrahaRows.map((row) => {
+                  const isHighlighted = focusHighlights.planets.has(row.id);
+                  const isExpanded = expandedVargaPlanet === row.id;
+                  const nlc = row.nakshatra_lord_condition;
+                  return (
+                    <React.Fragment key={row.id}>
+                      <tr
+                        data-testid={`graha-row-${row.id}`}
+                        onClick={() => setExpandedVargaPlanet(isExpanded ? null : row.id)}
+                        style={{
+                          borderBottom: '1px solid var(--border)',
+                          background: isHighlighted ? 'var(--accent-subtle)' : 'transparent',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
+                            <strong>{row.name}</strong>
+                            {row.karaka && (
+                              <span className="badge" style={{ fontSize: '10px', padding: '1px 5px' }}>
+                                {row.karaka}
+                              </span>
+                            )}
+                            {row.badges.map((b) => (
+                              <span
+                                key={b}
+                                className="badge"
+                                style={{
+                                  fontSize: '10px',
+                                  padding: '1px 4px',
+                                  color: b === '↑' || b === 'NB' || b === 'V' ? 'var(--success)' : b === '↓' || b === 'C' ? 'var(--danger)' : 'var(--accent)',
+                                }}
+                              >
+                                {b}
+                              </span>
+                            ))}
+                          </div>
+                          {!row.is_lagna && row.owned_houses.length > 0 && (
+                            <div style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+                              Lords: {row.owned_houses.map((x) => `H${x}`).join(', ')}
+                            </div>
+                          )}
+                        </td>
+
+                        <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
+                          <div>{row.rashi_name}</div>
+                          <div className="tabular-nums" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+                            {row.deg_dms}
+                          </div>
+                        </td>
+
+                        <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
+                          <span className="tabular-nums" style={{ fontWeight: 700 }}>
+                            H{row.d1_house}
+                            {row.chalit_shifted ? ` → H${row.chalit_house}` : ''}
+                          </span>
+                          {row.chalit_shifted && (
+                            <div style={{ fontSize: '10px', color: 'var(--accent)' }}>Chalit Shift</div>
+                          )}
+                        </td>
+
+                        <td style={{ padding: '7px 8px' }}>
+                          <div style={{ fontWeight: 600 }}>{row.dignity_label}</div>
+                          <div style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+                            {row.panchadha_maitri} · {row.baladi_avastha} · {row.jagradadi_avastha}
+                          </div>
+                        </td>
+
+                        <td style={{ padding: '7px 8px' }}>
+                          <div style={{ fontWeight: 600 }}>
+                            {row.nakshatra} (P{row.nakshatra_pada})
+                          </div>
+                          <div style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+                            Lord: <strong>{titleCase(nlc.lord)}</strong> · H{nlc.house} · {nlc.dignity_tag} ·{' '}
+                            <span style={{ color: scoreColor(nlc.shadbala_pct), fontWeight: 700 }}>{nlc.shadbala_pct}%</span>
+                          </div>
+                        </td>
+
+                        <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
+                          <strong className="tabular-nums" style={{ color: scoreColor(row.strength_pct) }}>
+                            {row.strength_pct}%
+                          </strong>
+                          {row.ishta_phala !== null && row.kashta_phala !== null && (
+                            <div className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+                              I:{row.ishta_phala} / K:{row.kashta_phala}
+                            </div>
+                          )}
+                        </td>
+
+                        <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }} className="tabular-nums">
+                          {row.natal_bav !== null ? (row.is_lagna ? `${row.natal_bav} SAV` : `${row.natal_bav}/8`) : '—'}
+                        </td>
+
+                        <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
+                          <span className="badge" style={{ fontSize: '10.5px' }}>
+                            {row.is_lagna ? 'D2–D60' : `${row.strong_vargas_count}/15 Strong`}
+                          </span>
+                        </td>
+                      </tr>
+
+                      {isExpanded && (
+                        <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--border)' }}>
+                          <td colSpan={8} style={{ padding: '8px 10px' }}>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', alignItems: 'center' }}>
+                              <strong style={{ fontSize: '11px', marginRight: '4px' }}>
+                                {row.name} Varga Dignities:
+                              </strong>
+                              {Object.entries(row.varga_rollup).map(([vk, tag]) => (
+                                <span key={vk} className="badge" style={{ fontSize: '10.5px' }}>
+                                  {vk}: {tag}
+                                </span>
+                              ))}
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </React.Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      {/* ZONE 4: 12-Bhava Crux Table & Active Timing / Varshaphal Strip */}
+      <section
+        aria-label="12 Bhava Crux and Active Timing Strip"
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '12px',
+        }}
+      >
+        {/* Active Timing & Varshaphal Strip */}
+        <div
+          data-testid="timing-varshaphal-strip"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+            gap: '10px',
+          }}
+        >
+          {/* Vimshottari clickable card */}
+          <button
+            type="button"
+            data-testid="timing-card-vimshottari"
+            onClick={() => setDashaModalSystem('vimshottari')}
+            style={{
+              textAlign: 'left',
+              cursor: 'pointer',
+              background: 'var(--surface)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--radius)',
+              padding: '10px 12px',
+              color: 'var(--text)',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ fontSize: '11px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
+                Vimshottari Active
+              </span>
+              <Sparkles size={13} color="var(--accent)" />
+            </div>
+            <div style={{ fontWeight: 700, fontSize: '13px', marginTop: '4px' }}>
+              {payload.timing_strip.vimshottari.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}
+            </div>
+            <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '3px' }}>
+              Click to inspect Fruits & Cautions modal
+            </div>
+          </button>
+
+          {/* Chara Dasha clickable card */}
+          <button
+            type="button"
+            data-testid="timing-card-chara"
+            onClick={() => setDashaModalSystem('chara')}
+            style={{
+              textAlign: 'left',
+              cursor: 'pointer',
+              background: 'var(--surface)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--radius)',
+              padding: '10px 12px',
+              color: 'var(--text)',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ fontSize: '11px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
+                Jaimini Chara Active
+              </span>
+              <Sparkles size={13} color="var(--accent)" />
+            </div>
+            <div style={{ fontWeight: 700, fontSize: '13px', marginTop: '4px' }}>
+              {payload.timing_strip.chara.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}
+            </div>
+            <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '3px' }}>
+              Click to inspect Rashi Dasha Fruits
+            </div>
+          </button>
+
+          {/* Yogini clickable card */}
+          <button
+            type="button"
+            data-testid="timing-card-yogini"
+            onClick={() => setDashaModalSystem('yogini')}
+            style={{
+              textAlign: 'left',
+              cursor: 'pointer',
+              background: 'var(--surface)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--radius)',
+              padding: '10px 12px',
+              color: 'var(--text)',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ fontSize: '11px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
+                Yogini Dasha Active
+              </span>
+              <Sparkles size={13} color="var(--accent)" />
+            </div>
+            <div style={{ fontWeight: 700, fontSize: '13px', marginTop: '4px' }}>
+              {payload.timing_strip.yogini.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}
+            </div>
+            <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '3px' }}>
+              Click to inspect Yogini Fruits
+            </div>
+          </button>
+
+          {/* Varshaphal & Transits summary card */}
+          <div
+            data-testid="timing-card-varshaphal"
+            style={{
+              background: 'var(--surface)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--radius)',
+              padding: '10px 12px',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ fontSize: '11px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
+                Varshaphal ({payload.timing_strip.varshaphal.target_year}) & Gochar
+              </span>
+              <Activity size={13} color="var(--accent)" />
+            </div>
+            <div style={{ fontSize: '12.5px', fontWeight: 700, marginTop: '4px' }}>
+              Muntha {payload.timing_strip.varshaphal.muntha_name} (H{payload.timing_strip.varshaphal.muntha_house}) ·{' '}
+              Varsheshwara {titleCase(payload.timing_strip.varshaphal.varsheshwara)}
+            </div>
+            <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '3px' }}>
+              {payload.timing_strip.sade_sati_status}
+              {payload.timing_strip.double_transits.length > 0
+                ? ` · Double Transit: ${payload.timing_strip.double_transits.map((h) => `H${h}`).join(', ')}`
+                : ''}
+            </div>
+          </div>
+        </div>
+
+        {/* 12-Bhava Crux Table */}
+        <div
+          style={{
+            background: 'var(--surface)',
+            border: '1px solid var(--border)',
+            borderRadius: 'var(--radius)',
+            padding: '12px',
+            overflow: 'hidden',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
+            <div>
+              <strong style={{ fontSize: '14px' }}>12-Bhava Falit Crux Matrix</strong>
+              <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
+                Click any house row to focus Zone 1 & highlight its Bhavat Bhavam mirror, Bhavesha, and Sthira Karakas
+              </div>
+            </div>
+          </div>
+
+          <div style={{ overflowX: 'auto' }}>
+            <table
+              data-testid="bhava-crux-table"
+              style={{
+                width: '100%',
+                borderCollapse: 'collapse',
+                fontSize: '12px',
+              }}
+            >
+              <thead>
+                <tr style={{ borderBottom: '1px solid var(--border)', background: 'var(--surface-2)', textAlign: 'left' }}>
+                  <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleBhavaSort('house')}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                      House <ArrowDownUp size={11} />
+                    </span>
+                  </th>
+                  <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleBhavaSort('lord_str')}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                      Rashi & Ruler <ArrowDownUp size={11} />
+                    </span>
+                  </th>
+                  <th style={{ padding: '7px 8px' }}>Occupants (D1 / Chalit)</th>
+                  <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleBhavaSort('rank')}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                      Bhava Bala <ArrowDownUp size={11} />
+                    </span>
+                  </th>
+                  <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleBhavaSort('sav')}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                      SAV <ArrowDownUp size={11} />
+                    </span>
+                  </th>
+                  <th style={{ padding: '7px 8px' }}>Double Transit</th>
+                  <th style={{ padding: '7px 8px' }}>Graha & Rashi Drishti</th>
+                  <th style={{ padding: '7px 8px' }}>Arudha & Special Lagnas</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedBhavaRows.map((row) => {
+                  const isFocus = selectedHouse === row.house;
+                  const isMirror = selectedHouse !== 0 && activeVerdict.bhavat_bhavam_house === row.house;
+                  return (
+                    <tr
+                      key={row.house}
+                      data-testid={`bhava-row-${row.house}`}
+                      onClick={() => handleSelectLifeArea(row.house)}
+                      style={{
+                        borderBottom: '1px solid var(--border)',
+                        background: isFocus
+                          ? 'var(--accent-subtle)'
+                          : isMirror
+                            ? 'var(--surface-2)'
+                            : 'transparent',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
+                        <strong>H{row.house}</strong>{' '}
+                        <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}>
+                          {row.label_short.replace(/^H\d+\s*/, '')}
+                        </span>
+                      </td>
+
+                      <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
+                        <div>{row.rashi_name}</div>
+                        <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+                          {titleCase(row.lord)} (H{row.lord_house} ·{' '}
+                          <span style={{ color: scoreColor(row.lord_shadbala_pct), fontWeight: 700 }}>
+                            {row.lord_shadbala_pct}%
+                          </span>
+                          )
+                        </div>
+                      </td>
+
+                      <td style={{ padding: '7px 8px' }}>
+                        {row.d1_occupants.length > 0 ? row.d1_occupants.map(titleCase).join(', ') : '—'}
+                        {row.chalit_occupants.join(',') !== row.d1_occupants.join(',') && (
+                          <div style={{ fontSize: '10.5px', color: 'var(--accent)' }}>
+                            Chalit: {row.chalit_occupants.map(titleCase).join(', ') || 'Empty'}
+                          </div>
+                        )}
+                      </td>
+
+                      <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }} className="tabular-nums">
+                        <strong>#{row.bhava_rank}</strong> · {row.bhava_rel_pct}%
+                      </td>
+
+                      <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }} className="tabular-nums">
+                        <span
+                          className="badge"
+                          style={{
+                            color: row.sav_bindus >= 30 ? 'var(--success)' : row.sav_bindus < 25 ? 'var(--danger)' : 'var(--text)',
+                          }}
+                        >
+                          {row.sav_bindus}v
+                        </span>
+                      </td>
+
+                      <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
+                        {row.double_transit.active ? (
+                          <span className="badge" style={{ color: 'var(--success)', background: 'var(--success-bg)', fontSize: '10.5px' }}>
+                            Ju+Sa Active
+                          </span>
+                        ) : (
+                          <span style={{ color: 'var(--text-muted)' }}>—</span>
+                        )}
+                      </td>
+
+                      <td style={{ padding: '7px 8px' }}>
+                        <div style={{ fontSize: '11px' }}>
+                          G: {row.graha_drishti.map((d) => PLANET_SHORT[d.planet] || d.planet).join(', ') || '—'}
+                        </div>
+                        <div style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+                          Rashi: {row.rashi_drishti.map((d) => PLANET_SHORT[d.planet] || d.planet).join(', ') || '—'}
+                        </div>
+                      </td>
+
+                      <td style={{ padding: '7px 8px' }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3px' }}>
+                          {row.arudhas.map((a) => (
+                            <span key={a} className="badge" style={{ fontSize: '10px', padding: '1px 4px' }}>
+                              {a}
+                            </span>
+                          ))}
+                          {row.special_lagnas.map((sl) => (
+                            <span key={sl} className="badge" style={{ fontSize: '10px', padding: '1px 4px', color: 'var(--accent)' }}>
+                              {sl}
+                            </span>
+                          ))}
+                          {row.arudhas.length === 0 && row.special_lagnas.length === 0 && '—'}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Dasha Insights Modal (triggered from Active Timing & Varshaphal Strip) */}
+      {dashaModalSystem && modalInsights && (
+        <div
+          data-testid="workbench-dasha-modal"
+          role="dialog"
+          aria-modal="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(15, 23, 42, 0.55)',
+            zIndex: 90,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px',
+          }}
+          onClick={() => setDashaModalSystem(null)}
+        >
+          <div
+            style={{
+              width: 'min(980px, 96vw)',
+              height: 'min(82vh, 720px)',
+              background: 'var(--surface)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--radius)',
+              display: 'flex',
+              flexDirection: 'column',
+              overflow: 'hidden',
+              padding: '14px',
+              gap: '10px',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <ShieldAlert size={16} color="var(--accent)" />
+                <strong style={{ fontSize: '15px' }}>
+                  {titleCase(dashaModalSystem)} Dasha Fruits & Caution Warnings
+                </strong>
+              </div>
+              <button
+                type="button"
+                aria-label="Close modal"
+                className="icon-btn"
+                onClick={() => setDashaModalSystem(null)}
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <div style={{ flex: '1 1 0', minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+              <DashaInsightsView insights={modalInsights} fillHeight />
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

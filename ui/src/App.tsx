@@ -26,6 +26,7 @@ import { YogasTab } from './components/YogasTab';
 import { VarshaphalTab } from './components/VarshaphalTab';
 import { CompareTab } from './components/CompareTab';
 import { BphsReferenceTab } from './components/BphsReferenceTab';
+import { AnalysisWorkbenchTab } from './components/AnalysisWorkbenchTab';
 import { NewKundaliDialog } from './components/NewKundaliDialog';
 import { PrintPageView } from './components/PrintPageView';
 import { AlertTriangle, MapPin, Clock, Calendar, Pencil, FileDown } from 'lucide-react';
@@ -155,6 +156,7 @@ export default function App() {
   // Active Tab (Deduplicated: Chart D1 & Ashtakavarga merged into Overview; Mundane in top nav; Chakras grouped)
   type WorkbenchTab =
     | 'dashboard'
+    | 'workbench'
     | 'dashas'
     | 'vargas'
     | 'strength'
@@ -269,6 +271,7 @@ export default function App() {
   // Deduplicated workbench tabs (8 core analytical tabs; Chart D1 & Ashtakavarga merged into Overview)
   const tabs: Array<{ key: Exclude<WorkbenchTab, 'export'>; labelEn: string; labelHi: string }> = [
     { key: 'dashboard', labelEn: 'Overview', labelHi: 'डैशबोर्ड' },
+    { key: 'workbench', labelEn: 'Workbench', labelHi: 'भविष्यवाणी पटल' },
     { key: 'dashas', labelEn: 'Dashas', labelHi: 'दशा' },
     { key: 'vargas', labelEn: 'Vargas', labelHi: 'वर्ग कुण्डली' },
     { key: 'strength', labelEn: 'Strength', labelHi: 'षड्बल व भाव बल' },
@@ -599,6 +602,17 @@ export default function App() {
                       t={t}
                     />
                   )}
+
+                {/* Tab: Single-Glance Prediction Workbench */}
+                {activeTab === 'workbench' && activeKundali && (
+                  <AnalysisWorkbenchTab
+                    key={`${activeKundali.id}-${activeKundali.local_datetime}-${activeKundali.lat}-${activeKundali.lon}`}
+                    kundali={activeKundali}
+                    lang={lang}
+                    chartStyle={chartStyle}
+                    showDegrees={showDegrees}
+                  />
+                )}
 
                 {/* Tab: Dashas (S2: Vimshottari, Yogini, Ashtottari, Chara) */}
                 {activeTab === 'dashas' && (

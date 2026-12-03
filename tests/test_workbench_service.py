@@ -1,0 +1,114 @@
+"""Tests for the Single-Glance Prediction Workbench engine and FastAPI routes."""
+
+from datetime import datetime, timezone
+from fastapi.testclient import TestClient
+
+from src.api.main import app
+from src.api.routes.workbench import get_app_db
+from src.astro.core import AstroEngine
+from src.astro.workbench_service import build_prediction_workbench
+from src.storage.app_db import AppDatabase
+
+
+def test_build_prediction_workbench_weights_and_crux():
+    """Verify Layer A (25/25/20/15/15) & Layer B (45/15/25/15) scoring plus Graha/Bhava Crux."""
+    engine = AstroEngine(ephe_path="data/ephe", allow_moshier=True)
+    birth_dt = datetime(1995, 2, 13, 10, 37, tzinfo=timezone.utc)
+    target_dt = datetime(2026, 6, 15, 12, 0, tzinfo=timezone.utc)
+
+    state = engine.get_state(birth_dt, lat=23.80, lon=86.43)
+    payload = build_prediction_workbench(
+        chart_state=state,
+        dt_utc=birth_dt,
+        lat=23.80,
+        lon=86.43,
+        target_dt_utc=target_dt,
+        active_tz="Asia/Kolkata",
+        engine=engine,
+    )
+
+    assert "overview" in payload
+    assert len(payload["life_areas"]) == 12
+    assert len(payload["graha_crux"]) == 10  # Lagna + 9 Grahas
+    assert len(payload["bhava_crux"]) == 12
+    assert payload["graha_crux"][0]["id"] == "lagna"
+
+    # Domain Varga mappings
+    assert payload["life_areas"]["7"]["domain_varga"] == "D9"
+    assert payload["life_areas"]["10"]["domain_varga"] == "D10"
+    assert payload["life_areas"]["4"]["domain_varga"] == "D4"
+    assert payload["life_areas"]["5"]["domain_varga"] == "D7"
+    assert payload["life_areas"]["9"]["domain_varga"] == "D20"
+
+    for h in range(1, 13):
+        area = payload["life_areas"][str(h)]
+        assert area["bphs_name"] != f"Bhava {h}"
+        assert "BPHS" in area["bphs_citation"]
+        assert 0.0 <= area["natal_promise_pct"] <= 100.0
+        assert 0.0 <= area["timing_favorability_pct"] <= 100.0
+        assert area["timing_risk_pct"] == round(100.0 - area["timing_favorability_pct"], 1)
+
+        natal_weights = sum(p["weight"] for p in area["natal_breakdown"].values())
+        timing_weights = sum(p["weight"] for p in area["timing_breakdown"].values())
+        assert natal_weights == 100
+        assert timing_weights == 100
+
+        natal_sum = sum(p["points"] for p in area["natal_breakdown"].values())
+        timing_sum = sum(p["points"] for p in area["timing_breakdown"].values())
+        assert abs(area["natal_promise_pct"] - round(natal_sum, 1)) <= 0.2
+        assert abs(area["timing_favorability_pct"] - round(timing_sum, 1)) <= 0.2
+
+    # Check Nakshatra Lord full condition + Avasthas + Varga rollup on 9 Grahas
+    for row in payload["graha_crux"][1:]:
+        nlc = row["nakshatra_lord_condition"]
+        assert nlc["lord"]
+        assert 1 <= nlc["house"] <= 12
+        assert nlc["shadbala_pct"] > 0
+        assert row["baladi_avastha"] in {"Bala", "Kumara", "Yuva", "Vriddha", "Mrita"}
+        assert row["jagradadi_avastha"] in {"Jagrata", "Swapna", "Sushupta"}
+        assert "D9" in row["varga_rollup"]
+        assert "D10" in row["varga_rollup"]
+
+
+def test_workbench_api_endpoint_roundtrip(tmp_path):
+    """Verify FastAPI /api/v1/kundalis/{id}/workbench returns HTTP 200 with full payload."""
+    db_path = tmp_path / "workbench_test.sqlite"
+    temp_db = AppDatabase(str(db_path))
+    kundali = temp_db.create_kundali(
+        name="Workbench Test Chart",
+        local_datetime="1995-02-13T16:07:00",
+        timezone="Asia/Kolkata",
+        lat=23.80,
+        lon=86.43,
+        place_name="Dhanbad",
+        datetime_utc="1995-02-13T10:37:00+00:00",
+        ayanamsa_id="lahiri_chitra_paksha",
+        node_calc="mean_node",
+    )
+
+    app.dependency_overrides[get_app_db] = lambda: temp_db
+    try:
+        client = TestClient(app)
+        res = client.get(
+            f"/api/v1/kundalis/{kundali['id']}/workbench",
+            params={"target_datetime": "2026-06-15T12:00:00Z"},
+        )
+        assert res.status_code == 200
+        body = res.json()
+        assert len(body["life_areas"]) == 12
+        assert len(body["graha_crux"]) == 10
+        assert len(body["bhava_crux"]) == 12
+        assert "vimshottari" in body["timing_strip"]
+        assert "chara" in body["timing_strip"]
+        assert "yogini" in body["timing_strip"]
+        assert "varshaphal" in body["timing_strip"]
+        assert "D9" in body["charts"]["shodashavarga"]
+        assert "planets" in body["charts"]["transits"]
+
+        alias_res = client.get(
+            "/api/workbench",
+            params={"kundali_id": kundali["id"], "target_datetime": "2026-06-15T12:00:00Z"},
+        )
+        assert alias_res.status_code == 200
+    finally:
+        app.dependency_overrides.clear()
