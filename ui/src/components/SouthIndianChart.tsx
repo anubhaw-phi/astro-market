@@ -15,6 +15,13 @@ interface Props {
   compact?: boolean;
   highlightedPlanets?: Set<string>;
   centerLabel?: string;
+  savBySign?: number[];
+}
+
+function southSavColors(sav: number): { bg: string; border: string; text: string } {
+  if (sav >= 30) return { bg: 'var(--success-bg)', border: 'var(--success)', text: 'var(--success)' };
+  if (sav >= 25) return { bg: 'var(--accent-subtle)', border: 'var(--accent)', text: 'var(--accent)' };
+  return { bg: 'var(--danger-bg)', border: 'var(--danger)', text: 'var(--danger)' };
 }
 
 const EXALT_MAP: Record<string, number> = {
@@ -68,6 +75,7 @@ export const SouthIndianChart: React.FC<Props> = ({
   compact = false,
   highlightedPlanets,
   centerLabel,
+  savBySign,
 }) => {
   const ascRashi = state.ascendant_rashi;
 
@@ -201,6 +209,39 @@ export const SouthIndianChart: React.FC<Props> = ({
               >
                 {s}
               </text>
+
+              {/* Inside-Sign SAV Bindu Badge in Bottom-Right Corner */}
+              {savBySign && typeof savBySign[s - 1] === 'number' && (() => {
+                const savVal = savBySign[s - 1];
+                const sc = southSavColors(savVal);
+                return (
+                  <g data-testid={`south-sav-s${s}`}>
+                    <title>{`House ${houseFromRef} (Sign ${s}) SAV: ${savVal} bindus`}</title>
+                    <rect
+                      x={cellX + 73}
+                      y={cellY + 82}
+                      width="23"
+                      height="14"
+                      rx="3"
+                      fill={sc.bg}
+                      stroke={sc.border}
+                      strokeWidth="0.9"
+                    />
+                    <text
+                      x={cellX + 84.5}
+                      y={cellY + 89.5}
+                      fill={sc.text}
+                      fontSize="9.5"
+                      fontWeight="800"
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                      className="tabular-nums"
+                    >
+                      {savVal}
+                    </text>
+                  </g>
+                );
+              })()}
 
               {/* Non-overlapping Stacked Planet Occupants with side-by-side degree */}
               {occupants.map((occ, idx) => {

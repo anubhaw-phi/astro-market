@@ -15,6 +15,33 @@ interface Props {
   compact?: boolean;
   houseSigns?: Record<number, number>;
   highlightedPlanets?: Set<string>;
+  savBySign?: number[];
+}
+
+function getNorthSavCoord(house: number, numPlanets: number): { x: number; y: number } {
+  if (house === 1) return { x: 258, y: 100 };
+  if (house === 7) return { x: 258, y: 300 };
+  if (house === 4) return { x: 100, y: 266 };
+  if (house === 10) return { x: 300, y: 266 };
+  if (house === 2) return { x: 100, y: 60 };
+  if (house === 12) return { x: 300, y: 60 };
+  if (house === 6) return { x: 100, y: 340 };
+  if (house === 8) return { x: 300, y: 340 };
+  // Side triangles H3, H5, H11, H9
+  const xBase = numPlanets === 1 || numPlanets === 3 ? 33 : 62;
+  const yLocal = numPlanets === 1 || numPlanets === 3 ? 148 : 100;
+  const flipX = house === 11 || house === 9;
+  const shiftY = house === 5 || house === 9;
+  return {
+    x: flipX ? 400 - xBase : xBase,
+    y: shiftY ? yLocal + 200 : yLocal,
+  };
+}
+
+function savColors(sav: number): { bg: string; border: string; text: string } {
+  if (sav >= 30) return { bg: 'var(--success-bg)', border: 'var(--success)', text: 'var(--success)' };
+  if (sav >= 25) return { bg: 'var(--accent-subtle)', border: 'var(--accent)', text: 'var(--accent)' };
+  return { bg: 'var(--danger-bg)', border: 'var(--danger)', text: 'var(--danger)' };
 }
 
 
@@ -54,6 +81,7 @@ export const NorthIndianChart: React.FC<Props> = ({
   compact = false,
   houseSigns,
   highlightedPlanets,
+  savBySign,
 }) => {
   const effectiveAscRashi = state.ascendant_rashi;
 
@@ -190,6 +218,40 @@ export const NorthIndianChart: React.FC<Props> = ({
               >
                 {signForHouse}
               </text>
+
+              {/* Inside-House SAV Bindu Badge */}
+              {savBySign && typeof savBySign[signForHouse - 1] === 'number' && (() => {
+                const savVal = savBySign[signForHouse - 1];
+                const sc = savColors(savVal);
+                const ptSav = getNorthSavCoord(houseNum, total);
+                return (
+                  <g data-testid={`north-sav-h${houseNum}`}>
+                    <title>{`House ${houseNum} (${signForHouse}) SAV: ${savVal} bindus`}</title>
+                    <rect
+                      x={ptSav.x - 11}
+                      y={ptSav.y - 7}
+                      width="22"
+                      height="14"
+                      rx="3"
+                      fill={sc.bg}
+                      stroke={sc.border}
+                      strokeWidth="0.9"
+                    />
+                    <text
+                      x={ptSav.x}
+                      y={ptSav.y + 0.5}
+                      fill={sc.text}
+                      fontSize="9.5"
+                      fontWeight="800"
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                      className="tabular-nums"
+                    >
+                      {savVal}
+                    </text>
+                  </g>
+                );
+              })()}
 
               {/* Ascendant Marker for House 1 */}
               {houseNum === 1 && (

@@ -717,6 +717,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
             gap: '12px',
+            alignItems: 'stretch',
           }}
         >
           {/* Layer A Card */}
@@ -841,6 +842,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
 
           {/* Favorable Fruits & Caution Alerts Card */}
           <div
+            data-testid="workbench-alerts-card"
             style={{
               background: 'var(--surface-2)',
               border: '1px solid var(--border)',
@@ -849,86 +851,84 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               display: 'flex',
               flexDirection: 'column',
               gap: '8px',
-              maxHeight: '300px',
-              overflowY: 'auto',
             }}
           >
-            <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', flexShrink: 0 }}>
               Deduplicated Dasha Fruits & Caution Warnings
             </div>
 
-            {activeVerdict.favorable_alerts.length > 0 && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--success)', fontSize: '12px', fontWeight: 700 }}>
-                  <CheckCircle2 size={13} /> Favorable Fruits
-                </div>
-                {activeVerdict.favorable_alerts.map((card, i) => (
-                  <div
-                    key={`fav-${i}`}
-                    style={{
-                      padding: '6px 8px',
-                      borderRadius: 'var(--radius-sm)',
-                      background: 'var(--success-bg)',
-                      border: '1px solid var(--border)',
-                      fontSize: '11.5px',
-                    }}
-                  >
-                    <div style={{ fontWeight: 700, color: 'var(--success)' }}>
-                      {card.dasha_system ? `[${card.dasha_system}] ` : ''}{card.house_name || card.scope} · {card.rule_citation}
+            <div className="workbench-alerts-wrap">
+              <div className="workbench-alerts-body workbench-scroll" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {activeVerdict.favorable_alerts.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--success)', fontSize: '12px', fontWeight: 700 }}>
+                      <CheckCircle2 size={13} /> Favorable Fruits
                     </div>
-                    <div style={{ color: 'var(--text)', marginTop: '2px' }}>{card.items?.[0] || card.reason}</div>
+                    {activeVerdict.favorable_alerts.map((card, i) => (
+                      <div
+                        key={`fav-${i}`}
+                        style={{
+                          padding: '6px 8px',
+                          borderRadius: 'var(--radius-sm)',
+                          background: 'var(--success-bg)',
+                          border: '1px solid var(--border)',
+                          fontSize: '11.5px',
+                        }}
+                      >
+                        <div style={{ fontWeight: 700, color: 'var(--success)' }}>
+                          {card.dasha_system ? `[${card.dasha_system}] ` : ''}{card.house_name || card.scope} · {card.rule_citation}
+                        </div>
+                        <div style={{ color: 'var(--text)', marginTop: '2px' }}>{card.items?.[0] || card.reason}</div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            )}
+                )}
 
-            {activeVerdict.caution_alerts.length > 0 && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--danger)', fontSize: '12px', fontWeight: 700 }}>
-                  <AlertTriangle size={13} /> Caution / Risk Alerts
-                </div>
-                {activeVerdict.caution_alerts.map((card, i) => (
-                  <div
-                    key={`warn-${i}`}
-                    style={{
-                      padding: '6px 8px',
-                      borderRadius: 'var(--radius-sm)',
-                      background: 'var(--danger-bg)',
-                      border: '1px solid var(--border)',
-                      fontSize: '11.5px',
-                    }}
-                  >
-                    <div style={{ fontWeight: 700, color: 'var(--danger)' }}>
-                      {card.dasha_system ? `[${card.dasha_system}] ` : ''}{card.house_name || card.scope} · {card.rule_citation}
+                {activeVerdict.caution_alerts.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--danger)', fontSize: '12px', fontWeight: 700 }}>
+                      <AlertTriangle size={13} /> Caution / Risk Alerts
                     </div>
-                    <div style={{ color: 'var(--text)', marginTop: '2px' }}>{card.items?.[0] || card.reason}</div>
+                    {activeVerdict.caution_alerts.map((card, i) => (
+                      <div
+                        key={`warn-${i}`}
+                        style={{
+                          padding: '6px 8px',
+                          borderRadius: 'var(--radius-sm)',
+                          background: 'var(--danger-bg)',
+                          border: '1px solid var(--border)',
+                          fontSize: '11.5px',
+                        }}
+                      >
+                        <div style={{ fontWeight: 700, color: 'var(--danger)' }}>
+                          {card.dasha_system ? `[${card.dasha_system}] ` : ''}{card.house_name || card.scope} · {card.rule_citation}
+                        </div>
+                        <div style={{ color: 'var(--text)', marginTop: '2px' }}>{card.items?.[0] || card.reason}</div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            )}
+                )}
 
-            {activeVerdict.favorable_alerts.length === 0 && activeVerdict.caution_alerts.length === 0 && (
-              <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                No direct Dasha affliction or elevated trigger currently mapped to this Bhava; baseline *BPHS* significations apply:{' '}
-                {activeVerdict.bphs_significations.join(' · ')}.
+                {activeVerdict.favorable_alerts.length === 0 && activeVerdict.caution_alerts.length === 0 && (
+                  <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                    No direct Dasha affliction or elevated trigger currently mapped to this Bhava; baseline *BPHS* significations apply:{' '}
+                    {activeVerdict.bphs_significations.join(' · ')}.
+                  </div>
+                )}
               </div>
-            )}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* MIDDLE WORKSPACE: Zone 2 (Dual Interactive Chart Viewer Left) + Zone 3 (Master 9-Graha + Lagna Crux Right) */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))',
-          gap: '14px',
-          alignItems: 'start',
-        }}
+      {/* ZONE 2: Dual Interactive Chart Viewer — Single Row, Two Columns (Chart A + Chart B) */}
+      <section
+        aria-label="Dual Interactive Chart Viewer"
+        className="workbench-charts-row"
       >
-        {/* ZONE 2: Dual Interactive Chart Viewer */}
-        <section
-          aria-label="Dual Interactive Chart Viewer"
+        {/* Chart A Card */}
+        <div
+          data-testid="workbench-chart-a-card"
           style={{
             background: 'var(--surface)',
             border: '1px solid var(--border)',
@@ -936,10 +936,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             padding: '12px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '12px',
+            gap: '10px',
+            height: '100%',
           }}
         >
-          {/* Chart A Controls */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <Layers size={15} color="var(--accent)" />
@@ -977,7 +977,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   borderColor: showSavOverlay ? 'var(--accent)' : 'var(--border)',
                 }}
               >
-                SAV Bindus
+                SAV {showSavOverlay ? 'ON' : 'OFF'}
               </button>
               <button
                 type="button"
@@ -995,8 +995,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             </div>
           </div>
 
-          {/* Chart A SVG */}
-          <div style={{ maxWidth: '390px', width: '100%', margin: '0 auto' }}>
+          <div style={{ maxWidth: '410px', width: '100%', margin: '0 auto' }}>
             {chartStyle === 'north' ? (
               <NorthIndianChart
                 state={chartAState}
@@ -1004,6 +1003,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 showDegrees={localShowDegrees}
                 compact
                 highlightedPlanets={shiftedPlanetSet ?? (focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined)}
+                savBySign={showSavOverlay ? payload.charts.sav : undefined}
               />
             ) : (
               <SouthIndianChart
@@ -1012,144 +1012,24 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 showDegrees={localShowDegrees}
                 compact
                 highlightedPlanets={shiftedPlanetSet ?? (focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined)}
+                savBySign={showSavOverlay ? payload.charts.sav : undefined}
               />
             )}
           </div>
 
-          {/* SAV Bindus Compact Ribbon when toggled ON */}
           {showSavOverlay && (
-            <div
-              data-testid="sav-overlay-ribbon"
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
-                gap: '4px',
-              }}
-            >
-              {payload.bhava_crux.map((b) => {
-                const isFocus = focusHighlights.houses.has(b.house);
-                return (
-                  <button
-                    key={b.house}
-                    type="button"
-                    onClick={() => handleSelectLifeArea(b.house)}
-                    style={{
-                      padding: '4px',
-                      borderRadius: 'var(--radius-sm)',
-                      border: `1px solid ${isFocus ? 'var(--accent)' : 'var(--border)'}`,
-                      background: isFocus ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                      fontSize: '11px',
-                      textAlign: 'center',
-                      cursor: 'pointer',
-                      color: 'var(--text)',
-                    }}
-                  >
-                    <div style={{ fontWeight: 700 }}>H{b.house}</div>
-                    <div className="tabular-nums" style={{ color: b.sav_bindus >= 30 ? 'var(--success)' : b.sav_bindus < 25 ? 'var(--danger)' : 'var(--text-muted)' }}>
-                      {b.sav_bindus}v
-                    </div>
-                  </button>
-                );
-              })}
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '11px', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
+              <span>SAV Boxes inside Houses:</span>
+              <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 30+ Strong</span>
+              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 25–29 Moderate</span>
+              <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ &lt;25 Deficit</span>
             </div>
           )}
+        </div>
 
-          {/* Divider + Chart B Controls */}
-          <div style={{ borderTop: '1px solid var(--border)', paddingTop: '10px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Eye size={15} color="var(--accent)" />
-                <strong style={{ fontSize: '13px' }}>Chart B:</strong>
-                <select
-                  data-testid="chart-b-selector"
-                  value={chartBMode}
-                  onChange={(e) => {
-                    setAutoMatchedVarga(false);
-                    setChartBMode(e.target.value);
-                  }}
-                  style={{
-                    padding: '4px 8px',
-                    borderRadius: 'var(--radius-sm)',
-                    border: '1px solid var(--border)',
-                    background: 'var(--surface-2)',
-                    color: 'var(--text)',
-                    fontSize: '12px',
-                    fontWeight: 600,
-                  }}
-                >
-                  {CHART_B_OPTIONS.map((opt) => (
-                    <option key={opt.key} value={opt.key}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <button
-                type="button"
-                className="badge"
-                onClick={() => setAutoMatchedVarga((v) => !v)}
-                title="Automatically match Varga chart when selecting a Life Area pill"
-                style={{
-                  cursor: 'pointer',
-                  fontSize: '11px',
-                  background: autoMatchedVarga ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                  color: autoMatchedVarga ? 'var(--accent)' : 'var(--text-muted)',
-                  borderColor: autoMatchedVarga ? 'var(--accent)' : 'var(--border)',
-                }}
-              >
-                Auto-Sync {autoMatchedVarga ? 'ON' : 'OFF'}
-              </button>
-            </div>
-
-            <div style={{ maxWidth: '390px', width: '100%', margin: '0 auto' }}>
-              {chartStyle === 'north' ? (
-                <NorthIndianChart
-                  state={chartBState}
-                  lang={lang}
-                  showDegrees={localShowDegrees}
-                  compact
-                  highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
-                />
-              ) : (
-                <SouthIndianChart
-                  state={chartBState}
-                  lang={lang}
-                  showDegrees={localShowDegrees}
-                  compact
-                  highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
-                />
-              )}
-            </div>
-
-            {chartBMode === 'GOCHAR' && (
-              <div
-                data-testid="gochar-bav-strip"
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: '5px',
-                  padding: '6px 8px',
-                  background: 'var(--surface-2)',
-                  borderRadius: 'var(--radius-sm)',
-                  border: '1px solid var(--border)',
-                  fontSize: '11px',
-                }}
-              >
-                <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Transit BAV (0–8):</span>
-                {Object.values(payload.charts.transits.planets).map((tp) => (
-                  <span key={tp.planet} className="badge" style={{ fontSize: '10.5px' }}>
-                    {PLANET_SHORT[tp.planet] || tp.planet} H{tp.house_from_lagna} · BAV {tp.bav_bindus}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* ZONE 3: Master 9-Graha + Lagna Falit Crux Table */}
-        <section
-          aria-label="Master Graha Falit Crux Table"
+        {/* Chart B Card */}
+        <div
+          data-testid="workbench-chart-b-card"
           style={{
             background: 'var(--surface)',
             border: '1px solid var(--border)',
@@ -1158,9 +1038,114 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             display: 'flex',
             flexDirection: 'column',
             gap: '10px',
-            overflow: 'hidden',
+            height: '100%',
           }}
         >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <Eye size={15} color="var(--accent)" />
+              <strong style={{ fontSize: '13px' }}>Chart B:</strong>
+              <select
+                data-testid="chart-b-selector"
+                value={chartBMode}
+                onChange={(e) => {
+                  setAutoMatchedVarga(false);
+                  setChartBMode(e.target.value);
+                }}
+                style={{
+                  padding: '4px 8px',
+                  borderRadius: 'var(--radius-sm)',
+                  border: '1px solid var(--border)',
+                  background: 'var(--surface-2)',
+                  color: 'var(--text)',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                }}
+              >
+                {CHART_B_OPTIONS.map((opt) => (
+                  <option key={opt.key} value={opt.key}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <button
+              type="button"
+              className="badge"
+              onClick={() => setAutoMatchedVarga((v) => !v)}
+              title="Automatically match Varga chart when selecting a Life Area pill"
+              style={{
+                cursor: 'pointer',
+                fontSize: '11px',
+                background: autoMatchedVarga ? 'var(--accent-subtle)' : 'var(--surface-2)',
+                color: autoMatchedVarga ? 'var(--accent)' : 'var(--text-muted)',
+                borderColor: autoMatchedVarga ? 'var(--accent)' : 'var(--border)',
+              }}
+            >
+              Auto-Sync {autoMatchedVarga ? 'ON' : 'OFF'}
+            </button>
+          </div>
+
+          <div style={{ maxWidth: '410px', width: '100%', margin: '0 auto' }}>
+            {chartStyle === 'north' ? (
+              <NorthIndianChart
+                state={chartBState}
+                lang={lang}
+                showDegrees={localShowDegrees}
+                compact
+                highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
+              />
+            ) : (
+              <SouthIndianChart
+                state={chartBState}
+                lang={lang}
+                showDegrees={localShowDegrees}
+                compact
+                highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
+              />
+            )}
+          </div>
+
+          {chartBMode === 'GOCHAR' && (
+            <div
+              data-testid="gochar-bav-strip"
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '5px',
+                padding: '6px 8px',
+                background: 'var(--surface-2)',
+                borderRadius: 'var(--radius-sm)',
+                border: '1px solid var(--border)',
+                fontSize: '11px',
+              }}
+            >
+              <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Transit BAV (0–8):</span>
+              {Object.values(payload.charts.transits.planets).map((tp) => (
+                <span key={tp.planet} className="badge" style={{ fontSize: '10.5px' }}>
+                  {PLANET_SHORT[tp.planet] || tp.planet} H{tp.house_from_lagna} · BAV {tp.bav_bindus}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ZONE 3: Full-Width Master 9-Graha + Lagna Falit Crux Table */}
+      <section
+        aria-label="Master Graha Falit Crux Table"
+        style={{
+          background: 'var(--surface)',
+          border: '1px solid var(--border)',
+          borderRadius: 'var(--radius)',
+          padding: '12px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '10px',
+          overflow: 'hidden',
+        }}
+      >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
             <div>
               <strong style={{ fontSize: '14px' }}>Master 9-Graha + Lagna Falit Crux</strong>
@@ -1340,8 +1325,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               </tbody>
             </table>
           </div>
-        </section>
-      </div>
+      </section>
 
       {/* ZONE 4: 12-Bhava Crux Table & Active Timing / Varshaphal Strip */}
       <section
