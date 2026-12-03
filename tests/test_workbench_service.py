@@ -104,6 +104,8 @@ def test_workbench_api_endpoint_roundtrip(tmp_path):
         assert "varshaphal" in body["timing_strip"]
         assert "D9" in body["charts"]["shodashavarga"]
         assert "planets" in body["charts"]["transits"]
+        assert "bav_by_planet" in body["charts"]
+        assert len(body["charts"]["bav_by_planet"]["jupiter"]) == 12
 
         alias_res = client.get(
             "/api/workbench",

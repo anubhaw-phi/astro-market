@@ -16,6 +16,8 @@ interface Props {
   houseSigns?: Record<number, number>;
   highlightedPlanets?: Set<string>;
   savBySign?: number[];
+  bavBySign?: number[];
+  planetBavByPlanet?: Record<string, number>;
 }
 
 function getNorthSavCoord(house: number, numPlanets: number): { x: number; y: number } {
@@ -38,9 +40,11 @@ function getNorthSavCoord(house: number, numPlanets: number): { x: number; y: nu
   };
 }
 
-function savColors(sav: number): { bg: string; border: string; text: string } {
-  if (sav >= 30) return { bg: 'var(--success-bg)', border: 'var(--success)', text: 'var(--success)' };
-  if (sav >= 25) return { bg: 'var(--accent-subtle)', border: 'var(--accent)', text: 'var(--accent)' };
+function binduColors(val: number, mode: 'sav' | 'bav'): { bg: string; border: string; text: string } {
+  const strongThreshold = mode === 'sav' ? 30 : 5;
+  const modThreshold = mode === 'sav' ? 25 : 4;
+  if (val >= strongThreshold) return { bg: 'var(--success-bg)', border: 'var(--success)', text: 'var(--success)' };
+  if (val >= modThreshold) return { bg: 'var(--accent-subtle)', border: 'var(--accent)', text: 'var(--accent)' };
   return { bg: 'var(--danger-bg)', border: 'var(--danger)', text: 'var(--danger)' };
 }
 
@@ -82,6 +86,8 @@ export const NorthIndianChart: React.FC<Props> = ({
   houseSigns,
   highlightedPlanets,
   savBySign,
+  bavBySign,
+  planetBavByPlanet,
 }) => {
   const effectiveAscRashi = state.ascendant_rashi;
 
@@ -193,14 +199,19 @@ export const NorthIndianChart: React.FC<Props> = ({
           const labels = occupants.map((occ) => {
             const shiftedMark = highlightedPlanets?.has(occ.planet) ? '*' : '';
             const nameWithShift = `${occ.nameLabel}${shiftedMark}`;
+            const pBav = planetBavByPlanet?.[occ.planet];
+            const bavSuffix = typeof pBav === 'number' && pBav > 0 ? ` [${pBav}]` : '';
             return total > 6
-              ? nameWithShift
-              : (showDegrees && occ.degLabel !== '—' ? `${nameWithShift} ${occ.degLabel}` : nameWithShift);
+              ? `${nameWithShift}${bavSuffix}`
+              : `${showDegrees && occ.degLabel !== '—' ? `${nameWithShift} ${occ.degLabel}` : nameWithShift}${bavSuffix}`;
           });
           const fontSize = labels.reduce(
             (acc, lbl) => Math.min(acc, getNorthPlanetFontSize(houseNum, total, lbl)),
             14.0
           );
+
+          const activeBindus = savBySign ?? bavBySign;
+          const binduMode: 'sav' | 'bav' = savBySign ? 'sav' : 'bav';
 
           return (
             <g key={houseNum} data-house={houseNum}>
@@ -219,14 +230,14 @@ export const NorthIndianChart: React.FC<Props> = ({
                 {signForHouse}
               </text>
 
-              {/* Inside-House SAV Bindu Badge */}
-              {savBySign && typeof savBySign[signForHouse - 1] === 'number' && (() => {
-                const savVal = savBySign[signForHouse - 1];
-                const sc = savColors(savVal);
+              {/* Inside-House SAV / BAV Bindu Badge */}
+              {activeBindus && typeof activeBindus[signForHouse - 1] === 'number' && (() => {
+                const binduVal = activeBindus[signForHouse - 1];
+                const sc = binduColors(binduVal, binduMode);
                 const ptSav = getNorthSavCoord(houseNum, total);
                 return (
-                  <g data-testid={`north-sav-h${houseNum}`}>
-                    <title>{`House ${houseNum} (${signForHouse}) SAV: ${savVal} bindus`}</title>
+                  <g data-testid={`north-${binduMode}-h${houseNum}`}>
+                    <title>{`House ${houseNum} (${signForHouse}) ${binduMode.toUpperCase()}: ${binduVal} bindus`}</title>
                     <rect
                       x={ptSav.x - 11}
                       y={ptSav.y - 7}
@@ -247,7 +258,7 @@ export const NorthIndianChart: React.FC<Props> = ({
                       dominantBaseline="middle"
                       className="tabular-nums"
                     >
-                      {savVal}
+                      {binduVal}
                     </text>
                   </g>
                 );

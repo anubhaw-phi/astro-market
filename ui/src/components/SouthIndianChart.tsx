@@ -16,11 +16,15 @@ interface Props {
   highlightedPlanets?: Set<string>;
   centerLabel?: string;
   savBySign?: number[];
+  bavBySign?: number[];
+  planetBavByPlanet?: Record<string, number>;
 }
 
-function southSavColors(sav: number): { bg: string; border: string; text: string } {
-  if (sav >= 30) return { bg: 'var(--success-bg)', border: 'var(--success)', text: 'var(--success)' };
-  if (sav >= 25) return { bg: 'var(--accent-subtle)', border: 'var(--accent)', text: 'var(--accent)' };
+function southBinduColors(val: number, mode: 'sav' | 'bav'): { bg: string; border: string; text: string } {
+  const strongThreshold = mode === 'sav' ? 30 : 5;
+  const modThreshold = mode === 'sav' ? 25 : 4;
+  if (val >= strongThreshold) return { bg: 'var(--success-bg)', border: 'var(--success)', text: 'var(--success)' };
+  if (val >= modThreshold) return { bg: 'var(--accent-subtle)', border: 'var(--accent)', text: 'var(--accent)' };
   return { bg: 'var(--danger-bg)', border: 'var(--danger)', text: 'var(--danger)' };
 }
 
@@ -76,6 +80,8 @@ export const SouthIndianChart: React.FC<Props> = ({
   highlightedPlanets,
   centerLabel,
   savBySign,
+  bavBySign,
+  planetBavByPlanet,
 }) => {
   const ascRashi = state.ascendant_rashi;
 
@@ -210,13 +216,16 @@ export const SouthIndianChart: React.FC<Props> = ({
                 {s}
               </text>
 
-              {/* Inside-Sign SAV Bindu Badge in Bottom-Right Corner */}
-              {savBySign && typeof savBySign[s - 1] === 'number' && (() => {
-                const savVal = savBySign[s - 1];
-                const sc = southSavColors(savVal);
+              {/* Inside-Sign SAV / BAV Bindu Badge in Bottom-Right Corner */}
+              {(savBySign ?? bavBySign) && (() => {
+                const activeBindus = savBySign ?? bavBySign;
+                const binduMode: 'sav' | 'bav' = savBySign ? 'sav' : 'bav';
+                const binduVal = activeBindus?.[s - 1];
+                if (typeof binduVal !== 'number') return null;
+                const sc = southBinduColors(binduVal, binduMode);
                 return (
-                  <g data-testid={`south-sav-s${s}`}>
-                    <title>{`House ${houseFromRef} (Sign ${s}) SAV: ${savVal} bindus`}</title>
+                  <g data-testid={`south-${binduMode}-s${s}`}>
+                    <title>{`House ${houseFromRef} (Sign ${s}) ${binduMode.toUpperCase()}: ${binduVal} bindus`}</title>
                     <rect
                       x={cellX + 73}
                       y={cellY + 82}
@@ -237,7 +246,7 @@ export const SouthIndianChart: React.FC<Props> = ({
                       dominantBaseline="middle"
                       className="tabular-nums"
                     >
-                      {savVal}
+                      {binduVal}
                     </text>
                   </g>
                 );
@@ -248,14 +257,20 @@ export const SouthIndianChart: React.FC<Props> = ({
                 const pt = coords[idx] || { x: cellX + 50, y: cellY + 50 };
                 const isShifted = highlightedPlanets?.has(occ.planet);
                 const nameWithShift = isShifted ? `${occ.nameLabel}*` : occ.nameLabel;
+                const pBav = planetBavByPlanet?.[occ.planet];
+                const bavSuffix = typeof pBav === 'number' && pBav > 0 ? ` [${pBav}]` : '';
                 const label = total > 6
-                  ? nameWithShift
-                  : (showDegrees && occ.degLabel !== '—' ? `${nameWithShift} ${occ.degLabel}` : nameWithShift);
+                  ? `${nameWithShift}${bavSuffix}`
+                  : `${showDegrees && occ.degLabel !== '—' ? `${nameWithShift} ${occ.degLabel}` : nameWithShift}${bavSuffix}`;
                 const fontSize = getSouthPlanetFontSize(total, baseFontSize, label);
 
                 return (
                   <g key={idx}>
-                    <title>{occ.fullLabel}{isShifted ? ' (Shifted in Chalit)' : ''}</title>
+                    <title>
+                      {occ.fullLabel}
+                      {isShifted ? ' (Shifted in Chalit)' : ''}
+                      {typeof pBav === 'number' && pBav > 0 ? ` · Live Transit BAV: ${pBav}/8` : ''}
+                    </title>
                     <text
                       x={pt.x}
                       y={pt.y}

@@ -1132,6 +1132,10 @@ def build_prediction_workbench(
             "chalit_houses": chalit_house_by_planet,
             "shifted_planets": [sp.planet for sp in bhava_chalit.shifted_planets if sp.shifted],
             "sav": ashtakavarga.sav,
+            "bav_by_planet": {
+                p: list(ashtakavarga.planets[p].bav)
+                for p in ashtakavarga.planets
+            },
             "shodashavarga": {
                 k: v.model_dump() for k, v in varga_state.charts.items()
             },

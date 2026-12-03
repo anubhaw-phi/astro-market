@@ -155,6 +155,7 @@ interface WorkbenchPayload {
     chalit_houses: Record<string, number>;
     shifted_planets: string[];
     sav: number[];
+    bav_by_planet?: Record<string, number[]>;
     shodashavarga: Record<
       string,
       {
@@ -358,9 +359,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
   const [showSavOverlay, setShowSavOverlay] = useState<boolean>(true);
   const [localShowDegrees, setLocalShowDegrees] = useState<boolean>(showDegrees);
 
-  // Zone 2 Chart B mode + auto-switch toggle
+  // Zone 2 Chart B mode + auto-switch toggle + Gochar BAV selector
   const [chartBMode, setChartBMode] = useState<string>('D9');
   const [autoMatchedVarga, setAutoMatchedVarga] = useState<boolean>(true);
+  const [gocharBavPlanet, setGocharBavPlanet] = useState<string>('auto');
 
   // Zone 3 sorting & Varga expansion
   const [grahaSortKey, setGrahaSortKey] = useState<'default' | 'house' | 'strength' | 'bav' | 'vargas'>('default');
@@ -467,6 +469,33 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
       mode: 'varga',
       vargaChart: vChart,
     });
+  }, [payload, chartBMode]);
+
+  // Gochar BAV reference planet (Auto resolves to active Bhavesha / Lagna Lord) & per-planet Live Transit BAV map
+  const gocharBavResolvedPlanet = useMemo(() => {
+    if (!payload || gocharBavPlanet === 'off') return null;
+    const bavMap = payload.charts.bav_by_planet || {};
+    if (gocharBavPlanet !== 'auto' && bavMap[gocharBavPlanet]) {
+      return gocharBavPlanet;
+    }
+    const candidate = activeVerdict?.bhavesha?.toLowerCase() || 'jupiter';
+    return bavMap[candidate] ? candidate : 'jupiter';
+  }, [payload, activeVerdict, gocharBavPlanet]);
+
+  const gocharBavBySign = useMemo(() => {
+    if (!payload || chartBMode !== 'GOCHAR' || !gocharBavResolvedPlanet) return undefined;
+    return payload.charts.bav_by_planet?.[gocharBavResolvedPlanet];
+  }, [payload, chartBMode, gocharBavResolvedPlanet]);
+
+  const gocharPlanetBavMap = useMemo(() => {
+    if (!payload || chartBMode !== 'GOCHAR') return undefined;
+    const map: Record<string, number> = {};
+    Object.values(payload.charts.transits.planets).forEach((tp) => {
+      if (tp.planet !== 'rahu' && tp.planet !== 'ketu') {
+        map[tp.planet] = tp.bav_bindus;
+      }
+    });
+    return map;
   }, [payload, chartBMode]);
 
   // Sorted Zone 3 Graha Rows (keep Lagna always pinned on top when default sort, or sort planets cleanly)
@@ -1100,7 +1129,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
               <Eye size={15} color="var(--accent)" />
               <strong style={{ fontSize: '13px' }}>Chart B:</strong>
               <select
@@ -1126,13 +1155,44 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   </option>
                 ))}
               </select>
+
+              {chartBMode === 'GOCHAR' && (
+                <select
+                  data-testid="gochar-bav-planet-selector"
+                  aria-label="Gochar 12-house BAV planet"
+                  value={gocharBavPlanet}
+                  onChange={(e) => setGocharBavPlanet(e.target.value)}
+                  style={{
+                    padding: '4px 7px',
+                    borderRadius: 'var(--radius-sm)',
+                    border: '1px solid var(--border)',
+                    background: 'var(--surface-2)',
+                    color: 'var(--text)',
+                    fontSize: '11.5px',
+                    fontWeight: 600,
+                  }}
+                >
+                  <option value="auto">
+                    BAV: {gocharBavResolvedPlanet ? `${titleCase(gocharBavResolvedPlanet)} (Auto)` : 'Auto'}
+                  </option>
+                  <option value="sun">BAV: Sun</option>
+                  <option value="moon">BAV: Moon</option>
+                  <option value="mars">BAV: Mars</option>
+                  <option value="mercury">BAV: Mercury</option>
+                  <option value="jupiter">BAV: Jupiter</option>
+                  <option value="venus">BAV: Venus</option>
+                  <option value="saturn">BAV: Saturn</option>
+                  <option value="off">BAV Boxes: OFF</option>
+                </select>
+              )}
             </div>
 
             <button
               type="button"
+              data-testid="toggle-auto-sync-varga"
               className="badge"
               onClick={() => setAutoMatchedVarga((v) => !v)}
-              title="Automatically match Varga chart when selecting a Life Area pill"
+              title="When ON, clicking any Life Area pill (H1–H12) automatically switches Chart B to that house's domain Varga (e.g., H7 → D9, H10 → D10). Manually picking Gochar/Varga turns Auto-Sync OFF."
               style={{
                 cursor: 'pointer',
                 fontSize: '11px',
@@ -1141,7 +1201,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 borderColor: autoMatchedVarga ? 'var(--accent)' : 'var(--border)',
               }}
             >
-              Auto-Sync {autoMatchedVarga ? 'ON' : 'OFF'}
+              Auto-Sync Varga: {autoMatchedVarga ? 'ON' : 'OFF'}
             </button>
           </div>
 
@@ -1153,6 +1213,8 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 showDegrees={localShowDegrees}
                 compact
                 highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
+                bavBySign={gocharBavBySign}
+                planetBavByPlanet={gocharPlanetBavMap}
               />
             ) : (
               <SouthIndianChart
@@ -1161,30 +1223,31 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 showDegrees={localShowDegrees}
                 compact
                 highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
+                bavBySign={gocharBavBySign}
+                planetBavByPlanet={gocharPlanetBavMap}
               />
             )}
           </div>
 
           {chartBMode === 'GOCHAR' && (
             <div
-              data-testid="gochar-bav-strip"
+              data-testid="gochar-bav-legend"
               style={{
                 display: 'flex',
-                flexWrap: 'wrap',
-                gap: '5px',
-                padding: '6px 8px',
-                background: 'var(--surface-2)',
-                borderRadius: 'var(--radius-sm)',
-                border: '1px solid var(--border)',
+                justifyContent: 'center',
+                gap: '10px',
                 fontSize: '11px',
+                color: 'var(--text-muted)',
+                flexWrap: 'wrap',
               }}
             >
-              <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Transit BAV (0–8):</span>
-              {Object.values(payload.charts.transits.planets).map((tp) => (
-                <span key={tp.planet} className="badge" style={{ fontSize: '10.5px' }}>
-                  {PLANET_SHORT[tp.planet] || tp.planet} H{tp.house_from_lagna} · BAV {tp.bav_bindus}
-                </span>
-              ))}
+              <span>
+                BAV Boxes ({gocharBavResolvedPlanet ? titleCase(gocharBavResolvedPlanet) : 'OFF'} · 0–8):
+              </span>
+              <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 5+ Strong</span>
+              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 4 Neutral</span>
+              <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ ≤3 Weak</span>
+              <span>· [n] Live Transit BAV</span>
             </div>
           )}
         </div>
