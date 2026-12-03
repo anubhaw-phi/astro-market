@@ -18,6 +18,8 @@ const PLANET_META: Record<string, { en: string; hi: string; glyph: string }> = {
   jupiter: { en: 'Jupiter', hi: 'गुरु', glyph: '♃' },
   venus: { en: 'Venus', hi: 'शुक्र', glyph: '♀' },
   saturn: { en: 'Saturn', hi: 'शनि', glyph: '♄' },
+  rahu: { en: 'Rahu', hi: 'राहु', glyph: '☊' },
+  ketu: { en: 'Ketu', hi: 'केतु', glyph: '☋' },
 };
 
 const getPlanetLabel = (p: string, lang: string) => {
@@ -76,6 +78,68 @@ const SortHeaderBtn: React.FC<SortHeaderProps> = ({
   </button>
 );
 
+interface ComparativeBarRowProps {
+  testId?: string;
+  left: React.ReactNode;
+  right: React.ReactNode;
+  barPct: number;
+  barColor: string;
+  thresholdLeftPct?: number;
+  thresholdTitle?: string;
+}
+
+const ComparativeBarRow: React.FC<ComparativeBarRowProps> = ({
+  testId,
+  left,
+  right,
+  barPct,
+  barColor,
+  thresholdLeftPct,
+  thresholdTitle,
+}) => (
+  <div data-testid={testId} style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px', fontSize: '12px', flexWrap: 'wrap' }}>
+      <span style={{ fontWeight: 600 }}>{left}</span>
+      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text)' }}>{right}</span>
+    </div>
+    <div
+      style={{
+        position: 'relative',
+        height: '12px',
+        background: 'var(--surface-2)',
+        border: '1px solid var(--border)',
+        borderRadius: 'var(--radius-sm)',
+        overflow: 'hidden',
+      }}
+    >
+      {thresholdLeftPct !== undefined && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            bottom: 0,
+            left: `${thresholdLeftPct}%`,
+            width: '2px',
+            background: 'var(--text)',
+            opacity: 0.45,
+            zIndex: 2,
+          }}
+          title={thresholdTitle}
+        />
+      )}
+      <div
+        style={{
+          height: '100%',
+          width: `${Math.min(100, Math.max(0, barPct))}%`,
+          background: barColor,
+          borderRadius: 'var(--radius-sm)',
+          transition: 'width 0.3s ease',
+        }}
+      />
+    </div>
+  </div>
+);
+
 export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }) => {
   const [data, setData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -92,6 +156,7 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
     key: 'bhava',
     dir: 'asc',
   });
+  const [overviewBhavaOrder, setOverviewBhavaOrder] = useState<'rank' | 'house'>('rank');
 
   useEffect(() => {
     if (!kundali?.id) return;
@@ -295,78 +360,176 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
         </div>
       </div>
 
-      {/* SUBTAB 1: COMPARATIVE BARS */}
+      {/* SUBTAB 1: COMPARATIVE BARS (7 Grahas + Rahu/Ketu Nodes + 12 Bhavas) */}
       {activeSubTab === 'overview' && (
-        <div className="panel">
-          <div className="panel-header">
-            <span style={{ fontWeight: 700, fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <BarChart3 size={15} color="var(--accent)" />
-              {lang === 'hi' ? 'ग्रह षड्बल सामर्थ्य % (न्यूनतम आवश्यकता के सापेक्ष)' : 'Planetary Shadbala Strength % (vs Minimum Requirement)'}
-            </span>
-            <span className="badge">
-              {lang === 'hi' ? 'सीमा = 100%' : 'Threshold = 100%'}
-            </span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+          {/* Row 1: 7 Classical Planets Shadbala % */}
+          <div className="panel" data-testid="overview-planets-bars">
+            <div className="panel-header">
+              <span style={{ fontWeight: 700, fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <BarChart3 size={15} color="var(--accent)" />
+                {lang === 'hi' ? 'ग्रह षड्बल सामर्थ्य % (न्यूनतम आवश्यकता के सापेक्ष)' : 'Planetary Shadbala Strength % (vs Minimum Requirement)'}
+              </span>
+              <span className="badge">
+                {lang === 'hi' ? 'सीमा = 100%' : 'Threshold = 100%'}
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: 'var(--space-3)' }}>
+              {[...planetsList]
+                .sort((a, b) => getStrengthPct(b) - getStrengthPct(a))
+                .map((p) => {
+                  const sPct = getStrengthPct(p);
+                  const pct = Math.min(100, Math.round((sPct / maxPct) * 100));
+                  const thresholdPct = Math.round((100.0 / maxPct) * 100);
+                  const isAdequate = sPct >= 100.0;
+
+                  return (
+                    <ComparativeBarRow
+                      key={p.planet}
+                      left={
+                        <span style={{ textTransform: 'capitalize' }}>
+                          {lang === 'hi'
+                            ? `क्रमांक ${p.relative_rank} — ${getPlanetLabel(p.planet, lang)}`
+                            : `Rank #${p.relative_rank} — ${getPlanetLabel(p.planet, lang)}`}
+                        </span>
+                      }
+                      right={`${sPct.toFixed(0)}% (${p.shadbala_rupas.toFixed(2)} / ${p.minimum_requirement.toFixed(1)} ${lang === 'hi' ? 'रूप' : 'Rupas'})`}
+                      barPct={pct}
+                      barColor={isAdequate ? 'var(--accent)' : 'var(--text-muted)'}
+                      thresholdLeftPct={thresholdPct}
+                      thresholdTitle={lang === 'hi' ? '100% न्यूनतम आवश्यकता' : '100% Minimum Requirement'}
+                    />
+                  );
+                })}
+            </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: 'var(--space-3)' }}>
-            {planetsList
-              .sort((a, b) => getStrengthPct(b) - getStrengthPct(a))
-              .map((p) => {
-                const sPct = getStrengthPct(p);
-                const pct = Math.min(100, Math.round((sPct / maxPct) * 100));
-                const thresholdPct = Math.round((100.0 / maxPct) * 100);
-                const isAdequate = sPct >= 100.0;
+          {/* Row 2: Rahu & Ketu (Chaya Grahas) on 100% Full Bar Scale */}
+          {data.nodal_strengths && (data.nodal_strengths.rahu || data.nodal_strengths.ketu) && (
+            <div className="panel" data-testid="overview-nodal-bars">
+              <div className="panel-header" style={{ flexWrap: 'wrap', gap: '8px' }}>
+                <span style={{ fontWeight: 700, fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <BarChart3 size={15} color="var(--accent)" />
+                  {lang === 'hi'
+                    ? 'छाया ग्रह सामर्थ्य % (राहु एवं केतु — १००% पैमाना)'
+                    : 'Chaya Graha Strength % (Rahu & Ketu — 100% Scale)'}
+                </span>
+                <span className="badge">
+                  {lang === 'hi' ? 'पूर्ण बार = 100% · सबल सीमा ≥ 65%' : 'Full Bar = 100% · Strong ≥ 65%'}
+                </span>
+              </div>
 
-                return (
-                  <div key={p.planet} style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
-                      <span style={{ fontWeight: 600, textTransform: 'capitalize' }}>
-                        {lang === 'hi'
-                          ? `क्रमांक ${p.relative_rank} — ${getPlanetLabel(p.planet, lang)}`
-                          : `Rank #${p.relative_rank} — ${getPlanetLabel(p.planet, lang)}`}
-                      </span>
-                      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text)' }}>
-                        {sPct.toFixed(0)}% ({p.shadbala_rupas.toFixed(2)} / {p.minimum_requirement.toFixed(1)} {lang === 'hi' ? 'रूप' : 'Rupas'})
-                      </span>
-                    </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: 'var(--space-3)' }}>
+                {(['rahu', 'ketu'] as const)
+                  .map((k) => data.nodal_strengths[k])
+                  .filter(Boolean)
+                  .sort((a: any, b: any) => (b.composite_pct ?? 0) - (a.composite_pct ?? 0))
+                  .map((ns: any, idx: number) => {
+                    const pct = Math.min(100, Math.max(0, Number(ns.composite_pct ?? 0)));
+                    const nodeKey = String(ns.planet).toLowerCase();
+                    const meta = PLANET_META[nodeKey];
+                    const barColor =
+                      pct >= 65
+                        ? 'var(--success)'
+                        : pct >= 45
+                        ? 'var(--accent)'
+                        : 'var(--danger)';
 
-                    <div
-                      style={{
-                        position: 'relative',
-                        height: '12px',
-                        background: 'var(--surface-2)',
-                        border: '1px solid var(--border)',
-                        borderRadius: 'var(--radius-sm)',
-                        overflow: 'hidden',
-                      }}
+                    return (
+                      <ComparativeBarRow
+                        key={nodeKey}
+                        testId={`overview-nodal-row-${nodeKey}`}
+                        left={
+                          <>
+                            {meta?.glyph || ''} Rank #{idx + 1} — {getPlanetLabel(nodeKey, lang)}
+                            <span style={{ color: 'var(--text-muted)', fontWeight: 400, fontSize: '11px', marginLeft: '6px' }}>
+                              ({ns.d1_sign} · H{ns.house_num} · {lang === 'hi' ? 'स्वामी' : 'Dispositor'}: {getPlanetLabel(ns.dispositor_name, lang)})
+                            </span>
+                          </>
+                        }
+                        right={`${pct.toFixed(0)}% / 100% (${ns.tier})`}
+                        barPct={pct}
+                        barColor={barColor}
+                        thresholdLeftPct={65}
+                        thresholdTitle={lang === 'hi' ? '65% सबल सीमा' : '65% Strong Threshold'}
+                      />
+                    );
+                  })}
+              </div>
+            </div>
+          )}
+
+          {/* Row 3: 12 Houses Bhava Bala on 100% Relative Strength Scale */}
+          {Array.isArray(data.bhavas) && data.bhavas.length > 0 && (
+            <div className="panel" data-testid="overview-bhava-bars">
+              <div className="panel-header" style={{ flexWrap: 'wrap', gap: '8px' }}>
+                <span style={{ fontWeight: 700, fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <Shield size={15} color="var(--accent)" />
+                  {lang === 'hi'
+                    ? 'द्वादश भाव बल सामर्थ्य % (१००% = सर्वाधिक बली भाव)'
+                    : 'Twelve House Strength % (Bhava Bala — 100% Relative Scale)'}
+                </span>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <div className="segmented-group" role="group" aria-label="Overview House Order">
+                    <button
+                      type="button"
+                      className="segmented-btn"
+                      aria-pressed={overviewBhavaOrder === 'rank'}
+                      onClick={() => setOverviewBhavaOrder('rank')}
                     >
-                      <div
-                        style={{
-                          position: 'absolute',
-                          top: 0,
-                          bottom: 0,
-                          left: `${thresholdPct}%`,
-                          width: '2px',
-                          background: 'var(--text)',
-                          opacity: 0.45,
-                          zIndex: 2,
-                        }}
-                        title={lang === 'hi' ? '100% न्यूनतम आवश्यकता' : '100% Minimum Requirement'}
-                      />
-                      <div
-                        style={{
-                          height: '100%',
-                          width: `${pct}%`,
-                          background: isAdequate ? 'var(--accent)' : 'var(--text-muted)',
-                          borderRadius: 'var(--radius-sm)',
-                          transition: 'width 0.3s ease',
-                        }}
-                      />
-                    </div>
+                      {lang === 'hi' ? 'रैंक #1–#12' : 'Rank #1–#12'}
+                    </button>
+                    <button
+                      type="button"
+                      className="segmented-btn"
+                      aria-pressed={overviewBhavaOrder === 'house'}
+                      onClick={() => setOverviewBhavaOrder('house')}
+                    >
+                      {lang === 'hi' ? 'भाव 1–12' : 'House 1–12'}
+                    </button>
                   </div>
-                );
-              })}
-          </div>
+                  <span className="badge">
+                    {lang === 'hi' ? 'पूर्ण बार = 100% (शीर्ष भाव)' : 'Full Bar = 100% (Rank #1 House)'}
+                  </span>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', padding: 'var(--space-3)' }}>
+                {[...data.bhavas]
+                  .sort((a: any, b: any) =>
+                    overviewBhavaOrder === 'rank'
+                      ? a.relative_rank - b.relative_rank
+                      : a.bhava - b.bhava
+                  )
+                  .map((b: any) => {
+                    const relPct = Math.min(100, Math.max(0, (b.total_bhava_bala / maxHouseVirupas) * 100));
+                    const barColor =
+                      b.relative_rank <= 3
+                        ? 'var(--success)'
+                        : relPct >= 75
+                        ? 'var(--accent)'
+                        : 'var(--text-muted)';
+
+                    return (
+                      <ComparativeBarRow
+                        key={b.bhava}
+                        testId={`overview-bhava-row-${b.bhava}`}
+                        left={
+                          lang === 'hi'
+                            ? `रैंक #${b.relative_rank} — भाव ${b.bhava} (स्वामी: ${getPlanetLabel(b.ruler, lang)})`
+                            : `Rank #${b.relative_rank} — House ${b.bhava} (${getPlanetLabel(b.ruler, lang)} Lord)`
+                        }
+                        right={`${relPct.toFixed(0)}% / 100% (${b.total_bhava_bala.toFixed(1)} v · ${b.bhava_rupas.toFixed(2)} ${lang === 'hi' ? 'रूप' : 'Rupas'})`}
+                        barPct={relPct}
+                        barColor={barColor}
+                      />
+                    );
+                  })}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
