@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   Search,
-  Sparkles,
   AlertTriangle,
   CheckCircle2,
   Compass,
@@ -14,8 +13,6 @@ import {
   X,
   Calendar,
   RotateCcw,
-  Eye,
-  EyeOff,
 } from 'lucide-react';
 import { API_BASE } from '../services/api';
 import { DashaInsightsView, type DashaInsightsPayload } from './DashaInsightsView';
@@ -119,81 +116,6 @@ const FilterPillGroup: React.FC<{
   </div>
 );
 
-const RowSection: React.FC<{
-  testId: string;
-  scrollTestId: string;
-  title: React.ReactNode;
-  headerExtra?: React.ReactNode;
-  onHide: () => void;
-  noInnerScroll?: boolean;
-  children: React.ReactNode;
-}> = ({ testId, scrollTestId, title, headerExtra, onHide, noInnerScroll = false, children }) => (
-  <section
-    data-testid={testId}
-    className="panel"
-    style={{
-      width: '100%',
-      height: '100%',
-      minHeight: '420px',
-      flexShrink: 0,
-      display: 'flex',
-      flexDirection: 'column',
-      overflow: 'hidden',
-    }}
-  >
-    <div
-      className="panel-header"
-      style={{
-        flexShrink: 0,
-        flexWrap: 'wrap',
-        gap: '8px',
-        background: 'var(--surface-2)',
-        borderBottom: '1px solid var(--border)',
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-        {title}
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginLeft: 'auto' }}>
-        {headerExtra}
-        <button
-          type="button"
-          onClick={onHide}
-          title="Hide this row"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '4px',
-            fontSize: '10.5px',
-            padding: '3px 8px',
-            background: 'var(--surface)',
-            borderColor: 'var(--border)',
-            color: 'var(--text-muted)',
-          }}
-        >
-          <EyeOff size={11} />
-          <span>Hide</span>
-        </button>
-      </div>
-    </div>
-
-    <div
-      data-testid={scrollTestId}
-      style={{
-        flex: '1 1 0',
-        minHeight: 0,
-        overflowY: noInnerScroll ? 'hidden' : 'auto',
-        padding: 'var(--space-3)',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 'var(--space-3)',
-      }}
-    >
-      {children}
-    </div>
-  </section>
-);
-
 const escapeRegex = (str: string) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const HighlightText: React.FC<{ text: string; query: string }> = ({ text, query }) => {
@@ -230,9 +152,7 @@ const HighlightText: React.FC<{ text: string; query: string }> = ({ text, query 
 };
 
 export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lang = 'en' }) => {
-  const [showBhavasRow, setShowBhavasRow] = useState<boolean>(true);
-  const [showGrahasRow, setShowGrahasRow] = useState<boolean>(true);
-  const [showDashaRow, setShowDashaRow] = useState<boolean>(true);
+  const [activeSubTab, setActiveSubTab] = useState<'bhavas' | 'grahas' | 'dasha'>('bhavas');
   const [query, setQuery] = useState<string>('');
   const [bhavaTag, setBhavaTag] = useState<string>('All');
   const [grahaNature, setGrahaNature] = useState<string>('All');
@@ -390,232 +310,256 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
     );
   }
 
-  const allRowsShown = showBhavasRow && showGrahasRow && showDashaRow;
-  const anyRowShown = showBhavasRow || showGrahasRow || showDashaRow;
-
-  const toggleAllRows = () => {
-    const next = !allRowsShown;
-    setShowBhavasRow(next);
-    setShowGrahasRow(next);
-    setShowDashaRow(next);
-  };
-
   return (
     <div
       data-testid="bphs-reference-tab"
       style={{
         flex: '1 1 0',
         minHeight: 0,
+        width: '100%',
         display: 'flex',
         flexDirection: 'column',
         gap: 'var(--space-2)',
         overflow: 'hidden',
       }}
     >
-      {/* Fixed Search Bar & Row Show/Hide Toolbar */}
-      <div className="panel" data-testid="bphs-fixed-toolbar" style={{ flexShrink: 0 }}>
-        <div className="panel-header" style={{ flexWrap: 'wrap', gap: '8px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+      {/* Fixed Top Navigation & Search / Control Bar */}
+      <div className="panel" data-testid="bphs-fixed-toolbar" style={{ flexShrink: 0, width: '100%' }}>
+        <div
+          className="panel-header"
+          style={{ flexWrap: 'wrap', gap: '8px', borderBottom: '1px solid var(--border)', paddingBottom: 0 }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', paddingBottom: '8px' }}>
             <BookOpen size={16} color="var(--accent)" />
             <span style={{ fontWeight: 700, fontSize: '13.5px' }}>
               {lang === 'hi'
-                ? 'ज्योतिष संदर्भ (बृहत्पाराशर होराशास्त्र + आधुनिक २०२६ व्याख्या)'
-                : 'Jyotisha Reference — BPHS Classical & Modern 2026 Knowledge Base'}
+                ? 'ज्योतिष संदर्भ (BPHS + २०२६ व्याख्या)'
+                : 'Jyotisha Reference — BPHS & 2026 Domains'}
             </span>
           </div>
 
-          {/* Hide / Show Controls for All 3 Rows */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+          <div
+            className="workbench-tablist"
+            role="tablist"
+            aria-label="Jyotisha Reference Sections"
+            style={{ paddingInline: 0 }}
+          >
             <button
               type="button"
-              data-testid="bphs-row-toggle-bhavas"
-              aria-pressed={showBhavasRow}
-              onClick={() => setShowBhavasRow((v) => !v)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                fontSize: '11px',
-                padding: '4px 9px',
-                background: showBhavasRow ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                color: showBhavasRow ? 'var(--accent)' : 'var(--text-muted)',
-                borderColor: showBhavasRow ? 'var(--accent)' : 'var(--border)',
-                fontWeight: showBhavasRow ? 700 : 500,
-              }}
+              role="tab"
+              data-testid="bphs-tab-bhavas"
+              aria-selected={activeSubTab === 'bhavas'}
+              className="workbench-tab"
+              onClick={() => setActiveSubTab('bhavas')}
             >
-              {showBhavasRow ? <Eye size={12} /> : <EyeOff size={12} />}
-              <span>{lang === 'hi' ? `१२ भाव (${filteredBhavas.length}/12)` : `12 Bhavas (${filteredBhavas.length}/12)`}</span>
+              {lang === 'hi' ? `१२ भाव (${filteredBhavas.length}/12)` : `12 Bhavas (${filteredBhavas.length}/12)`}
             </button>
-
             <button
               type="button"
-              data-testid="bphs-row-toggle-grahas"
-              aria-pressed={showGrahasRow}
-              onClick={() => setShowGrahasRow((v) => !v)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                fontSize: '11px',
-                padding: '4px 9px',
-                background: showGrahasRow ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                color: showGrahasRow ? 'var(--accent)' : 'var(--text-muted)',
-                borderColor: showGrahasRow ? 'var(--accent)' : 'var(--border)',
-                fontWeight: showGrahasRow ? 700 : 500,
-              }}
+              role="tab"
+              data-testid="bphs-tab-grahas"
+              aria-selected={activeSubTab === 'grahas'}
+              className="workbench-tab"
+              onClick={() => setActiveSubTab('grahas')}
             >
-              {showGrahasRow ? <Eye size={12} /> : <EyeOff size={12} />}
-              <span>{lang === 'hi' ? `९ ग्रह (${filteredGrahas.length}/9)` : `9 Grahas (${filteredGrahas.length}/9)`}</span>
+              {lang === 'hi' ? `९ ग्रह (${filteredGrahas.length}/9)` : `9 Grahas (${filteredGrahas.length}/9)`}
             </button>
-
             <button
               type="button"
-              data-testid="bphs-row-toggle-dasha"
-              aria-pressed={showDashaRow}
-              onClick={() => setShowDashaRow((v) => !v)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                fontSize: '11px',
-                padding: '4px 9px',
-                background: showDashaRow ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                color: showDashaRow ? 'var(--accent)' : 'var(--text-muted)',
-                borderColor: showDashaRow ? 'var(--accent)' : 'var(--border)',
-                fontWeight: showDashaRow ? 700 : 500,
-              }}
+              role="tab"
+              data-testid="bphs-tab-dasha"
+              aria-selected={activeSubTab === 'dasha'}
+              className="workbench-tab"
+              onClick={() => setActiveSubTab('dasha')}
             >
-              {showDashaRow ? <Eye size={12} /> : <EyeOff size={12} />}
-              <span>{lang === 'hi' ? 'सक्रिय दशा' : 'Active Dasha'}</span>
-            </button>
-
-            <button
-              type="button"
-              data-testid="bphs-toggle-all-rows"
-              onClick={toggleAllRows}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                fontSize: '11px',
-                padding: '4px 9px',
-                background: 'var(--surface)',
-                borderColor: 'var(--border)',
-                color: 'var(--text)',
-                fontWeight: 600,
-              }}
-            >
-              <span>{allRowsShown ? 'Hide All 3 Rows' : 'Show All 3 Rows'}</span>
+              {lang === 'hi'
+                ? `दशा फल एवं चेतावनी${kundali?.name ? ` (${kundali.name})` : ''}`
+                : `Active Dasha Insights${kundali?.name ? ` (${kundali.name})` : ''}`}
             </button>
           </div>
         </div>
 
-        {/* Fixed Search Row */}
-        <div
-          data-testid="bphs-search-row"
-          style={{
-            padding: 'var(--space-2) var(--space-3)',
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            gap: '10px',
-          }}
-        >
-          <div style={{ position: 'relative', flex: '1 1 260px', maxWidth: '520px' }}>
-            <Search
-              size={14}
-              style={{
-                position: 'absolute',
-                left: '10px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                color: 'var(--text-muted)',
-                pointerEvents: 'none',
-              }}
-            />
-            <input
-              type="text"
-              data-testid="bphs-search-input"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                lang === 'hi'
-                  ? 'खोजें: "liquid cash", "software", "marriage", "debt"...'
-                  : 'Search keyword: "liquid cash", "software", "marriage", "debt"...'
-              }
-              style={{
-                width: '100%',
-                paddingLeft: '30px',
-                paddingRight: query ? '28px' : '10px',
-                height: '32px',
-                fontSize: '12px',
-              }}
-            />
-            {query && (
-              <button
-                type="button"
-                aria-label="Clear search"
-                onClick={() => setQuery('')}
+        {/* Fixed Contextual Control Row */}
+        {activeSubTab !== 'dasha' ? (
+          <div
+            data-testid="bphs-search-row"
+            style={{
+              padding: 'var(--space-2) var(--space-3)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              gap: '10px',
+            }}
+          >
+            <div style={{ position: 'relative', flex: '1 1 260px', maxWidth: '480px' }}>
+              <Search
+                size={14}
                 style={{
                   position: 'absolute',
-                  right: '6px',
+                  left: '10px',
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  border: 'none',
-                  background: 'transparent',
                   color: 'var(--text-muted)',
-                  padding: '2px',
-                  cursor: 'pointer',
-                  display: 'flex',
+                  pointerEvents: 'none',
                 }}
-              >
-                <X size={13} />
-              </button>
+              />
+              <input
+                type="text"
+                data-testid="bphs-search-input"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={
+                  lang === 'hi'
+                    ? 'खोजें: "liquid cash", "software", "marriage", "debt"...'
+                    : 'Search keyword: "liquid cash", "software", "marriage", "debt"...'
+                }
+                style={{
+                  width: '100%',
+                  paddingLeft: '30px',
+                  paddingRight: query ? '28px' : '10px',
+                  height: '32px',
+                  fontSize: '12px',
+                }}
+              />
+              {query && (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => setQuery('')}
+                  style={{
+                    position: 'absolute',
+                    right: '6px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    border: 'none',
+                    background: 'transparent',
+                    color: 'var(--text-muted)',
+                    padding: '2px',
+                    cursor: 'pointer',
+                    display: 'flex',
+                  }}
+                >
+                  <X size={13} />
+                </button>
+              )}
+            </div>
+
+            {activeSubTab === 'bhavas' ? (
+              <FilterPillGroup options={BHAVA_TAGS} value={bhavaTag} onChange={setBhavaTag} />
+            ) : (
+              <FilterPillGroup options={GRAHA_NATURES} value={grahaNature} onChange={setGrahaNature} />
             )}
           </div>
+        ) : (
+          <div
+            data-testid="bphs-dasha-toolbar"
+            style={{
+              padding: 'var(--space-2) var(--space-3)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              gap: '10px',
+            }}
+          >
+            <div className="segmented-group" role="group" aria-label="Dasha System">
+              {[
+                { key: 'vimshottari' as const, label: 'Vimshottari' },
+                { key: 'yogini' as const, label: 'Yogini' },
+                { key: 'chara' as const, label: 'Chara Dasha' },
+              ].map((s) => (
+                <button
+                  key={s.key}
+                  type="button"
+                  data-testid={`bphs-dasha-sys-${s.key}`}
+                  className="segmented-btn"
+                  aria-pressed={dashaSystem === s.key}
+                  onClick={() => setDashaSystem(s.key)}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
 
-          <div style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <span className="badge" style={{ background: 'var(--surface-2)', borderColor: 'var(--border)' }}>
-              {filteredBhavas.length}/12 Bhavas · {filteredGrahas.length}/9 Grahas
-            </span>
+            <div className="segmented-group" role="group" aria-label="Dasha Depth Level">
+              {[
+                { lvl: 2 as const, label: '2 Levels (MD · AD)' },
+                { lvl: 3 as const, label: '3 Levels (MD · AD · PD)' },
+                { lvl: 4 as const, label: '4 Levels (MD · AD · PD · SD)' },
+              ].map((d) => (
+                <button
+                  key={d.lvl}
+                  type="button"
+                  data-testid={`bphs-dasha-depth-${d.lvl}`}
+                  className="segmented-btn"
+                  aria-pressed={dashaMaxLevel === d.lvl}
+                  onClick={() => setDashaMaxLevel(d.lvl)}
+                >
+                  {d.label}
+                </button>
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto', flexWrap: 'wrap' }}>
+              <Calendar size={13} color="var(--text-muted)" />
+              <input
+                type="datetime-local"
+                data-testid="bphs-dasha-date-input"
+                aria-label="Target Date and Time"
+                value={targetDatetime}
+                onChange={(e) => setTargetDatetime(e.target.value)}
+                style={{ height: '28px', fontSize: '11.5px', padding: '2px 8px' }}
+              />
+              <button
+                type="button"
+                data-testid="bphs-dasha-now-btn"
+                onClick={() => setTargetDatetime('')}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  height: '28px',
+                  fontSize: '11px',
+                  padding: '0 9px',
+                  background: !targetDatetime ? 'var(--accent-subtle)' : 'var(--surface-2)',
+                  color: !targetDatetime ? 'var(--accent)' : 'var(--text)',
+                  borderColor: !targetDatetime ? 'var(--accent)' : 'var(--border)',
+                  fontWeight: !targetDatetime ? 700 : 500,
+                }}
+              >
+                <RotateCcw size={11} />
+                <span>{targetDatetime ? 'Reset to Now' : 'Current / Active Now'}</span>
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
-      {/* Scrollable Stack of Full-Height, Full-Width Rows */}
+      {/* Full-Width, Full-Screen Height Active Tab Body */}
       <div
-        data-testid="bphs-rows-scroll"
+        role="tabpanel"
         style={{
           flex: '1 1 0',
           minHeight: 0,
-          overflowY: 'auto',
+          width: '100%',
           display: 'flex',
           flexDirection: 'column',
-          gap: 'var(--space-3)',
-          paddingRight: '2px',
+          overflow: 'hidden',
         }}
       >
-        {!anyRowShown && (
-          <div className="panel" style={{ padding: 'var(--space-6)', textAlign: 'center', color: 'var(--text-muted)' }}>
-            <p style={{ margin: '0 0 10px 0', fontSize: '13px' }}>All 3 Jyotisha Reference rows are currently hidden.</p>
-            <button type="button" className="primary" onClick={toggleAllRows}>
-              Show All 3 Rows
-            </button>
-          </div>
-        )}
-
-        {/* Row 1: 12 Bhavas (Full Height & Width, Internal Scroll) */}
-        {showBhavasRow && (
-          <RowSection
-            testId="bphs-row-bhavas"
-            scrollTestId="bphs-bhavas-scroll"
-            title={
-              <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--text)' }}>
-                {lang === 'hi' ? `पंक्ति १ · १२ भाव (${filteredBhavas.length}/12)` : `Row 1 · 12 Bhavas — Houses (${filteredBhavas.length}/12)`}
-              </span>
-            }
-            headerExtra={<FilterPillGroup options={BHAVA_TAGS} value={bhavaTag} onChange={setBhavaTag} />}
-            onHide={() => setShowBhavasRow(false)}
+        {/* TAB 1: 12 Bhavas */}
+        {activeSubTab === 'bhavas' && (
+          <div
+            data-testid="bphs-bhavas-scroll"
+            style={{
+              flex: '1 1 0',
+              minHeight: 0,
+              width: '100%',
+              overflowY: 'auto',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 'var(--space-3)',
+              paddingRight: '4px',
+            }}
           >
           {filteredBhavas.length === 0 ? (
             <div className="panel" style={{ padding: 'var(--space-4)', textAlign: 'center', color: 'var(--text-muted)' }}>
@@ -851,21 +795,23 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
               </div>
             ))
           )}
-          </RowSection>
+          </div>
         )}
 
-        {/* Row 2: 9 Grahas (Full Height & Width, Internal Scroll) */}
-        {showGrahasRow && (
-          <RowSection
-            testId="bphs-row-grahas"
-            scrollTestId="bphs-grahas-scroll"
-            title={
-              <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--text)' }}>
-                {lang === 'hi' ? `पंक्ति २ · ९ ग्रह (${filteredGrahas.length}/9)` : `Row 2 · 9 Grahas — Planets (${filteredGrahas.length}/9)`}
-              </span>
-            }
-            headerExtra={<FilterPillGroup options={GRAHA_NATURES} value={grahaNature} onChange={setGrahaNature} />}
-            onHide={() => setShowGrahasRow(false)}
+        {/* TAB 2: 9 Grahas */}
+        {activeSubTab === 'grahas' && (
+          <div
+            data-testid="bphs-grahas-scroll"
+            style={{
+              flex: '1 1 0',
+              minHeight: 0,
+              width: '100%',
+              overflowY: 'auto',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 'var(--space-3)',
+              paddingRight: '4px',
+            }}
           >
           {filteredGrahas.length === 0 ? (
             <div className="panel" style={{ padding: 'var(--space-4)', textAlign: 'center', color: 'var(--text-muted)' }}>
@@ -1066,132 +1012,41 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
               );
             })
           )}
-          </RowSection>
+          </div>
         )}
 
-        {/* Row 3: Active Dasha Evaluation (Full Height & Width, Per-Section Scroll) */}
-        {showDashaRow && (
-          <RowSection
-            testId="bphs-row-dasha"
-            scrollTestId="bphs-dasha-insights-panel"
-            noInnerScroll
-            title={
-              <>
-                <Sparkles size={14} color="var(--accent)" />
-                <span style={{ fontWeight: 700, fontSize: '13px', color: 'var(--text)' }}>
-                  {lang === 'hi'
-                    ? `पंक्ति ३ · सक्रिय दशा फल${kundali?.name ? ` (${kundali.name})` : ''}`
-                    : `Row 3 · Active Dasha Fruits & Warnings${kundali?.name ? ` (${kundali.name})` : ''}`}
-                </span>
-              </>
-            }
-            onHide={() => setShowDashaRow(false)}
+        {/* TAB 3: Active Dasha Fruits & Warnings */}
+        {activeSubTab === 'dasha' && (
+          <div
+            data-testid="bphs-dasha-insights-panel"
+            className="panel"
+            style={{
+              flex: '1 1 0',
+              minHeight: 0,
+              width: '100%',
+              padding: 'var(--space-3)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 'var(--space-2)',
+              overflow: 'hidden',
+            }}
           >
             {!kundali?.id ? (
               <div style={{ padding: 'var(--space-4)', textAlign: 'center', color: 'var(--text-muted)', fontSize: '12.5px' }}>
                 Select a Kundali profile to inspect live Vimshottari, Yogini, and Chara Dasha Fruits & Caution Warnings.
               </div>
+            ) : loadingInsights ? (
+              <div style={{ padding: 'var(--space-4)', textAlign: 'center', color: 'var(--text-muted)', fontSize: '12px' }}>
+                Evaluating {dashaSystem} L1–L{dashaMaxLevel} period triggers...
+              </div>
+            ) : dashaInsights ? (
+              <DashaInsightsView insights={dashaInsights} fillHeight />
             ) : (
-              <>
-                {/* Dynamic Controls: Dasha System, Date/Time Picker, Depth Selector */}
-                <div
-                  style={{
-                    flexShrink: 0,
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'center',
-                    gap: '10px',
-                    padding: '8px 10px',
-                    background: 'var(--surface)',
-                    border: '1px solid var(--border)',
-                    borderRadius: 'var(--radius-sm)',
-                  }}
-                >
-                  <div className="segmented-group" role="group" aria-label="Dasha System">
-                    {[
-                      { key: 'vimshottari' as const, label: 'Vimshottari' },
-                      { key: 'yogini' as const, label: 'Yogini' },
-                      { key: 'chara' as const, label: 'Chara Dasha' },
-                    ].map((s) => (
-                      <button
-                        key={s.key}
-                        type="button"
-                        data-testid={`bphs-dasha-sys-${s.key}`}
-                        className="segmented-btn"
-                        aria-pressed={dashaSystem === s.key}
-                        onClick={() => setDashaSystem(s.key)}
-                      >
-                        {s.label}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="segmented-group" role="group" aria-label="Dasha Depth Level">
-                    {[
-                      { lvl: 2 as const, label: '2 Levels (MD · AD)' },
-                      { lvl: 3 as const, label: '3 Levels (MD · AD · PD)' },
-                      { lvl: 4 as const, label: '4 Levels (MD · AD · PD · SD)' },
-                    ].map((d) => (
-                      <button
-                        key={d.lvl}
-                        type="button"
-                        data-testid={`bphs-dasha-depth-${d.lvl}`}
-                        className="segmented-btn"
-                        aria-pressed={dashaMaxLevel === d.lvl}
-                        onClick={() => setDashaMaxLevel(d.lvl)}
-                      >
-                        {d.label}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto', flexWrap: 'wrap' }}>
-                    <Calendar size={13} color="var(--text-muted)" />
-                    <input
-                      type="datetime-local"
-                      data-testid="bphs-dasha-date-input"
-                      aria-label="Target Date and Time"
-                      value={targetDatetime}
-                      onChange={(e) => setTargetDatetime(e.target.value)}
-                      style={{ height: '28px', fontSize: '11.5px', padding: '2px 8px' }}
-                    />
-                    <button
-                      type="button"
-                      data-testid="bphs-dasha-now-btn"
-                      onClick={() => setTargetDatetime('')}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                        height: '28px',
-                        fontSize: '11px',
-                        padding: '0 9px',
-                        background: !targetDatetime ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                        color: !targetDatetime ? 'var(--accent)' : 'var(--text)',
-                        borderColor: !targetDatetime ? 'var(--accent)' : 'var(--border)',
-                        fontWeight: !targetDatetime ? 700 : 500,
-                      }}
-                    >
-                      <RotateCcw size={11} />
-                      <span>{targetDatetime ? 'Reset to Now' : 'Current / Active Now'}</span>
-                    </button>
-                  </div>
-                </div>
-
-                {loadingInsights ? (
-                  <div style={{ padding: 'var(--space-4)', textAlign: 'center', color: 'var(--text-muted)', fontSize: '12px' }}>
-                    Evaluating {dashaSystem} L1–L{dashaMaxLevel} period triggers...
-                  </div>
-                ) : dashaInsights ? (
-                  <DashaInsightsView insights={dashaInsights} fillHeight />
-                ) : (
-                  <div style={{ padding: 'var(--space-3)', color: 'var(--text-muted)', fontSize: '12px' }}>
-                    Unable to evaluate insights for this date.
-                  </div>
-                )}
-              </>
+              <div style={{ padding: 'var(--space-3)', color: 'var(--text-muted)', fontSize: '12px' }}>
+                Unable to evaluate insights for this date.
+              </div>
             )}
-          </RowSection>
+          </div>
         )}
       </div>
     </div>
