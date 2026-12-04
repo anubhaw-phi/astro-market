@@ -647,8 +647,8 @@ def build_prediction_workbench(
         active_mudda_lord = varshaphal_report.mudda_dashas[0].lord.lower()
 
     # Precompute Nadi ±3° close-proximity hits & global Gochar transit lines
-    nadi_hits_by_house: Dict[int, List[str]] = {h: [] for h in range(1, 13)}
-    nadi_hits_all: List[str] = []
+    nadi_hits_by_house: Dict[int, List[Dict[str, Any]]] = {h: [] for h in range(1, 13)}
+    nadi_hits_all: List[Dict[str, Any]] = []
     for tp, t_info in transit_state.planets.items():
         for np_id, ng in grahas.items():
             h_diff = (t_info.house_from_lagna - ng.house) % 12
@@ -656,12 +656,22 @@ def build_prediction_workbench(
                 orb = abs(t_info.degree_in_rashi - ng.degree)
                 if orb <= 3.0:
                     asp_lbl = "Conj" if h_diff == 0 else ("5th Trine" if h_diff == 4 else "9th Trine")
-                    hit_str = (
-                        f"Nadi ±3°: T·{tp.title()} ({t_info.degree_in_rashi:.1f}° H{t_info.house_from_lagna}) "
-                        f"{asp_lbl} Natal {np_id.title()} ({ng.degree:.1f}° H{ng.house}) · orb {orb:.1f}°"
-                    )
-                    nadi_hits_all.append(hit_str)
-                    nadi_hits_by_house[ng.house].append(hit_str)
+                    is_ben_tr = tp in ("jupiter", "venus", "mercury", "moon")
+                    delta_n = 1.0 if is_ben_tr else -0.75
+                    hit_obj = {
+                        "planet": tp,
+                        "natal_planet": np_id,
+                        "house": ng.house,
+                        "orb": round(orb, 2),
+                        "aspect": asp_lbl,
+                        "delta": delta_n,
+                        "label": (
+                            f"Nadi ±3°: T·{tp.title()} ({t_info.degree_in_rashi:.1f}° H{t_info.house_from_lagna}) "
+                            f"{asp_lbl} Natal {np_id.title()} ({ng.degree:.1f}° H{ng.house}) · orb {orb:.1f}°"
+                        ),
+                    }
+                    nadi_hits_all.append(hit_obj)
+                    nadi_hits_by_house[ng.house].append(hit_obj)
 
     md_planet_g = str(vim_chain[0].get("planet", "")).lower() if len(vim_chain) > 0 else ""
     ad_planet_g = str(vim_chain[1].get("planet", "")).lower() if len(vim_chain) > 1 else ""
@@ -676,9 +686,12 @@ def build_prediction_workbench(
             continue
         bav_str = f" · BAV {t_info.bav_bindus}/8" if tp not in ("rahu", "ketu") else ""
         retro_str = "(R)" if t_info.retrograde and tp not in ("rahu", "ketu") else ""
-        gochar_planet_lines.append(
-            f"T·{tp.title()}{retro_str}: H{t_info.house_from_lagna} Lagna · H{t_info.house_from_moon} Moon{bav_str}"
+        h_pos = (
+            f"H{t_info.house_from_lagna} (Lagna & Moon)"
+            if t_info.house_from_lagna == t_info.house_from_moon
+            else f"H{t_info.house_from_lagna} Lagna · H{t_info.house_from_moon} Moon"
         )
+        gochar_planet_lines.append(f"T·{tp.title()}{retro_str} in {t_info.rashi_name} ({h_pos}){bav_str}")
 
     for h in range(1, 13):
         sign_r, lord = _house_sign_and_lord(asc_rashi, h)
@@ -901,92 +914,183 @@ def build_prediction_workbench(
             f"Chara/Yogini confirmation: {', '.join(chara_notes + yog_notes) or 'neutral background activation'}."
         ]
 
-        # B3. Gochar & Transit BAV + Sarvatobhadra Vedha (25%)
+        # B3. Gochar & Transit BAV + Sarvatobhadra Vedha (25 pts)
         ad_planet = str(vim_chain[1].get("planet", "")).lower() if len(vim_chain) > 1 else ""
         transit_planets_check = ["jupiter", "saturn", "rahu", "ketu"]
         if ad_planet and ad_planet not in transit_planets_check and ad_planet in transit_state.planets:
             transit_planets_check.append(ad_planet)
-        gochar_score = 46.0
+
+        b3_audit: List[Dict[str, Any]] = [
+            {"label": "Neutral Baseline", "detail": "Starting Gochar budget (50% of 25 pts)", "delta": 12.5},
+        ]
         gochar_notes: List[str] = []
+
+        # Sade Sati / Dhaiya impact
+        ss_code = raw_ss.phase_code if hasattr(raw_ss, "phase_code") else ""
+        if not raw_ss:
+            b3_audit.append({"label": "Sade Sati / Dhaiya", "detail": "None active", "delta": 1.5})
+        elif ss_code == "peak":
+            b3_audit.append({"label": "Sade Sati / Dhaiya", "detail": sade_sati_label, "delta": -3.5})
+            gochar_notes.append(sade_sati_label)
+        elif ss_code in ("rising", "setting"):
+            b3_audit.append({"label": "Sade Sati / Dhaiya", "detail": sade_sati_label, "delta": -2.5})
+            gochar_notes.append(sade_sati_label)
+        else:
+            b3_audit.append({"label": "Sade Sati / Dhaiya", "detail": sade_sati_label, "delta": -2.0})
+            gochar_notes.append(sade_sati_label)
+
+        # Double Transit impact
         if dt_info["active"]:
-            gochar_score += 24.0
+            b3_audit.append({
+                "label": f"Double Transit (H{h})",
+                "detail": f"{dt_info['jupiter_aspect']} + {dt_info['saturn_aspect']}",
+                "delta": 4.0,
+            })
             gochar_notes.append(f"Double Transit active ({dt_info['jupiter_aspect']} + {dt_info['saturn_aspect']})")
+        elif double_transit_by_house:
+            dt_list = ", ".join(f"H{dh}" for dh in double_transit_by_house)
+            b3_audit.append({
+                "label": "Double Transit",
+                "detail": f"Active on {dt_list}",
+                "delta": 0.5,
+            })
+        else:
+            b3_audit.append({"label": "Double Transit", "detail": "None active", "delta": 0.0})
+
+        # Major Transits & BAV
         for tp in transit_planets_check:
             t_info = transit_state.planets.get(tp)
             if not t_info:
                 continue
             t_bav = t_info.bav_bindus
+            is_chaya = tp in ("rahu", "ketu")
+            retro_str = "(R)" if t_info.retrograde and not is_chaya else ""
+            h_pos = (
+                f"H{t_info.house_from_lagna} (Lagna & Moon)"
+                if t_info.house_from_lagna == t_info.house_from_moon
+                else f"H{t_info.house_from_lagna} Lagna · H{t_info.house_from_moon} Moon"
+            )
+            p_delta = 0.0
+            detail_parts = [h_pos]
+            if not is_chaya:
+                detail_parts.append(f"BAV {t_bav}/8")
+                if tp in ("jupiter", "saturn", ad_planet):
+                    if t_bav >= 5:
+                        p_delta += 2.0 if tp == "jupiter" else 1.5
+                    elif t_bav == 4:
+                        p_delta += 0.5
+                    elif t_bav <= 2:
+                        p_delta -= 1.5
+            else:
+                detail_parts.append("BAV N/A (Chaya)")
+
             if t_info.house_from_lagna == h:
                 if tp == "jupiter":
-                    gochar_score += 18.0
-                    gochar_notes.append(f"Transit Jupiter in H{h} (BAV {t_bav}/8)")
+                    p_delta += 2.5
+                    gochar_notes.append(f"T·Jupiter in H{h} (BAV {t_bav}/8)")
                 elif tp == ad_planet:
-                    gochar_score += 12.0
-                    gochar_notes.append(f"Transit AD {tp.title()} in H{h}")
-                elif tp in ("saturn", "rahu", "ketu") and h not in (3, 6, 10, 11):
-                    gochar_score -= 10.0
-                    gochar_notes.append(f"Transit {tp.title()} transiting H{h}")
-            # Transit BAV of slow/AD planets
-            if tp in ("jupiter", "saturn", ad_planet) and tp not in ("rahu", "ketu"):
-                if t_bav >= 5:
-                    gochar_score += 6.0
-                elif t_bav <= 2:
-                    gochar_score -= 6.0
-        # Sarvatobhadra Vedha check on Moon & Bhavesha Nakshatra
+                    p_delta += 1.5
+                    gochar_notes.append(f"T·AD {tp.title()} in H{h}")
+                elif tp in ("saturn", "rahu", "ketu"):
+                    if h not in (3, 6, 10, 11):
+                        p_delta -= 2.0
+                        gochar_notes.append(f"T·{tp.title()} in H{h}")
+                    else:
+                        p_delta += 0.5
+
+            b3_audit.append({
+                "label": f"T·{tp.title()}{retro_str} in {t_info.rashi_name}",
+                "detail": " · ".join(detail_parts),
+                "delta": round(p_delta, 2),
+            })
+
+        # Nadi ±3° Close-Proximity Hits on this house
+        h_nadi_hits = nadi_hits_by_house.get(h) or []
+        for nh in h_nadi_hits[:3]:
+            b3_audit.append({
+                "label": f"Nadi ±3° ({nh['aspect']})",
+                "detail": nh["label"].replace("Nadi ±3°: ", ""),
+                "delta": nh["delta"],
+            })
+
+        # Sarvatobhadra Vedha check on Bhavesha Nakshatra
         lord_nak_id = int(grahas[lord].nakshatra)
         lord_vedha = sbc_vedha_by_nak_id.get(lord_nak_id, {"malefic": 0, "benefic": 0})
         if lord_vedha["benefic"] > lord_vedha["malefic"]:
-            gochar_score += 6.0
+            b3_audit.append({"label": "SBC Vedha", "detail": f"Benefic support on {lord.title()}'s Nakshatra", "delta": 1.0})
         elif lord_vedha["malefic"] > lord_vedha["benefic"] + 1:
-            gochar_score -= 7.0
-            gochar_notes.append(f"SBC Vedha caution on {lord.title()}'s Nakshatra")
+            b3_audit.append({"label": "SBC Vedha", "detail": f"Malefic Vedha on {lord.title()}'s Nakshatra", "delta": -1.5})
+            gochar_notes.append(f"SBC Vedha on {lord.title()}")
+
         if h == 1 and janma_afflicted:
-            gochar_score -= 6.0
+            b3_audit.append({"label": "Janma Nakshatra", "detail": "Malefic Vedha on Janma Tara", "delta": -1.5})
         if h == 10 and karma_afflicted:
-            gochar_score -= 6.0
-        b3_sub = _clamp(gochar_score)
-        b3_pts = round(b3_sub * 0.25, 2)
+            b3_audit.append({"label": "Karma Nakshatra", "detail": "Malefic Vedha on Karma Tara", "delta": -1.5})
+
+        b3_pts = round(max(0.0, min(25.0, sum(float(x["delta"]) for x in b3_audit))), 2)
+        b3_sub = round(_clamp(b3_pts / 25.0 * 100.0), 1)
         b3_reasons = [
             f"Gochar & BAV ({sade_sati_label}): {'; '.join(gochar_notes) if gochar_notes else 'steady transits without major affliction'}."
         ]
-        b3_score_reasons: List[str] = [
-            f"Sade Sati / Dhaiya: {sade_sati_label}",
-            f"Double Transit (Ju + Sa): {'Active on H' + str(h) + ' (' + str(dt_info['jupiter_aspect']) + ' + ' + str(dt_info['saturn_aspect']) + ')' if dt_info['active'] else ('Active on ' + ', '.join(f'H{dh}' for dh in double_transit_by_house) if double_transit_by_house else 'None active')}",
-            *gochar_planet_lines,
-            *(nadi_hits_by_house.get(h) or nadi_hits_all[:3]),
+        b3_score_reasons = [
+            f"{x['label']}: {x['detail']} ({'+' if x['delta'] > 0 else ''}{x['delta']:.2f} pts)"
+            for x in b3_audit
         ]
 
-        # B4. Varshaphal Alignment (15%)
-        varsha_score = 48.0
-        varsha_notes: List[str] = []
+        # B4. Varshaphal Alignment (15 pts)
+        v_lagna_lord = RASHI_LORDS[varsha_lagna]
+        v_lord_pct = round(_get_planet_strength_pct(v_lagna_lord), 1)
+        v_lord_h = graha_houses.get(v_lagna_lord, 1)
+        v_lord_delta = 1.5 if v_lord_pct >= 100.0 else (-0.75 if v_lord_h in (6, 8, 12) else 0.25)
+
+        m_vh = varshaphal_report.muntha_house_from_varsha_lagna
         if muntha_house_from_natal == h:
-            if h not in (6, 8, 12):
-                varsha_score += 24.0
-                varsha_notes.append(f"Annual Muntha sits in H{h}")
-            else:
-                varsha_score -= 14.0
-                varsha_notes.append(f"Muntha in Dusthana H{h}")
-        elif varshaphal_report.muntha_house_from_varsha_lagna in (1, 4, 5, 7, 9, 10, 11):
-            varsha_score += 10.0
-            varsha_notes.append(f"Muntha H{varshaphal_report.muntha_house_from_varsha_lagna} in Varsha Kundali")
+            muntha_delta = 3.0 if h not in (6, 8, 12) else -2.0
+            muntha_det = f"Muntha {varshaphal_report.muntha_name} in H{h} (Natal) / H{m_vh} (Varsha)"
+        elif m_vh in (1, 4, 5, 7, 9, 10, 11):
+            muntha_delta = 1.75
+            muntha_det = f"Muntha {varshaphal_report.muntha_name} in auspicious H{m_vh} (Varsha)"
+        elif m_vh in (6, 8, 12):
+            muntha_delta = -1.75
+            muntha_det = f"Muntha {varshaphal_report.muntha_name} in Dusthana H{m_vh} (Varsha)"
+        else:
+            muntha_delta = 0.5
+            muntha_det = f"Muntha {varshaphal_report.muntha_name} in H{m_vh} (Varsha)"
+
+        varshesh_pct = round(_get_planet_strength_pct(varsheshwara), 1) if varsheshwara in grahas else 75.0
+        v_conn, v_why = (False, [])
         if varsheshwara in grahas:
             v_conn, v_why = _is_planet_connected_to_house(
                 varsheshwara, h, sign_r, lord, graha_rashis, graha_houses, owned_by_planet, incoming_graha_set
             )
-            if v_conn:
-                varsha_score += 16.0
-                varsha_notes.append(f"Varsheshwara {varsheshwara.title()} {v_why[0]}")
+        varshesh_delta = (1.5 if varshesh_pct >= 100.0 else 0.25) + (1.25 if v_conn else 0.0)
+        varshesh_det = f"{varsheshwara.title()} ({varshesh_pct}% Shadbala)" + (f" · {v_why[0]}" if v_conn else "")
+
+        mudda_delta = 0.0
+        mudda_det = "None active"
         if active_mudda_lord and active_mudda_lord in grahas:
             m_conn, m_why = _is_planet_connected_to_house(
                 active_mudda_lord, h, sign_r, lord, graha_rashis, graha_houses, owned_by_planet, incoming_graha_set
             )
-            if m_conn:
-                varsha_score += 14.0
-                varsha_notes.append(f"Mudda {active_mudda_lord.title()} {m_why[0]}")
-        b4_sub = _clamp(varsha_score)
-        b4_pts = round(b4_sub * 0.15, 2)
+            m_pct = round(_get_planet_strength_pct(active_mudda_lord), 1)
+            mudda_delta = 1.5 if m_conn else (0.75 if m_pct >= 100.0 else 0.25)
+            mudda_det = f"{active_mudda_lord.title()} ({m_pct}% Shadbala)" + (f" · {m_why[0]}" if m_conn else "")
+
+        b4_audit: List[Dict[str, Any]] = [
+            {"label": "Neutral Baseline", "detail": "Starting Varshaphal budget (50% of 15 pts)", "delta": 7.5},
+            {"label": "Varsha Lagna & Lord", "detail": f"{RASHIS[varsha_lagna - 1]} · Lord {v_lagna_lord.title()} ({v_lord_pct}% Shadbala, H{v_lord_h})", "delta": round(v_lord_delta, 2)},
+            {"label": "Muntha Placement", "detail": muntha_det, "delta": round(muntha_delta, 2)},
+            {"label": "Varsheshwara (Year Lord)", "detail": varshesh_det, "delta": round(varshesh_delta, 2)},
+            {"label": "Active Mudda Dasha", "detail": mudda_det, "delta": round(mudda_delta, 2)},
+        ]
+        b4_pts = round(max(0.0, min(15.0, sum(float(x["delta"]) for x in b4_audit))), 2)
+        b4_sub = round(_clamp(b4_pts / 15.0 * 100.0), 1)
         b4_reasons = [
-            f"Varshaphal ({t_dt.year}): Varsha Lagna {RASHIS[varsha_lagna - 1]}, Muntha {varshaphal_report.muntha_name} (H{varshaphal_report.muntha_house_from_varsha_lagna}), Varsheshwara {varsheshwara.title()}; {'; '.join(varsha_notes) or 'neutral alignment'}."
+            f"Varshaphal ({t_dt.year}): Varsha Lagna {RASHIS[varsha_lagna - 1]}, Muntha {varshaphal_report.muntha_name} (H{m_vh}), Varsheshwara {varsheshwara.title()}."
+        ]
+        b4_score_reasons = [
+            f"{x['label']}: {x['detail']} ({'+' if x['delta'] > 0 else ''}{x['delta']:.2f} pts)"
+            for x in b4_audit
         ]
 
         timing_favorability_pct = round(_clamp(b1_pts + b2_pts + b3_pts + b4_pts), 1)
@@ -1037,8 +1141,8 @@ def build_prediction_workbench(
             "timing_breakdown": {
                 "vimshottari_dasha": {"weight": 45, "sub_score": round(b1_sub, 1), "points": b1_pts, "reasons": b1_reasons, "score_reasons": b1_reasons + (b1_notes[:3] if b1_notes else [])},
                 "secondary_dashas": {"weight": 15, "sub_score": round(b2_sub, 1), "points": b2_pts, "reasons": b2_reasons, "score_reasons": b2_reasons + chara_notes[:2] + yog_notes[:2]},
-                "gochar_transit_bav": {"weight": 25, "sub_score": round(b3_sub, 1), "points": b3_pts, "reasons": b3_reasons, "score_reasons": b3_score_reasons},
-                "varshaphal_alignment": {"weight": 15, "sub_score": round(b4_sub, 1), "points": b4_pts, "reasons": b4_reasons, "score_reasons": b4_reasons + varsha_notes[:3]},
+                "gochar_transit_bav": {"weight": 25, "sub_score": round(b3_sub, 1), "points": b3_pts, "reasons": b3_reasons, "score_reasons": b3_score_reasons, "audit_items": b3_audit},
+                "varshaphal_alignment": {"weight": 15, "sub_score": round(b4_sub, 1), "points": b4_pts, "reasons": b4_reasons, "score_reasons": b4_score_reasons, "audit_items": b4_audit},
             },
             "favorable_alerts": fav_alerts[:4],
             "caution_alerts": warn_alerts[:4],
@@ -1058,6 +1162,95 @@ def build_prediction_workbench(
         f"H{r['house']} ({r['sav_bindus']})"
         for r in sorted(house_crux_rows, key=lambda x: x["sav_bindus"], reverse=True)[:3]
     )
+
+    # Overview Gochar + Varshaphal transparent point-by-point audit
+    ov_b3_audit: List[Dict[str, Any]] = [
+        {"label": "Neutral Baseline", "detail": "Starting Gochar budget (50% of 25 pts)", "delta": 12.5},
+    ]
+    ov_ss_code = raw_ss.phase_code if hasattr(raw_ss, "phase_code") else ""
+    if not raw_ss:
+        ov_b3_audit.append({"label": "Sade Sati / Dhaiya", "detail": "None active", "delta": 1.5})
+    elif ov_ss_code == "peak":
+        ov_b3_audit.append({"label": "Sade Sati / Dhaiya", "detail": sade_sati_label, "delta": -3.5})
+    elif ov_ss_code in ("rising", "setting"):
+        ov_b3_audit.append({"label": "Sade Sati / Dhaiya", "detail": sade_sati_label, "delta": -2.5})
+    else:
+        ov_b3_audit.append({"label": "Sade Sati / Dhaiya", "detail": sade_sati_label, "delta": -2.0})
+
+    if double_transit_by_house:
+        dt_str = ", ".join(f"H{dh}" for dh in double_transit_by_house)
+        ov_b3_audit.append({
+            "label": "Double Transit (Ju + Sa)",
+            "detail": f"Active on {dt_str}",
+            "delta": round(min(4.0, len(double_transit_by_house) * 2.0), 2),
+        })
+    else:
+        ov_b3_audit.append({"label": "Double Transit (Ju + Sa)", "detail": "None active", "delta": 0.0})
+
+    ov_tr_list = ["jupiter", "saturn", "rahu", "ketu"]
+    if ad_planet_g and ad_planet_g not in ov_tr_list and ad_planet_g in transit_state.planets:
+        ov_tr_list.append(ad_planet_g)
+    for tp in ov_tr_list:
+        t_info = transit_state.planets.get(tp)
+        if not t_info:
+            continue
+        is_chaya = tp in ("rahu", "ketu")
+        retro_str = "(R)" if t_info.retrograde and not is_chaya else ""
+        h_pos = (
+            f"H{t_info.house_from_lagna} (Lagna & Moon)"
+            if t_info.house_from_lagna == t_info.house_from_moon
+            else f"H{t_info.house_from_lagna} Lagna · H{t_info.house_from_moon} Moon"
+        )
+        p_delta = 0.0
+        det_parts = [h_pos]
+        if not is_chaya:
+            det_parts.append(f"BAV {t_info.bav_bindus}/8")
+            if tp in ("jupiter", "saturn", ad_planet_g):
+                if t_info.bav_bindus >= 5:
+                    p_delta += 2.0 if tp == "jupiter" else 1.5
+                elif t_info.bav_bindus == 4:
+                    p_delta += 0.5
+                elif t_info.bav_bindus <= 2:
+                    p_delta -= 1.5
+        else:
+            det_parts.append("BAV N/A (Chaya)")
+        ov_b3_audit.append({
+            "label": f"T·{tp.title()}{retro_str} in {t_info.rashi_name}",
+            "detail": " · ".join(det_parts),
+            "delta": round(p_delta, 2),
+        })
+    for nh in nadi_hits_all[:3]:
+        ov_b3_audit.append({
+            "label": f"Nadi ±3° ({nh['aspect']})",
+            "detail": nh["label"].replace("Nadi ±3°: ", ""),
+            "delta": nh["delta"],
+        })
+    ov_b3_pts = round(max(0.0, min(25.0, sum(float(x["delta"]) for x in ov_b3_audit))), 2)
+    ov_b3_sub = round(_clamp(ov_b3_pts / 25.0 * 100.0), 1)
+
+    ov_vl_lord = RASHI_LORDS[varsha_lagna]
+    ov_vl_pct = round(_get_planet_strength_pct(ov_vl_lord), 1)
+    ov_vl_h = graha_houses.get(ov_vl_lord, 1)
+    ov_vl_delta = 1.5 if ov_vl_pct >= 100.0 else (-0.75 if ov_vl_h in (6, 8, 12) else 0.25)
+    ov_m_vh = varshaphal_report.muntha_house_from_varsha_lagna
+    ov_m_delta = 1.75 if ov_m_vh in (1, 4, 5, 7, 9, 10, 11) else (-1.75 if ov_m_vh in (6, 8, 12) else 0.5)
+    ov_vs_pct = round(_get_planet_strength_pct(varsheshwara), 1) if varsheshwara in grahas else 75.0
+    ov_vs_delta = 1.5 if ov_vs_pct >= 100.0 else 0.25
+    ov_md_delta = 0.0
+    ov_md_det = "None active"
+    if active_mudda_lord and active_mudda_lord in grahas:
+        ov_md_pct = round(_get_planet_strength_pct(active_mudda_lord), 1)
+        ov_md_delta = 0.75 if ov_md_pct >= 100.0 else 0.25
+        ov_md_det = f"{active_mudda_lord.title()} ({ov_md_pct}% Shadbala)"
+    ov_b4_audit: List[Dict[str, Any]] = [
+        {"label": "Neutral Baseline", "detail": "Starting Varshaphal budget (50% of 15 pts)", "delta": 7.5},
+        {"label": "Varsha Lagna & Lord", "detail": f"{RASHIS[varsha_lagna - 1]} · Lord {ov_vl_lord.title()} ({ov_vl_pct}% Shadbala, H{ov_vl_h})", "delta": round(ov_vl_delta, 2)},
+        {"label": "Muntha Placement", "detail": f"Muntha {varshaphal_report.muntha_name} in H{ov_m_vh} (Varsha)", "delta": round(ov_m_delta, 2)},
+        {"label": "Varsheshwara (Year Lord)", "detail": f"{varsheshwara.title()} ({ov_vs_pct}% Shadbala)", "delta": round(ov_vs_delta, 2)},
+        {"label": "Active Mudda Dasha", "detail": ov_md_det, "delta": round(ov_md_delta, 2)},
+    ]
+    ov_b4_pts = round(max(0.0, min(15.0, sum(float(x["delta"]) for x in ov_b4_audit))), 2)
+    ov_b4_sub = round(_clamp(ov_b4_pts / 15.0 * 100.0), 1)
     overview_summary = {
         "house": 0,
         "bhavat_bhavam_house": 0,
@@ -1140,29 +1333,29 @@ def build_prediction_workbench(
             },
             "gochar_transit_bav": {
                 "weight": 25,
-                "sub_score": round(sum(life_area_scores[str(h)]["timing_breakdown"]["gochar_transit_bav"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
-                "points": round(sum(life_area_scores[str(h)]["timing_breakdown"]["gochar_transit_bav"]["points"] for h in range(1, 13)) / 12.0, 2),
+                "sub_score": ov_b3_sub,
+                "points": ov_b3_pts,
                 "reasons": [
                     f"Sade Sati: {sade_sati_label}. Caution focus: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in caution_houses)}."
                 ],
                 "score_reasons": [
-                    f"Sade Sati / Dhaiya: {sade_sati_label}",
-                    f"Double Transit (Ju + Sa): {', '.join(f'H{dh}' for dh in double_transit_by_house) or 'None active'}",
-                    *gochar_planet_lines,
-                    *(nadi_hits_all[:4] if nadi_hits_all else ["Nadi ±3° Hits: None active"]),
+                    f"{x['label']}: {x['detail']} ({'+' if x['delta'] > 0 else ''}{x['delta']:.2f} pts)"
+                    for x in ov_b3_audit
                 ],
+                "audit_items": ov_b3_audit,
             },
             "varshaphal_alignment": {
                 "weight": 15,
-                "sub_score": round(sum(life_area_scores[str(h)]["timing_breakdown"]["varshaphal_alignment"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
-                "points": round(sum(life_area_scores[str(h)]["timing_breakdown"]["varshaphal_alignment"]["points"] for h in range(1, 13)) / 12.0, 2),
+                "sub_score": ov_b4_sub,
+                "points": ov_b4_pts,
                 "reasons": [
                     f"Varsha Lagna {RASHIS[varsha_lagna - 1]} · Muntha {varshaphal_report.muntha_name} (H{varshaphal_report.muntha_house_from_varsha_lagna}) · Varsheshwara {varsheshwara.title()}."
                 ],
                 "score_reasons": [
-                    f"Varsha Lagna: {RASHIS[varsha_lagna - 1]} · Muntha: {varshaphal_report.muntha_name} (H{varshaphal_report.muntha_house_from_varsha_lagna})",
-                    f"Varsheshwara: {varsheshwara.title()}" + (f" · Active Mudda: {active_mudda_lord.title()}" if active_mudda_lord else ""),
+                    f"{x['label']}: {x['detail']} ({'+' if x['delta'] > 0 else ''}{x['delta']:.2f} pts)"
+                    for x in ov_b4_audit
                 ],
+                "audit_items": ov_b4_audit,
             },
         },
         "favorable_alerts": (vim_insights.get("favorable_fruits") or [])[:4],

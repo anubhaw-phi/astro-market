@@ -40,7 +40,14 @@ def _compute_workbench_response(
             dt_utc = dt_utc.replace(tzinfo=timezone.utc)
         target_dt = dt_parser.parse(target_dt_str) if target_dt_str else datetime.now(timezone.utc)
         if target_dt.tzinfo is None:
-            target_dt = target_dt.replace(tzinfo=timezone.utc)
+            import zoneinfo
+            tz_name = transit_tz or record.get("timezone") or "Asia/Kolkata"
+            try:
+                target_dt = target_dt.replace(tzinfo=zoneinfo.ZoneInfo(tz_name)).astimezone(timezone.utc)
+            except Exception:
+                target_dt = target_dt.replace(tzinfo=timezone.utc)
+        else:
+            target_dt = target_dt.astimezone(timezone.utc)
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Invalid datetime parameter: {exc}")
 

@@ -130,3 +130,42 @@ def test_workbench_api_endpoint_roundtrip(tmp_path):
         assert alias_body["timing_strip"]["transit_location"]["lon"] == 72.8777
     finally:
         app.dependency_overrides.clear()
+
+
+def test_gochar_and_varshaphal_audit_matches_chart_b():
+    """Verify Gochar & Varshaphal audit_items sum to displayed points and match Chart B's exact transit BAV & rashis."""
+    engine = AstroEngine(ephe_path="data/ephe", allow_moshier=True)
+    birth_dt = datetime(1995, 2, 13, 10, 37, tzinfo=timezone.utc)
+    target_dt = datetime(2026, 12, 4, 7, 0, tzinfo=timezone.utc)
+
+    state = engine.get_state(birth_dt, lat=23.80, lon=86.43)
+    payload = build_prediction_workbench(
+        chart_state=state,
+        dt_utc=birth_dt,
+        lat=23.80,
+        lon=86.43,
+        target_dt_utc=target_dt,
+        active_tz="Asia/Kolkata",
+        engine=engine,
+    )
+
+    transits = payload["charts"]["transits"]["planets"]
+    for scope_obj in [payload["overview"], *payload["life_areas"].values()]:
+        goc = scope_obj["timing_breakdown"]["gochar_transit_bav"]
+        var = scope_obj["timing_breakdown"]["varshaphal_alignment"]
+        assert "audit_items" in goc and len(goc["audit_items"]) >= 5
+        assert "audit_items" in var and len(var["audit_items"]) == 5
+
+        goc_sum = max(0.0, min(25.0, sum(x["delta"] for x in goc["audit_items"])))
+        var_sum = max(0.0, min(15.0, sum(x["delta"] for x in var["audit_items"])))
+        assert abs(goc["points"] - round(goc_sum, 2)) <= 0.01
+        assert abs(var["points"] - round(var_sum, 2)) <= 0.01
+
+        # Verify Jupiter & Saturn audit lines match Chart B's exact rashi, house, and BAV
+        audit_text = " | ".join(f"{x['label']}: {x['detail']}" for x in goc["audit_items"])
+        for tp in ("jupiter", "saturn"):
+            t_info = transits[tp]
+            assert t_info["rashi_name"] in audit_text
+            assert f"BAV {t_info['bav_bindus']}/8" in audit_text
+            if t_info["house_from_lagna"] == t_info["house_from_moon"]:
+                assert f"H{t_info['house_from_lagna']} (Lagna & Moon)" in audit_text

@@ -9,7 +9,6 @@ import {
   ChevronRight,
   Compass,
   Eye,
-  Info,
   Layers,
   MapPin,
   RefreshCw,
@@ -23,12 +22,19 @@ import { NorthIndianChart } from './NorthIndianChart';
 import { SouthIndianChart } from './SouthIndianChart';
 import { DashaInsightsView, type DashaInsightsPayload } from './DashaInsightsView';
 
+interface AuditItem {
+  label: string;
+  detail: string;
+  delta: number;
+}
+
 interface BreakdownPillar {
   weight: number;
   sub_score: number;
   points: number;
   reasons: string[];
   score_reasons?: string[];
+  audit_items?: AuditItem[];
 }
 
 interface AlertCardItem {
@@ -207,6 +213,7 @@ interface WorkbenchPayload {
     };
     sade_sati_status: string;
     double_transits: number[];
+    transit_location?: { lat: number; lon: number; tz: string };
   };
   charts: {
     d1: AstroState;
@@ -566,6 +573,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
 
   // Dasha Inspection Modal from Timing Strip
   const [dashaModalSystem, setDashaModalSystem] = useState<'vimshottari' | 'chara' | 'yogini' | null>(null);
+  const [scoreAuditModal, setScoreAuditModal] = useState<'gochar' | 'varshaphal' | null>(null);
 
   useEffect(() => {
     setLocalShowDegrees(showDegrees);
@@ -1165,55 +1173,36 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              {Object.entries(activeVerdict.natal_breakdown).map(([k, p]) => {
-                const tipLines = p.score_reasons && p.score_reasons.length > 0 ? p.score_reasons : p.reasons;
-                return (
-                  <div
-                    key={k}
-                    className="workbench-score-tip-wrap"
-                    style={{
-                      background: 'var(--surface)',
-                      border: '1px solid var(--border)',
-                      borderRadius: 'var(--radius-sm)',
-                      padding: '7px 9px',
-                      fontSize: '11.5px',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '4px',
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                      <span style={{ fontWeight: 600, color: 'var(--text)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        {PILLAR_LABELS[k] || k}
-                        <Info size={11} color="var(--text-muted)" />
-                      </span>
-                      <strong className="tabular-nums" style={{ fontSize: '11px', color: scoreColor(p.sub_score) }}>
-                        {p.points} / {p.weight} pts ({p.sub_score}%)
-                      </strong>
-                    </div>
-                    <div style={{ height: '5px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
-                      <div style={{ width: `${p.sub_score}%`, height: '100%', background: scoreColor(p.sub_score) }} />
-                    </div>
-                    {p.reasons.map((r, rIdx) => (
-                      <div key={rIdx} style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.35 }}>
-                        {r}
-                      </div>
-                    ))}
-                    {tipLines.length > 0 && (
-                      <div className="workbench-score-tip-popover" data-testid={`score-tip-${k}`}>
-                        <div style={{ fontWeight: 700, color: 'var(--accent)', marginBottom: '3px', fontSize: '10.5px' }}>
-                          Why This Score?
-                        </div>
-                        {tipLines.map((line, lIdx) => (
-                          <div key={lIdx} style={{ marginTop: lIdx > 0 ? '2px' : 0 }}>
-                            • {line}
-                          </div>
-                        ))}
-                      </div>
-                    )}
+              {Object.entries(activeVerdict.natal_breakdown).map(([k, p]) => (
+                <div
+                  key={k}
+                  style={{
+                    background: 'var(--surface)',
+                    border: '1px solid var(--border)',
+                    borderRadius: 'var(--radius-sm)',
+                    padding: '7px 9px',
+                    fontSize: '11.5px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '4px',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                    <span style={{ fontWeight: 600, color: 'var(--text)' }}>{PILLAR_LABELS[k] || k}</span>
+                    <strong className="tabular-nums" style={{ fontSize: '11px', color: scoreColor(p.sub_score) }}>
+                      {p.points} / {p.weight} pts ({p.sub_score}%)
+                    </strong>
                   </div>
-                );
-              })}
+                  <div style={{ height: '5px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
+                    <div style={{ width: `${p.sub_score}%`, height: '100%', background: scoreColor(p.sub_score) }} />
+                  </div>
+                  {p.reasons.map((r, rIdx) => (
+                    <div key={rIdx} style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.35 }}>
+                      {r}
+                    </div>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
 
@@ -1264,22 +1253,6 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               const secP = activeVerdict.timing_breakdown.secondary_dashas;
               const gocP = activeVerdict.timing_breakdown.gochar_transit_bav;
               const varP = activeVerdict.timing_breakdown.varshaphal_alignment;
-              const renderPopover = (p: BreakdownPillar | undefined, testId: string) => {
-                const lines = p?.score_reasons && p.score_reasons.length > 0 ? p.score_reasons : p?.reasons || [];
-                if (!lines.length) return null;
-                return (
-                  <div className="workbench-score-tip-popover" data-testid={testId}>
-                    <div style={{ fontWeight: 700, color: 'var(--accent)', marginBottom: '3px', fontSize: '10.5px' }}>
-                      Why This Score?
-                    </div>
-                    {lines.map((line, lIdx) => (
-                      <div key={lIdx} style={{ marginTop: lIdx > 0 ? '2px' : 0 }}>
-                        • {line}
-                      </div>
-                    ))}
-                  </div>
-                );
-              };
               return (
                 <div
                   data-testid="timing-varshaphal-strip"
@@ -1293,7 +1266,6 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   <button
                     type="button"
                     data-testid="timing-card-vimshottari"
-                    className="workbench-score-tip-wrap"
                     onClick={() => setDashaModalSystem('vimshottari')}
                     style={{
                       display: 'flex',
@@ -1311,8 +1283,8 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
-                      <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        Vimshottari (45%) <Info size={10} color="var(--text-muted)" />
+                      <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
+                        Vimshottari (45%)
                       </span>
                       {vimP && (
                         <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(vimP.sub_score) }}>
@@ -1330,14 +1302,12 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                       <Sparkles size={11} color="var(--accent)" />
                     </div>
                     <div style={{ fontSize: '10px', color: 'var(--text-muted)', lineHeight: 1.3 }}>
-                      {vimP?.reasons?.[0] || 'Click to inspect Vimshottari Fruits & Cautions'}
+                      Click to inspect Fruits &amp; Cautions
                     </div>
-                    {renderPopover(vimP, 'score-tip-vimshottari')}
                   </button>
 
                   {/* 2. Jaimini Chara + Yogini (15%) */}
                   <div
-                    className="workbench-score-tip-wrap"
                     style={{
                       display: 'flex',
                       flexDirection: 'column',
@@ -1349,8 +1319,8 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
-                      <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        Chara + Yogini (15%) <Info size={10} color="var(--text-muted)" />
+                      <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
+                        Chara + Yogini (15%)
                       </span>
                       {secP && (
                         <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(secP.sub_score) }}>
@@ -1413,26 +1383,31 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                         <Sparkles size={10} color="var(--accent)" />
                       </button>
                     </div>
-                    {renderPopover(secP, 'score-tip-secondary')}
                   </div>
 
                   {/* 3. Gochar & Transit BAV (25%) */}
-                  <div
+                  <button
+                    type="button"
                     data-testid="timing-card-gochar"
-                    className="workbench-score-tip-wrap"
+                    onClick={() => setScoreAuditModal('gochar')}
                     style={{
                       display: 'flex',
                       flexDirection: 'column',
+                      alignItems: 'stretch',
+                      justifyContent: 'flex-start',
+                      textAlign: 'left',
+                      cursor: 'pointer',
                       background: 'var(--surface)',
                       border: '1px solid var(--border)',
                       borderRadius: 'var(--radius-sm)',
                       padding: '8px 10px',
+                      color: 'var(--text)',
                       gap: '4px',
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
-                      <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        Gochar + BAV (25%) <Info size={10} color="var(--text-muted)" />
+                      <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
+                        Gochar + BAV (25%)
                       </span>
                       {gocP && (
                         <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(gocP.sub_score) }}>
@@ -1452,28 +1427,33 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                         : ''}
                     </div>
                     <div style={{ fontSize: '10px', color: 'var(--text-muted)', lineHeight: 1.3 }}>
-                      {gocP?.reasons?.[0] || 'Steady transits'}
+                      Click to inspect score breakdown
                     </div>
-                    {renderPopover(gocP, 'score-tip-gochar')}
-                  </div>
+                  </button>
 
                   {/* 4. Varshaphal (15%) */}
-                  <div
+                  <button
+                    type="button"
                     data-testid="timing-card-varshaphal"
-                    className="workbench-score-tip-wrap"
+                    onClick={() => setScoreAuditModal('varshaphal')}
                     style={{
                       display: 'flex',
                       flexDirection: 'column',
+                      alignItems: 'stretch',
+                      justifyContent: 'flex-start',
+                      textAlign: 'left',
+                      cursor: 'pointer',
                       background: 'var(--surface)',
                       border: '1px solid var(--border)',
                       borderRadius: 'var(--radius-sm)',
                       padding: '8px 10px',
+                      color: 'var(--text)',
                       gap: '4px',
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
-                      <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        Varshaphal ({payload.timing_strip.varshaphal.target_year}) <Info size={10} color="var(--text-muted)" />
+                      <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
+                        Varshaphal ({payload.timing_strip.varshaphal.target_year})
                       </span>
                       {varP && (
                         <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(varP.sub_score) }}>
@@ -1491,10 +1471,9 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                     </div>
                     <div style={{ fontSize: '10px', color: 'var(--text-muted)', lineHeight: 1.3, display: 'flex', alignItems: 'center', gap: '4px' }}>
                       <Activity size={10} color="var(--accent)" />
-                      <span>Varsheshwara: {titleCase(payload.timing_strip.varshaphal.varsheshwara)}</span>
+                      <span>Click to inspect score breakdown</span>
                     </div>
-                    {renderPopover(varP, 'score-tip-varshaphal')}
-                  </div>
+                  </button>
                 </div>
               );
             })()}
@@ -2799,6 +2778,133 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
           </div>
         </div>
       )}
+
+      {/* Gochar & Varshaphal Score Audit Modals */}
+      {scoreAuditModal && (() => {
+        const isGochar = scoreAuditModal === 'gochar';
+        const pillar = isGochar
+          ? activeVerdict.timing_breakdown.gochar_transit_bav
+          : activeVerdict.timing_breakdown.varshaphal_alignment;
+        const items = pillar?.audit_items || [];
+        const loc = payload.timing_strip.transit_location;
+        return (
+          <div
+            data-testid={isGochar ? 'workbench-gochar-modal' : 'workbench-varshaphal-modal'}
+            role="dialog"
+            aria-modal="true"
+            style={{
+              position: 'fixed',
+              inset: 0,
+              background: 'rgba(15, 23, 42, 0.55)',
+              zIndex: 90,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '16px',
+            }}
+            onClick={() => setScoreAuditModal(null)}
+          >
+            <div
+              style={{
+                width: 'min(680px, 96vw)',
+                maxHeight: '82vh',
+                background: 'var(--surface)',
+                border: '1px solid var(--border)',
+                borderRadius: 'var(--radius)',
+                display: 'flex',
+                flexDirection: 'column',
+                overflow: 'hidden',
+                padding: '16px',
+                gap: '12px',
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Activity size={16} color="var(--accent)" />
+                  <strong style={{ fontSize: '15px' }}>
+                    {isGochar
+                      ? 'Gochar & Transit BAV Score Audit'
+                      : `Varshaphal (${payload.timing_strip.varshaphal.target_year}) Score Audit`}
+                  </strong>
+                  {pillar && (
+                    <span
+                      className="badge tabular-nums"
+                      style={{
+                        fontSize: '12px',
+                        fontWeight: 700,
+                        padding: '2px 8px',
+                        color: scoreColor(pillar.sub_score),
+                        background: scoreBg(pillar.sub_score),
+                      }}
+                    >
+                      {pillar.points} / {pillar.weight} pts
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close modal"
+                  className="icon-btn"
+                  onClick={() => setScoreAuditModal(null)}
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', background: 'var(--surface-2)', padding: '8px 10px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>
+                {isGochar ? (
+                  <span>
+                    <strong>Transit Timestamp:</strong> {payload.target_datetime.slice(0, 16).replace('T', ' ')}
+                    {loc ? ` · ${loc.tz} (${Number(loc.lat).toFixed(2)}°, ${Number(loc.lon).toFixed(2)}°)` : ''}
+                  </span>
+                ) : (
+                  <span>
+                    <strong>Varsha Lagna:</strong> {payload.timing_strip.varshaphal.varsha_lagna_name} ·{' '}
+                    <strong>Muntha:</strong> {payload.timing_strip.varshaphal.muntha_name} (H{payload.timing_strip.varshaphal.muntha_house}) ·{' '}
+                    <strong>Varsheshwara:</strong> {titleCase(payload.timing_strip.varshaphal.varsheshwara)}
+                    {payload.timing_strip.varshaphal.active_mudda_lord
+                      ? ` · Mudda: ${titleCase(payload.timing_strip.varshaphal.active_mudda_lord)}`
+                      : ''}
+                  </span>
+                )}
+              </div>
+
+              <div className="workbench-scroll" style={{ overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
+                  <thead>
+                    <tr style={{ borderBottom: '1px solid var(--border)', textAlign: 'left', color: 'var(--text-muted)', fontSize: '11px' }}>
+                      <th style={{ padding: '6px 8px' }}>Factor</th>
+                      <th style={{ padding: '6px 8px' }}>Astrological Condition</th>
+                      <th style={{ padding: '6px 8px', textAlign: 'right' }}>Points</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {items.map((item, idx) => (
+                      <tr key={idx} style={{ borderBottom: '1px solid var(--border)' }}>
+                        <td style={{ padding: '7px 8px', fontWeight: 600 }}>{item.label}</td>
+                        <td style={{ padding: '7px 8px', color: 'var(--text-muted)' }}>{item.detail}</td>
+                        <td
+                          className="tabular-nums"
+                          style={{
+                            padding: '7px 8px',
+                            textAlign: 'right',
+                            fontWeight: 700,
+                            color: item.delta > 0 ? 'var(--success)' : item.delta < 0 ? 'var(--danger)' : 'var(--text-muted)',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {idx === 0 ? `${item.delta.toFixed(2)}` : `${item.delta > 0 ? '+' : ''}${item.delta.toFixed(2)}`}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 };
