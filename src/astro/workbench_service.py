@@ -407,15 +407,12 @@ def build_prediction_workbench(
             return float(nodal_by_planet[p].composite_pct)
         return 50.0
 
-    def _get_planet_ishta_kashta(p: str) -> Tuple[float, float]:
+    def _get_planet_ishta_kashta(p: str) -> Tuple[Optional[float], Optional[float]]:
         if p in shadbala_by_planet:
             sb = shadbala_by_planet[p]
             return float(sb.ishta_phala), float(sb.kashta_phala)
-        # Approximate nodal Ishta/Kashta cleanly from composite_pct & dignity
-        pct = _get_planet_strength_pct(p)
-        ishta = round(_clamp(pct * 0.6, 5.0, 60.0), 1)
-        kashta = round(_clamp(60.0 - ishta, 5.0, 55.0), 1)
-        return ishta, kashta
+        # Chaya Grahas (Rahu/Ketu) do not have BPHS Ch. 28 Virupa Ishta/Kashta
+        return None, None
 
     def _get_planet_natal_bav(p: str) -> Optional[int]:
         if p in ashtakavarga.planets:
@@ -528,8 +525,8 @@ def build_prediction_workbench(
             "dignity": asc_nak_lord_dig.dignity,
             "dignity_tag": _dignity_short_tag(asc_nak_lord_dig.dignity),
             "shadbala_pct": round(asc_nak_lord_str, 1),
-            "ishta": round(asc_nak_lord_ish, 1),
-            "kashta": round(asc_nak_lord_kas, 1),
+            "ishta": round(asc_nak_lord_ish, 1) if asc_nak_lord_ish is not None else None,
+            "kashta": round(asc_nak_lord_kas, 1) if asc_nak_lord_kas is not None else None,
         },
         "strength_pct": round(bhava_by_house[1].total_bhava_bala / max_bhava_bala * 100.0, 1) if 1 in bhava_by_house else 100.0,
         "ishta_phala": None,
@@ -613,12 +610,12 @@ def build_prediction_workbench(
                 "dignity": nl_dig.dignity if nl_dig else "sama",
                 "dignity_tag": _dignity_short_tag(nl_dig.dignity if nl_dig else "sama"),
                 "shadbala_pct": round(nl_str, 1),
-                "ishta": round(nl_ish, 1),
-                "kashta": round(nl_kas, 1),
+                "ishta": round(nl_ish, 1) if nl_ish is not None else None,
+                "kashta": round(nl_kas, 1) if nl_kas is not None else None,
             },
             "strength_pct": round(s_pct, 1),
-            "ishta_phala": round(ish, 1),
-            "kashta_phala": round(kas, 1),
+            "ishta_phala": round(ish, 1) if ish is not None else None,
+            "kashta_phala": round(kas, 1) if kas is not None else None,
             "natal_bav": _get_planet_natal_bav(p),
             "varga_rollup": varga_rollup,
             "strong_vargas_count": strong_vargas,
@@ -700,17 +697,14 @@ def build_prediction_workbench(
         a1_sub = _clamp(bhava_rel_pct * 0.82 + 12.0 + drishti_adj + occ_shift_adj)
         a1_pts = round(a1_sub * 0.25, 2)
         a1_reasons = [
+            f"D1 Occupants: {', '.join(p.title() for p in d1_occ) or 'Empty'} · Chalit: {', '.join(p.title() for p in chalit_occ) or 'Empty'} · Bhavat Bhavam: H{_bhavat_bhavam_house(h)}.",
             f"Bhava Bala #{bhava_rank} ({bhava_bala_val:.1f}v · {bhava_rel_pct:.1f}% rel.), net Bhavdrishti {bhavdrishti_val:+.1f}.",
-            (
-                f"Chalit shifts into H{h}: {', '.join(p.title() for p in shifted_in) or 'none'}; "
-                f"shifted out: {', '.join(p.title() for p in shifted_out) or 'none'}."
-            ),
         ]
 
         # A2. Bhavesha Strength (25%)
         lord_pct = min(_get_planet_strength_pct(lord), 100.0)
         lord_ish, lord_kas = _get_planet_ishta_kashta(lord)
-        lord_ik_ratio = lord_ish / max(1.0, lord_ish + lord_kas)
+        lord_ik_ratio = (lord_ish / max(1.0, lord_ish + lord_kas)) if (lord_ish is not None and lord_kas is not None) else 0.5
         lord_dig = planet_dignities[lord]
         lord_dig_score = DIGNITY_SCORE_MAP.get(lord_dig.dignity, 54.0)
         lord_h = grahas[lord].house
@@ -731,8 +725,9 @@ def build_prediction_workbench(
             placement_note = f"placed in H{lord_h}"
         a2_sub = _clamp(lord_pct * 0.48 + lord_dig_score * 0.30 + lord_ik_ratio * 22.0 + placement_bonus)
         a2_pts = round(a2_sub * 0.25, 2)
+        lord_ik_str = f"I:{lord_ish:.1f}/K:{lord_kas:.1f}" if (lord_ish is not None and lord_kas is not None) else "I/K: —"
         a2_reasons = [
-            f"Bhavesha {lord.title()} at {lord_pct:.0f}% Shadbala ({lord_dig.dignity.replace('_', ' ').title()}, {PANCHADHA_LABELS.get(lord_dig.panchadha_relationship, '')}), Ishta {lord_ish:.1f} vs Kashta {lord_kas:.1f}, {placement_note}."
+            f"Bhavapati {lord.title()} in H{lord_h} · {lord_pct:.0f}% Shadbala · {lord_dig.dignity.replace('_', ' ').title()} ({PANCHADHA_LABELS.get(lord_dig.panchadha_relationship, '')}) · {lord_ik_str} ({placement_note})."
         ]
 
         # A3. Sthira Karaka Strength (20%)
@@ -742,10 +737,12 @@ def build_prediction_workbench(
         for kp in karakas:
             kp_pct = min(_get_planet_strength_pct(kp), 100.0)
             kp_ish, kp_kas = _get_planet_ishta_kashta(kp)
+            kp_ik_ratio = (kp_ish / max(1.0, kp_ish + kp_kas)) if (kp_ish is not None and kp_kas is not None) else 0.5
             kp_dig = planet_dignities[kp].dignity
-            kp_score = _clamp(kp_pct * 0.55 + DIGNITY_SCORE_MAP.get(kp_dig, 54.0) * 0.30 + (kp_ish / max(1.0, kp_ish + kp_kas)) * 18.0)
+            kp_score = _clamp(kp_pct * 0.55 + DIGNITY_SCORE_MAP.get(kp_dig, 54.0) * 0.30 + kp_ik_ratio * 18.0)
             karaka_scores.append(kp_score)
-            karaka_notes.append(f"{kp.title()} {kp_pct:.0f}% ({kp_dig.replace('_', ' ')})")
+            kp_ik_str = f" · I:{kp_ish:.1f}/K:{kp_kas:.1f}" if (kp_ish is not None and kp_kas is not None) else ""
+            karaka_notes.append(f"{kp.title()} (H{grahas[kp].house} · {kp_pct:.0f}%{kp_ik_str})")
         a3_sub = _clamp(sum(karaka_scores) / max(1, len(karaka_scores)))
         a3_pts = round(a3_sub * 0.20, 2)
         a3_reasons = [f"Sthira Karaka(s): {'; '.join(karaka_notes)}."]
@@ -763,8 +760,9 @@ def build_prediction_workbench(
         varga_score = DIGNITY_SCORE_MAP.get(varga_dig, 54.0)
         a4_sub = _clamp(nl_score * 0.50 + varga_score * 0.50)
         a4_pts = round(a4_sub * 0.15, 2)
+        lord_nak_name = NAKSHATRAS[grahas[lord].nakshatra - 1]
         a4_reasons = [
-            f"Bhavesha Nakshatra Lord {lord_nak_lord.title()} in H{nl_h} ({nl_pct:.0f}% strength); {lord.title()} is {varga_dig.replace('_', ' ')} in {dom_varga}."
+            f"{lord.title()} in {lord_nak_name} (P{grahas[lord].pada}) → Nak Lord {lord_nak_lord.title()} (H{nl_h} · {nl_pct:.0f}%); {dom_varga} dignity: {varga_dig.replace('_', ' ').title()}."
         ]
 
         # A5. Ashtakavarga Capacity (15%)
@@ -781,8 +779,14 @@ def build_prediction_workbench(
         bav_score = _clamp(lord_bav * 12.5)
         a5_sub = _clamp(sav_score * 0.65 + bav_score * 0.35)
         a5_pts = round(a5_sub * 0.15, 2)
+        karaka_bav_parts = [
+            f"{kp.title()} {_get_planet_natal_bav(kp)}/8"
+            for kp in karakas
+            if _get_planet_natal_bav(kp) is not None
+        ]
+        karaka_bav_str = f" · Karaka BAV: {', '.join(karaka_bav_parts)}" if karaka_bav_parts else ""
         a5_reasons = [
-            f"H{h} SAV = {sav_bindus} bindus ({sav_tier}); Bhavesha {lord.title()} natal BAV = {lord_bav}/8."
+            f"H{h} SAV = {sav_bindus} bindus ({sav_tier}); Bhavapati {lord.title()} BAV = {lord_bav}/8{karaka_bav_str}."
         ]
 
         natal_promise_pct = round(_clamp(a1_pts + a2_pts + a3_pts + a4_pts + a5_pts), 1)
@@ -808,7 +812,8 @@ def build_prediction_workbench(
             nl_connected, nl_why = _is_planet_connected_to_house(
                 lp_nl, h, sign_r, lord, graha_rashis, graha_houses, owned_by_planet, incoming_graha_set
             )
-            base_vim = 48.0 + (lp_pct - 60.0) * 0.25 + (lp_ish - lp_kas) * 0.25
+            lp_ik_diff = (lp_ish - lp_kas) if (lp_ish is not None and lp_kas is not None) else 0.0
+            base_vim = 48.0 + (lp_pct - 60.0) * 0.25 + lp_ik_diff * 0.25
             if connected:
                 base_vim += 26.0
                 b1_notes.append(f"{item.get('level_code', 'D')} {lp.title()} ({', '.join(conn_why[:2])})")

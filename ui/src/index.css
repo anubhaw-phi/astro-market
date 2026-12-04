@@ -1212,22 +1212,9 @@ tr:hover td {
 
 .workbench-verdict-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   align-items: stretch;
-}
-
-.workbench-alerts-wrap {
-  position: relative;
-  flex: 1 1 0;
-  min-height: 220px;
-  overflow: hidden;
-}
-.workbench-alerts-body {
-  position: absolute;
-  inset: 0;
-  overflow-y: auto;
-  padding-right: 4px;
 }
 
 .workbench-charts-row {
@@ -1237,32 +1224,14 @@ tr:hover td {
   align-items: start;
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1040px) {
   .workbench-verdict-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .workbench-alerts-card {
-    grid-column: 1 / -1;
-  }
-  .workbench-alerts-wrap {
-    flex: none;
-    min-height: 0;
-    overflow: visible;
-  }
-  .workbench-alerts-body {
-    position: static;
-    max-height: 360px;
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 960px) {
   .workbench-charts-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 720px) {
-  .workbench-verdict-grid {
     grid-template-columns: 1fr;
   }
 }

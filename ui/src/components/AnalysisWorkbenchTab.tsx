@@ -239,11 +239,11 @@ const CHART_B_OPTIONS: Array<{ key: string; label: string }> = [
 ];
 
 const PILLAR_LABELS: Record<string, string> = {
-  bhava_strength: 'Bhava Strength (25%)',
-  bhavesha_strength: 'Bhavesha Strength (25%)',
-  sthira_karaka_strength: 'Sthira Karaka (20%)',
-  nakshatra_varga: 'Nak Lord & Varga (15%)',
-  ashtakavarga_capacity: 'Ashtakavarga SAV/BAV (15%)',
+  bhava_strength: 'Step 1 · Bhava (House) · 25%',
+  bhavesha_strength: 'Step 2 · Bhavapati (Lord) · 25%',
+  sthira_karaka_strength: 'Step 3 · Karaka (Significator) · 20%',
+  nakshatra_varga: 'Step 4 · Nakshatra & Varga · 15%',
+  ashtakavarga_capacity: 'Step 5 · Ashtakavarga (SAV/BAV) · 15%',
   vimshottari_dasha: 'Vimshottari MD>AD>PD (45%)',
   secondary_dashas: 'Chara + Yogini (15%)',
   gochar_transit_bav: 'Gochar + Transit BAV (25%)',
@@ -759,7 +759,14 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             <button
               type="button"
               className="secondary-btn"
-              onClick={() => fetchWorkbench(targetDatetimeInput ? new Date(targetDatetimeInput).toISOString() : undefined)}
+              onClick={() => {
+                setModalTransitDatetime(targetDatetimeInput);
+                setIsCustomTransitActive(Boolean(targetDatetimeInput || (transitLat && transitLon)));
+                fetchWorkbench(
+                  targetDatetimeInput ? new Date(targetDatetimeInput).toISOString() : undefined,
+                  transitLat && transitLon ? { lat: transitLat, lon: transitLon, tz: transitTz } : undefined,
+                );
+              }}
               disabled={loading}
               style={{ fontSize: '11.5px', padding: '4px 10px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
             >
@@ -771,7 +778,12 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               className="secondary-btn"
               onClick={() => {
                 setTargetDatetimeInput('');
-                fetchWorkbench();
+                setModalTransitDatetime('');
+                setIsCustomTransitActive(Boolean(transitLat && transitLon));
+                fetchWorkbench(
+                  undefined,
+                  transitLat && transitLon ? { lat: transitLat, lon: transitLon, tz: transitTz } : undefined,
+                );
               }}
               style={{ fontSize: '11.5px', padding: '4px 8px' }}
             >
@@ -853,9 +865,9 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-        {/* ZONE 1 VERDICT STRIP */}
+        {/* ZONE 1: 6-Step Falit Diagnostic Panel (Steps 1–5 Natal Promise Left | Step 6 Active Timing + Fruits/Cautions Right) */}
         <section
-          aria-label="Quantitative Verdict"
+          aria-label="6-Step Falit Diagnostic Panel"
           style={{
             background: 'var(--surface)',
             border: '1px solid var(--border)',
@@ -864,13 +876,13 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             flexShrink: 0,
           }}
         >
-        {/* Verdict Card Grid: Layer A Natal Promise | Layer B Active Timing | Dasha Fruits & Cautions */}
         <div
           data-testid="workbench-verdict-card"
           className="workbench-verdict-grid"
         >
-          {/* Layer A Card */}
+          {/* LEFT COLUMN: Steps 1 to 5 — Natal Promise Diagnostic Breakdown */}
           <div
+            data-testid="falit-steps-1-5"
             style={{
               background: 'var(--surface-2)',
               border: '1px solid var(--border)',
@@ -884,14 +896,14 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
               <div>
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Layer A · Natal Promise
+                  Steps 1–5 · Natal Promise
                 </div>
                 <strong style={{ fontSize: '14px' }}>
                   {activeVerdict.bphs_name}
                 </strong>
                 {selectedHouse !== 0 && (
                   <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                    Bhavesha: <strong>{titleCase(activeVerdict.bhavesha)}</strong> · Karakas:{' '}
+                    Bhavapati: <strong>{titleCase(activeVerdict.bhavesha)}</strong> · Karakas:{' '}
                     <strong>{activeVerdict.sthira_karakas.map(titleCase).join(', ')}</strong> · Mirror:{' '}
                     <strong>H{activeVerdict.bhavat_bhavam_house}</strong>
                   </div>
@@ -937,16 +949,19 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   <div style={{ height: '5px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
                     <div style={{ width: `${p.sub_score}%`, height: '100%', background: scoreColor(p.sub_score) }} />
                   </div>
-                  {p.reasons[0] && (
-                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.35 }}>{p.reasons[0]}</div>
-                  )}
+                  {p.reasons.map((r, rIdx) => (
+                    <div key={rIdx} style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.35 }}>
+                      {r}
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Layer B Card */}
+          {/* RIGHT COLUMN: Step 6 — Active Timing (3 Dashas + Gochar/Varshaphal + Compact Fruits/Cautions) */}
           <div
+            data-testid="falit-step-6"
             style={{
               background: 'var(--surface-2)',
               border: '1px solid var(--border)',
@@ -960,10 +975,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
               <div>
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Layer B · Active Timing & Risk
+                  Step 6 · Active Timing &amp; Risk
                 </div>
                 <strong style={{ fontSize: '14px' }}>
-                  {selectedHouse === 0 ? 'Current Multi-System Activation' : `H${selectedHouse} Timing Momentum`}
+                  {selectedHouse === 0 ? '3 Dashas + Gochar + Varshaphal' : `H${selectedHouse} Timing Activation`}
                 </strong>
                 <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
                   Risk Pressure: <strong style={{ color: scoreColor(100 - activeVerdict.timing_risk_pct) }}>{activeVerdict.timing_risk_pct}%</strong>
@@ -985,79 +1000,210 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            {/* 3 Clickable Dasha Cards + Gochar & Varshaphal */}
+            <div
+              data-testid="timing-varshaphal-strip"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                gap: '6px',
+              }}
+            >
+              <button
+                type="button"
+                data-testid="timing-card-vimshottari"
+                onClick={() => setDashaModalSystem('vimshottari')}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'stretch',
+                  justifyContent: 'flex-start',
+                  textAlign: 'left',
+                  cursor: 'pointer',
+                  background: 'var(--surface)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius-sm)',
+                  padding: '7px 9px',
+                  color: 'var(--text)',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
+                    Vimshottari Active
+                  </span>
+                  <Sparkles size={11} color="var(--accent)" />
+                </div>
+                <div style={{ fontWeight: 700, fontSize: '12px', marginTop: '2px' }}>
+                  {payload.timing_strip.vimshottari.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}
+                </div>
+                <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  Inspect Fruits &amp; Cautions
+                </div>
+              </button>
+
+              <button
+                type="button"
+                data-testid="timing-card-chara"
+                onClick={() => setDashaModalSystem('chara')}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'stretch',
+                  justifyContent: 'flex-start',
+                  textAlign: 'left',
+                  cursor: 'pointer',
+                  background: 'var(--surface)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius-sm)',
+                  padding: '7px 9px',
+                  color: 'var(--text)',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
+                    Jaimini Chara
+                  </span>
+                  <Sparkles size={11} color="var(--accent)" />
+                </div>
+                <div style={{ fontWeight: 700, fontSize: '12px', marginTop: '2px' }}>
+                  {payload.timing_strip.chara.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}
+                </div>
+                <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  Inspect Rashi Fruits
+                </div>
+              </button>
+
+              <button
+                type="button"
+                data-testid="timing-card-yogini"
+                onClick={() => setDashaModalSystem('yogini')}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'stretch',
+                  justifyContent: 'flex-start',
+                  textAlign: 'left',
+                  cursor: 'pointer',
+                  background: 'var(--surface)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius-sm)',
+                  padding: '7px 9px',
+                  color: 'var(--text)',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
+                    Yogini Active
+                  </span>
+                  <Sparkles size={11} color="var(--accent)" />
+                </div>
+                <div style={{ fontWeight: 700, fontSize: '12px', marginTop: '2px' }}>
+                  {payload.timing_strip.yogini.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}
+                </div>
+                <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  Inspect Yogini Fruits
+                </div>
+              </button>
+
+              <div
+                data-testid="timing-card-varshaphal"
+                style={{
+                  background: 'var(--surface)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius-sm)',
+                  padding: '7px 9px',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
+                    Gochar &amp; Varshaphal ({payload.timing_strip.varshaphal.target_year})
+                  </span>
+                  <Activity size={11} color="var(--accent)" />
+                </div>
+                <div style={{ fontSize: '11.5px', fontWeight: 700, marginTop: '2px' }}>
+                  Muntha {payload.timing_strip.varshaphal.muntha_name} (H{payload.timing_strip.varshaphal.muntha_house}) ·{' '}
+                  {titleCase(payload.timing_strip.varshaphal.varsheshwara)}
+                </div>
+                <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  Sade Sati: {formatSadeSati(payload.timing_strip.sade_sati_status)}
+                  {payload.timing_strip.double_transits.length > 0
+                    ? ` · DT: ${payload.timing_strip.double_transits.map((h) => `H${h}`).join(', ')}`
+                    : ''}
+                </div>
+              </div>
+            </div>
+
+            {/* Timing Pillar Bars */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px' }}>
               {Object.entries(activeVerdict.timing_breakdown).map(([k, p]) => (
                 <div
                   key={k}
+                  title={p.reasons[0] || ''}
                   style={{
                     background: 'var(--surface)',
                     border: '1px solid var(--border)',
                     borderRadius: 'var(--radius-sm)',
-                    padding: '7px 9px',
-                    fontSize: '11.5px',
+                    padding: '6px 8px',
+                    fontSize: '11px',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '4px',
+                    gap: '3px',
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
                     <span style={{ fontWeight: 600, color: 'var(--text)' }}>{PILLAR_LABELS[k] || k}</span>
-                    <strong className="tabular-nums" style={{ fontSize: '11px', color: scoreColor(p.sub_score) }}>
-                      {p.points} / {p.weight} pts ({p.sub_score}%)
+                    <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(p.sub_score) }}>
+                      {p.points}/{p.weight}
                     </strong>
                   </div>
-                  <div style={{ height: '5px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
+                  <div style={{ height: '4px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
                     <div style={{ width: `${p.sub_score}%`, height: '100%', background: scoreColor(p.sub_score) }} />
                   </div>
-                  {p.reasons[0] && (
-                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.35 }}>{p.reasons[0]}</div>
-                  )}
                 </div>
               ))}
             </div>
-          </div>
 
-          {/* Favorable Fruits & Caution Alerts Card */}
-          <div
-            data-testid="workbench-alerts-card"
-            className="workbench-alerts-card"
-            style={{
-              background: 'var(--surface-2)',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius-sm)',
-              padding: '10px 12px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '8px',
-            }}
-          >
-            <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700, flexShrink: 0 }}>
-              Dasha Fruits &amp; Cautions
-            </div>
+            {/* Compact Deduplicated Active Fruits & Cautions */}
+            <div
+              data-testid="workbench-alerts-card"
+              style={{
+                background: 'var(--surface)',
+                border: '1px solid var(--border)',
+                borderRadius: 'var(--radius-sm)',
+                padding: '8px 10px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '6px',
+                flex: '1 1 0',
+                minHeight: '140px',
+              }}
+            >
+              <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700, flexShrink: 0 }}>
+                Active Fruits &amp; Cautions
+              </div>
 
-            <div className="workbench-alerts-wrap">
-              <div className="workbench-alerts-body workbench-scroll" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div className="workbench-scroll" style={{ overflowY: 'auto', maxHeight: '220px', display: 'flex', flexDirection: 'column', gap: '6px', paddingRight: '4px' }}>
                 {activeVerdict.favorable_alerts.length > 0 && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--success)', fontSize: '12px', fontWeight: 700 }}>
-                      <CheckCircle2 size={13} /> Favorable Fruits
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--success)', fontSize: '11.5px', fontWeight: 700 }}>
+                      <CheckCircle2 size={12} /> Favorable Fruits
                     </div>
                     {activeVerdict.favorable_alerts.map((card, i) => (
                       <div
                         key={`fav-${i}`}
                         style={{
-                          padding: '7px 9px',
+                          padding: '6px 8px',
                           borderRadius: 'var(--radius-sm)',
                           background: 'var(--success-bg)',
                           border: '1px solid var(--border)',
-                          fontSize: '11.5px',
+                          fontSize: '11px',
                           display: 'flex',
                           flexDirection: 'column',
-                          gap: '3px',
+                          gap: '2px',
                         }}
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                          <strong style={{ color: 'var(--success)', fontSize: '12px' }}>
+                          <strong style={{ color: 'var(--success)', fontSize: '11.5px' }}>
                             {card.house_name || card.scope}
                           </strong>
                           {card.dasha_system && (
@@ -1066,9 +1212,9 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                             </span>
                           )}
                         </div>
-                        <div style={{ color: 'var(--text)', lineHeight: 1.4 }}>{card.items?.[0] || card.reason}</div>
+                        <div style={{ color: 'var(--text)', lineHeight: 1.35 }}>{card.items?.[0] || card.reason}</div>
                         {card.rule_citation && (
-                          <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '1px' }}>
+                          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
                             {card.rule_citation}
                           </div>
                         )}
@@ -1078,26 +1224,26 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 )}
 
                 {activeVerdict.caution_alerts.length > 0 && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--danger)', fontSize: '12px', fontWeight: 700 }}>
-                      <AlertTriangle size={13} /> Caution / Risk Alerts
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--danger)', fontSize: '11.5px', fontWeight: 700 }}>
+                      <AlertTriangle size={12} /> Caution / Risk Alerts
                     </div>
                     {activeVerdict.caution_alerts.map((card, i) => (
                       <div
                         key={`warn-${i}`}
                         style={{
-                          padding: '7px 9px',
+                          padding: '6px 8px',
                           borderRadius: 'var(--radius-sm)',
                           background: 'var(--danger-bg)',
                           border: '1px solid var(--border)',
-                          fontSize: '11.5px',
+                          fontSize: '11px',
                           display: 'flex',
                           flexDirection: 'column',
-                          gap: '3px',
+                          gap: '2px',
                         }}
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                          <strong style={{ color: 'var(--danger)', fontSize: '12px' }}>
+                          <strong style={{ color: 'var(--danger)', fontSize: '11.5px' }}>
                             {card.house_name || card.scope}
                           </strong>
                           {card.dasha_system && (
@@ -1106,9 +1252,9 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                             </span>
                           )}
                         </div>
-                        <div style={{ color: 'var(--text)', lineHeight: 1.4 }}>{card.items?.[0] || card.reason}</div>
+                        <div style={{ color: 'var(--text)', lineHeight: 1.35 }}>{card.items?.[0] || card.reason}</div>
                         {card.rule_citation && (
-                          <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '1px' }}>
+                          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
                             {card.rule_citation}
                           </div>
                         )}
@@ -1118,8 +1264,8 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 )}
 
                 {activeVerdict.favorable_alerts.length === 0 && activeVerdict.caution_alerts.length === 0 && (
-                  <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                    No direct Dasha affliction or elevated trigger currently mapped to this Bhava; baseline *BPHS* significations apply:{' '}
+                  <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
+                    No direct Dasha affliction or elevated trigger currently mapped to this Bhava; baseline <em>BPHS</em> significations apply:{' '}
                     {activeVerdict.bphs_significations.join(' · ')}.
                   </div>
                 )}
@@ -1402,7 +1548,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               <NorthIndianChart
                 state={chartBMode === 'GOCHAR' && gocharOverlay ? payload.charts.d1 : chartBState}
                 lang={lang}
-                showDegrees={localShowDegrees}
+                showDegrees={chartBMode === 'GOCHAR' ? localShowDegrees : false}
                 compact
                 highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
                 planetBavByPlanet={chartBMode === 'GOCHAR' && !gocharOverlay ? gocharPlanetBavMap : undefined}
@@ -1414,7 +1560,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               <SouthIndianChart
                 state={chartBMode === 'GOCHAR' && gocharOverlay ? payload.charts.d1 : chartBState}
                 lang={lang}
-                showDegrees={localShowDegrees}
+                showDegrees={chartBMode === 'GOCHAR' ? localShowDegrees : false}
                 compact
                 highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
                 planetBavByPlanet={chartBMode === 'GOCHAR' && !gocharOverlay ? gocharPlanetBavMap : undefined}
@@ -1629,10 +1775,19 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                               (&lt;100%)
                             </span>
                           )}
-                          {row.ishta_phala !== null && row.kashta_phala !== null && (
-                            <div className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
-                              I:{row.ishta_phala} / K:{row.kashta_phala}
+                          {row.id === 'rahu' || row.id === 'ketu' ? (
+                            <div
+                              style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}
+                              title="Chaya Grahas do not have BPHS Ch. 28 Virupa Ishta/Kashta; judged via Dispositor"
+                            >
+                              I/K: —
                             </div>
+                          ) : (
+                            row.ishta_phala !== null && row.kashta_phala !== null && (
+                              <div className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
+                                I:{row.ishta_phala} / K:{row.kashta_phala}
+                              </div>
+                            )
                           )}
                         </td>
 
@@ -1671,152 +1826,16 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
           </div>
       </section>
 
-      {/* ZONE 4: 12-Bhava Crux Table & Active Timing / Varshaphal Strip */}
+      {/* ZONE 4: 12-Bhava Falit Crux Matrix */}
       <section
-        aria-label="12 Bhava Crux and Active Timing Strip"
+        aria-label="12 Bhava Crux Matrix"
         style={{
           display: 'flex',
           flexDirection: 'column',
           gap: '12px',
+          flexShrink: 0,
         }}
       >
-        {/* Active Timing & Varshaphal Strip */}
-        <div
-          data-testid="timing-varshaphal-strip"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
-            gap: '10px',
-          }}
-        >
-          {/* Vimshottari clickable card */}
-          <button
-            type="button"
-            data-testid="timing-card-vimshottari"
-            onClick={() => setDashaModalSystem('vimshottari')}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'stretch',
-              justifyContent: 'flex-start',
-              textAlign: 'left',
-              cursor: 'pointer',
-              background: 'var(--surface)',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius)',
-              padding: '10px 12px',
-              color: 'var(--text)',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '11px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                Vimshottari Active
-              </span>
-              <Sparkles size={13} color="var(--accent)" />
-            </div>
-            <div style={{ fontWeight: 700, fontSize: '13px', marginTop: '4px' }}>
-              {payload.timing_strip.vimshottari.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}
-            </div>
-            <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '3px' }}>
-              Click to inspect Fruits & Cautions modal
-            </div>
-          </button>
-
-          {/* Chara Dasha clickable card */}
-          <button
-            type="button"
-            data-testid="timing-card-chara"
-            onClick={() => setDashaModalSystem('chara')}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'stretch',
-              justifyContent: 'flex-start',
-              textAlign: 'left',
-              cursor: 'pointer',
-              background: 'var(--surface)',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius)',
-              padding: '10px 12px',
-              color: 'var(--text)',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '11px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                Jaimini Chara Active
-              </span>
-              <Sparkles size={13} color="var(--accent)" />
-            </div>
-            <div style={{ fontWeight: 700, fontSize: '13px', marginTop: '4px' }}>
-              {payload.timing_strip.chara.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}
-            </div>
-            <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '3px' }}>
-              Click to inspect Rashi Dasha Fruits
-            </div>
-          </button>
-
-          {/* Yogini clickable card */}
-          <button
-            type="button"
-            data-testid="timing-card-yogini"
-            onClick={() => setDashaModalSystem('yogini')}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'stretch',
-              justifyContent: 'flex-start',
-              textAlign: 'left',
-              cursor: 'pointer',
-              background: 'var(--surface)',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius)',
-              padding: '10px 12px',
-              color: 'var(--text)',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '11px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                Yogini Dasha Active
-              </span>
-              <Sparkles size={13} color="var(--accent)" />
-            </div>
-            <div style={{ fontWeight: 700, fontSize: '13px', marginTop: '4px' }}>
-              {payload.timing_strip.yogini.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}
-            </div>
-            <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '3px' }}>
-              Click to inspect Yogini Fruits
-            </div>
-          </button>
-
-          {/* Varshaphal & Transits summary card */}
-          <div
-            data-testid="timing-card-varshaphal"
-            style={{
-              background: 'var(--surface)',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius)',
-              padding: '10px 12px',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '11px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                Varshaphal ({payload.timing_strip.varshaphal.target_year}) & Gochar
-              </span>
-              <Activity size={13} color="var(--accent)" />
-            </div>
-            <div style={{ fontSize: '12.5px', fontWeight: 700, marginTop: '4px' }}>
-              Muntha {payload.timing_strip.varshaphal.muntha_name} (H{payload.timing_strip.varshaphal.muntha_house}) ·{' '}
-              Varsheshwara {titleCase(payload.timing_strip.varshaphal.varsheshwara)}
-            </div>
-            <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '3px' }}>
-              Sade Sati: {formatSadeSati(payload.timing_strip.sade_sati_status)}
-              {payload.timing_strip.double_transits.length > 0
-                ? ` · Double Transit: ${payload.timing_strip.double_transits.map((h) => `H${h}`).join(', ')}`
-                : ''}
-            </div>
-          </div>
-        </div>
-
         {/* 12-Bhava Crux Table */}
         <div
           style={{

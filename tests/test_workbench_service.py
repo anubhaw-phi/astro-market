@@ -68,6 +68,12 @@ def test_build_prediction_workbench_weights_and_crux():
         assert row["jagradadi_avastha"] in {"Jagrata", "Swapna", "Sushupta"}
         assert "D9" in row["varga_rollup"]
         assert "D10" in row["varga_rollup"]
+        if row["id"] in ("rahu", "ketu"):
+            assert row["ishta_phala"] is None
+            assert row["kashta_phala"] is None
+        else:
+            assert isinstance(row["ishta_phala"], float)
+            assert isinstance(row["kashta_phala"], float)
 
 
 def test_workbench_api_endpoint_roundtrip(tmp_path):
