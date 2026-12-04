@@ -1217,6 +1217,14 @@ tr:hover td {
   align-items: stretch;
 }
 
+.workbench-alerts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+  align-items: stretch;
+}
+
 .workbench-charts-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1231,6 +1239,7 @@ tr:hover td {
 }
 
 @media (max-width: 960px) {
+  .workbench-alerts-grid,
   .workbench-charts-row {
     grid-template-columns: 1fr;
   }

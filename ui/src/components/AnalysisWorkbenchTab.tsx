@@ -1134,7 +1134,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             </div>
 
             {/* Timing Pillar Bars */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px' }}>
               {Object.entries(activeVerdict.timing_breakdown).map(([k, p]) => (
                 <div
                   key={k}
@@ -1143,11 +1143,11 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                     background: 'var(--surface)',
                     border: '1px solid var(--border)',
                     borderRadius: 'var(--radius-sm)',
-                    padding: '6px 8px',
+                    padding: '8px 10px',
                     fontSize: '11px',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '3px',
+                    gap: '4px',
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
@@ -1159,118 +1159,146 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   <div style={{ height: '4px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
                     <div style={{ width: `${p.sub_score}%`, height: '100%', background: scoreColor(p.sub_score) }} />
                   </div>
+                  {p.reasons[0] && (
+                    <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', lineHeight: 1.3 }}>
+                      {p.reasons[0]}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
+          </div>
+        </div>
 
-            {/* Compact Deduplicated Active Fruits & Cautions */}
-            <div
-              data-testid="workbench-alerts-card"
-              style={{
-                background: 'var(--surface)',
-                border: '1px solid var(--border)',
-                borderRadius: 'var(--radius-sm)',
-                padding: '8px 10px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '6px',
-                flex: '1 1 0',
-                minHeight: '140px',
-              }}
-            >
-              <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700, flexShrink: 0 }}>
-                Active Fruits &amp; Cautions
+        {/* Row 2: Dedicated Two-Column Active Fruits & Cautions */}
+        <div data-testid="workbench-alerts-card" className="workbench-alerts-grid">
+          {/* Left Column: Favorable Fruits */}
+          <div
+            data-testid="workbench-fruits-col"
+            style={{
+              background: 'var(--surface-2)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--radius-sm)',
+              padding: '10px 12px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '8px',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--success)', fontSize: '12px', fontWeight: 700 }}>
+                <CheckCircle2 size={14} /> Favorable Fruits
               </div>
-
-              <div className="workbench-scroll" style={{ overflowY: 'auto', maxHeight: '220px', display: 'flex', flexDirection: 'column', gap: '6px', paddingRight: '4px' }}>
-                {activeVerdict.favorable_alerts.length > 0 && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--success)', fontSize: '11.5px', fontWeight: 700 }}>
-                      <CheckCircle2 size={12} /> Favorable Fruits
-                    </div>
-                    {activeVerdict.favorable_alerts.map((card, i) => (
-                      <div
-                        key={`fav-${i}`}
-                        style={{
-                          padding: '6px 8px',
-                          borderRadius: 'var(--radius-sm)',
-                          background: 'var(--success-bg)',
-                          border: '1px solid var(--border)',
-                          fontSize: '11px',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '2px',
-                        }}
-                      >
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                          <strong style={{ color: 'var(--success)', fontSize: '11.5px' }}>
-                            {card.house_name || card.scope}
-                          </strong>
-                          {card.dasha_system && (
-                            <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
-                              {card.dasha_system}
-                            </span>
-                          )}
-                        </div>
-                        <div style={{ color: 'var(--text)', lineHeight: 1.35 }}>{card.items?.[0] || card.reason}</div>
-                        {card.rule_citation && (
-                          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
-                            {card.rule_citation}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {activeVerdict.caution_alerts.length > 0 && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--danger)', fontSize: '11.5px', fontWeight: 700 }}>
-                      <AlertTriangle size={12} /> Caution / Risk Alerts
-                    </div>
-                    {activeVerdict.caution_alerts.map((card, i) => (
-                      <div
-                        key={`warn-${i}`}
-                        style={{
-                          padding: '6px 8px',
-                          borderRadius: 'var(--radius-sm)',
-                          background: 'var(--danger-bg)',
-                          border: '1px solid var(--border)',
-                          fontSize: '11px',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '2px',
-                        }}
-                      >
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                          <strong style={{ color: 'var(--danger)', fontSize: '11.5px' }}>
-                            {card.house_name || card.scope}
-                          </strong>
-                          {card.dasha_system && (
-                            <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
-                              {card.dasha_system}
-                            </span>
-                          )}
-                        </div>
-                        <div style={{ color: 'var(--text)', lineHeight: 1.35 }}>{card.items?.[0] || card.reason}</div>
-                        {card.rule_citation && (
-                          <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
-                            {card.rule_citation}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {activeVerdict.favorable_alerts.length === 0 && activeVerdict.caution_alerts.length === 0 && (
-                  <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
-                    No direct Dasha affliction or elevated trigger currently mapped to this Bhava; baseline <em>BPHS</em> significations apply:{' '}
-                    {activeVerdict.bphs_significations.join(' · ')}.
-                  </div>
-                )}
-              </div>
+              <span className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)', fontWeight: 600 }}>
+                {activeVerdict.favorable_alerts.length} active
+              </span>
             </div>
+
+            {activeVerdict.favorable_alerts.length > 0 ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                {activeVerdict.favorable_alerts.map((card, i) => (
+                  <div
+                    key={`fav-${i}`}
+                    style={{
+                      padding: '7px 9px',
+                      borderRadius: 'var(--radius-sm)',
+                      background: 'var(--success-bg)',
+                      border: '1px solid var(--border)',
+                      fontSize: '11.5px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '3px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                      <strong style={{ color: 'var(--success)', fontSize: '12px' }}>
+                        {card.house_name || card.scope}
+                      </strong>
+                      {card.dasha_system && (
+                        <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
+                          {card.dasha_system}
+                        </span>
+                      )}
+                    </div>
+                    <div style={{ color: 'var(--text)', lineHeight: 1.38 }}>{card.items?.[0] || card.reason}</div>
+                    {card.rule_citation && (
+                      <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
+                        {card.rule_citation}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+                No elevated favorable Dasha trigger currently mapped to this Bhava; baseline <em>BPHS</em> significations apply:{' '}
+                {activeVerdict.bphs_significations.join(' · ')}.
+              </div>
+            )}
+          </div>
+
+          {/* Right Column: Caution / Risk Alerts */}
+          <div
+            data-testid="workbench-cautions-col"
+            style={{
+              background: 'var(--surface-2)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--radius-sm)',
+              padding: '10px 12px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '8px',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--danger)', fontSize: '12px', fontWeight: 700 }}>
+                <AlertTriangle size={14} /> Caution / Risk Alerts
+              </div>
+              <span className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)', fontWeight: 600 }}>
+                {activeVerdict.caution_alerts.length} active
+              </span>
+            </div>
+
+            {activeVerdict.caution_alerts.length > 0 ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                {activeVerdict.caution_alerts.map((card, i) => (
+                  <div
+                    key={`warn-${i}`}
+                    style={{
+                      padding: '7px 9px',
+                      borderRadius: 'var(--radius-sm)',
+                      background: 'var(--danger-bg)',
+                      border: '1px solid var(--border)',
+                      fontSize: '11.5px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '3px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                      <strong style={{ color: 'var(--danger)', fontSize: '12px' }}>
+                        {card.house_name || card.scope}
+                      </strong>
+                      {card.dasha_system && (
+                        <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
+                          {card.dasha_system}
+                        </span>
+                      )}
+                    </div>
+                    <div style={{ color: 'var(--text)', lineHeight: 1.38 }}>{card.items?.[0] || card.reason}</div>
+                    {card.rule_citation && (
+                      <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
+                        {card.rule_citation}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+                No active Dasha affliction or elevated Gochar risk currently flagged for this Bhava.
+              </div>
+            )}
           </div>
         </div>
       </section>
