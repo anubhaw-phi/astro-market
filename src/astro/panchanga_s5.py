@@ -323,8 +323,15 @@ def calculate_sunrise_sunset(dt_utc: datetime, lat: float, lon: float) -> Tuple[
 
 
 def calculate_solar_times(dt_utc: datetime, lat: float, lon: float, tz: zoneinfo.ZoneInfo) -> SolarTimes:
-    """Calculates sunrise, sunset, and solar noon with refraction."""
-    jd_0h = swe.julday(dt_utc.year, dt_utc.month, dt_utc.day, 0.0)
+    """Calculates sunrise, sunset, and solar noon with refraction for the local calendar date."""
+    dt_local = dt_utc.astimezone(tz)
+    local_midnight_utc = datetime(dt_local.year, dt_local.month, dt_local.day, 0, 0, 0, tzinfo=tz).astimezone(timezone.utc)
+    jd_0h = swe.julday(
+        local_midnight_utc.year,
+        local_midnight_utc.month,
+        local_midnight_utc.day,
+        local_midnight_utc.hour + local_midnight_utc.minute / 60.0 + local_midnight_utc.second / 3600.0,
+    )
     geopos = (lon, lat, 0.0)
     res_r, tret_r = swe.rise_trans(jd_0h, swe.SUN, swe.CALC_RISE, geopos, 1013.25, 15.0)
     res_s, tret_s = swe.rise_trans(jd_0h, swe.SUN, swe.CALC_SET, geopos, 1013.25, 15.0)
@@ -511,8 +518,10 @@ def calculate_comprehensive_panchanga(
     # 3. Exact End Times for Limbs
     t_end, n_end, y_end, k_end = calculate_limb_end_times(jd_ut)
 
-    # Vara
-    py_wd = dt_local.weekday()  # Mon=0 .. Sun=6
+    # Vara (Vedic weekday runs from Sunrise to Sunrise)
+    sunrise_dt = datetime.fromisoformat(solar_times.sunrise_utc)
+    vedic_dt = dt_local - timedelta(days=1) if dt_utc < sunrise_dt else dt_local
+    py_wd = vedic_dt.weekday()  # Mon=0 .. Sun=6
     vara_idx = (py_wd + 1) % 7   # Sun=0 .. Sat=6
     vara_limb = PanchangaLimb(
         index=vara_idx,

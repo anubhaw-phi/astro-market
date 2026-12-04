@@ -863,6 +863,8 @@ def build_print_document_html(
         )
         asht_status = _t("Applicable" if asht_app else "Not Applicable", "लागू" if asht_app else "लागू नहीं")
 
+        y_span_str = f"{cur_y_md.start_utc.strftime('%d-%m-%Y')} to {cur_y_md.end_utc.strftime('%d-%m-%Y')}" if cur_y_md else "—"
+        c_span_str = f"{cur_c_md.start_utc.strftime('%d-%m-%Y')} to {cur_c_md.end_utc.strftime('%d-%m-%Y')}" if cur_c_md else "—"
         html_parts.extend([
             "<div class='section-box avoid-break'>",
             f"  <div class='section-header'><span>{_t('Multi-Calendar Dasha Systems (Yogini, Chara & Ashtottari)', 'अन्य दशा पद्धतियाँ (योगिनी, चर एवं अष्टोत्तरी)')}</span></div>",
@@ -870,8 +872,8 @@ def build_print_document_html(
             "    <colgroup><col style='width: 15%;'><col style='width: 17%;'><col style='width: 36%;'><col style='width: 18%;'><col style='width: 14%;'></colgroup>",
             f"    <thead><tr><th>{_t('System', 'पद्धति')}</th><th>{_t('Mahadasha', 'महादशा')}</th><th>{_t('Antardasha / Details', 'अन्तर्दशा / विवरण')}</th><th>{_t('Cycle Span', 'चक्र अवधि')}</th><th>{_t('Citation', 'सन्दर्भ')}</th></tr></thead>",
             "    <tbody>",
-            f"      <tr><td><strong>{_t('Yogini (36y)', 'योगिनी (36 वर्ष)')}</strong></td><td>{wrap_long_tokens(cur_y_md.name if cur_y_md else '—')} ({cur_y_md.lord if cur_y_md else ''})</td><td>{wrap_long_tokens(f'{cur_y_ad.name} ({cur_y_ad.lord})' if cur_y_ad else '—')}</td><td style='white-space: nowrap;'>{cur_y_md.start_utc.strftime('%d-%m-%Y')} to {cur_y_md.end_utc.strftime('%d-%m-%Y') if cur_y_md else ''}</td><td>BPHS Ch. 46</td></tr>",
-            f"      <tr><td><strong>{_t('Chara (KN Rao)', 'चर (के.एन. राव)')}</strong></td><td>{wrap_long_tokens(cur_c_md.sign_name if cur_c_md else '—')} ({cur_c_md.duration_years if cur_c_md else ''}y)</td><td>{wrap_long_tokens(cur_c_ad.sign_name if cur_c_ad else '—')}</td><td style='white-space: nowrap;'>{cur_c_md.start_utc.strftime('%d-%m-%Y')} to {cur_c_md.end_utc.strftime('%d-%m-%Y') if cur_c_md else ''}</td><td>Jaimini Sutras</td></tr>",
+            f"      <tr><td><strong>{_t('Yogini (36y)', 'योगिनी (36 वर्ष)')}</strong></td><td>{wrap_long_tokens(cur_y_md.name if cur_y_md else '—')} ({cur_y_md.lord if cur_y_md else ''})</td><td>{wrap_long_tokens(f'{cur_y_ad.name} ({cur_y_ad.lord})' if cur_y_ad else '—')}</td><td style='white-space: nowrap;'>{y_span_str}</td><td>BPHS Ch. 46</td></tr>",
+            f"      <tr><td><strong>{_t('Chara (KN Rao)', 'चर (के.एन. राव)')}</strong></td><td>{wrap_long_tokens(cur_c_md.sign_name if cur_c_md else '—')} ({cur_c_md.duration_years if cur_c_md else ''}y)</td><td>{wrap_long_tokens(cur_c_ad.sign_name if cur_c_ad else '—')}</td><td style='white-space: nowrap;'>{c_span_str}</td><td>Jaimini Sutras</td></tr>",
             f"      <tr><td><strong>{_t('Ashtottari (108y)', 'अष्टोत्तरी (108 वर्ष)')}</strong></td><td>{asht_status}</td><td>{wrap_long_tokens(asht_reason)}</td><td style='white-space: nowrap;'>108-Year Cycle</td><td>BPHS Ch. 46 v. 13-14</td></tr>",
             "    </tbody>",
             "  </table>",
@@ -1340,7 +1342,20 @@ def generate_pdf_from_html(
 
     def _render() -> bytes:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
+            browser = None
+            last_err = None
+            for launch_kw in (
+                {"headless": True},
+                {"headless": True, "channel": "msedge", "args": ["--disable-gpu", "--disable-dev-shm-usage"]},
+                {"headless": True, "channel": "chrome", "args": ["--disable-gpu", "--disable-dev-shm-usage"]},
+            ):
+                try:
+                    browser = p.chromium.launch(**launch_kw)
+                    break
+                except Exception as exc:
+                    last_err = exc
+            if browser is None:
+                raise last_err  # type: ignore[misc]
             context = browser.new_context(viewport={"width": 1280, "height": 1600})
             page = context.new_page()
 
