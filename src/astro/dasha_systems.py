@@ -239,7 +239,7 @@ def compute_yogini_dasha_tree(
     birth_dt_utc: datetime,
     moon_sidereal_lon: float,
     year_length_days: float = 365.25,
-    cycles: int = 3,
+    cycles: int = 4,
     max_level: int = 2,
     from_dt: Optional[datetime] = None,
     to_dt: Optional[datetime] = None,
@@ -618,6 +618,7 @@ def compute_chara_dasha_tree(
     graha_rashis: Dict[str, int],
     variant: str = "kn_rao",
     year_length_days: float = 365.25,
+    cycles: int = 2,
     max_level: int = 2,
     from_dt: Optional[datetime] = None,
     to_dt: Optional[datetime] = None,
@@ -707,11 +708,11 @@ def compute_chara_dasha_tree(
             p_node.antardashas = filtered_sub
         return p_node
 
-    # 3. Build Dasha Schedule
+    # 3. Build Dasha Schedule (repeat across `cycles` full 12-Rashi rounds for 120+ yr lifespan)
     mahadashas: List[CharaPeriod] = []
     current_start = birth_dt_utc
 
-    for sign in signs_sequence:
+    for sign in signs_sequence * max(1, cycles):
         years = get_sign_dasha_years(sign)
         duration_days = years * year_length_days
         current_end = current_start + timedelta(days=duration_days)

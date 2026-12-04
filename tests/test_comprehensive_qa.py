@@ -293,3 +293,37 @@ def test_bphs_reference_and_exports_module_f(tmp_path):
         assert r_pdf.content.startswith(b"%PDF")
     finally:
         app.dependency_overrides.clear()
+
+
+def test_1955_elder_yogini_and_chara_active_in_2026():
+    """Verify 1955-08-15 chart has active Yogini (4x36y) and Chara (2x12 Rashi) periods in 2026 (age 71)."""
+    from src.astro.dasha_systems import (
+        compute_chara_dasha_tree,
+        compute_yogini_dasha_tree,
+        get_running_chara_6_levels,
+        get_running_yogini_6_levels,
+    )
+
+    engine = AstroEngine(ephe_path="data/ephe", allow_moshier=True)
+    birth_utc = _to_utc("1955-08-15T08:30:00", "Asia/Kolkata")
+    target_2026 = datetime(2026, 12, 4, 9, 0, tzinfo=timezone.utc)
+    state = engine.get_state(birth_utc, lat=28.6139, lon=77.2090)
+    moon_lon = state.grahas["moon"].sidereal_lon
+    graha_rashis = {p: g.rashi for p, g in state.grahas.items()}
+
+    y_tree = compute_yogini_dasha_tree(birth_utc, moon_lon, max_level=1)
+    c_tree = compute_chara_dasha_tree(birth_utc, state.ascendant_rashi, graha_rashis, max_level=1)
+
+    assert len(y_tree) == 32  # 4 cycles x 8 Yoginis = 144 years
+    assert len(c_tree) == 24  # 2 rounds x 12 Rashis
+    assert any(md.start_utc <= target_2026 < md.end_utc for md in y_tree)
+    assert any(md.start_utc <= target_2026 < md.end_utc for md in c_tree)
+
+    y_run = get_running_yogini_6_levels(birth_utc, moon_lon, target_2026)
+    c_run = get_running_chara_6_levels(birth_utc, state.ascendant_rashi, graha_rashis, target_2026)
+    assert len(y_run["levels"]) >= 3
+    assert len(c_run["levels"]) >= 3
+    for lvl in y_run["levels"][:3]:
+        assert lvl["start_utc"] <= target_2026 < lvl["end_utc"]
+    for lvl in c_run["levels"][:3]:
+        assert lvl["start_utc"] <= target_2026 < lvl["end_utc"]

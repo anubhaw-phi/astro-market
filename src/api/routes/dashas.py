@@ -292,7 +292,7 @@ def get_kundali_dashas(
             birth_dt_utc=state.datetime_utc,
             moon_sidereal_lon=moon_lon,
             year_length_days=year_length,
-            cycles=3,
+            cycles=4,
             max_level=level,
             from_dt=parsed_from,
             to_dt=parsed_to,
