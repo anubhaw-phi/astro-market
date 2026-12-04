@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
+  Download,
   Eye,
   Layers,
   MapPin,
@@ -998,6 +999,43 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             >
               <MapPin size={12} />
               <span>{transitCityLabel}</span>
+            </button>
+            <button
+              type="button"
+              data-testid="btn-download-full-audit"
+              className="secondary-btn"
+              onClick={() => {
+                const params = new URLSearchParams();
+                if (targetDatetimeInput) {
+                  params.set('target_datetime', new Date(targetDatetimeInput).toISOString());
+                }
+                if (transitLat && transitLon) {
+                  params.set('lat', transitLat);
+                  params.set('lon', transitLon);
+                }
+                if (transitTz) {
+                  params.set('tz', transitTz);
+                }
+                const qs = params.toString() ? `?${params.toString()}` : '';
+                const url = `/api/v1/charts/${kundali.id}/full-audit-markdown${qs}`;
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `full_audit_${(kundali.name || kundali.id).toLowerCase().replace(/[^a-z0-9_-]+/g, '_')}.md`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+              }}
+              style={{
+                fontSize: '11.5px',
+                padding: '4px 9px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+              }}
+              title="Download Full-Application Classical & Mathematical Audit (.md)"
+            >
+              <Download size={12} />
+              <span>Full Audit (.md)</span>
             </button>
           </div>
         </div>

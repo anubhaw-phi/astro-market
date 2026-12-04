@@ -169,3 +169,38 @@ def test_gochar_and_varshaphal_audit_matches_chart_b():
             assert f"BAV {t_info['bav_bindus']}/8" in audit_text
             if t_info["house_from_lagna"] == t_info["house_from_moon"]:
                 assert f"H{t_info['house_from_lagna']} (Lagna & Moon)" in audit_text
+
+
+def test_full_audit_markdown_endpoint(tmp_path):
+    """Verify /api/charts/{chart_id}/full-audit-markdown returns all 9 sections and SAV=337."""
+    db_path = tmp_path / "audit_md_test.sqlite"
+    temp_db = AppDatabase(str(db_path))
+    kundali = temp_db.create_kundali(
+        name="Anubhaw Audit",
+        local_datetime="1995-02-13T16:07:00",
+        timezone="Asia/Kolkata",
+        lat=23.80,
+        lon=86.43,
+        place_name="Dhanbad",
+        datetime_utc="1995-02-13T10:37:00+00:00",
+        ayanamsa_id="lahiri_chitra_paksha",
+        node_calc="mean_node",
+    )
+
+    app.dependency_overrides[get_app_db] = lambda: temp_db
+    try:
+        client = TestClient(app)
+        res = client.get(
+            f"/api/charts/{kundali['id']}/full-audit-markdown",
+            params={"target_datetime": "2026-12-04T08:45:00Z"},
+        )
+        assert res.status_code == 200
+        assert "text/markdown" in res.headers.get("content-type", "")
+        md = res.text
+        for sec in ["## 1.", "## 2.", "## 3.", "## 4.", "## 5.", "## 6.", "## 7.", "## 8.", "## 9."]:
+            assert sec in md, f"Missing section {sec}"
+        assert "**337**" in md
+        assert "Exact Sum Formula:" in md
+        assert "D60" in md
+    finally:
+        app.dependency_overrides.clear()
