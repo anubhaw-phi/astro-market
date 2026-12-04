@@ -646,6 +646,40 @@ def build_prediction_workbench(
     if not active_mudda_lord and varshaphal_report.mudda_dashas:
         active_mudda_lord = varshaphal_report.mudda_dashas[0].lord.lower()
 
+    # Precompute Nadi ±3° close-proximity hits & global Gochar transit lines
+    nadi_hits_by_house: Dict[int, List[str]] = {h: [] for h in range(1, 13)}
+    nadi_hits_all: List[str] = []
+    for tp, t_info in transit_state.planets.items():
+        for np_id, ng in grahas.items():
+            h_diff = (t_info.house_from_lagna - ng.house) % 12
+            if h_diff in (0, 4, 8):
+                orb = abs(t_info.degree_in_rashi - ng.degree)
+                if orb <= 3.0:
+                    asp_lbl = "Conj" if h_diff == 0 else ("5th Trine" if h_diff == 4 else "9th Trine")
+                    hit_str = (
+                        f"Nadi ±3°: T·{tp.title()} ({t_info.degree_in_rashi:.1f}° H{t_info.house_from_lagna}) "
+                        f"{asp_lbl} Natal {np_id.title()} ({ng.degree:.1f}° H{ng.house}) · orb {orb:.1f}°"
+                    )
+                    nadi_hits_all.append(hit_str)
+                    nadi_hits_by_house[ng.house].append(hit_str)
+
+    md_planet_g = str(vim_chain[0].get("planet", "")).lower() if len(vim_chain) > 0 else ""
+    ad_planet_g = str(vim_chain[1].get("planet", "")).lower() if len(vim_chain) > 1 else ""
+    major_transit_list = ["jupiter", "saturn", "rahu", "ketu"]
+    for dp in (md_planet_g, ad_planet_g):
+        if dp and dp not in major_transit_list and dp in transit_state.planets:
+            major_transit_list.append(dp)
+    gochar_planet_lines: List[str] = []
+    for tp in major_transit_list:
+        t_info = transit_state.planets.get(tp)
+        if not t_info:
+            continue
+        bav_str = f" · BAV {t_info.bav_bindus}/8" if tp not in ("rahu", "ketu") else ""
+        retro_str = "(R)" if t_info.retrograde and tp not in ("rahu", "ketu") else ""
+        gochar_planet_lines.append(
+            f"T·{tp.title()}{retro_str}: H{t_info.house_from_lagna} Lagna · H{t_info.house_from_moon} Moon{bav_str}"
+        )
+
     for h in range(1, 13):
         sign_r, lord = _house_sign_and_lord(asc_rashi, h)
         chalit_occ = [p for p in PLANET_ORDER_9 if chalit_house_by_planet.get(p, grahas[p].house) == h]
@@ -915,6 +949,12 @@ def build_prediction_workbench(
         b3_reasons = [
             f"Gochar & BAV ({sade_sati_label}): {'; '.join(gochar_notes) if gochar_notes else 'steady transits without major affliction'}."
         ]
+        b3_score_reasons: List[str] = [
+            f"Sade Sati / Dhaiya: {sade_sati_label}",
+            f"Double Transit (Ju + Sa): {'Active on H' + str(h) + ' (' + str(dt_info['jupiter_aspect']) + ' + ' + str(dt_info['saturn_aspect']) + ')' if dt_info['active'] else ('Active on ' + ', '.join(f'H{dh}' for dh in double_transit_by_house) if double_transit_by_house else 'None active')}",
+            *gochar_planet_lines,
+            *(nadi_hits_by_house.get(h) or nadi_hits_all[:3]),
+        ]
 
         # B4. Varshaphal Alignment (15%)
         varsha_score = 48.0
@@ -988,17 +1028,17 @@ def build_prediction_workbench(
             "timing_favorability_pct": timing_favorability_pct,
             "timing_risk_pct": timing_risk_pct,
             "natal_breakdown": {
-                "bhava_strength": {"weight": 25, "sub_score": round(a1_sub, 1), "points": a1_pts, "reasons": a1_reasons},
-                "bhavesha_strength": {"weight": 25, "sub_score": round(a2_sub, 1), "points": a2_pts, "reasons": a2_reasons},
-                "sthira_karaka_strength": {"weight": 20, "sub_score": round(a3_sub, 1), "points": a3_pts, "reasons": a3_reasons},
-                "nakshatra_varga": {"weight": 15, "sub_score": round(a4_sub, 1), "points": a4_pts, "reasons": a4_reasons},
-                "ashtakavarga_capacity": {"weight": 15, "sub_score": round(a5_sub, 1), "points": a5_pts, "reasons": a5_reasons},
+                "bhava_strength": {"weight": 25, "sub_score": round(a1_sub, 1), "points": a1_pts, "reasons": a1_reasons, "score_reasons": a1_reasons},
+                "bhavesha_strength": {"weight": 25, "sub_score": round(a2_sub, 1), "points": a2_pts, "reasons": a2_reasons, "score_reasons": a2_reasons},
+                "sthira_karaka_strength": {"weight": 20, "sub_score": round(a3_sub, 1), "points": a3_pts, "reasons": a3_reasons, "score_reasons": a3_reasons},
+                "nakshatra_varga": {"weight": 15, "sub_score": round(a4_sub, 1), "points": a4_pts, "reasons": a4_reasons, "score_reasons": a4_reasons},
+                "ashtakavarga_capacity": {"weight": 15, "sub_score": round(a5_sub, 1), "points": a5_pts, "reasons": a5_reasons, "score_reasons": a5_reasons},
             },
             "timing_breakdown": {
-                "vimshottari_dasha": {"weight": 45, "sub_score": round(b1_sub, 1), "points": b1_pts, "reasons": b1_reasons},
-                "secondary_dashas": {"weight": 15, "sub_score": round(b2_sub, 1), "points": b2_pts, "reasons": b2_reasons},
-                "gochar_transit_bav": {"weight": 25, "sub_score": round(b3_sub, 1), "points": b3_pts, "reasons": b3_reasons},
-                "varshaphal_alignment": {"weight": 15, "sub_score": round(b4_sub, 1), "points": b4_pts, "reasons": b4_reasons},
+                "vimshottari_dasha": {"weight": 45, "sub_score": round(b1_sub, 1), "points": b1_pts, "reasons": b1_reasons, "score_reasons": b1_reasons + (b1_notes[:3] if b1_notes else [])},
+                "secondary_dashas": {"weight": 15, "sub_score": round(b2_sub, 1), "points": b2_pts, "reasons": b2_reasons, "score_reasons": b2_reasons + chara_notes[:2] + yog_notes[:2]},
+                "gochar_transit_bav": {"weight": 25, "sub_score": round(b3_sub, 1), "points": b3_pts, "reasons": b3_reasons, "score_reasons": b3_score_reasons},
+                "varshaphal_alignment": {"weight": 15, "sub_score": round(b4_sub, 1), "points": b4_pts, "reasons": b4_reasons, "score_reasons": b4_reasons + varsha_notes[:3]},
             },
             "favorable_alerts": fav_alerts[:4],
             "caution_alerts": warn_alerts[:4],
@@ -1037,30 +1077,44 @@ def build_prediction_workbench(
                 "sub_score": round(sum(life_area_scores[str(h)]["natal_breakdown"]["bhava_strength"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
                 "points": round(sum(life_area_scores[str(h)]["natal_breakdown"]["bhava_strength"]["points"] for h in range(1, 13)) / 12.0, 2),
                 "reasons": [f"Strongest promise pillars: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in top_natal)}."],
+                "score_reasons": [
+                    f"Top Natal Bhavas: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in top_natal)}.",
+                    f"Weighted average across 12 Bhavas based on Bhava Bala, Bhavdrishti, and Chalit occupancy.",
+                ],
             },
             "bhavesha_strength": {
                 "weight": 25,
                 "sub_score": round(sum(life_area_scores[str(h)]["natal_breakdown"]["bhavesha_strength"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
                 "points": round(sum(life_area_scores[str(h)]["natal_breakdown"]["bhavesha_strength"]["points"] for h in range(1, 13)) / 12.0, 2),
                 "reasons": [f"Lagna Lord {RASHI_LORDS[asc_rashi].title()} at {_get_planet_strength_pct(RASHI_LORDS[asc_rashi]):.0f}% Shadbala in H{grahas[RASHI_LORDS[asc_rashi]].house}."],
+                "score_reasons": [
+                    f"Lagna Lord {RASHI_LORDS[asc_rashi].title()}: {_get_planet_strength_pct(RASHI_LORDS[asc_rashi]):.0f}% Shadbala in H{grahas[RASHI_LORDS[asc_rashi]].house}.",
+                    "Combines Bhavapati Shadbala %, Panchadha Maitri dignity, and Ishta/Kashta Phala.",
+                ],
             },
             "sthira_karaka_strength": {
                 "weight": 20,
                 "sub_score": round(sum(life_area_scores[str(h)]["natal_breakdown"]["sthira_karaka_strength"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
                 "points": round(sum(life_area_scores[str(h)]["natal_breakdown"]["sthira_karaka_strength"]["points"] for h in range(1, 13)) / 12.0, 2),
                 "reasons": [f"Jupiter {_get_planet_strength_pct('jupiter'):.0f}% · Venus {_get_planet_strength_pct('venus'):.0f}% · Sun {_get_planet_strength_pct('sun'):.0f}%."],
+                "score_reasons": [
+                    f"Jupiter {_get_planet_strength_pct('jupiter'):.0f}% · Venus {_get_planet_strength_pct('venus'):.0f}% · Sun {_get_planet_strength_pct('sun'):.0f}%.",
+                    f"Moon {_get_planet_strength_pct('moon'):.0f}% · Mars {_get_planet_strength_pct('mars'):.0f}% · Mercury {_get_planet_strength_pct('mercury'):.0f}% · Saturn {_get_planet_strength_pct('saturn'):.0f}%.",
+                ],
             },
             "nakshatra_varga": {
                 "weight": 15,
                 "sub_score": round(sum(life_area_scores[str(h)]["natal_breakdown"]["nakshatra_varga"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
                 "points": round(sum(life_area_scores[str(h)]["natal_breakdown"]["nakshatra_varga"]["points"] for h in range(1, 13)) / 12.0, 2),
                 "reasons": ["Cross-checked Nakshatra dispositors & primary domain Vargas (D2/D4/D7/D9/D10/D20)."],
+                "score_reasons": ["Cross-checked each Bhavapati's Nakshatra dispositor & domain Varga dignity (D2, D4, D7, D9, D10, D20)."],
             },
             "ashtakavarga_capacity": {
                 "weight": 15,
                 "sub_score": round(sum(life_area_scores[str(h)]["natal_breakdown"]["ashtakavarga_capacity"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
                 "points": round(sum(life_area_scores[str(h)]["natal_breakdown"]["ashtakavarga_capacity"]["points"] for h in range(1, 13)) / 12.0, 2),
                 "reasons": [f"Peak SAV houses: {top_sav_str}."],
+                "score_reasons": [f"Peak SAV houses: {top_sav_str}.", "Combines House SAV capacity (65%) + Bhavapati Natal BAV (35%)."],
             },
         },
         "timing_breakdown": {
@@ -1069,12 +1123,20 @@ def build_prediction_workbench(
                 "sub_score": round(sum(life_area_scores[str(h)]["timing_breakdown"]["vimshottari_dasha"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
                 "points": round(sum(life_area_scores[str(h)]["timing_breakdown"]["vimshottari_dasha"]["points"] for h in range(1, 13)) / 12.0, 2),
                 "reasons": [f"Top active houses right now: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in top_timing)}."],
+                "score_reasons": [
+                    f"Active Chain: {' > '.join(str(c.get('planet', '')).title() for c in vim_chain[:3])}",
+                    f"Top active houses: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in top_timing)}.",
+                ],
             },
             "secondary_dashas": {
                 "weight": 15,
                 "sub_score": round(sum(life_area_scores[str(h)]["timing_breakdown"]["secondary_dashas"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
                 "points": round(sum(life_area_scores[str(h)]["timing_breakdown"]["secondary_dashas"]["points"] for h in range(1, 13)) / 12.0, 2),
                 "reasons": [f"Chara: {' > '.join(c.get('raw_name', '') for c in cha_chain[:2])} · Yogini: {' > '.join(y.get('raw_name', '') for y in yog_chain[:2])}."],
+                "score_reasons": [
+                    f"Jaimini Chara: {' > '.join(c.get('raw_name', '') for c in cha_chain[:3])}",
+                    f"Yogini Dasha: {' > '.join(y.get('raw_name', '') for y in yog_chain[:3])}",
+                ],
             },
             "gochar_transit_bav": {
                 "weight": 25,
@@ -1083,6 +1145,12 @@ def build_prediction_workbench(
                 "reasons": [
                     f"Sade Sati: {sade_sati_label}. Caution focus: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in caution_houses)}."
                 ],
+                "score_reasons": [
+                    f"Sade Sati / Dhaiya: {sade_sati_label}",
+                    f"Double Transit (Ju + Sa): {', '.join(f'H{dh}' for dh in double_transit_by_house) or 'None active'}",
+                    *gochar_planet_lines,
+                    *(nadi_hits_all[:4] if nadi_hits_all else ["Nadi ±3° Hits: None active"]),
+                ],
             },
             "varshaphal_alignment": {
                 "weight": 15,
@@ -1090,6 +1158,10 @@ def build_prediction_workbench(
                 "points": round(sum(life_area_scores[str(h)]["timing_breakdown"]["varshaphal_alignment"]["points"] for h in range(1, 13)) / 12.0, 2),
                 "reasons": [
                     f"Varsha Lagna {RASHIS[varsha_lagna - 1]} · Muntha {varshaphal_report.muntha_name} (H{varshaphal_report.muntha_house_from_varsha_lagna}) · Varsheshwara {varsheshwara.title()}."
+                ],
+                "score_reasons": [
+                    f"Varsha Lagna: {RASHIS[varsha_lagna - 1]} · Muntha: {varshaphal_report.muntha_name} (H{varshaphal_report.muntha_house_from_varsha_lagna})",
+                    f"Varsheshwara: {varsheshwara.title()}" + (f" · Active Mudda: {active_mudda_lord.title()}" if active_mudda_lord else ""),
                 ],
             },
         },

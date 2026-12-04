@@ -1225,6 +1225,33 @@ tr:hover td {
   align-items: stretch;
 }
 
+.workbench-score-tip-wrap {
+  position: relative;
+}
+
+.workbench-score-tip-popover {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 40;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.workbench-score-tip-wrap:hover .workbench-score-tip-popover,
+.workbench-score-tip-wrap:focus-within .workbench-score-tip-popover {
+  display: block;
+}
+
 .workbench-charts-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

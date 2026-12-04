@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Compass,
   Eye,
+  Info,
   Layers,
   MapPin,
   RefreshCw,
@@ -27,6 +28,7 @@ interface BreakdownPillar {
   sub_score: number;
   points: number;
   reasons: string[];
+  score_reasons?: string[];
 }
 
 interface AlertCardItem {
@@ -621,6 +623,8 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
   const [sadeSatiCycles, setSadeSatiCycles] = useState<SadeSatiCycle[]>([]);
   const [sadeSatiIdx, setSadeSatiIdx] = useState<number>(0);
   const [loadingSadeSati, setLoadingSadeSati] = useState<boolean>(false);
+  const [showAllFruits, setShowAllFruits] = useState<boolean>(false);
+  const [showAllCautions, setShowAllCautions] = useState<boolean>(false);
 
   useEffect(() => {
     fetchWorkbench();
@@ -1161,36 +1165,55 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              {Object.entries(activeVerdict.natal_breakdown).map(([k, p]) => (
-                <div
-                  key={k}
-                  style={{
-                    background: 'var(--surface)',
-                    border: '1px solid var(--border)',
-                    borderRadius: 'var(--radius-sm)',
-                    padding: '7px 9px',
-                    fontSize: '11.5px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '4px',
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                    <span style={{ fontWeight: 600, color: 'var(--text)' }}>{PILLAR_LABELS[k] || k}</span>
-                    <strong className="tabular-nums" style={{ fontSize: '11px', color: scoreColor(p.sub_score) }}>
-                      {p.points} / {p.weight} pts ({p.sub_score}%)
-                    </strong>
-                  </div>
-                  <div style={{ height: '5px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
-                    <div style={{ width: `${p.sub_score}%`, height: '100%', background: scoreColor(p.sub_score) }} />
-                  </div>
-                  {p.reasons.map((r, rIdx) => (
-                    <div key={rIdx} style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.35 }}>
-                      {r}
+              {Object.entries(activeVerdict.natal_breakdown).map(([k, p]) => {
+                const tipLines = p.score_reasons && p.score_reasons.length > 0 ? p.score_reasons : p.reasons;
+                return (
+                  <div
+                    key={k}
+                    className="workbench-score-tip-wrap"
+                    style={{
+                      background: 'var(--surface)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 'var(--radius-sm)',
+                      padding: '7px 9px',
+                      fontSize: '11.5px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '4px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                      <span style={{ fontWeight: 600, color: 'var(--text)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        {PILLAR_LABELS[k] || k}
+                        <Info size={11} color="var(--text-muted)" />
+                      </span>
+                      <strong className="tabular-nums" style={{ fontSize: '11px', color: scoreColor(p.sub_score) }}>
+                        {p.points} / {p.weight} pts ({p.sub_score}%)
+                      </strong>
                     </div>
-                  ))}
-                </div>
-              ))}
+                    <div style={{ height: '5px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
+                      <div style={{ width: `${p.sub_score}%`, height: '100%', background: scoreColor(p.sub_score) }} />
+                    </div>
+                    {p.reasons.map((r, rIdx) => (
+                      <div key={rIdx} style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.35 }}>
+                        {r}
+                      </div>
+                    ))}
+                    {tipLines.length > 0 && (
+                      <div className="workbench-score-tip-popover" data-testid={`score-tip-${k}`}>
+                        <div style={{ fontWeight: 700, color: 'var(--accent)', marginBottom: '3px', fontSize: '10.5px' }}>
+                          Why This Score?
+                        </div>
+                        {tipLines.map((line, lIdx) => (
+                          <div key={lIdx} style={{ marginTop: lIdx > 0 ? '2px' : 0 }}>
+                            • {line}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
 
@@ -1235,138 +1258,246 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               </div>
             </div>
 
-            {/* 3 Clickable Dasha Cards + Gochar & Varshaphal */}
-            <div
-              data-testid="timing-varshaphal-strip"
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-                gap: '6px',
-              }}
-            >
-              <button
-                type="button"
-                data-testid="timing-card-vimshottari"
-                onClick={() => setDashaModalSystem('vimshottari')}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'stretch',
-                  justifyContent: 'flex-start',
-                  textAlign: 'left',
-                  cursor: 'pointer',
-                  background: 'var(--surface)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 'var(--radius-sm)',
-                  padding: '7px 9px',
-                  color: 'var(--text)',
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                    Vimshottari Active
-                  </span>
-                  <Sparkles size={11} color="var(--accent)" />
-                </div>
-                <div style={{ fontWeight: 700, fontSize: '12px', marginTop: '2px' }}>
-                  {payload.timing_strip.vimshottari.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}
-                </div>
-                <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                  Inspect Fruits &amp; Cautions
-                </div>
-              </button>
+            {/* Unified 2x2 Timing Grid (Vimshottari 45% | Chara+Yogini 15% | Gochar+BAV 25% | Varshaphal 15%) */}
+            {(() => {
+              const vimP = activeVerdict.timing_breakdown.vimshottari_dasha;
+              const secP = activeVerdict.timing_breakdown.secondary_dashas;
+              const gocP = activeVerdict.timing_breakdown.gochar_transit_bav;
+              const varP = activeVerdict.timing_breakdown.varshaphal_alignment;
+              const renderPopover = (p: BreakdownPillar | undefined, testId: string) => {
+                const lines = p?.score_reasons && p.score_reasons.length > 0 ? p.score_reasons : p?.reasons || [];
+                if (!lines.length) return null;
+                return (
+                  <div className="workbench-score-tip-popover" data-testid={testId}>
+                    <div style={{ fontWeight: 700, color: 'var(--accent)', marginBottom: '3px', fontSize: '10.5px' }}>
+                      Why This Score?
+                    </div>
+                    {lines.map((line, lIdx) => (
+                      <div key={lIdx} style={{ marginTop: lIdx > 0 ? '2px' : 0 }}>
+                        • {line}
+                      </div>
+                    ))}
+                  </div>
+                );
+              };
+              return (
+                <div
+                  data-testid="timing-varshaphal-strip"
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                    gap: '8px',
+                  }}
+                >
+                  {/* 1. Vimshottari Active (45%) */}
+                  <button
+                    type="button"
+                    data-testid="timing-card-vimshottari"
+                    className="workbench-score-tip-wrap"
+                    onClick={() => setDashaModalSystem('vimshottari')}
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'stretch',
+                      justifyContent: 'flex-start',
+                      textAlign: 'left',
+                      cursor: 'pointer',
+                      background: 'var(--surface)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 'var(--radius-sm)',
+                      padding: '8px 10px',
+                      color: 'var(--text)',
+                      gap: '4px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        Vimshottari (45%) <Info size={10} color="var(--text-muted)" />
+                      </span>
+                      {vimP && (
+                        <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(vimP.sub_score) }}>
+                          {vimP.points}/{vimP.weight}
+                        </strong>
+                      )}
+                    </div>
+                    {vimP && (
+                      <div style={{ height: '4px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
+                        <div style={{ width: `${vimP.sub_score}%`, height: '100%', background: scoreColor(vimP.sub_score) }} />
+                      </div>
+                    )}
+                    <div style={{ fontWeight: 700, fontSize: '11.5px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>
+                      <span>{payload.timing_strip.vimshottari.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}</span>
+                      <Sparkles size={11} color="var(--accent)" />
+                    </div>
+                    <div style={{ fontSize: '10px', color: 'var(--text-muted)', lineHeight: 1.3 }}>
+                      {vimP?.reasons?.[0] || 'Click to inspect Vimshottari Fruits & Cautions'}
+                    </div>
+                    {renderPopover(vimP, 'score-tip-vimshottari')}
+                  </button>
 
-              <button
-                type="button"
-                data-testid="timing-card-chara"
-                onClick={() => setDashaModalSystem('chara')}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'stretch',
-                  justifyContent: 'flex-start',
-                  textAlign: 'left',
-                  cursor: 'pointer',
-                  background: 'var(--surface)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 'var(--radius-sm)',
-                  padding: '7px 9px',
-                  color: 'var(--text)',
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                    Jaimini Chara
-                  </span>
-                  <Sparkles size={11} color="var(--accent)" />
-                </div>
-                <div style={{ fontWeight: 700, fontSize: '12px', marginTop: '2px' }}>
-                  {payload.timing_strip.chara.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}
-                </div>
-                <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                  Inspect Rashi Fruits
-                </div>
-              </button>
+                  {/* 2. Jaimini Chara + Yogini (15%) */}
+                  <div
+                    className="workbench-score-tip-wrap"
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      background: 'var(--surface)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 'var(--radius-sm)',
+                      padding: '8px 10px',
+                      gap: '4px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        Chara + Yogini (15%) <Info size={10} color="var(--text-muted)" />
+                      </span>
+                      {secP && (
+                        <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(secP.sub_score) }}>
+                          {secP.points}/{secP.weight}
+                        </strong>
+                      )}
+                    </div>
+                    {secP && (
+                      <div style={{ height: '4px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
+                        <div style={{ width: `${secP.sub_score}%`, height: '100%', background: scoreColor(secP.sub_score) }} />
+                      </div>
+                    )}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', marginTop: '1px' }}>
+                      <button
+                        type="button"
+                        data-testid="timing-card-chara"
+                        onClick={() => setDashaModalSystem('chara')}
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          background: 'var(--surface-2)',
+                          border: '1px solid var(--border)',
+                          borderRadius: '4px',
+                          padding: '2px 6px',
+                          fontSize: '10.5px',
+                          color: 'var(--text)',
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                        }}
+                      >
+                        <span>
+                          <strong style={{ color: 'var(--accent)' }}>Chara:</strong>{' '}
+                          {payload.timing_strip.chara.chain.slice(0, 2).map((c) => c.raw_name).join(' > ')}
+                        </span>
+                        <Sparkles size={10} color="var(--accent)" />
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="timing-card-yogini"
+                        onClick={() => setDashaModalSystem('yogini')}
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          background: 'var(--surface-2)',
+                          border: '1px solid var(--border)',
+                          borderRadius: '4px',
+                          padding: '2px 6px',
+                          fontSize: '10.5px',
+                          color: 'var(--text)',
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                        }}
+                      >
+                        <span>
+                          <strong style={{ color: 'var(--accent)' }}>Yogini:</strong>{' '}
+                          {payload.timing_strip.yogini.chain.slice(0, 2).map((c) => c.raw_name).join(' > ')}
+                        </span>
+                        <Sparkles size={10} color="var(--accent)" />
+                      </button>
+                    </div>
+                    {renderPopover(secP, 'score-tip-secondary')}
+                  </div>
 
-              <button
-                type="button"
-                data-testid="timing-card-yogini"
-                onClick={() => setDashaModalSystem('yogini')}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'stretch',
-                  justifyContent: 'flex-start',
-                  textAlign: 'left',
-                  cursor: 'pointer',
-                  background: 'var(--surface)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 'var(--radius-sm)',
-                  padding: '7px 9px',
-                  color: 'var(--text)',
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                    Yogini Active
-                  </span>
-                  <Sparkles size={11} color="var(--accent)" />
-                </div>
-                <div style={{ fontWeight: 700, fontSize: '12px', marginTop: '2px' }}>
-                  {payload.timing_strip.yogini.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}
-                </div>
-                <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                  Inspect Yogini Fruits
-                </div>
-              </button>
+                  {/* 3. Gochar & Transit BAV (25%) */}
+                  <div
+                    data-testid="timing-card-gochar"
+                    className="workbench-score-tip-wrap"
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      background: 'var(--surface)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 'var(--radius-sm)',
+                      padding: '8px 10px',
+                      gap: '4px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        Gochar + BAV (25%) <Info size={10} color="var(--text-muted)" />
+                      </span>
+                      {gocP && (
+                        <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(gocP.sub_score) }}>
+                          {gocP.points}/{gocP.weight}
+                        </strong>
+                      )}
+                    </div>
+                    {gocP && (
+                      <div style={{ height: '4px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
+                        <div style={{ width: `${gocP.sub_score}%`, height: '100%', background: scoreColor(gocP.sub_score) }} />
+                      </div>
+                    )}
+                    <div style={{ fontSize: '11px', fontWeight: 700 }}>
+                      Sade Sati: {formatSadeSati(payload.timing_strip.sade_sati_status)}
+                      {payload.timing_strip.double_transits.length > 0
+                        ? ` · DT: ${payload.timing_strip.double_transits.map((h) => `H${h}`).join(', ')}`
+                        : ''}
+                    </div>
+                    <div style={{ fontSize: '10px', color: 'var(--text-muted)', lineHeight: 1.3 }}>
+                      {gocP?.reasons?.[0] || 'Steady transits'}
+                    </div>
+                    {renderPopover(gocP, 'score-tip-gochar')}
+                  </div>
 
-              <div
-                data-testid="timing-card-varshaphal"
-                style={{
-                  background: 'var(--surface)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 'var(--radius-sm)',
-                  padding: '7px 9px',
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                    Gochar &amp; Varshaphal ({payload.timing_strip.varshaphal.target_year})
-                  </span>
-                  <Activity size={11} color="var(--accent)" />
+                  {/* 4. Varshaphal (15%) */}
+                  <div
+                    data-testid="timing-card-varshaphal"
+                    className="workbench-score-tip-wrap"
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      background: 'var(--surface)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 'var(--radius-sm)',
+                      padding: '8px 10px',
+                      gap: '4px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        Varshaphal ({payload.timing_strip.varshaphal.target_year}) <Info size={10} color="var(--text-muted)" />
+                      </span>
+                      {varP && (
+                        <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(varP.sub_score) }}>
+                          {varP.points}/{varP.weight}
+                        </strong>
+                      )}
+                    </div>
+                    {varP && (
+                      <div style={{ height: '4px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
+                        <div style={{ width: `${varP.sub_score}%`, height: '100%', background: scoreColor(varP.sub_score) }} />
+                      </div>
+                    )}
+                    <div style={{ fontSize: '11px', fontWeight: 700 }}>
+                      VL {payload.timing_strip.varshaphal.varsha_lagna_name} · Muntha {payload.timing_strip.varshaphal.muntha_name} (H{payload.timing_strip.varshaphal.muntha_house})
+                    </div>
+                    <div style={{ fontSize: '10px', color: 'var(--text-muted)', lineHeight: 1.3, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <Activity size={10} color="var(--accent)" />
+                      <span>Varsheshwara: {titleCase(payload.timing_strip.varshaphal.varsheshwara)}</span>
+                    </div>
+                    {renderPopover(varP, 'score-tip-varshaphal')}
+                  </div>
                 </div>
-                <div style={{ fontSize: '11.5px', fontWeight: 700, marginTop: '2px' }}>
-                  Muntha {payload.timing_strip.varshaphal.muntha_name} (H{payload.timing_strip.varshaphal.muntha_house}) ·{' '}
-                  {titleCase(payload.timing_strip.varshaphal.varsheshwara)}
-                </div>
-                <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                  Sade Sati: {formatSadeSati(payload.timing_strip.sade_sati_status)}
-                  {payload.timing_strip.double_transits.length > 0
-                    ? ` · DT: ${payload.timing_strip.double_transits.map((h) => `H${h}`).join(', ')}`
-                    : ''}
-                </div>
-              </div>
-            </div>
+              );
+            })()}
 
             {/* Interactive Shani Sade Sati & Dhaiya Timeline */}
             <div
@@ -1480,45 +1611,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>No Sade Sati / Dhaiya cycle data available.</div>
               )}
             </div>
-
-            {/* Timing Pillar Bars */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px' }}>
-              {Object.entries(activeVerdict.timing_breakdown).map(([k, p]) => (
-                <div
-                  key={k}
-                  title={p.reasons[0] || ''}
-                  style={{
-                    background: 'var(--surface)',
-                    border: '1px solid var(--border)',
-                    borderRadius: 'var(--radius-sm)',
-                    padding: '8px 10px',
-                    fontSize: '11px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '4px',
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
-                    <span style={{ fontWeight: 600, color: 'var(--text)' }}>{PILLAR_LABELS[k] || k}</span>
-                    <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(p.sub_score) }}>
-                      {p.points}/{p.weight}
-                    </strong>
-                  </div>
-                  <div style={{ height: '4px', background: 'var(--surface-2)', borderRadius: '3px', overflow: 'hidden' }}>
-                    <div style={{ width: `${p.sub_score}%`, height: '100%', background: scoreColor(p.sub_score) }} />
-                  </div>
-                  {p.reasons[0] && (
-                    <div style={{ fontSize: '10.5px', color: 'var(--text-muted)', lineHeight: 1.3 }}>
-                      {p.reasons[0]}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
           </div>
         </div>
 
-        {/* Row 2: Dedicated Two-Column Active Fruits & Cautions */}
+        {/* Row 2: Compact Two-Column Active Fruits & Cautions */}
         <div data-testid="workbench-alerts-card" className="workbench-alerts-grid">
           {/* Left Column: Favorable Fruits */}
           <div
@@ -1527,58 +1623,83 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               background: 'var(--surface-2)',
               border: '1px solid var(--border)',
               borderRadius: 'var(--radius-sm)',
-              padding: '10px 12px',
+              padding: '8px 10px',
               display: 'flex',
               flexDirection: 'column',
-              gap: '8px',
+              gap: '6px',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--success)', fontSize: '12px', fontWeight: 700 }}>
-                <CheckCircle2 size={14} /> Favorable Fruits
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--success)', fontSize: '11.5px', fontWeight: 700 }}>
+                <CheckCircle2 size={13} /> Favorable Fruits
               </div>
-              <span className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)', fontWeight: 600 }}>
-                {activeVerdict.favorable_alerts.length} active
-              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span className="tabular-nums" style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
+                  {activeVerdict.favorable_alerts.length} active
+                </span>
+                {activeVerdict.favorable_alerts.length > 3 && (
+                  <button
+                    type="button"
+                    data-testid="toggle-fruits-more"
+                    className="btn-secondary"
+                    onClick={() => setShowAllFruits((v) => !v)}
+                    style={{ padding: '1px 6px', fontSize: '10px' }}
+                  >
+                    {showAllFruits ? 'Show less' : `+${activeVerdict.favorable_alerts.length - 3} more`}
+                  </button>
+                )}
+              </div>
             </div>
 
             {activeVerdict.favorable_alerts.length > 0 ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                {activeVerdict.favorable_alerts.map((card, i) => (
-                  <div
-                    key={`fav-${i}`}
-                    style={{
-                      padding: '7px 9px',
-                      borderRadius: 'var(--radius-sm)',
-                      background: 'var(--success-bg)',
-                      border: '1px solid var(--border)',
-                      fontSize: '11.5px',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '3px',
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                      <strong style={{ color: 'var(--success)', fontSize: '12px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                {(showAllFruits ? activeVerdict.favorable_alerts : activeVerdict.favorable_alerts.slice(0, 3)).map((card, i) => {
+                  const text = card.items?.[0] || card.reason;
+                  return (
+                    <div
+                      key={`fav-${i}`}
+                      title={card.rule_citation ? `${text} (${card.rule_citation})` : text}
+                      style={{
+                        padding: '5px 8px',
+                        borderRadius: 'var(--radius-sm)',
+                        background: 'var(--success-bg)',
+                        border: '1px solid var(--border)',
+                        fontSize: '11px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                      }}
+                    >
+                      <strong style={{ color: 'var(--success)', fontSize: '11px', whiteSpace: 'nowrap', flexShrink: 0 }}>
                         {card.house_name || card.scope}
                       </strong>
-                      {card.dasha_system && (
-                        <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
-                          {card.dasha_system}
+                      <span
+                        style={{
+                          color: 'var(--text)',
+                          flex: '1 1 auto',
+                          minWidth: 0,
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                      >
+                        {text}
+                      </span>
+                      {(card.dasha_system || card.rule_citation) && (
+                        <span
+                          className="badge"
+                          title={card.rule_citation || ''}
+                          style={{ fontSize: '9.5px', padding: '1px 5px', whiteSpace: 'nowrap', flexShrink: 0, color: 'var(--text-muted)' }}
+                        >
+                          {card.dasha_system || 'BPHS'}
                         </span>
                       )}
                     </div>
-                    <div style={{ color: 'var(--text)', lineHeight: 1.38 }}>{card.items?.[0] || card.reason}</div>
-                    {card.rule_citation && (
-                      <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
-                        {card.rule_citation}
-                      </div>
-                    )}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             ) : (
-              <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+              <div style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.35 }}>
                 No elevated favorable Dasha trigger currently mapped to this Bhava; baseline <em>BPHS</em> significations apply:{' '}
                 {activeVerdict.bphs_significations.join(' · ')}.
               </div>
@@ -1592,58 +1713,83 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               background: 'var(--surface-2)',
               border: '1px solid var(--border)',
               borderRadius: 'var(--radius-sm)',
-              padding: '10px 12px',
+              padding: '8px 10px',
               display: 'flex',
               flexDirection: 'column',
-              gap: '8px',
+              gap: '6px',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--danger)', fontSize: '12px', fontWeight: 700 }}>
-                <AlertTriangle size={14} /> Caution / Risk Alerts
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--danger)', fontSize: '11.5px', fontWeight: 700 }}>
+                <AlertTriangle size={13} /> Caution / Risk Alerts
               </div>
-              <span className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)', fontWeight: 600 }}>
-                {activeVerdict.caution_alerts.length} active
-              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span className="tabular-nums" style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
+                  {activeVerdict.caution_alerts.length} active
+                </span>
+                {activeVerdict.caution_alerts.length > 3 && (
+                  <button
+                    type="button"
+                    data-testid="toggle-cautions-more"
+                    className="btn-secondary"
+                    onClick={() => setShowAllCautions((v) => !v)}
+                    style={{ padding: '1px 6px', fontSize: '10px' }}
+                  >
+                    {showAllCautions ? 'Show less' : `+${activeVerdict.caution_alerts.length - 3} more`}
+                  </button>
+                )}
+              </div>
             </div>
 
             {activeVerdict.caution_alerts.length > 0 ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                {activeVerdict.caution_alerts.map((card, i) => (
-                  <div
-                    key={`warn-${i}`}
-                    style={{
-                      padding: '7px 9px',
-                      borderRadius: 'var(--radius-sm)',
-                      background: 'var(--danger-bg)',
-                      border: '1px solid var(--border)',
-                      fontSize: '11.5px',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '3px',
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                      <strong style={{ color: 'var(--danger)', fontSize: '12px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                {(showAllCautions ? activeVerdict.caution_alerts : activeVerdict.caution_alerts.slice(0, 3)).map((card, i) => {
+                  const text = card.items?.[0] || card.reason;
+                  return (
+                    <div
+                      key={`warn-${i}`}
+                      title={card.rule_citation ? `${text} (${card.rule_citation})` : text}
+                      style={{
+                        padding: '5px 8px',
+                        borderRadius: 'var(--radius-sm)',
+                        background: 'var(--danger-bg)',
+                        border: '1px solid var(--border)',
+                        fontSize: '11px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                      }}
+                    >
+                      <strong style={{ color: 'var(--danger)', fontSize: '11px', whiteSpace: 'nowrap', flexShrink: 0 }}>
                         {card.house_name || card.scope}
                       </strong>
-                      {card.dasha_system && (
-                        <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
-                          {card.dasha_system}
+                      <span
+                        style={{
+                          color: 'var(--text)',
+                          flex: '1 1 auto',
+                          minWidth: 0,
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                      >
+                        {text}
+                      </span>
+                      {(card.dasha_system || card.rule_citation) && (
+                        <span
+                          className="badge"
+                          title={card.rule_citation || ''}
+                          style={{ fontSize: '9.5px', padding: '1px 5px', whiteSpace: 'nowrap', flexShrink: 0, color: 'var(--text-muted)' }}
+                        >
+                          {card.dasha_system || 'BPHS'}
                         </span>
                       )}
                     </div>
-                    <div style={{ color: 'var(--text)', lineHeight: 1.38 }}>{card.items?.[0] || card.reason}</div>
-                    {card.rule_citation && (
-                      <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
-                        {card.rule_citation}
-                      </div>
-                    )}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             ) : (
-              <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+              <div style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.35 }}>
                 No active Dasha affliction or elevated Gochar risk currently flagged for this Bhava.
               </div>
             )}
