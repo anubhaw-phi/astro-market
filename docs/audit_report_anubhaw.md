@@ -1,7 +1,7 @@
 # Full-Application Classical & Mathematical Audit — Anubhaw
 
-- **Generated (UTC):** `2026-12-04T08:48:19.555182+00:00`
-- **Analysis Timestamp (UTC):** `2026-12-04T08:45:00+00:00`
+- **Generated:** `04-12-2026 14:27:42 IST`
+- **Analysis Timestamp:** `04-12-2026 14:15:00 IST`
 - **Ayanamsa:** `lahiri_chitra_paksha` (`23° 47' 20"`, `23.788901°`)
 - **Node Mode:** `true_node`
 
@@ -11,13 +11,13 @@
 | :--- | :--- |
 | Native Name | **Anubhaw** |
 | Birth Place | Dhanbad, Jharkhand, India (`23.7976°`, `86.4299°`, `Asia/Kolkata`) |
-| Birth Datetime (UTC) | `1995-02-13T10:37:00+00:00` |
+| Birth Datetime (Local) | `13-02-1995 16:07:00 IST` |
 | Julian Day (UT) | `2449761.942361` |
 | Sidereal Ayanamsa | `23° 47' 20"` (`23.788901°`) |
-| Sunrise / Sunset (Local) | `↑ 1995-02-13 00:49:15` / `↓ 1995-02-13 12:08:07` |
+| Sunrise / Sunset (Local) | `↑ 06:19:15 IST` / `↓ 17:38:07 IST` |
 | Vara (Weekday & Lord) | **Monday** (Lord: `Moon`) |
 | Tithi (& Lord) | **Shukla Trayodashi (13th)** (Lord: `Jupiter`) |
-| Janma Nakshatra & Pada | **Pushya (Pada 1) · Pada 1** (Lord: `Saturn`) |
+| Janma Nakshatra & Pada | **Pushya (Pada 1)** (Lord: `Saturn`) |
 | Nitya Yoga | **Ayushman** |
 | Karana | **Taitila** |
 
@@ -98,7 +98,7 @@
 
 - **D1 Sign / House:** `Libra` (`H4`) · **D1 Dignity:** `Great Friend` · **House SAV:** `33`
 - **Nakshatra / Pada:** `Swati · P3` (Swati (Pada 3) · Lord: Rahu (Self-Ruled))
-- **Dispositor:** `Venus` in `H6` (`104.2%` Shadbala, `Friend`)
+- **Dispositor:** `Venus` in `H6` (`104.2%` Shadbala, Friend)
 - **D9 Navamsa:** `Aquarius` (`Own Sign`)
 - **Drishti & Conjunctions:** Mars 4th aspect (-10)
 - **Result Tendency:** `Disciplined / Effort-Driven` — Dispositor Venus (Friend, Ishta 28.5 vs Kashta 31.3) + Mars 4th aspect (-10) → constructive gains through sustained discipline and effort
@@ -118,7 +118,7 @@
 
 - **D1 Sign / House:** `Aries` (`H10`) · **D1 Dignity:** `Great Friend` · **House SAV:** `32`
 - **Nakshatra / Pada:** `Bharani · P1` (Bharani (Pada 1) · Lord: Venus (104% Shadbala))
-- **Dispositor:** `Mars` in `H1` (`112.1%` Shadbala, `Debilitated`)
+- **Dispositor:** `Mars` in `H1` (`112.1%` Shadbala, Debilitated · Neecha Bhanga)
 - **D9 Navamsa:** `Leo` (`Neutral`)
 - **Drishti & Conjunctions:** Saturn 3rd aspect (-10)
 - **Result Tendency:** `Disciplined / Effort-Driven` — Dispositor Mars (Neecha Bhanga, Ishta 3.4 vs Kashta 6.2) + Saturn 3rd aspect (-10) → constructive gains through sustained discipline and effort
@@ -192,9 +192,9 @@
 
 ### 8a. Active Dasha Chains (For Target Timestamp)
 
-- **Vimshottari:** `Mercury` ( → ) > `Saturn` ( → ) > `Mars` ( → )
-- **Yogini:** `Sankata` ( → ) > `Siddha` ( → ) > `Dhanya` ( → )
-- **Jaimini Chara:** `Pisces` ( → ) > `Cancer` ( → ) > `Pisces` ( → )
+- **Vimshottari:** `Mercury` (2010-09-12 → 2027-09-12) > `Saturn` (2025-01-02 → 2027-09-12) > `Mars` (2026-10-12 → 2026-12-08)
+- **Yogini:** `Sankata` (2019-07-31 → 2027-07-31) > `Siddha` (2026-01-09 → 2027-07-31) > `Dhanya` (2026-10-20 → 2026-12-06)
+- **Jaimini Chara:** `Pisces` (2024-02-13 → 2028-02-13) > `Cancer` (2026-10-14 → 2027-02-13) > `Pisces` (2026-11-24 → 2026-12-04)
 
 ### 8b. Shani Sade Sati & Dhaiya Timeline
 
@@ -264,16 +264,16 @@
 
 | Scope | Natal % | Bhava (25) | Bhavapati (25) | Karaka (20) | Nak/Varga (15) | SAV/BAV (15) | Timing % | Vim (45) | Chara+Yog (15) | Gochar (25) | Varsha (15) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Overview** | **`74.8%`** | `20.44` | `19.10` | `15.48` | `11.16` | `8.89` | **`67.2%`** | `29.96` | `9.05` | `16.00` | `12.50` |
-| **H1 H1 Self/Health** | **`82.5%`** | `25.00` | `25.00` | `12.58` | `12.53` | `7.40` | **`63.5%`** | `29.76` | `8.22` | `11.75` | `13.75` |
-| **H2 H2 Liquid Wealth** | **`64.8%`** | `18.12` | `11.21` | `15.42` | `11.40` | `8.66` | **`67.5%`** | `27.60` | `8.70` | `17.50` | `13.75` |
-| **H3 H3 Skills/Effort** | **`81.2%`** | `21.34` | `22.95` | `13.58` | `11.40` | `11.94` | **`66.6%`** | `29.76` | `8.10` | `15.00` | `13.75` |
-| **H4 H4 Home/Assets** | **`69.3%`** | `14.05` | `16.22` | `17.84` | `10.20` | `10.96` | **`63.9%`** | `25.08` | `10.06` | `15.00` | `13.75` |
-| **H5 H5 Intellect/Speculation** | **`66.4%`** | `14.58` | `18.07` | `15.42` | `9.00` | `9.31` | **`70.5%`** | `34.80` | `7.69` | `14.25` | `13.75` |
-| **H6 H6 Debt/Service** | **`79.6%`** | `18.54` | `20.35` | `15.37` | `13.72` | `11.62` | **`71.2%`** | `29.49` | `9.46` | `18.50` | `13.75` |
-| **H7 H7 Marriage/Partners** | **`70.8%`** | `23.16` | `16.43` | `16.80` | `10.70` | `3.68` | **`70.2%`** | `34.80` | `8.70` | `13.00` | `13.75` |
-| **H8 H8 Sudden Events** | **`75.3%`** | `21.40` | `21.43` | `17.17` | `10.70` | `4.56` | **`64.6%`** | `31.24` | `9.64` | `15.00` | `8.75` |
-| **H9 H9 Luck/Dharma** | **`80.8%`** | `24.43` | `20.35` | `14.00` | `13.72` | `8.35` | **`63.7%`** | `25.84` | `8.85` | `16.50` | `12.50` |
-| **H10 H10 Career** | **`75.5%`** | `19.62` | `18.07` | `15.68` | `11.40` | `10.72` | **`73.5%`** | `34.80` | `8.70` | `15.00` | `15.00` |
-| **H11 H11 Gains** | **`72.5%`** | `20.64` | `16.22` | `15.42` | `7.80` | `12.38` | **`58.6%`** | `20.80` | `9.06` | `15.00` | `13.75` |
-| **H12 H12 Expenses/Foreign** | **`82.3%`** | `24.43` | `22.95` | `16.44` | `11.40` | `7.11` | **`75.7%`** | `35.52` | `11.41` | `15.00` | `13.75` |
+| **Overview** | **`75.1%`** | `20.44` | `19.10` | `15.48` | `11.16` | `8.89` | **`67.5%`** | `29.96` | `9.05` | `16.00` | `12.50` |
+| **H1 Self/Health** | **`82.5%`** | `25.00` | `25.00` | `12.58` | `12.53` | `7.40` | **`63.5%`** | `29.76` | `8.22` | `11.75` | `13.75` |
+| **H2 Liquid Wealth** | **`64.8%`** | `18.12` | `11.21` | `15.42` | `11.40` | `8.66` | **`67.5%`** | `27.60` | `8.70` | `17.50` | `13.75` |
+| **H3 Skills/Effort** | **`81.2%`** | `21.34` | `22.95` | `13.58` | `11.40` | `11.94` | **`66.6%`** | `29.76` | `8.10` | `15.00` | `13.75` |
+| **H4 Home/Assets** | **`69.3%`** | `14.05` | `16.22` | `17.84` | `10.20` | `10.96` | **`63.9%`** | `25.08` | `10.06` | `15.00` | `13.75` |
+| **H5 Intellect/Speculation** | **`66.4%`** | `14.58` | `18.07` | `15.42` | `9.00` | `9.31` | **`70.5%`** | `34.80` | `7.69` | `14.25` | `13.75` |
+| **H6 Debt/Service** | **`79.6%`** | `18.54` | `20.35` | `15.37` | `13.72` | `11.62` | **`71.2%`** | `29.49` | `9.46` | `18.50` | `13.75` |
+| **H7 Marriage/Partners** | **`70.8%`** | `23.16` | `16.43` | `16.80` | `10.70` | `3.68` | **`70.2%`** | `34.80` | `8.70` | `13.00` | `13.75` |
+| **H8 Sudden Events** | **`75.3%`** | `21.40` | `21.43` | `17.17` | `10.70` | `4.56` | **`64.6%`** | `31.24` | `9.64` | `15.00` | `8.75` |
+| **H9 Luck/Dharma** | **`80.8%`** | `24.43` | `20.35` | `14.00` | `13.72` | `8.35` | **`63.7%`** | `25.84` | `8.85` | `16.50` | `12.50` |
+| **H10 Career** | **`75.5%`** | `19.62` | `18.07` | `15.68` | `11.40` | `10.72` | **`73.5%`** | `34.80` | `8.70` | `15.00` | `15.00` |
+| **H11 Gains** | **`72.5%`** | `20.64` | `16.22` | `15.42` | `7.80` | `12.38` | **`58.6%`** | `20.80` | `9.06` | `15.00` | `13.75` |
+| **H12 Expenses/Foreign** | **`82.3%`** | `24.43` | `22.95` | `16.44` | `11.40` | `7.11` | **`75.7%`** | `35.52` | `11.41` | `15.00` | `13.75` |

@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
+import zoneinfo
+
+from dateutil import parser as dt_parser
 
 from src.astro.arudhas import compute_arudhas
 from src.astro.ashtakavarga import compute_ashtakavarga
@@ -41,6 +44,36 @@ def _f(val: Optional[float], digits: int = 2) -> str:
 def _signed(val: float, digits: int = 2) -> str:
     sign = "+" if val > 0 else ""
     return f"{sign}{val:.{digits}f}"
+
+
+def _fmt_local_dt(dt_val: Any, tz_str: str, date_only: bool = False) -> str:
+    """Formats a datetime or ISO string strictly in the target local timezone with short TZ abbr."""
+    if not dt_val:
+        return "—"
+    try:
+        if isinstance(dt_val, str):
+            dt = dt_parser.parse(dt_val)
+        else:
+            dt = dt_val
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        tz_obj = zoneinfo.ZoneInfo(tz_str or "Asia/Kolkata")
+        loc = dt.astimezone(tz_obj)
+        if date_only:
+            return loc.strftime("%Y-%m-%d")
+        tz_abbr = loc.tzname() or tz_str
+        return f"{loc.strftime('%d-%m-%Y %H:%M:%S')} {tz_abbr}"
+    except Exception:
+        return str(dt_val)
+
+
+def _fmt_local_time_only(local_str: Optional[str], tz_abbr: str) -> str:
+    """Formats 'YYYY-MM-DD HH:MM:SS' as 'HH:MM:SS <TZ>'."""
+    if not local_str:
+        return "—"
+    parts = str(local_str).split(" ")
+    t_part = parts[1] if len(parts) > 1 else parts[0]
+    return f"{t_part} {tz_abbr}".strip()
 
 
 def build_full_audit_markdown(
@@ -147,11 +180,17 @@ def build_full_audit_markdown(
 
     lines: List[str] = []
     add = lines.append
+    analysis_tz = transit_tz or active_tz or "Asia/Kolkata"
+    birth_tz = active_tz or "Asia/Kolkata"
+    birth_tz_abbr = bp.get("tz_abbr") or (dt_utc.astimezone(zoneinfo.ZoneInfo(birth_tz)).tzname() or birth_tz)
+    nak_display = str(bp.get("nakshatra_name_en") or "—")
+    if "(Pada" not in nak_display and bp.get("nakshatra_pada"):
+        nak_display = f"{nak_display} (Pada {bp['nakshatra_pada']})"
 
     add(f"# Full-Application Classical & Mathematical Audit — {chart_name}")
     add("")
-    add(f"- **Generated (UTC):** `{datetime.now(timezone.utc).isoformat()}`")
-    add(f"- **Analysis Timestamp (UTC):** `{wb['target_datetime']}`")
+    add(f"- **Generated:** `{_fmt_local_dt(datetime.now(timezone.utc), analysis_tz)}`")
+    add(f"- **Analysis Timestamp:** `{_fmt_local_dt(wb['target_datetime'], analysis_tz)}`")
     add(f"- **Ayanamsa:** `{ayanamsa_id}` (`{format_dms(chart_state.ayanamsa_value)}`, `{chart_state.ayanamsa_value:.6f}°`)")
     add(f"- **Node Mode:** `{node_calc}`")
     add("")
@@ -164,14 +203,14 @@ def build_full_audit_markdown(
     add("| Parameter | Value |")
     add("| :--- | :--- |")
     add(f"| Native Name | **{chart_name}** |")
-    add(f"| Birth Place | {place_name or 'N/A'} (`{lat:.4f}°`, `{lon:.4f}°`, `{active_tz}`) |")
-    add(f"| Birth Datetime (UTC) | `{dt_utc.isoformat()}` |")
+    add(f"| Birth Place | {place_name or 'N/A'} (`{lat:.4f}°`, `{lon:.4f}°`, `{birth_tz}`) |")
+    add(f"| Birth Datetime (Local) | `{_fmt_local_dt(dt_utc, birth_tz)}` |")
     add(f"| Julian Day (UT) | `{jd:.6f}` |")
     add(f"| Sidereal Ayanamsa | `{format_dms(chart_state.ayanamsa_value)}` (`{chart_state.ayanamsa_value:.6f}°`) |")
-    add(f"| Sunrise / Sunset (Local) | `↑ {bp.get('sunrise_local', '—')}` / `↓ {bp.get('sunset_local', '—')}` |")
+    add(f"| Sunrise / Sunset (Local) | `↑ {_fmt_local_time_only(bp.get('sunrise_local'), birth_tz_abbr)}` / `↓ {_fmt_local_time_only(bp.get('sunset_local'), birth_tz_abbr)}` |")
     add(f"| Vara (Weekday & Lord) | **{bp.get('vara_name_en', '—')}** (Lord: `{bp.get('vara_lord', '—')}`) |")
     add(f"| Tithi (& Lord) | **{bp.get('tithi_name_en', '—')}** (Lord: `{bp.get('tithi_lord', '—')}`) |")
-    add(f"| Janma Nakshatra & Pada | **{bp.get('nakshatra_name_en', '—')} · Pada {bp.get('nakshatra_pada', '—')}** (Lord: `{bp.get('nakshatra_lord', '—')}`) |")
+    add(f"| Janma Nakshatra & Pada | **{nak_display}** (Lord: `{bp.get('nakshatra_lord', '—')}`) |")
     add(f"| Nitya Yoga | **{bp.get('yoga_name_en', '—')}** |")
     add(f"| Karana | **{bp.get('karana_name_en', '—')}** |")
     add("")
@@ -317,7 +356,12 @@ def build_full_audit_markdown(
         add("")
         add(f"- **D1 Sign / House:** `{ns.d1_sign}` (`H{ns.house_num}`) · **D1 Dignity:** `{ns.d1_sign_dignity}` · **House SAV:** `{ns.house_sav}`")
         add(f"- **Nakshatra / Pada:** `{ns.nakshatra_name} · P{ns.pada}` ({ns.nakshatra_lord_summary})")
-        add(f"- **Dispositor:** `{ns.dispositor_name.title()}` in `H{ns.dispositor_house}` (`{ns.dispositor_strength_pct:.1f}%` Shadbala, `{ns.dispositor_dignity}`)")
+        nb_tag = " · Neecha Bhanga" if ns.dispositor_neecha_bhanga else ""
+        comb_tag = " · Combust" if ns.dispositor_combust else ""
+        add(
+            f"- **Dispositor:** `{ns.dispositor_name.title()}` in `H{ns.dispositor_house}` "
+            f"(`{ns.dispositor_strength_pct:.1f}%` Shadbala, {ns.dispositor_dignity.replace('_', ' ').title()}{nb_tag}{comb_tag})"
+        )
         add(f"- **D9 Navamsa:** `{ns.d9_sign}` (`{ns.d9_dignity}`)")
         add(f"- **Drishti & Conjunctions:** {', '.join(ns.aspects_and_conjunctions) if ns.aspects_and_conjunctions else 'None'}")
         add(f"- **Result Tendency:** `{ns.result_tendency}` — {ns.tendency_reason}")
@@ -398,7 +442,7 @@ def build_full_audit_markdown(
     for sys_key, sys_title in [("vimshottari", "Vimshottari"), ("yogini", "Yogini"), ("chara", "Jaimini Chara")]:
         chain = ts[sys_key]["chain"]
         add(f"- **{sys_title}:** " + " > ".join(
-            f"`{c.get('raw_name', '')}` ({c.get('start_date', '')[:10]} → {c.get('end_date', '')[:10]})"
+            f"`{c.get('raw_name', '')}` ({_fmt_local_dt(c.get('start_utc') or c.get('start_date'), birth_tz, date_only=True)} → {_fmt_local_dt(c.get('end_utc') or c.get('end_date'), birth_tz, date_only=True)})"
             for c in chain
         ))
     add("")
@@ -462,7 +506,7 @@ def build_full_audit_markdown(
     add("| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
 
     scopes = [("Overview", wb["overview"])] + [
-        (f"H{h} {HOUSE_LIFE_AREA_LABELS[h]['short']}", wb["life_areas"][str(h)])
+        (HOUSE_LIFE_AREA_LABELS[h]["short"], wb["life_areas"][str(h)])
         for h in range(1, 13)
     ]
     for label, sc in scopes:

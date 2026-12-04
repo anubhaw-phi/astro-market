@@ -156,8 +156,7 @@ interface BirthPanchanga {
   karana_name_hi: string;
   sunrise_local: string;
   sunset_local: string;
-  sunrise_utc: string;
-  sunset_utc: string;
+  tz_abbr?: string;
 }
 
 interface SadeSatiPeriodItem {
@@ -1149,7 +1148,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               <span>
                 <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Nakshatra:</strong>{' '}
                 <strong>
-                  {lang === 'hi' ? payload.birth_panchanga.nakshatra_name_hi : payload.birth_panchanga.nakshatra_name_en} · P{payload.birth_panchanga.nakshatra_pada}
+                  {lang === 'hi' ? payload.birth_panchanga.nakshatra_name_hi : payload.birth_panchanga.nakshatra_name_en}
                 </strong>{' '}
                 <span style={{ color: 'var(--text-muted)', fontSize: '10.5px' }}>({payload.birth_panchanga.nakshatra_lord})</span>
               </span>
@@ -1170,6 +1169,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               <Sun size={12} color="var(--accent)" />
               <span>
                 ↑ {payload.birth_panchanga.sunrise_local.slice(11, 16)} · ↓ {payload.birth_panchanga.sunset_local.slice(11, 16)}
+                {payload.birth_panchanga.tz_abbr ? ` ${payload.birth_panchanga.tz_abbr}` : ''}
               </span>
             </div>
           </section>
@@ -2850,7 +2850,17 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', background: 'var(--surface-2)', padding: '8px 10px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>
                 {isGochar ? (
                   <span>
-                    <strong>Transit Timestamp:</strong> {payload.target_datetime.slice(0, 16).replace('T', ' ')}
+                    <strong>Transit Timestamp:</strong>{' '}
+                    {new Date(payload.target_datetime).toLocaleString('en-IN', {
+                      timeZone: loc?.tz || defaultTz,
+                      year: 'numeric',
+                      month: '2-digit',
+                      day: '2-digit',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      hour12: false,
+                      timeZoneName: 'short',
+                    })}
                     {loc ? ` · ${loc.tz} (${Number(loc.lat).toFixed(2)}°, ${Number(loc.lon).toFixed(2)}°)` : ''}
                   </span>
                 ) : (

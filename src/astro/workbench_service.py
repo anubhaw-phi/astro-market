@@ -1366,6 +1366,15 @@ def build_prediction_workbench(
             f"Monitor Caution: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in caution_houses)}",
         ],
     }
+    overview_summary["natal_promise_pct"] = round(
+        sum(float(p["points"]) for p in overview_summary["natal_breakdown"].values()),
+        1,
+    )
+    overview_summary["timing_favorability_pct"] = round(
+        sum(float(p["points"]) for p in overview_summary["timing_breakdown"].values()),
+        1,
+    )
+    overview_summary["timing_risk_pct"] = round(100.0 - overview_summary["timing_favorability_pct"], 1)
 
     # 7. Timing & Varshaphal Strip
     timing_strip = {
@@ -1405,11 +1414,14 @@ def build_prediction_workbench(
     }
 
     # 8. Birth Panchanga (5-Limb Birth DNA — BPHS Ch. 3)
+    import zoneinfo
+    birth_tz_obj = zoneinfo.ZoneInfo(active_tz or "Asia/Kolkata")
+    birth_tz_abbr = dt_utc.astimezone(birth_tz_obj).tzname() or active_tz
     birth_panch = calculate_comprehensive_panchanga(
-        dt_utc=chart_state.datetime_utc,
-        lat=chart_state.latitude,
-        lon=chart_state.longitude,
-        tz_str=chart_state.timezone,
+        dt_utc=dt_utc,
+        lat=lat,
+        lon=lon,
+        tz_str=active_tz or "Asia/Kolkata",
         natal_moon_nakshatra=grahas["moon"].nakshatra,
         natal_moon_rashi=grahas["moon"].rashi,
     )
@@ -1441,8 +1453,7 @@ def build_prediction_workbench(
         "karana_name_hi": birth_panch.karana.name_hi,
         "sunrise_local": birth_panch.solar_times.sunrise_local,
         "sunset_local": birth_panch.solar_times.sunset_local,
-        "sunrise_utc": birth_panch.solar_times.sunrise_utc,
-        "sunset_utc": birth_panch.solar_times.sunset_utc,
+        "tz_abbr": birth_tz_abbr,
     }
 
     return {
