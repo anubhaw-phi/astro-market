@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Calendar } from 'lucide-react';
-import { formatDateDDMMYYYY, formatDateTimeDDMMYYYY } from '../utils/timezone';
+import { formatDateTimeDDMMYYYY } from '../utils/timezone';
 
 interface DateInputProps {
   id?: string;
@@ -13,7 +13,7 @@ interface DateInputProps {
   title?: string;
 }
 
-/** Date input that displays DD-MM-YYYY while storing YYYY-MM-DD internally and keeping native calendar picker access. */
+/** Auto-advancing segmented Date input (DD - MM - YYYY) storing YYYY-MM-DD internally with calendar picker access. */
 export const DateDDMMYYYYInput: React.FC<DateInputProps> = ({
   id,
   value,
@@ -24,28 +24,88 @@ export const DateDDMMYYYYInput: React.FC<DateInputProps> = ({
   'data-testid': dataTestId,
   title,
 }) => {
-  const [draft, setDraft] = useState<string>(() => (value ? formatDateDDMMYYYY(value) : ''));
+  const parseIso = (iso: string) => {
+    const m = (iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? { dd: m[3], mm: m[2], yyyy: m[1] } : { dd: '', mm: '', yyyy: '' };
+  };
+
+  const [dd, setDd] = useState<string>(() => parseIso(value).dd);
+  const [mm, setMm] = useState<string>(() => parseIso(value).mm);
+  const [yyyy, setYyyy] = useState<string>(() => parseIso(value).yyyy);
+
+  const ddRef = useRef<HTMLInputElement>(null);
+  const mmRef = useRef<HTMLInputElement>(null);
+  const yyyyRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setDraft(value ? formatDateDDMMYYYY(value) : '');
+    const p = parseIso(value);
+    if (value) {
+      setDd(p.dd);
+      setMm(p.mm);
+      setYyyy(p.yyyy);
+    } else if (!dd && !mm && !yyyy) {
+      setDd('');
+      setMm('');
+      setYyyy('');
+    }
   }, [value]);
 
-  const handleTextChange = (raw: string) => {
-    setDraft(raw);
-    const trimmed = raw.trim();
-    if (!trimmed) {
+  const emitIfComplete = (dVal: string, mVal: string, yVal: string) => {
+    if (!dVal && !mVal && !yVal) {
       onChange('');
       return;
     }
-    const m = trimmed.match(/^(\d{2})-(\d{2})-(\d{4})$/);
-    if (m) {
-      const dd = Number(m[1]);
-      const mm = Number(m[2]);
-      const yyyy = Number(m[3]);
-      if (dd >= 1 && dd <= 31 && mm >= 1 && mm <= 12 && yyyy >= 1800 && yyyy <= 2200) {
-        onChange(`${m[3]}-${m[2]}-${m[1]}`);
+    if (dVal.length === 2 && mVal.length === 2 && yVal.length === 4) {
+      const dn = Number(dVal);
+      const mn = Number(mVal);
+      const yn = Number(yVal);
+      if (dn >= 1 && dn <= 31 && mn >= 1 && mn <= 12 && yn >= 1800 && yn <= 2200) {
+        onChange(`${yVal}-${mVal}-${dVal}`);
       }
     }
+  };
+
+  const handleDdChange = (raw: string) => {
+    const digits = raw.replace(/\D/g, '').slice(0, 2);
+    setDd(digits);
+    emitIfComplete(digits, mm, yyyy);
+    if (digits.length === 2) {
+      const dn = Number(digits);
+      if (dn >= 1 && dn <= 31) {
+        mmRef.current?.focus();
+        mmRef.current?.select();
+      }
+    }
+  };
+
+  const handleMmChange = (raw: string) => {
+    const digits = raw.replace(/\D/g, '').slice(0, 2);
+    setMm(digits);
+    emitIfComplete(dd, digits, yyyy);
+    if (digits.length === 2) {
+      const mn = Number(digits);
+      if (mn >= 1 && mn <= 12) {
+        yyyyRef.current?.focus();
+        yyyyRef.current?.select();
+      }
+    }
+  };
+
+  const handleYyyyChange = (raw: string) => {
+    const digits = raw.replace(/\D/g, '').slice(0, 4);
+    setYyyy(digits);
+    emitIfComplete(dd, mm, digits);
+  };
+
+  const segStyle: React.CSSProperties = {
+    border: 'none',
+    background: 'transparent',
+    padding: '2px 0',
+    fontSize: 'inherit',
+    fontFamily: 'var(--font-mono)',
+    color: 'var(--text)',
+    textAlign: 'center',
+    outline: 'none',
   };
 
   return (
@@ -54,37 +114,66 @@ export const DateDDMMYYYYInput: React.FC<DateInputProps> = ({
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: '4px',
+        gap: '2px',
         background: 'var(--surface-2)',
         border: '1px solid var(--border)',
         borderRadius: 'var(--radius)',
         paddingInline: '6px',
-        minBlockSize: '26px',
+        minBlockSize: '28px',
         ...style,
       }}
       title={title || 'DD-MM-YYYY'}
     >
       <input
+        ref={ddRef}
         id={id}
         type="text"
-        value={draft}
-        onChange={(e) => handleTextChange(e.target.value)}
-        placeholder="DD-MM-YYYY"
+        inputMode="numeric"
+        value={dd}
+        onChange={(e) => handleDdChange(e.target.value)}
+        placeholder="DD"
+        maxLength={2}
         required={required}
         data-testid={dataTestId}
-        style={{
-          border: 'none',
-          background: 'transparent',
-          padding: '2px 0',
-          fontSize: 'inherit',
-          fontFamily: 'var(--font-mono)',
-          color: 'var(--text)',
-          width: '10.8ch',
-          flex: 1,
-          minInlineSize: '10.8ch',
-          outline: 'none',
-          boxShadow: 'none',
+        style={{ ...segStyle, width: '2.4ch', minInlineSize: '2.4ch' }}
+      />
+      <span style={{ color: 'var(--text-muted)', userSelect: 'none' }}>-</span>
+      <input
+        ref={mmRef}
+        type="text"
+        inputMode="numeric"
+        value={mm}
+        onChange={(e) => handleMmChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Backspace' && !mm) {
+            e.preventDefault();
+            ddRef.current?.focus();
+          }
         }}
+        placeholder="MM"
+        maxLength={2}
+        required={required}
+        data-testid={dataTestId ? `${dataTestId}-mm` : undefined}
+        style={{ ...segStyle, width: '2.6ch', minInlineSize: '2.6ch' }}
+      />
+      <span style={{ color: 'var(--text-muted)', userSelect: 'none' }}>-</span>
+      <input
+        ref={yyyyRef}
+        type="text"
+        inputMode="numeric"
+        value={yyyy}
+        onChange={(e) => handleYyyyChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Backspace' && !yyyy) {
+            e.preventDefault();
+            mmRef.current?.focus();
+          }
+        }}
+        placeholder="YYYY"
+        maxLength={4}
+        required={required}
+        data-testid={dataTestId ? `${dataTestId}-yyyy` : undefined}
+        style={{ ...segStyle, width: '4.4ch', minInlineSize: '4.4ch', flex: 1, textAlign: 'left' }}
       />
       <span
         style={{
@@ -227,6 +316,208 @@ export const DateTimeDDMMYYYYInput: React.FC<DateTimeInputProps> = ({
           }}
         />
       </span>
+    </div>
+  );
+};
+
+interface TimeInputProps {
+  value: string; // HH:MM or HH:MM:SS
+  onChange: (hhmmss: string) => void;
+  style?: React.CSSProperties;
+  required?: boolean;
+  'data-testid'?: string;
+}
+
+/** Auto-advancing 24h segmented Time input (HH : MM) with optional + sec toggle for BTR/Prashna. */
+export const SegmentedTimeInput: React.FC<TimeInputProps> = ({
+  value,
+  onChange,
+  style,
+  required,
+  'data-testid': dataTestId,
+}) => {
+  const parseTime = (val: string) => {
+    const m = (val || '').trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+    if (!m) return { hh: '', mm: '', ss: '00' };
+    return {
+      hh: m[1].padStart(2, '0'),
+      mm: m[2].padStart(2, '0'),
+      ss: (m[3] || '00').padStart(2, '0'),
+    };
+  };
+
+  const init = parseTime(value);
+  const [hh, setHh] = useState<string>(() => init.hh);
+  const [mm, setMm] = useState<string>(() => init.mm);
+  const [ss, setSs] = useState<string>(() => init.ss);
+  const [showSec, setShowSec] = useState<boolean>(() => Boolean(init.ss && init.ss !== '00'));
+
+  const hhRef = useRef<HTMLInputElement>(null);
+  const mmRef = useRef<HTMLInputElement>(null);
+  const ssRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const p = parseTime(value);
+    if (value) {
+      setHh(p.hh);
+      setMm(p.mm);
+      setSs(p.ss);
+      if (p.ss && p.ss !== '00') setShowSec(true);
+    }
+  }, [value]);
+
+  const emitIfComplete = (hVal: string, mVal: string, sVal: string, secVisible: boolean) => {
+    if (hVal.length === 2 && mVal.length === 2) {
+      const hn = Number(hVal);
+      const mn = Number(mVal);
+      const sn = secVisible && sVal.length === 2 ? Number(sVal) : 0;
+      if (hn >= 0 && hn <= 23 && mn >= 0 && mn <= 59 && sn >= 0 && sn <= 59) {
+        const sStr = secVisible && sVal.length === 2 ? sVal : '00';
+        onChange(`${hVal}:${mVal}:${sStr}`);
+      }
+    }
+  };
+
+  const handleHhChange = (raw: string) => {
+    const digits = raw.replace(/\D/g, '').slice(0, 2);
+    setHh(digits);
+    emitIfComplete(digits, mm, ss, showSec);
+    if (digits.length === 2) {
+      const hn = Number(digits);
+      if (hn >= 0 && hn <= 23) {
+        mmRef.current?.focus();
+        mmRef.current?.select();
+      }
+    }
+  };
+
+  const handleMmChange = (raw: string) => {
+    const digits = raw.replace(/\D/g, '').slice(0, 2);
+    setMm(digits);
+    emitIfComplete(hh, digits, ss, showSec);
+    if (showSec && digits.length === 2) {
+      const mn = Number(digits);
+      if (mn >= 0 && mn <= 59) {
+        ssRef.current?.focus();
+        ssRef.current?.select();
+      }
+    }
+  };
+
+  const handleSsChange = (raw: string) => {
+    const digits = raw.replace(/\D/g, '').slice(0, 2);
+    setSs(digits);
+    emitIfComplete(hh, mm, digits, true);
+  };
+
+  const segStyle: React.CSSProperties = {
+    border: 'none',
+    background: 'transparent',
+    padding: '2px 0',
+    fontSize: 'inherit',
+    fontFamily: 'var(--font-mono)',
+    color: 'var(--text)',
+    textAlign: 'center',
+    outline: 'none',
+  };
+
+  return (
+    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', width: '100%', ...style }}>
+      <div
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '2px',
+          background: 'var(--surface-2)',
+          border: '1px solid var(--border)',
+          borderRadius: 'var(--radius)',
+          paddingInline: '8px',
+          minBlockSize: '28px',
+          flex: 1,
+        }}
+        title={showSec ? 'HH:MM:SS (24h)' : 'HH:MM (24h)'}
+      >
+        <input
+          ref={hhRef}
+          type="text"
+          inputMode="numeric"
+          value={hh}
+          onChange={(e) => handleHhChange(e.target.value)}
+          placeholder="HH"
+          maxLength={2}
+          required={required}
+          data-testid={dataTestId}
+          style={{ ...segStyle, width: '2.4ch', minInlineSize: '2.4ch' }}
+        />
+        <span style={{ color: 'var(--text-muted)', userSelect: 'none' }}>:</span>
+        <input
+          ref={mmRef}
+          type="text"
+          inputMode="numeric"
+          value={mm}
+          onChange={(e) => handleMmChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Backspace' && !mm) {
+              e.preventDefault();
+              hhRef.current?.focus();
+            }
+          }}
+          placeholder="MM"
+          maxLength={2}
+          required={required}
+          data-testid={dataTestId ? `${dataTestId}-mm` : undefined}
+          style={{ ...segStyle, width: '2.6ch', minInlineSize: '2.6ch' }}
+        />
+        {showSec && (
+          <>
+            <span style={{ color: 'var(--text-muted)', userSelect: 'none' }}>:</span>
+            <input
+              ref={ssRef}
+              type="text"
+              inputMode="numeric"
+              value={ss}
+              onChange={(e) => handleSsChange(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Backspace' && !ss) {
+                  e.preventDefault();
+                  mmRef.current?.focus();
+                }
+              }}
+              placeholder="SS"
+              maxLength={2}
+              data-testid={dataTestId ? `${dataTestId}-ss` : undefined}
+              style={{ ...segStyle, width: '2.4ch', minInlineSize: '2.4ch' }}
+            />
+          </>
+        )}
+      </div>
+      <button
+        type="button"
+        data-testid="toggle-time-seconds"
+        className="badge"
+        onClick={() => {
+          const next = !showSec;
+          setShowSec(next);
+          if (!next) {
+            setSs('00');
+            emitIfComplete(hh, mm, '00', false);
+          } else {
+            setTimeout(() => ssRef.current?.focus(), 0);
+          }
+        }}
+        style={{
+          cursor: 'pointer',
+          fontSize: '10.5px',
+          padding: '2px 7px',
+          whiteSpace: 'nowrap',
+          background: showSec ? 'var(--accent-subtle)' : 'var(--surface-2)',
+          color: showSec ? 'var(--accent)' : 'var(--text-muted)',
+          borderColor: showSec ? 'var(--accent)' : 'var(--border)',
+        }}
+        title="Toggle seconds for Birth Time Rectification (BTR) / Prashna"
+      >
+        {showSec ? '− sec' : '+ sec'}
+      </button>
     </div>
   );
 };

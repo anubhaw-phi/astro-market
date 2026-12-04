@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { X, Search, AlertCircle, AlertTriangle } from 'lucide-react';
 import { API_BASE } from '../services/api';
 import { formatDateDDMMYYYY } from '../utils/timezone';
-import { DateDDMMYYYYInput } from './DateInputs';
+import { DateDDMMYYYYInput, SegmentedTimeInput } from './DateInputs';
 
 interface PlaceItem {
   geonameid: number;
@@ -51,6 +51,7 @@ export const NewKundaliDialog: React.FC<Props> = ({
   const [placeResults, setPlaceResults] = useState<PlaceItem[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const skipPlaceSearchRef = useRef<boolean>(false);
 
   // UTC preview & feedback state
   const [utcPreview, setUtcPreview] = useState<string>('');
@@ -112,6 +113,10 @@ export const NewKundaliDialog: React.FC<Props> = ({
 
   // Debounced search for places
   useEffect(() => {
+    if (skipPlaceSearchRef.current) {
+      skipPlaceSearchRef.current = false;
+      return;
+    }
     if (placeQuery.trim().length < 2) {
       setPlaceResults([]);
       setShowDropdown(false);
@@ -373,16 +378,12 @@ export const NewKundaliDialog: React.FC<Props> = ({
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: 500, marginBottom: 'var(--space-1)' }}>
-                  {lang === 'hi' ? 'समय (24-घंटे, से.) *' : 'Time (24h, with sec) *'}
+                  {lang === 'hi' ? 'समय (24-घंटे) *' : 'Time (24h) *'}
                 </label>
-                <input
-                  type="text"
+                <SegmentedTimeInput
                   value={time}
-                  onChange={(e) => setTime(e.target.value)}
-                  placeholder="HH:MM:SS"
-                  pattern="[0-2]?[0-9]:[0-5][0-9](:[0-5][0-9])?"
+                  onChange={(val) => setTime(val)}
                   required
-                  style={{ width: '100%', fontFamily: 'var(--font-mono)' }}
                   data-testid="input-kundali-time"
                 />
               </div>
@@ -443,7 +444,12 @@ export const NewKundaliDialog: React.FC<Props> = ({
                   {placeResults.map((p) => (
                     <div
                       key={p.geonameid}
-                      onClick={() => handleSelectPlace(p)}
+                      data-testid={`place-option-${p.geonameid}`}
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        skipPlaceSearchRef.current = true;
+                        handleSelectPlace(p);
+                      }}
                       style={{
                         padding: 'var(--space-1) var(--space-2)',
                         cursor: 'pointer',

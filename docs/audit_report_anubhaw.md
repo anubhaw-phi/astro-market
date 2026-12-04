@@ -1,6 +1,6 @@
 # Full-Application Classical & Mathematical Audit — Anubhaw
 
-- **Generated:** `04-12-2026 14:27:42 IST`
+- **Generated:** `04-12-2026 15:10:21 IST`
 - **Analysis Timestamp:** `04-12-2026 14:15:00 IST`
 - **Ayanamsa:** `lahiri_chitra_paksha` (`23° 47' 20"`, `23.788901°`)
 - **Node Mode:** `true_node`
@@ -277,3 +277,236 @@
 | **H10 Career** | **`75.5%`** | `19.62` | `18.07` | `15.68` | `11.40` | `10.72` | **`73.5%`** | `34.80` | `8.70` | `15.00` | `15.00` |
 | **H11 Gains** | **`72.5%`** | `20.64` | `16.22` | `15.42` | `7.80` | `12.38` | **`58.6%`** | `20.80` | `9.06` | `15.00` | `13.75` |
 | **H12 Expenses/Foreign** | **`82.3%`** | `24.43` | `22.95` | `16.44` | `11.40` | `7.11` | **`75.7%`** | `35.52` | `11.41` | `15.00` | `13.75` |
+
+## 10. Explicit Graha Drishti & Jaimini Rashi Drishti Matrix
+
+### 10a. Planetary Outgoing Graha Drishti
+
+| Planet | D1 Sign (H#) | Aspect Offsets | Houses Aspected | Natal Planets Aspected |
+| :--- | :--- | :--- | :--- | :--- |
+| **Sun** | kumbha (H8) | 7th | H4 | Rahu |
+| **Moon** | karka (H1) | 7th | H4 | Rahu |
+| **Mars** | karka (H1) | 4th, 7th, 8th | H1, H4, H5 | Moon, Mars, Rahu, Jupiter |
+| **Mercury** | makara (H7) | 7th | H4 | Rahu |
+| **Jupiter** | vrishchika (H5) | 5th, 7th, 9th | H2, H4, H6 | Rahu, Venus |
+| **Venus** | dhanu (H6) | 7th | H4 | Rahu |
+| **Saturn** | kumbha (H8) | 3rd, 7th, 10th | H4, H7, H12 | Rahu, Mercury |
+| **Rahu** | tula (H4) | 5th, 7th, 9th | H2, H4, H6 | Rahu, Venus |
+| **Ketu** | mesha (H10) | 5th, 7th, 9th | H2, H4, H6 | Rahu, Venus |
+
+### 10b. 12-House Incoming Graha & Jaimini Rashi Drishti
+
+| House | Rashi | Incoming Graha Drishti | Incoming Jaimini Rashi Drishti |
+| :---: | :--- | :--- | :--- |
+| **H1** | karka | Mercury (7th_full), Jupiter (jupiter_9th) | Sun (H8), Jupiter (H5), Saturn (H8) |
+| **H2** | simha | Sun (7th_full), Saturn (7th_full), Ketu (ketu_5th) | Mercury (H7), Rahu (H4), Ketu (H10) |
+| **H3** | kanya | — | Venus (H6) |
+| **H4** | tula | Mars (mars_4th), Ketu (7th_full) | Sun (H8), Saturn (H8) |
+| **H5** | vrishchika | Saturn (saturn_10th) | Moon (H1), Mars (H1), Mercury (H7), Ketu (H10) |
+| **H6** | dhanu | Ketu (ketu_9th) | — |
+| **H7** | makara | Moon (7th_full), Mars (7th_full) | Jupiter (H5) |
+| **H8** | kumbha | Mars (mars_8th), Rahu (rahu_5th) | Moon (H1), Mars (H1), Rahu (H4), Ketu (H10) |
+| **H9** | meena | Jupiter (jupiter_5th) | Venus (H6) |
+| **H10** | mesha | Saturn (saturn_3rd), Rahu (7th_full) | Sun (H8), Jupiter (H5), Saturn (H8) |
+| **H11** | vrishabha | Jupiter (7th_full) | Moon (H1), Mars (H1), Mercury (H7), Rahu (H4) |
+| **H12** | mithuna | Venus (7th_full), Rahu (rahu_9th) | Venus (H6) |
+
+## 11. Nadi Astrology (*Bhrigu Nandi Nadi*) Directional Linkage Table
+
+| Graha (Sign · Deg) | 1-5-9 Trine Planets | 2nd-From (Future Progression) | 12th-From (Past Foundation) | 7th-From (Opposition / Challenge) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Sun** (kumbha 0.5°) | Saturn (kumbha 18.7°), Rahu (tula 15.0°) | — | Mercury (makara 12.3°) | — |
+| **Moon** (karka 5.7°) | Mars (karka 28.6°), Jupiter (vrishchika 18.3°) | — | — | Mercury (makara 12.3°) |
+| **Mars** (karka 28.6°) | Moon (karka 5.7°), Jupiter (vrishchika 18.3°) | — | — | Mercury (makara 12.3°) |
+| **Mercury** (makara 12.3°) | — | Sun (kumbha 0.5°), Saturn (kumbha 18.7°) | Venus (dhanu 15.9°) | Moon (karka 5.7°), Mars (karka 28.6°) |
+| **Jupiter** (vrishchika 18.3°) | Moon (karka 5.7°), Mars (karka 28.6°) | Venus (dhanu 15.9°) | Rahu (tula 15.0°) | — |
+| **Venus** (dhanu 15.9°) | Ketu (mesha 15.0°) | Mercury (makara 12.3°) | Jupiter (vrishchika 18.3°) | — |
+| **Saturn** (kumbha 18.7°) | Sun (kumbha 0.5°), Rahu (tula 15.0°) | — | Mercury (makara 12.3°) | — |
+| **Rahu** (tula 15.0°) | Sun (kumbha 0.5°), Saturn (kumbha 18.7°) | Jupiter (vrishchika 18.3°) | — | Ketu (mesha 15.0°) |
+| **Ketu** (mesha 15.0°) | Venus (dhanu 15.9°) | — | — | Rahu (tula 15.0°) |
+
+## 12. Detected Classical Yogas & Doshas
+
+**Active Yogas/Doshas:** `6` · **Cancelled:** `0`
+
+| Yoga / Dosha | Group | Planets | Houses / Citation | Classical Effect |
+| :--- | :--- | :--- | :--- | :--- |
+| **Sarala Yoga** | Vipareeta | Saturn | H8, H8 (Phaladeepika Ch. 6 v. 58) | Lord of H8 (Saturn) occupies dusthana house H8. |
+| **Neecha Bhanga Raja Yoga (Mars)** | Neecha Bhanga | Mars, Moon | H1, H1 (BPHS Ch. 34 v. 28-30; Phaladeepika Ch. 6 v. 26-28) | Debilitation of Mars cancelled by: Dispositor (Moon) in Kendra from Lagna (H1) or Moon (1); Dispositor (Moon) directly aspects debilitated planet. |
+| **Kendra-Trikona Raja Yoga (Moon-Mars)** | Raja | Moon, Mars | H1, H1 (BPHS Ch. 34 v. 13-14) | Kendra lord H1 (Moon) and Trikona lord H5 (Mars) associate. |
+| **Chandra-Mangala Yoga** | Dhana | Moon, Mars | H1 (BPHS Ch. 35 v. 18) | Moon and Mars are conjunct in the same sign. |
+| **Dhana Yoga (H1-H5)** | Dhana | Moon, Mars | H1, H1 (BPHS Ch. 35 v. 1-8) | Lord of H1 (Moon) and Lord of H5 (Mars) associate. |
+| **Vasi Yoga** | others | Mercury | H7 (Brihat Jataka Ch. 13 v. 1) | Planet(s) (mercury) in 12th from Sun. |
+
+## 13. 10-Year Forward Dasha Timeline (`MD > AD > PD`) & BPHS Fruits/Cautions
+
+### 13a. Vimshottari 10-Year Forward Schedule (Local Dates)
+
+| MD | AD | PD | Start Date | End Date |
+| :--- | :--- | :--- | :---: | :---: |
+| Mercury | Saturn | Mars | `2026-10-12` | `2026-12-08` |
+| Mercury | Saturn | Rahu | `2026-12-08` | `2027-05-04` |
+| Mercury | Saturn | Jupiter | `2027-05-04` | `2027-09-12` |
+| Ketu | Ketu | Ketu | `2027-09-12` | `2027-09-21` |
+| Ketu | Ketu | Venus | `2027-09-21` | `2027-10-16` |
+| Ketu | Ketu | Sun | `2027-10-16` | `2027-10-23` |
+| Ketu | Ketu | Moon | `2027-10-23` | `2027-11-05` |
+| Ketu | Ketu | Mars | `2027-11-05` | `2027-11-14` |
+| Ketu | Ketu | Rahu | `2027-11-14` | `2027-12-06` |
+| Ketu | Ketu | Jupiter | `2027-12-06` | `2027-12-26` |
+| Ketu | Ketu | Saturn | `2027-12-26` | `2028-01-18` |
+| Ketu | Ketu | Mercury | `2028-01-18` | `2028-02-09` |
+| Ketu | Venus | Venus | `2028-02-09` | `2028-04-20` |
+| Ketu | Venus | Sun | `2028-04-20` | `2028-05-11` |
+| Ketu | Venus | Moon | `2028-05-11` | `2028-06-15` |
+| Ketu | Venus | Mars | `2028-06-15` | `2028-07-10` |
+| Ketu | Venus | Rahu | `2028-07-10` | `2028-09-12` |
+| Ketu | Venus | Jupiter | `2028-09-12` | `2028-11-08` |
+| Ketu | Venus | Saturn | `2028-11-08` | `2029-01-14` |
+| Ketu | Venus | Mercury | `2029-01-14` | `2029-03-16` |
+| Ketu | Venus | Ketu | `2029-03-16` | `2029-04-10` |
+| Ketu | Sun | Sun | `2029-04-10` | `2029-04-16` |
+| Ketu | Sun | Moon | `2029-04-16` | `2029-04-27` |
+| Ketu | Sun | Mars | `2029-04-27` | `2029-05-04` |
+| Ketu | Sun | Rahu | `2029-05-04` | `2029-05-23` |
+| Ketu | Sun | Jupiter | `2029-05-23` | `2029-06-09` |
+| Ketu | Sun | Saturn | `2029-06-09` | `2029-06-30` |
+| Ketu | Sun | Mercury | `2029-06-30` | `2029-07-18` |
+| Ketu | Sun | Ketu | `2029-07-18` | `2029-07-25` |
+| Ketu | Sun | Venus | `2029-07-25` | `2029-08-16` |
+| Ketu | Moon | Moon | `2029-08-16` | `2029-09-02` |
+| Ketu | Moon | Mars | `2029-09-02` | `2029-09-15` |
+| Ketu | Moon | Rahu | `2029-09-15` | `2029-10-17` |
+| Ketu | Moon | Jupiter | `2029-10-17` | `2029-11-14` |
+| Ketu | Moon | Saturn | `2029-11-14` | `2029-12-18` |
+| Ketu | Moon | Mercury | `2029-12-18` | `2030-01-17` |
+| Ketu | Moon | Ketu | `2030-01-17` | `2030-01-29` |
+| Ketu | Moon | Venus | `2030-01-29` | `2030-03-06` |
+| Ketu | Moon | Sun | `2030-03-06` | `2030-03-17` |
+| Ketu | Mars | Mars | `2030-03-17` | `2030-03-25` |
+| Ketu | Mars | Rahu | `2030-03-25` | `2030-04-17` |
+| Ketu | Mars | Jupiter | `2030-04-17` | `2030-05-07` |
+| Ketu | Mars | Saturn | `2030-05-07` | `2030-05-30` |
+| Ketu | Mars | Mercury | `2030-05-30` | `2030-06-20` |
+| Ketu | Mars | Ketu | `2030-06-20` | `2030-06-29` |
+
+### 13b. Yogini & Jaimini Chara 10-Year Forward Schedule (Local Dates)
+
+| System | Mahadasha | Antardasha | Start Date | End Date |
+| :--- | :--- | :--- | :---: | :---: |
+| Yogini | Sankata (Rahu) | Siddha (Venus) | `2026-01-09` | `2027-07-31` |
+| Yogini | Mangala (Moon) | Mangala (Moon) | `2027-07-31` | `2027-08-10` |
+| Yogini | Mangala (Moon) | Pingala (Sun) | `2027-08-10` | `2027-08-31` |
+| Yogini | Mangala (Moon) | Dhanya (Jupiter) | `2027-08-31` | `2027-09-30` |
+| Yogini | Mangala (Moon) | Bhramari (Mars) | `2027-09-30` | `2027-11-10` |
+| Yogini | Mangala (Moon) | Bhadrika (Mercury) | `2027-11-10` | `2027-12-30` |
+| Yogini | Mangala (Moon) | Ulka (Saturn) | `2027-12-30` | `2028-02-29` |
+| Yogini | Mangala (Moon) | Siddha (Venus) | `2028-02-29` | `2028-05-10` |
+| Yogini | Mangala (Moon) | Sankata (Rahu) | `2028-05-10` | `2028-07-30` |
+| Yogini | Pingala (Sun) | Pingala (Sun) | `2028-07-30` | `2028-09-09` |
+| Yogini | Pingala (Sun) | Dhanya (Jupiter) | `2028-09-09` | `2028-11-09` |
+| Yogini | Pingala (Sun) | Bhramari (Mars) | `2028-11-09` | `2029-01-29` |
+| Yogini | Pingala (Sun) | Bhadrika (Mercury) | `2029-01-29` | `2029-05-10` |
+| Yogini | Pingala (Sun) | Ulka (Saturn) | `2029-05-10` | `2029-09-09` |
+| Yogini | Pingala (Sun) | Siddha (Venus) | `2029-09-09` | `2030-01-29` |
+| Yogini | Pingala (Sun) | Sankata (Rahu) | `2030-01-29` | `2030-07-11` |
+| Yogini | Pingala (Sun) | Mangala (Moon) | `2030-07-11` | `2030-07-31` |
+| Yogini | Dhanya (Jupiter) | Dhanya (Jupiter) | `2030-07-31` | `2030-10-30` |
+| Yogini | Dhanya (Jupiter) | Bhramari (Mars) | `2030-10-30` | `2031-03-01` |
+| Yogini | Dhanya (Jupiter) | Bhadrika (Mercury) | `2031-03-01` | `2031-07-31` |
+| Yogini | Dhanya (Jupiter) | Ulka (Saturn) | `2031-07-31` | `2032-01-30` |
+| Yogini | Dhanya (Jupiter) | Siddha (Venus) | `2032-01-30` | `2032-08-30` |
+| Yogini | Dhanya (Jupiter) | Sankata (Rahu) | `2032-08-30` | `2033-04-30` |
+| Yogini | Dhanya (Jupiter) | Mangala (Moon) | `2033-04-30` | `2033-05-31` |
+| Yogini | Dhanya (Jupiter) | Pingala (Sun) | `2033-05-31` | `2033-07-31` |
+| Yogini | Bhramari (Mars) | Bhramari (Mars) | `2033-07-31` | `2034-01-09` |
+| Yogini | Bhramari (Mars) | Bhadrika (Mercury) | `2034-01-09` | `2034-07-31` |
+| Yogini | Bhramari (Mars) | Ulka (Saturn) | `2034-07-31` | `2035-03-31` |
+| Yogini | Bhramari (Mars) | Siddha (Venus) | `2035-03-31` | `2036-01-09` |
+| Yogini | Bhramari (Mars) | Sankata (Rahu) | `2036-01-09` | `2036-11-29` |
+| Yogini | Bhramari (Mars) | Mangala (Moon) | `2036-11-29` | `2037-01-09` |
+| Chara | Pisces | Cancer | `2026-10-14` | `2027-02-13` |
+| Chara | Pisces | Gemini | `2027-02-13` | `2027-06-15` |
+| Chara | Pisces | Taurus | `2027-06-15` | `2027-10-15` |
+| Chara | Pisces | Aries | `2027-10-15` | `2028-02-13` |
+| Chara | Aquarius | Aquarius | `2028-02-13` | `2028-06-14` |
+| Chara | Aquarius | Capricorn | `2028-06-14` | `2028-10-14` |
+| Chara | Aquarius | Sagittarius | `2028-10-14` | `2029-02-13` |
+| Chara | Aquarius | Scorpio | `2029-02-13` | `2029-06-14` |
+| Chara | Aquarius | Libra | `2029-06-14` | `2029-10-14` |
+| Chara | Aquarius | Virgo | `2029-10-14` | `2030-02-13` |
+| Chara | Aquarius | Leo | `2030-02-13` | `2030-06-15` |
+| Chara | Aquarius | Cancer | `2030-06-15` | `2030-10-14` |
+| Chara | Aquarius | Gemini | `2030-10-14` | `2031-02-13` |
+| Chara | Aquarius | Taurus | `2031-02-13` | `2031-06-15` |
+| Chara | Aquarius | Aries | `2031-06-15` | `2031-10-15` |
+| Chara | Aquarius | Pisces | `2031-10-15` | `2032-02-13` |
+| Chara | Capricorn | Capricorn | `2032-02-13` | `2033-01-13` |
+| Chara | Capricorn | Sagittarius | `2033-01-13` | `2033-12-14` |
+| Chara | Capricorn | Scorpio | `2033-12-14` | `2034-11-14` |
+| Chara | Capricorn | Libra | `2034-11-14` | `2035-10-15` |
+| Chara | Capricorn | Virgo | `2035-10-15` | `2036-09-13` |
+| Chara | Capricorn | Leo | `2036-09-13` | `2037-08-14` |
+
+### 13c. Pre-Computed BPHS Active Fruits & Caution Warnings (`Overview` + `H1–H12`)
+
+- **Overview:**
+  - *Fruit (BPHS · Mahadasha):* Razor-sharp analysis, articulate writing/speaking, and profitable trade intuition (`BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 vv. 16–18`)
+  - *Fruit (BPHS · H3 Sahaja Bhava):* Decisive initiative, courageous risk-taking, and consistent execution under deadlines (`BPHS Ch. 11 v. 4; Ch. 14 vv. 1–14; Ch. 32 v. 16`)
+  - *Caution (BPHS · H7 Yuvati Bhava):* Marital tension, misaligned expectations with co-founders, or contract disputes (`BPHS Ch. 11 v. 8; Ch. 18 vv. 1–18; Ch. 32 v. 18`)
+  - *Caution (BPHS · H12 Vyaya Bhava):* Unplanned cash burn, sunk-cost losses, fines, or unbudgeted medical/travel costs (`BPHS Ch. 11 v. 13; Ch. 23 vv. 1–14; Ch. 32 v. 19`)
+- **H1 Self/Health:**
+  - *Fruit (Chara · Antardasha):* Emotional poise, intuitive clarity, and deep psychological resilience (`BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 18, 32–33; Ch. 32 v. 15`)
+  - *Fruit (Chara · H1 Tanu Bhava):* Strong physical resilience, clear decision-making, and confident self-direction (`BPHS Ch. 11 v. 2; Ch. 12 vv. 1–15; Ch. 32 v. 14`)
+  - *Caution (Vimshottari · Pratyantardasha):* Impulsive anger, rushed decisions, technical incidents, or legal/sibling friction (`BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 v. 16`)
+  - *Caution (Vimshottari · H1 Tanu Bhava):* Low vitality, stress-induced fatigue, headaches, or chronic lifestyle depletion (`BPHS Ch. 11 v. 2; Ch. 12 vv. 1–15; Ch. 32 v. 14`)
+- **H2 Liquid Wealth:**
+  - *Caution (Vimshottari · H2 Dhana Bhava):* Cash-flow leakage, impulsive spending, or depletion of liquid bank reserves (`BPHS Ch. 11 v. 3; Ch. 13 vv. 1–12; Ch. 32 v. 15`)
+- **H3 Skills/Effort:**
+  - *Fruit (Vimshottari · Mahadasha):* Razor-sharp analysis, articulate writing/speaking, and profitable trade intuition (`BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 vv. 16–18`)
+  - *Fruit (Vimshottari · H3 Sahaja Bhava):* Decisive initiative, courageous risk-taking, and consistent execution under deadlines (`BPHS Ch. 11 v. 4; Ch. 14 vv. 1–14; Ch. 32 v. 16`)
+  - *Caution (Vimshottari · H7 Yuvati Bhava):* Marital tension, misaligned expectations with co-founders, or contract disputes (`BPHS Ch. 11 v. 8; Ch. 18 vv. 1–18; Ch. 32 v. 18`)
+  - *Caution (Vimshottari · H12 Vyaya Bhava):* Unplanned cash burn, sunk-cost losses, fines, or unbudgeted medical/travel costs (`BPHS Ch. 11 v. 13; Ch. 23 vv. 1–14; Ch. 32 v. 19`)
+- **H4 Home/Assets:**
+  - *Fruit (Yogini · Mahadasha):* Rapid unconventional breakthroughs, global/foreign reach, and mass-scale leverage (`BPHS Ch. 3 vv. 11–26; Ch. 27 (Shadow Point); Ch. 34 vv. 16–17; Ch. 47 vv. 34–38, 73`)
+  - *Fruit (Yogini · H4 Sukha Bhava):* Emotional composure, domestic harmony, and maternal/family support (`BPHS Ch. 11 v. 5; Ch. 15 vv. 1–12; Ch. 32 v. 16`)
+  - *Caution (Yogini · Antardasha):* Relationship friction, vanity spending, boundary compromises, or unmet romantic expectations (`BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 v. 18`)
+  - *Caution (Yogini · H4 Sukha Bhava):* Inner restlessness, sleep disruption, or domestic/property maintenance headaches (`BPHS Ch. 11 v. 5; Ch. 15 vv. 1–12; Ch. 32 v. 16`)
+- **H5 Intellect/Speculation:**
+  - *Caution (Vimshottari · Pratyantardasha):* Impulsive anger, rushed decisions, technical incidents, or legal/sibling friction (`BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 v. 16`)
+  - *Caution (Vimshottari · H1 Tanu Bhava):* Low vitality, stress-induced fatigue, headaches, or chronic lifestyle depletion (`BPHS Ch. 11 v. 2; Ch. 12 vv. 1–15; Ch. 32 v. 14`)
+- **H6 Debt/Service:**
+  - *Fruit (Chara · H9 Dharma Bhava):* Timely tailwinds (Bhagya), protective grace, and doors opening via respected mentors (`BPHS Ch. 11 v. 10; Ch. 20 vv. 1–16; Ch. 32 vv. 14–17`)
+  - *Caution (Yogini · Antardasha):* Relationship friction, vanity spending, boundary compromises, or unmet romantic expectations (`BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 v. 18`)
+  - *Caution (Yogini · H6 Ari Bhava):* Mounting debt/interest burden, compliance penalties, or protracted disputes (`BPHS Ch. 11 v. 7; Ch. 17 vv. 1–16; Ch. 32 vv. 16–19`)
+- **H7 Marriage/Partners:**
+  - *Fruit (Vimshottari · Mahadasha):* Razor-sharp analysis, articulate writing/speaking, and profitable trade intuition (`BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 vv. 16–18`)
+  - *Caution (Vimshottari · H7 Yuvati Bhava):* Marital tension, misaligned expectations with co-founders, or contract disputes (`BPHS Ch. 11 v. 8; Ch. 18 vv. 1–18; Ch. 32 v. 18`)
+  - *Caution (Vimshottari · Antardasha):* Prolonged delays, heavy bureaucratic friction, isolation, or pessimistic inertia (`BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 v. 19`)
+- **H8 Sudden Events:**
+  - *Caution (Vimshottari · Antardasha):* Prolonged delays, heavy bureaucratic friction, isolation, or pessimistic inertia (`BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 v. 19`)
+  - *Caution (Vimshottari · H8 Randhra Bhava):* Sudden disruptions, unexpected tax/insurance liabilities, or tail-risk losses (`BPHS Ch. 11 v. 9; Ch. 19 vv. 1–14; Ch. 32 v. 19`)
+- **H9 Luck/Dharma:**
+  - *Fruit (Chara · H9 Dharma Bhava):* Timely tailwinds (Bhagya), protective grace, and doors opening via respected mentors (`BPHS Ch. 11 v. 10; Ch. 20 vv. 1–16; Ch. 32 vv. 14–17`)
+  - *Caution (Yogini · Pratyantardasha):* Over-optimism, mispriced risk, blind faith in weak counterparties, or complacency (`BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 vv. 15–17`)
+  - *Caution (Yogini · H5 Putra Bhava):* Over-speculation risk, concentrated equity drawdowns, or misplaced judgment (`BPHS Ch. 11 v. 6; Ch. 16 vv. 1–26; Ch. 32 v. 17`)
+- **H10 Career:**
+  - *Caution (Vimshottari · Pratyantardasha):* Impulsive anger, rushed decisions, technical incidents, or legal/sibling friction (`BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 v. 16`)
+  - *Caution (Vimshottari · H1 Tanu Bhava):* Low vitality, stress-induced fatigue, headaches, or chronic lifestyle depletion (`BPHS Ch. 11 v. 2; Ch. 12 vv. 1–15; Ch. 32 v. 14`)
+- **H11 Gains:**
+  - *Caution (Yogini · Antardasha):* Relationship friction, vanity spending, boundary compromises, or unmet romantic expectations (`BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 v. 18`)
+  - *Caution (Yogini · H4 Sukha Bhava):* Inner restlessness, sleep disruption, or domestic/property maintenance headaches (`BPHS Ch. 11 v. 5; Ch. 15 vv. 1–12; Ch. 32 v. 16`)
+- **H12 Expenses/Foreign:**
+  - *Fruit (Vimshottari · Mahadasha):* Razor-sharp analysis, articulate writing/speaking, and profitable trade intuition (`BPHS Ch. 3 vv. 11–26, 49–55; Ch. 27 vv. 32–33; Ch. 32 vv. 16–18`)
+  - *Fruit (Vimshottari · H3 Sahaja Bhava):* Decisive initiative, courageous risk-taking, and consistent execution under deadlines (`BPHS Ch. 11 v. 4; Ch. 14 vv. 1–14; Ch. 32 v. 16`)
+  - *Caution (Vimshottari · H7 Yuvati Bhava):* Marital tension, misaligned expectations with co-founders, or contract disputes (`BPHS Ch. 11 v. 8; Ch. 18 vv. 1–18; Ch. 32 v. 18`)
+  - *Caution (Vimshottari · H12 Vyaya Bhava):* Unplanned cash burn, sunk-cost losses, fines, or unbudgeted medical/travel costs (`BPHS Ch. 11 v. 13; Ch. 23 vv. 1–14; Ch. 32 v. 19`)
+
+## 14. Kota Chakra & Sarvatobhadra Vedha Status
+
+- **Kota Swami (Fort Lord):** `Moon` · **Kota Pala (Fort Guard):** `Mercury` · **Janma Nakshatra (28-scheme):** `—`
+- **Kota Stambha:** Sun (Jyeshtha)
+- **Kota Durgantara:** Mars (Magha), Jupiter (Magha), Ketu (Magha), Saturn (Uttara Bhadrapada)
+- **Kota Prakaara:** Mercury (Vishakha), Rahu (Dhanishta)
+- **Kota Baahya:** Moon (Chitra), Venus (Chitra)
+- **Sarvatobhadra Janma Tara Afflicted:** `True` · **Karma Tara Afflicted:** `False`

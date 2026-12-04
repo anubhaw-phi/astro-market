@@ -569,6 +569,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
   const [transitCityLabel, setTransitCityLabel] = useState<string>(defaultCityLabel);
   const [transitPlaceQuery, setTransitPlaceQuery] = useState<string>('');
   const [transitPlaceResults, setTransitPlaceResults] = useState<Array<{ name: string; display_name?: string; country_code?: string; latitude?: number; longitude?: number; lat?: number; lon?: number; timezone?: string }>>([]);
+  const skipTransitPlaceSearchRef = useRef<boolean>(false);
 
   // Zone 3 sorting & Varga expansion
   const [grahaSortKey, setGrahaSortKey] = useState<'default' | 'house' | 'strength' | 'bav' | 'vargas'>('default');
@@ -588,6 +589,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
   }, [showDegrees]);
 
   useEffect(() => {
+    if (skipTransitPlaceSearchRef.current) {
+      skipTransitPlaceSearchRef.current = false;
+      return;
+    }
     const q = transitPlaceQuery.trim();
     if (q.length < 2) {
       setTransitPlaceResults([]);
@@ -2608,7 +2613,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                         <button
                           key={`${pl.name}-${idx}`}
                           type="button"
-                          onClick={() => {
+                          data-testid={`location-option-${idx}`}
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            skipTransitPlaceSearchRef.current = true;
                             setTransitLat(String(pLat));
                             setTransitLon(String(pLon));
                             if (pl.timezone) setTransitTz(pl.timezone);

@@ -16,6 +16,7 @@ export const ExportTab: React.FC<ExportTabProps> = ({ kundali, chartData, lang, 
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
   const [isPrintModalOpen, setIsPrintModalOpen] = useState<boolean>(false);
+  const [mdPreset, setMdPreset] = useState<'standard' | 'llm_context'>('llm_context');
 
   // Settings used
   const ayanamsa = kundali?.ayanamsa_id || 'lahiri_chitra_paksha';
@@ -46,6 +47,7 @@ export const ExportTab: React.FC<ExportTabProps> = ({ kundali, chartData, lang, 
       gulika_mandi_mode: gulikaMode,
       hora_lagna_mode: horaLagnaMode,
       lang: lang === 'hi' ? 'hi' : 'en',
+      preset: mdPreset,
     };
 
     fetch(`${API_BASE}/export/markdown`, {
@@ -73,7 +75,7 @@ export const ExportTab: React.FC<ExportTabProps> = ({ kundali, chartData, lang, 
     return () => {
       isMounted = false;
     };
-  }, [kundali, lang, ayanamsa, nodeCalc, activeTz]);
+  }, [kundali, lang, ayanamsa, nodeCalc, activeTz, mdPreset]);
 
   const handleDownloadMarkdown = () => {
     if (!markdownContent) return;
@@ -144,6 +146,24 @@ export const ExportTab: React.FC<ExportTabProps> = ({ kundali, chartData, lang, 
             <Printer size={14} />
             <span>{lang === 'hi' ? 'प्रिंट / PDF कुण्डली' : 'Print / Save as PDF'}</span>
           </button>
+
+          <select
+            data-testid="select-md-preset"
+            value={mdPreset}
+            onChange={(e) => setMdPreset(e.target.value as 'standard' | 'llm_context')}
+            style={{
+              padding: '4px 8px',
+              borderRadius: 'var(--radius)',
+              border: '1px solid var(--border)',
+              background: 'var(--surface-2)',
+              color: 'var(--text)',
+              fontSize: '12px',
+              fontWeight: 600,
+            }}
+          >
+            <option value="llm_context">LLM Complete Prediction Context (.md)</option>
+            <option value="standard">Standard Chart Facts (.md)</option>
+          </select>
 
           <button
             type="button"

@@ -1,5 +1,7 @@
 """FastAPI route: /api/v1/export/markdown"""
 
+from datetime import datetime, timezone
+
 from fastapi import APIRouter, HTTPException, Depends, Response
 from dateutil import parser as dt_parser
 
@@ -178,24 +180,40 @@ def export_markdown(
         )
 
         as_of_dt = dt_parser.parse(req.as_of_datetime) if req.as_of_datetime else None
-        include_hindi = ("hi" in req.lang.lower())
-        md_content = export_chart_to_markdown(
-            state=state,
-            running_dasha=running_dasha,
-            include_hindi=include_hindi,
-            node_calc=req.node_calc,
-            karaka_scheme=req.karaka_scheme,
-            gulika_mandi_mode=req.gulika_mandi_mode,
-            hora_lagna_mode=req.hora_lagna_mode,
-            dasha_level=req.dasha_level,
-            as_of_dt_utc=as_of_dt,
-            name=req.name,
-            place_name=req.place_name,
-            sex=req.sex,
-            profile=req.profile,
-            lang=req.lang,
-            include_validation_tags=req.include_validation_tags,
-        )
+        if req.preset == "llm_context":
+            from src.astro.audit_export_service import build_full_audit_markdown
+            md_content = build_full_audit_markdown(
+                chart_name=req.name or "Kundali",
+                place_name=req.place_name or "",
+                chart_state=state,
+                dt_utc=state.datetime_utc,
+                lat=req.latitude,
+                lon=req.longitude,
+                target_dt_utc=as_of_dt or datetime.now(timezone.utc),
+                active_tz=getattr(req, "display_timezone", None) or req.timezone,
+                ayanamsa_id=req.ayanamsa_id,
+                node_calc=req.node_calc,
+                engine=engine,
+            )
+        else:
+            include_hindi = ("hi" in req.lang.lower())
+            md_content = export_chart_to_markdown(
+                state=state,
+                running_dasha=running_dasha,
+                include_hindi=include_hindi,
+                node_calc=req.node_calc,
+                karaka_scheme=req.karaka_scheme,
+                gulika_mandi_mode=req.gulika_mandi_mode,
+                hora_lagna_mode=req.hora_lagna_mode,
+                dasha_level=req.dasha_level,
+                as_of_dt_utc=as_of_dt,
+                name=req.name,
+                place_name=req.place_name,
+                sex=req.sex,
+                profile=req.profile,
+                lang=req.lang,
+                include_validation_tags=req.include_validation_tags,
+            )
         content_hash = get_markdown_sha256(md_content)
 
         return Response(

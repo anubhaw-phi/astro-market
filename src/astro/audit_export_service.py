@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 import zoneinfo
 
@@ -11,8 +11,13 @@ from dateutil import parser as dt_parser
 from src.astro.arudhas import compute_arudhas
 from src.astro.ashtakavarga import compute_ashtakavarga
 from src.astro.bhava_chalit import compute_bhava_chalit
+from src.astro.chakra.kota import compute_kota_chakra_state
+from src.astro.chakra.sarvatobhadra import compute_sarvatobhadra_state
 from src.astro.constants import NAKSHATRAS, RASHIS
+from src.astro.dasha import generate_lazy_dasha_nodes
+from src.astro.dasha_systems import compute_chara_dasha_tree, compute_yogini_dasha_tree
 from src.astro.dignity import calculate_planet_dignity
+from src.astro.drishti import get_sign_aspects_for_graha
 from src.astro.karakas import compute_charakarakas
 from src.astro.shadbala import calculate_shadbala, _has_neecha_bhanga
 from src.astro.special_lagnas import compute_special_lagnas
@@ -26,6 +31,7 @@ from src.astro.workbench_service import (
     PLANET_ORDER_9,
     build_prediction_workbench,
 )
+from src.astro.yogas import evaluate_yogas
 
 VARGA_ALL_16 = [
     "D1", "D2", "D3", "D4", "D7", "D9", "D10", "D12",
@@ -520,6 +526,239 @@ def build_full_audit_markdown(
             f"`{tb['vimshottari_dasha']['points']:.2f}` | `{tb['secondary_dashas']['points']:.2f}` | "
             f"`{tb['gochar_transit_bav']['points']:.2f}` | `{tb['varshaphal_alignment']['points']:.2f}` |"
         )
+    add("")
+
+    # ------------------------------------------------------------------
+    # 10. Explicit Graha Drishti & Jaimini Rashi Drishti Matrix
+    # ------------------------------------------------------------------
+    add("## 10. Explicit Graha Drishti & Jaimini Rashi Drishti Matrix")
+    add("")
+    add("### 10a. Planetary Outgoing Graha Drishti")
+    add("")
+    add("| Planet | D1 Sign (H#) | Aspect Offsets | Houses Aspected | Natal Planets Aspected |")
+    add("| :--- | :--- | :--- | :--- | :--- |")
+    special_offsets = {
+        "mars": "4th, 7th, 8th",
+        "jupiter": "5th, 7th, 9th",
+        "saturn": "3rd, 7th, 10th",
+        "rahu": "5th, 7th, 9th",
+        "ketu": "5th, 7th, 9th",
+    }
+    planets_by_house: Dict[int, List[str]] = {h: [] for h in range(1, 13)}
+    for p in PLANET_ORDER_9:
+        planets_by_house[grahas[p].house].append(p.title())
+    for p in PLANET_ORDER_9:
+        g = grahas[p]
+        asp_rashis = get_sign_aspects_for_graha(p, g.rashi)
+        asp_houses = sorted(((int(r[0] if isinstance(r, tuple) else r) - asc_rashi + 12) % 12) + 1 for r in asp_rashis)
+        asp_planets: List[str] = []
+        for ah in asp_houses:
+            asp_planets.extend(planets_by_house[ah])
+        add(
+            f"| **{p.title()}** | {RASHIS[g.rashi - 1]} (H{g.house}) | "
+            f"{special_offsets.get(p, '7th')} | {', '.join(f'H{ah}' for ah in asp_houses)} | "
+            f"{', '.join(asp_planets) or '—'} |"
+        )
+    add("")
+
+    add("### 10b. 12-House Incoming Graha & Jaimini Rashi Drishti")
+    add("")
+    add("| House | Rashi | Incoming Graha Drishti | Incoming Jaimini Rashi Drishti |")
+    add("| :---: | :--- | :--- | :--- |")
+    for b_row in wb["bhava_crux"]:
+        g_list = ", ".join(f"{gd['planet'].title()} ({gd['aspect']})" for gd in b_row.get("graha_drishti") or []) or "—"
+        r_list = ", ".join(f"{rd['planet'].title()} (H{rd['house']})" for rd in b_row.get("rashi_drishti") or []) or "—"
+        add(f"| **H{b_row['house']}** | {b_row['rashi_name']} | {g_list} | {r_list} |")
+    add("")
+
+    # ------------------------------------------------------------------
+    # 11. Nadi Astrology (Bhrigu Nandi Nadi) Directional Linkage Table
+    # ------------------------------------------------------------------
+    add("## 11. Nadi Astrology (*Bhrigu Nandi Nadi*) Directional Linkage Table")
+    add("")
+    add("| Graha (Sign · Deg) | 1-5-9 Trine Planets | 2nd-From (Future Progression) | 12th-From (Past Foundation) | 7th-From (Opposition / Challenge) |")
+    add("| :--- | :--- | :--- | :--- | :--- |")
+    for p in PLANET_ORDER_9:
+        g = grahas[p]
+        trine_list: List[str] = []
+        sec_list: List[str] = []
+        twelfth_list: List[str] = []
+        sev_list: List[str] = []
+        for op in PLANET_ORDER_9:
+            if op == p:
+                continue
+            og = grahas[op]
+            dist = ((og.rashi - g.rashi + 12) % 12) + 1
+            tag = f"{op.title()} ({RASHIS[og.rashi - 1]} {og.degree:.1f}°)"
+            if dist in (1, 5, 9):
+                trine_list.append(tag)
+            elif dist == 2:
+                sec_list.append(tag)
+            elif dist == 12:
+                twelfth_list.append(tag)
+            elif dist == 7:
+                sev_list.append(tag)
+        add(
+            f"| **{p.title()}** ({RASHIS[g.rashi - 1]} {g.degree:.1f}°) | "
+            f"{', '.join(trine_list) or '—'} | "
+            f"{', '.join(sec_list) or '—'} | "
+            f"{', '.join(twelfth_list) or '—'} | "
+            f"{', '.join(sev_list) or '—'} |"
+        )
+    add("")
+
+    # ------------------------------------------------------------------
+    # 12. Detected Classical Yogas & Doshas
+    # ------------------------------------------------------------------
+    add("## 12. Detected Classical Yogas & Doshas")
+    add("")
+    active_yogas, cancelled_yogas = evaluate_yogas(chart_state)
+    add(f"**Active Yogas/Doshas:** `{len(active_yogas)}` · **Cancelled:** `{len(cancelled_yogas)}`")
+    add("")
+    if active_yogas:
+        add("| Yoga / Dosha | Group | Planets | Houses / Citation | Classical Effect |")
+        add("| :--- | :--- | :--- | :--- | :--- |")
+        for y in active_yogas:
+            pl_str = ", ".join(p.title() for p in y.planets_involved)
+            h_str = ", ".join(f"H{h}" for h in y.houses_involved) if y.houses_involved else "—"
+            add(f"| **{y.name}** | {y.group} | {pl_str} | {h_str} ({y.chapter_verse}) | {y.explanation} |")
+        add("")
+    if cancelled_yogas:
+        add("**Cancelled / Modified Yogas:** " + ", ".join(f"{y.name} ({y.cancellation_reason or 'cancelled'})" for y in cancelled_yogas))
+        add("")
+
+    # ------------------------------------------------------------------
+    # 13. 10-Year Forward Dasha Timeline & Pre-Computed BPHS Fruits/Cautions
+    # ------------------------------------------------------------------
+    add("## 13. 10-Year Forward Dasha Timeline (`MD > AD > PD`) & BPHS Fruits/Cautions")
+    add("")
+    end_10y = target_dt_utc + timedelta(days=3653)
+
+    add("### 13a. Vimshottari 10-Year Forward Schedule (Local Dates)")
+    add("")
+    vim_nodes = generate_lazy_dasha_nodes(
+        birth_dt_utc=dt_utc,
+        moon_sidereal_lon=grahas["moon"].sidereal_lon,
+        max_level=3,
+        from_dt=target_dt_utc,
+        to_dt=end_10y,
+    )
+    add("| MD | AD | PD | Start Date | End Date |")
+    add("| :--- | :--- | :--- | :---: | :---: |")
+    vim_rows = 0
+    for md in vim_nodes:
+        for ad in md.children:
+            for pd in ad.children:
+                if pd.end_utc <= target_dt_utc or pd.start_utc >= end_10y:
+                    continue
+                add(
+                    f"| {md.lord.title()} | {ad.lord.title()} | {pd.lord.title()} | "
+                    f"`{_fmt_local_dt(pd.start_utc, birth_tz, date_only=True)}` | "
+                    f"`{_fmt_local_dt(pd.end_utc, birth_tz, date_only=True)}` |"
+                )
+                vim_rows += 1
+                if vim_rows >= 45:
+                    break
+            if vim_rows >= 45:
+                break
+        if vim_rows >= 45:
+            break
+    add("")
+
+    add("### 13b. Yogini & Jaimini Chara 10-Year Forward Schedule (Local Dates)")
+    add("")
+    y_10y = compute_yogini_dasha_tree(
+        birth_dt_utc=dt_utc,
+        moon_sidereal_lon=grahas["moon"].sidereal_lon,
+        cycles=4,
+        max_level=2,
+        from_dt=target_dt_utc,
+        to_dt=end_10y,
+    )
+    c_10y = compute_chara_dasha_tree(
+        birth_dt_utc=dt_utc,
+        ascendant_rashi=asc_rashi,
+        graha_rashis=graha_rashis,
+        cycles=2,
+        max_level=2,
+        from_dt=target_dt_utc,
+        to_dt=end_10y,
+    )
+    add("| System | Mahadasha | Antardasha | Start Date | End Date |")
+    add("| :--- | :--- | :--- | :---: | :---: |")
+    for md in y_10y:
+        for ad in md.antardashas:
+            add(
+                f"| Yogini | {md.name} ({md.lord.title()}) | {ad.name} ({ad.lord.title()}) | "
+                f"`{_fmt_local_dt(ad.start_utc, birth_tz, date_only=True)}` | "
+                f"`{_fmt_local_dt(ad.end_utc, birth_tz, date_only=True)}` |"
+            )
+    for md in c_10y:
+        for ad in md.antardashas:
+            add(
+                f"| Chara | {md.sign_name} | {ad.sign_name} | "
+                f"`{_fmt_local_dt(ad.start_utc, birth_tz, date_only=True)}` | "
+                f"`{_fmt_local_dt(ad.end_utc, birth_tz, date_only=True)}` |"
+            )
+    add("")
+
+    add("### 13c. Pre-Computed BPHS Active Fruits & Caution Warnings (`Overview` + `H1–H12`)")
+    add("")
+    for label, sc in scopes:
+        favs = sc.get("favorable_alerts") or []
+        warns = sc.get("caution_alerts") or []
+        if not favs and not warns:
+            continue
+        add(f"- **{label}:**")
+        for f_c in favs[:2]:
+            txt = (f_c.get("items") or [f_c.get("reason", "")])[0]
+            add(f"  - *Fruit ({f_c.get('dasha_system', 'BPHS')} · {f_c.get('house_name') or f_c.get('scope')}):* {txt} (`{f_c.get('rule_citation', 'BPHS')}`)")
+        for w_c in warns[:2]:
+            txt = (w_c.get("items") or [w_c.get("reason", "")])[0]
+            add(f"  - *Caution ({w_c.get('dasha_system', 'BPHS')} · {w_c.get('house_name') or w_c.get('scope')}):* {txt} (`{w_c.get('rule_citation', 'BPHS')}`)")
+    add("")
+
+    # ------------------------------------------------------------------
+    # 14. Kota Chakra & Sarvatobhadra Vedha Status
+    # ------------------------------------------------------------------
+    add("## 14. Kota Chakra & Sarvatobhadra Vedha Status")
+    add("")
+    kota_state = compute_kota_chakra_state(
+        transit_dt_utc=target_dt_utc,
+        birth_moon_lon=grahas["moon"].sidereal_lon,
+        birth_moon_rashi=grahas["moon"].rashi,
+        ayanamsa_id=ayanamsa_id,
+    )
+    sbc_state = compute_sarvatobhadra_state(
+        dt_utc=target_dt_utc,
+        natal_positions={p: g.sidereal_lon for p, g in grahas.items()},
+        ayanamsa_id=ayanamsa_id,
+    )
+    add(
+        f"- **Kota Swami (Fort Lord):** `{str(kota_state.get('kota_lord', '—')).title()}` · "
+        f"**Kota Pala (Fort Guard):** `{str(kota_state.get('kota_paala', '—')).title()}` · "
+        f"**Janma Nakshatra (28-scheme):** `{kota_state.get('janma_nakshatra', '—')}`"
+    )
+    for layer_key in ("stambha", "durgantara", "prakaara", "baahya"):
+        sector_planets: List[str] = []
+        for cell in (kota_state.get("layers") or {}).get(layer_key, []):
+            for pl in cell.get("planets") or []:
+                p_nm = pl.get("planet", str(pl)) if isinstance(pl, dict) else str(pl)
+                sector_planets.append(f"{p_nm.title()} ({cell.get('name', '')})")
+        add(f"- **Kota {layer_key.title()}:** {', '.join(sector_planets) or 'Empty'}")
+
+    sbc_spec = sbc_state.get("special_nakshatras") or {}
+    add(
+        f"- **Sarvatobhadra Janma Tara Afflicted:** `{(sbc_spec.get('janma') or {}).get('is_afflicted', False)}` · "
+        f"**Karma Tara Afflicted:** `{(sbc_spec.get('karma') or {}).get('is_afflicted', False)}`"
+    )
+    sbc_hits = sbc_state.get("natal_vedha_summary") or sbc_state.get("vedhas") or []
+    if isinstance(sbc_hits, list) and sbc_hits:
+        add("- **Active SBC Vedha Hits:** " + "; ".join(
+            f"{h.get('transit_planet', '').title()} → {h.get('target_label', h.get('nakshatra', ''))}"
+            if isinstance(h, dict) else str(h)
+            for h in sbc_hits[:10]
+        ))
     add("")
 
     return "\n".join(lines)

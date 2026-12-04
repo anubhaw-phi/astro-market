@@ -197,10 +197,31 @@ def test_full_audit_markdown_endpoint(tmp_path):
         assert res.status_code == 200
         assert "text/markdown" in res.headers.get("content-type", "")
         md = res.text
-        for sec in ["## 1.", "## 2.", "## 3.", "## 4.", "## 5.", "## 6.", "## 7.", "## 8.", "## 9."]:
-            assert sec in md, f"Missing section {sec}"
+        for sec_num in range(1, 15):
+            assert f"## {sec_num}." in md, f"Missing section ## {sec_num}."
         assert "**337**" in md
         assert "Exact Sum Formula:" in md
         assert "D60" in md
+        assert "Bhrigu Nandi Nadi" in md
+        assert "Kota Swami" in md
+
+        # Also verify /api/v1/export/markdown with preset='llm_context'
+        from src.api.routes.export import get_app_db as export_db_dep
+        app.dependency_overrides[export_db_dep] = lambda: temp_db
+        r_llm = client.post(
+            "/api/v1/export/markdown",
+            json={
+                "name": "Anubhaw Audit",
+                "datetime_str": "1995-02-13 16:07:00",
+                "latitude": 23.80,
+                "longitude": 86.43,
+                "timezone": "Asia/Kolkata",
+                "preset": "llm_context",
+                "lang": "en",
+            },
+        )
+        assert r_llm.status_code == 200
+        for sec_num in range(1, 15):
+            assert f"## {sec_num}." in r_llm.text
     finally:
         app.dependency_overrides.clear()
