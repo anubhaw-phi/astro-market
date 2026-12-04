@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
@@ -11,7 +11,6 @@ import {
   Eye,
   Layers,
   MapPin,
-  RefreshCw,
   ShieldAlert,
   Sparkles,
   Sun,
@@ -266,10 +265,19 @@ interface Props {
   kundali: {
     id: string;
     name: string;
+    place_name?: string;
+    lat?: number;
+    lon?: number;
+    timezone?: string;
   };
   lang: 'en' | 'hi';
   chartStyle: 'north' | 'south';
   showDegrees: boolean;
+}
+
+function formatDatetimeLocalInput(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
 const PLANET_SHORT: Record<string, string> = {
@@ -287,7 +295,7 @@ const PLANET_SHORT: Record<string, string> = {
 
 const CHART_B_OPTIONS: Array<{ key: string; label: string }> = [
   { key: 'D9', label: 'D9 Navamsa (Soul / Spouse)' },
-  { key: 'GOCHAR', label: 'Gochar (Live Transits + BAV)' },
+  { key: 'D1', label: 'D1 Rashi (Natal)' },
   { key: 'D2', label: 'D2 Hora (Wealth)' },
   { key: 'D3', label: 'D3 Drekkana (Siblings/Effort)' },
   { key: 'D4', label: 'D4 Chaturthamsa (Assets/Home)' },
@@ -534,33 +542,33 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
   const [payload, setPayload] = useState<WorkbenchPayload | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [targetDatetimeInput, setTargetDatetimeInput] = useState<string>('');
+  const [targetDatetimeInput, setTargetDatetimeInput] = useState<string>(() => formatDatetimeLocalInput(new Date()));
+  const skipNextDebounceRef = useRef<boolean>(true);
 
   // Zone 1 selection: 0 = Overview, 1..12 = House focus
   const [selectedHouse, setSelectedHouse] = useState<number>(0);
 
-  // Zone 2 Chart A overlays
+  // Zone 2 Chart A overlays (Gochar & Bhava Chalit are mutually exclusive; BAV is mutually exclusive with SAV & Deg)
+  const [showGocharOverlay, setShowGocharOverlay] = useState<boolean>(false);
   const [showChalitOverlay, setShowChalitOverlay] = useState<boolean>(false);
   const [showSavOverlay, setShowSavOverlay] = useState<boolean>(true);
   const [showChartABav, setShowChartABav] = useState<boolean>(false);
   const [localShowDegrees, setLocalShowDegrees] = useState<boolean>(showDegrees);
 
-  // Zone 2 Chart B mode + auto-switch toggle + Gochar Overlay & BAV toggles
+  // Zone 2 Chart B mode (D1–D60 Divisional Charts) + auto-switch toggle
   const [chartBMode, setChartBMode] = useState<string>('D9');
   const [autoMatchedVarga, setAutoMatchedVarga] = useState<boolean>(true);
-  const [showGocharBav, setShowGocharBav] = useState<boolean>(true);
-  const [gocharOverlay, setGocharOverlay] = useState<boolean>(true);
 
-  // Transit Date/Time & Location Modal state
-  const [isTransitModalOpen, setIsTransitModalOpen] = useState<boolean>(false);
-  const [modalTransitDatetime, setModalTransitDatetime] = useState<string>('');
+  // Unified Analysis Location Modal state (defaults to birth chart location)
+  const defaultCityLabel = kundali.place_name || 'Birth Location';
+  const defaultTz = kundali.timezone || 'Asia/Kolkata';
+  const [isLocationModalOpen, setIsLocationModalOpen] = useState<boolean>(false);
   const [transitLat, setTransitLat] = useState<string>('');
   const [transitLon, setTransitLon] = useState<string>('');
-  const [transitTz, setTransitTz] = useState<string>('Asia/Kolkata');
-  const [transitCityLabel, setTransitCityLabel] = useState<string>('Chart Location');
+  const [transitTz, setTransitTz] = useState<string>(defaultTz);
+  const [transitCityLabel, setTransitCityLabel] = useState<string>(defaultCityLabel);
   const [transitPlaceQuery, setTransitPlaceQuery] = useState<string>('');
   const [transitPlaceResults, setTransitPlaceResults] = useState<Array<{ name: string; display_name?: string; country_code?: string; latitude?: number; longitude?: number; lat?: number; lon?: number; timezone?: string }>>([]);
-  const [isCustomTransitActive, setIsCustomTransitActive] = useState<boolean>(false);
 
   // Zone 3 sorting & Varga expansion
   const [grahaSortKey, setGrahaSortKey] = useState<'default' | 'house' | 'strength' | 'bav' | 'vargas'>('default');
@@ -633,6 +641,21 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
   const [loadingSadeSati, setLoadingSadeSati] = useState<boolean>(false);
   const [showAllFruits, setShowAllFruits] = useState<boolean>(false);
   const [showAllCautions, setShowAllCautions] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (skipNextDebounceRef.current) {
+      skipNextDebounceRef.current = false;
+      return;
+    }
+    const timer = setTimeout(() => {
+      const isoDt = targetDatetimeInput ? new Date(targetDatetimeInput).toISOString() : undefined;
+      fetchWorkbench(
+        isoDt,
+        transitLat && transitLon ? { lat: transitLat, lon: transitLon, tz: transitTz } : undefined,
+      );
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [targetDatetimeInput]);
 
   useEffect(() => {
     fetchWorkbench();
@@ -709,14 +732,11 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
     return new Set<string>(payload.charts.shifted_planets);
   }, [payload, showChalitOverlay]);
 
-  // Chart B AstroState (D9 / Varga / Gochar)
+  // Chart B AstroState (D1–D60 Divisional Charts)
   const chartBState = useMemo(() => {
     if (!payload) return null;
-    if (chartBMode === 'GOCHAR') {
-      return buildOverlayAstroState(payload.charts.d1, {
-        mode: 'gochar',
-        transits: payload.charts.transits,
-      });
+    if (chartBMode === 'D1') {
+      return payload.charts.d1;
     }
     const vChart = payload.charts.shodashavarga[chartBMode] || payload.charts.shodashavarga.D9;
     return buildOverlayAstroState(payload.charts.d1, {
@@ -725,9 +745,9 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
     });
   }, [payload, chartBMode]);
 
-  // Per-planet Live Transit BAV map for transiting planets in Gochar Chart B
+  // Per-planet Live Transit BAV map for Chart A Gochar Overlay when BAV ON is active
   const gocharPlanetBavMap = useMemo(() => {
-    if (!payload || chartBMode !== 'GOCHAR' || !showGocharBav) return undefined;
+    if (!payload || !showGocharOverlay || !showChartABav) return undefined;
     const map: Record<string, number> = {};
     Object.values(payload.charts.transits.planets).forEach((tp) => {
       if (tp.planet !== 'rahu' && tp.planet !== 'ketu') {
@@ -735,7 +755,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
       }
     });
     return map;
-  }, [payload, chartBMode, showGocharBav]);
+  }, [payload, showGocharOverlay, showChartABav]);
 
   // Natal BAV map (0-8) for Chart A BAV ON/OFF toggle (classical 7 grahas only)
   const natalBavMap = useMemo(() => {
@@ -749,7 +769,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
     return map;
   }, [payload, showChartABav]);
 
-  // Gochar AstroState for D1 + Gochar Overlay & Nadi +-3 degree proximity hits (Conj, 5th, 9th)
+  // Gochar AstroState for Chart A D1 + Gochar Overlay & Nadi +-3 degree proximity hits (Conj, 5th, 9th)
   const gocharTransitState = useMemo(() => {
     if (!payload) return undefined;
     return buildOverlayAstroState(payload.charts.d1, {
@@ -760,7 +780,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
 
   const nadiProximityHits = useMemo(() => {
     const hits: Record<string, string[]> = {};
-    if (!payload || chartBMode !== 'GOCHAR' || !gocharOverlay) return hits;
+    if (!payload || !showGocharOverlay) return hits;
     const natalGrahas = Object.values(payload.charts.d1.grahas);
     const transitPlanets = Object.values(payload.charts.transits.planets);
     transitPlanets.forEach((tp) => {
@@ -778,7 +798,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
       });
     });
     return hits;
-  }, [payload, chartBMode, gocharOverlay]);
+  }, [payload, showGocharOverlay]);
 
   // Sorted Zone 3 Graha Rows (keep Lagna always pinned on top when default sort, or sort planets cleanly)
   const sortedGrahaRows = useMemo(() => {
@@ -929,6 +949,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
             <input
               type="datetime-local"
+              data-testid="workbench-datetime-input"
               aria-label="Workbench target datetime"
               value={targetDatetimeInput}
               onChange={(e) => setTargetDatetimeInput(e.target.value)}
@@ -943,36 +964,40 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             />
             <button
               type="button"
+              data-testid="workbench-now-btn"
               className="secondary-btn"
               onClick={() => {
-                setModalTransitDatetime(targetDatetimeInput);
-                setIsCustomTransitActive(Boolean(targetDatetimeInput || (transitLat && transitLon)));
-                fetchWorkbench(
-                  targetDatetimeInput ? new Date(targetDatetimeInput).toISOString() : undefined,
-                  transitLat && transitLon ? { lat: transitLat, lon: transitLon, tz: transitTz } : undefined,
-                );
-              }}
-              disabled={loading}
-              style={{ fontSize: '11.5px', padding: '4px 10px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-            >
-              <RefreshCw size={12} />
-              {loading ? 'Updating...' : 'Apply Time'}
-            </button>
-            <button
-              type="button"
-              className="secondary-btn"
-              onClick={() => {
-                setTargetDatetimeInput('');
-                setModalTransitDatetime('');
-                setIsCustomTransitActive(Boolean(transitLat && transitLon));
+                skipNextDebounceRef.current = true;
+                setTargetDatetimeInput(formatDatetimeLocalInput(new Date()));
                 fetchWorkbench(
                   undefined,
                   transitLat && transitLon ? { lat: transitLat, lon: transitLon, tz: transitTz } : undefined,
                 );
               }}
-              style={{ fontSize: '11.5px', padding: '4px 8px' }}
+              disabled={loading}
+              style={{ fontSize: '11.5px', padding: '4px 9px' }}
+              title="Snap to current live date & time"
             >
-              Now
+              {loading ? 'Updating...' : 'Now'}
+            </button>
+            <button
+              type="button"
+              data-testid="workbench-location-btn"
+              className="secondary-btn"
+              onClick={() => setIsLocationModalOpen(true)}
+              style={{
+                fontSize: '11.5px',
+                padding: '4px 9px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+                borderColor: transitLat && transitLon ? 'var(--accent)' : undefined,
+                color: transitLat && transitLon ? 'var(--accent)' : undefined,
+              }}
+              title="Change analysis location for Gochar & Muhurta"
+            >
+              <MapPin size={12} />
+              <span>{transitCityLabel}</span>
             </button>
           </div>
         </div>
@@ -1799,18 +1824,45 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <Layers size={15} color="var(--accent)" />
               <strong style={{ fontSize: '13px' }}>
-                Chart A: D1 Rashi {showChalitOverlay ? '(Chalit Shifts*)' : ''}
+                Chart A: D1 Rashi {showGocharOverlay ? '+ Gochar' : showChalitOverlay ? '(Chalit Shifts*)' : ''}
               </strong>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
               <button
                 type="button"
-                data-testid="toggle-chalit-overlay"
+                data-testid="toggle-chart-a-gochar"
                 className="badge"
-                onClick={() => setShowChalitOverlay((v) => !v)}
+                onClick={() => {
+                  const next = !showGocharOverlay;
+                  setShowGocharOverlay(next);
+                  if (next) setShowChalitOverlay(false);
+                }}
+                title="Overlay live Gochar transits & Nadi ±3° proximity highlights onto Natal D1"
                 style={{
                   cursor: 'pointer',
+                  fontSize: '11px',
+                  background: showGocharOverlay ? 'var(--info-bg)' : 'var(--surface-2)',
+                  color: showGocharOverlay ? 'var(--info)' : 'var(--text)',
+                  borderColor: showGocharOverlay ? 'var(--info)' : 'var(--border)',
+                }}
+              >
+                Gochar: {showGocharOverlay ? 'ON' : 'OFF'}
+              </button>
+              <button
+                type="button"
+                data-testid="toggle-chalit-overlay"
+                className="badge"
+                disabled={showGocharOverlay}
+                title={showGocharOverlay ? 'Disabled while Gochar overlay is active' : 'Toggle Sripati Bhava Chalit cusps'}
+                onClick={() => {
+                  const next = !showChalitOverlay;
+                  setShowChalitOverlay(next);
+                  if (next) setShowGocharOverlay(false);
+                }}
+                style={{
+                  cursor: showGocharOverlay ? 'not-allowed' : 'pointer',
+                  opacity: showGocharOverlay ? 0.5 : 1,
                   fontSize: '11px',
                   background: showChalitOverlay ? 'var(--accent)' : 'var(--surface-2)',
                   color: showChalitOverlay ? '#fff' : 'var(--text)',
@@ -1890,6 +1942,9 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 highlightedPlanets={shiftedPlanetSet ?? (focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined)}
                 savBySign={showSavOverlay ? payload.charts.sav : undefined}
                 planetBavByPlanet={showChartABav ? natalBavMap : undefined}
+                overlayTransitState={showGocharOverlay ? gocharTransitState : undefined}
+                overlayTransitBav={showGocharOverlay && showChartABav ? gocharPlanetBavMap : undefined}
+                overlayNadiHits={showGocharOverlay ? nadiProximityHits : undefined}
               />
             ) : (
               <SouthIndianChart
@@ -1900,6 +1955,9 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 highlightedPlanets={shiftedPlanetSet ?? (focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined)}
                 savBySign={showSavOverlay ? payload.charts.sav : undefined}
                 planetBavByPlanet={showChartABav ? natalBavMap : undefined}
+                overlayTransitState={showGocharOverlay ? gocharTransitState : undefined}
+                overlayTransitBav={showGocharOverlay && showChartABav ? gocharPlanetBavMap : undefined}
+                overlayNadiHits={showGocharOverlay ? nadiProximityHits : undefined}
               />
             )}
           </div>
@@ -1918,15 +1976,25 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               data-testid="chart-a-bav-legend"
               style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '11px', color: 'var(--text-muted)', flexWrap: 'wrap' }}
             >
-              <span>Natal Planet BAV (0–8):</span>
+              <span>{showGocharOverlay ? 'Natal & Transit BAV (0–8):' : 'Natal Planet BAV (0–8):'}</span>
               <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 5+ Strong</span>
               <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 4 Neutral</span>
               <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ ≤3 Weak</span>
             </div>
           )}
+
+          {showGocharOverlay && (
+            <div
+              data-testid="chart-a-gochar-legend"
+              style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '11px', color: 'var(--text-muted)', flexWrap: 'wrap' }}
+            >
+              <span style={{ color: 'var(--info)', fontWeight: 700 }}>T· Cyan Pill = Gochar Planet</span>
+              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>Glow Ring = Nadi ±3° (Conj / 5th / 9th Trine)</span>
+            </div>
+          )}
         </div>
 
-        {/* Chart B Card */}
+        {/* Chart B Card (D1–D60 Divisional Charts Only) */}
         <div
           data-testid="workbench-chart-b-card"
           style={{
@@ -1967,63 +2035,6 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   </option>
                 ))}
               </select>
-
-              {chartBMode === 'GOCHAR' && (
-                <>
-                  <button
-                    type="button"
-                    data-testid="btn-open-transit-modal"
-                    className="badge"
-                    onClick={() => setIsTransitModalOpen(true)}
-                    style={{
-                      cursor: 'pointer',
-                      fontSize: '11px',
-                      background: isCustomTransitActive ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                      color: isCustomTransitActive ? 'var(--accent)' : 'var(--text)',
-                      borderColor: isCustomTransitActive ? 'var(--accent)' : 'var(--border)',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                    }}
-                  >
-                    <Calendar size={11} />
-                    {isCustomTransitActive && modalTransitDatetime
-                      ? `${modalTransitDatetime.replace('T', ' ')} · ${transitCityLabel}`
-                      : 'Transit Time / Loc · Live'}
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="toggle-gochar-overlay"
-                    className="badge"
-                    onClick={() => setGocharOverlay((v) => !v)}
-                    title="Overlay Natal D1 planets with Transiting Gochar planets (cyan pills) and highlight Nadi ±3° Conjunction / 5th / 9th Trine hits"
-                    style={{
-                      cursor: 'pointer',
-                      fontSize: '11px',
-                      background: gocharOverlay ? 'var(--info-bg)' : 'var(--surface-2)',
-                      color: gocharOverlay ? 'var(--info)' : 'var(--text-muted)',
-                      borderColor: gocharOverlay ? 'var(--info)' : 'var(--border)',
-                    }}
-                  >
-                    Overlay: {gocharOverlay ? 'ON' : 'OFF'}
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="toggle-gochar-bav"
-                    className="badge"
-                    onClick={() => setShowGocharBav((v) => !v)}
-                    style={{
-                      cursor: 'pointer',
-                      fontSize: '11px',
-                      background: showGocharBav ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                      color: showGocharBav ? 'var(--accent)' : 'var(--text-muted)',
-                      borderColor: showGocharBav ? 'var(--accent)' : 'var(--border)',
-                    }}
-                  >
-                    BAV {showGocharBav ? 'ON' : 'OFF'}
-                  </button>
-                </>
-              )}
             </div>
 
             <button
@@ -2031,7 +2042,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               data-testid="toggle-auto-sync-varga"
               className="badge"
               onClick={() => setAutoMatchedVarga((v) => !v)}
-              title="When ON, clicking any Life Area pill (H1–H12) automatically switches Chart B to that house's domain Varga (e.g., H7 → D9, H10 → D10). Manually picking Gochar/Varga turns Auto-Sync OFF."
+              title="When ON, clicking any Life Area pill (H1–H12) automatically switches Chart B to that house's domain Varga (e.g., H7 → D9, H10 → D10). Manually picking a Varga turns Auto-Sync OFF."
               style={{
                 cursor: 'pointer',
                 fontSize: '11px',
@@ -2047,59 +2058,22 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
           <div style={{ maxWidth: '410px', width: '100%', margin: '0 auto' }}>
             {chartStyle === 'north' ? (
               <NorthIndianChart
-                state={chartBMode === 'GOCHAR' && gocharOverlay ? payload.charts.d1 : chartBState}
+                state={chartBState}
                 lang={lang}
-                showDegrees={chartBMode === 'GOCHAR' ? localShowDegrees : false}
+                showDegrees={chartBMode === 'D1' ? localShowDegrees : false}
                 compact
                 highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
-                planetBavByPlanet={chartBMode === 'GOCHAR' && !gocharOverlay ? gocharPlanetBavMap : undefined}
-                overlayTransitState={chartBMode === 'GOCHAR' && gocharOverlay ? gocharTransitState : undefined}
-                overlayTransitBav={chartBMode === 'GOCHAR' && gocharOverlay ? gocharPlanetBavMap : undefined}
-                overlayNadiHits={chartBMode === 'GOCHAR' && gocharOverlay ? nadiProximityHits : undefined}
               />
             ) : (
               <SouthIndianChart
-                state={chartBMode === 'GOCHAR' && gocharOverlay ? payload.charts.d1 : chartBState}
+                state={chartBState}
                 lang={lang}
-                showDegrees={chartBMode === 'GOCHAR' ? localShowDegrees : false}
+                showDegrees={chartBMode === 'D1' ? localShowDegrees : false}
                 compact
                 highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
-                planetBavByPlanet={chartBMode === 'GOCHAR' && !gocharOverlay ? gocharPlanetBavMap : undefined}
-                overlayTransitState={chartBMode === 'GOCHAR' && gocharOverlay ? gocharTransitState : undefined}
-                overlayTransitBav={chartBMode === 'GOCHAR' && gocharOverlay ? gocharPlanetBavMap : undefined}
-                overlayNadiHits={chartBMode === 'GOCHAR' && gocharOverlay ? nadiProximityHits : undefined}
               />
             )}
           </div>
-
-          {chartBMode === 'GOCHAR' && (showGocharBav || gocharOverlay) && (
-            <div
-              data-testid="gochar-bav-legend"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: '3px',
-                fontSize: '11px',
-                color: 'var(--text-muted)',
-              }}
-            >
-              {showGocharBav && (
-                <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                  <span>Box beside each transiting planet = BAV Bindus (0–8):</span>
-                  <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 5+ Strong</span>
-                  <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 4 Neutral</span>
-                  <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ ≤3 Weak</span>
-                </div>
-              )}
-              {gocharOverlay && (
-                <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                  <span style={{ color: 'var(--info)', fontWeight: 700 }}>T· Cyan Pill = Gochar Planet</span>
-                  <span style={{ color: 'var(--accent)', fontWeight: 700 }}>Glow Ring = Nadi ±3° (Conj / 5th / 9th Trine)</span>
-                </div>
-              )}
-            </div>
-          )}
         </div>
       </section>
 
@@ -2510,10 +2484,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* Transit Date/Time & Location Modal (Chart B Gochar) */}
-      {isTransitModalOpen && (
+      {/* Unified Analysis Location Modal */}
+      {isLocationModalOpen && (
         <div
-          data-testid="transit-time-loc-modal"
+          data-testid="workbench-location-modal"
           role="dialog"
           aria-modal="true"
           style={{
@@ -2526,7 +2500,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             justifyContent: 'center',
             padding: '16px',
           }}
-          onClick={() => setIsTransitModalOpen(false)}
+          onClick={() => setIsLocationModalOpen(false)}
         >
           <div
             style={{
@@ -2544,62 +2518,24 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <MapPin size={16} color="var(--accent)" />
-                <strong style={{ fontSize: '14px' }}>Transit Date, Time &amp; Location</strong>
+                <strong style={{ fontSize: '14px' }}>Select Analysis Location</strong>
               </div>
               <button
                 type="button"
-                aria-label="Close transit modal"
+                aria-label="Close location modal"
                 className="icon-btn"
-                onClick={() => setIsTransitModalOpen(false)}
+                onClick={() => setIsLocationModalOpen(false)}
               >
                 <X size={16} />
               </button>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '12px' }}>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <span style={{ fontWeight: 600 }}>Transit Date &amp; Time</span>
-                <div style={{ display: 'flex', gap: '6px' }}>
-                  <input
-                    type="datetime-local"
-                    data-testid="modal-transit-datetime"
-                    value={modalTransitDatetime}
-                    onChange={(e) => setModalTransitDatetime(e.target.value)}
-                    style={{
-                      flex: 1,
-                      padding: '6px 8px',
-                      borderRadius: 'var(--radius-sm)',
-                      border: '1px solid var(--border)',
-                      background: 'var(--surface-2)',
-                      color: 'var(--text)',
-                    }}
-                  />
-                  <button
-                    type="button"
-                    className="secondary-btn"
-                    onClick={() => {
-                      setModalTransitDatetime('');
-                      setTargetDatetimeInput('');
-                      setTransitLat('');
-                      setTransitLon('');
-                      setTransitTz('Asia/Kolkata');
-                      setTransitCityLabel('Chart Location');
-                      setTransitPlaceQuery('');
-                      setIsCustomTransitActive(false);
-                      setIsTransitModalOpen(false);
-                      fetchWorkbench();
-                    }}
-                  >
-                    Now (Reset)
-                  </button>
-                </div>
-              </label>
-
               <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <span style={{ fontWeight: 600 }}>Search City / Location (Optional)</span>
+                <span style={{ fontWeight: 600 }}>Search City / Location</span>
                 <input
                   type="text"
-                  data-testid="modal-transit-city-search"
+                  data-testid="modal-location-city-search"
                   placeholder="Type city name (e.g., Mumbai, New York)..."
                   value={transitPlaceQuery}
                   onChange={(e) => setTransitPlaceQuery(e.target.value)}
@@ -2667,7 +2603,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   <input
                     type="number"
                     step="0.01"
-                    placeholder="Birth Lat"
+                    placeholder={kundali.lat !== undefined ? String(kundali.lat) : 'Birth Lat'}
                     value={transitLat}
                     onChange={(e) => setTransitLat(e.target.value)}
                     style={{ padding: '5px 7px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text)' }}
@@ -2678,7 +2614,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   <input
                     type="number"
                     step="0.01"
-                    placeholder="Birth Lon"
+                    placeholder={kundali.lon !== undefined ? String(kundali.lon) : 'Birth Lon'}
                     value={transitLon}
                     onChange={(e) => setTransitLon(e.target.value)}
                     style={{ padding: '5px 7px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text)' }}
@@ -2696,28 +2632,49 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '4px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
               <button
                 type="button"
                 className="secondary-btn"
-                onClick={() => setIsTransitModalOpen(false)}
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                className="primary"
-                data-testid="btn-apply-transit-modal"
+                data-testid="btn-reset-birth-location"
                 onClick={() => {
-                  const isoDt = modalTransitDatetime ? new Date(modalTransitDatetime).toISOString() : undefined;
-                  setTargetDatetimeInput(modalTransitDatetime);
-                  setIsCustomTransitActive(Boolean(modalTransitDatetime || (transitLat && transitLon)));
-                  setIsTransitModalOpen(false);
-                  fetchWorkbench(isoDt, transitLat && transitLon ? { lat: transitLat, lon: transitLon, tz: transitTz } : undefined);
+                  setTransitLat('');
+                  setTransitLon('');
+                  setTransitTz(defaultTz);
+                  setTransitCityLabel(defaultCityLabel);
+                  setTransitPlaceQuery('');
+                  setTransitPlaceResults([]);
+                  setIsLocationModalOpen(false);
+                  const isoDt = targetDatetimeInput ? new Date(targetDatetimeInput).toISOString() : undefined;
+                  fetchWorkbench(isoDt);
                 }}
               >
-                Apply Transit
+                Reset to Birth Location
               </button>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  type="button"
+                  className="secondary-btn"
+                  onClick={() => setIsLocationModalOpen(false)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className="primary"
+                  data-testid="btn-apply-location-modal"
+                  onClick={() => {
+                    const isoDt = targetDatetimeInput ? new Date(targetDatetimeInput).toISOString() : undefined;
+                    setIsLocationModalOpen(false);
+                    fetchWorkbench(
+                      isoDt,
+                      transitLat && transitLon ? { lat: transitLat, lon: transitLon, tz: transitTz } : undefined,
+                    );
+                  }}
+                >
+                  Apply Location
+                </button>
+              </div>
             </div>
           </div>
         </div>
