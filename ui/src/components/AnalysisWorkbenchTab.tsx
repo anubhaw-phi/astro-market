@@ -5,6 +5,8 @@ import {
   ArrowDownUp,
   Calendar,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Eye,
   Layers,
@@ -12,6 +14,7 @@ import {
   RefreshCw,
   ShieldAlert,
   Sparkles,
+  Sun,
   X,
 } from 'lucide-react';
 import type { AstroState } from '../types/astro';
@@ -77,6 +80,7 @@ interface GrahaCruxRow {
   rashi_name: string;
   deg_in_sign: number;
   deg_dms: string;
+  speed?: number | null;
   d1_house: number;
   chalit_house: number;
   chalit_shifted: boolean;
@@ -127,8 +131,58 @@ interface BhavaCruxRow {
   special_lagnas: string[];
 }
 
+interface BirthPanchanga {
+  tithi_name_en: string;
+  tithi_name_hi: string;
+  tithi_lord: string;
+  vara_name_en: string;
+  vara_name_hi: string;
+  vara_lord: string;
+  nakshatra_name_en: string;
+  nakshatra_name_hi: string;
+  nakshatra_pada: number;
+  nakshatra_lord: string;
+  yoga_name_en: string;
+  yoga_name_hi: string;
+  karana_name_en: string;
+  karana_name_hi: string;
+  sunrise_local: string;
+  sunset_local: string;
+  sunrise_utc: string;
+  sunset_utc: string;
+}
+
+interface SadeSatiPeriodItem {
+  phase_code: string;
+  phase_name_en: string;
+  phase_name_hi: string;
+  saturn_rashi: number;
+  saturn_rashi_name: string;
+  start_date: string;
+  end_date: string;
+  is_active: boolean;
+}
+
+interface SadeSatiCycle {
+  id: string;
+  kind: 'sade_sati' | 'dhaiya_4th' | 'dhaiya_8th';
+  title: string;
+  start_date: string;
+  end_date: string;
+  is_active: boolean;
+  status: 'Active' | 'Completed' | 'Upcoming';
+  phases: Array<{
+    short_label: string;
+    rashi_name: string;
+    start_date: string;
+    end_date: string;
+    is_active: boolean;
+  }>;
+}
+
 interface WorkbenchPayload {
   target_datetime: string;
+  birth_panchanga?: BirthPanchanga;
   overview: LifeAreaVerdict;
   life_areas: Record<string, LifeAreaVerdict>;
   graha_crux: GrahaCruxRow[];
@@ -288,6 +342,102 @@ function formatSadeSati(val: any): string {
 
 function titleCase(s: string): string {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+}
+
+function groupSadeSatiCycles(periods: SadeSatiPeriodItem[]): SadeSatiCycle[] {
+  if (!periods.length) return [];
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const cycles: SadeSatiCycle[] = [];
+  let ssBucket: SadeSatiPeriodItem[] = [];
+
+  const flushSadeSati = () => {
+    if (!ssBucket.length) return;
+    const start_date = ssBucket[0].start_date;
+    const end_date = ssBucket[ssBucket.length - 1].end_date;
+    const is_active = ssBucket.some((p) => p.is_active);
+    const status: SadeSatiCycle['status'] = is_active
+      ? 'Active'
+      : end_date < todayIso
+        ? 'Completed'
+        : 'Upcoming';
+
+    const phaseMap: Record<string, string> = {
+      rising: 'Rising (12th)',
+      peak: 'Peak (1st)',
+      setting: 'Setting (2nd)',
+    };
+    cycles.push({
+      id: `ss-${start_date}`,
+      kind: 'sade_sati',
+      title: 'Shani Sade Sati (7.5 Yr)',
+      start_date,
+      end_date,
+      is_active,
+      status,
+      phases: ssBucket.map((p) => ({
+        short_label: phaseMap[p.phase_code] || p.phase_code,
+        rashi_name: p.saturn_rashi_name,
+        start_date: p.start_date,
+        end_date: p.end_date,
+        is_active: p.is_active,
+      })),
+    });
+    ssBucket = [];
+  };
+
+  for (const p of periods) {
+    const isSS = p.phase_code === 'rising' || p.phase_code === 'peak' || p.phase_code === 'setting';
+    if (isSS) {
+      if (ssBucket.length > 0) {
+        const prevEnd = new Date(ssBucket[ssBucket.length - 1].end_date).getTime();
+        const currStart = new Date(p.start_date).getTime();
+        const gapDays = (currStart - prevEnd) / 86400000;
+        if (gapDays > 180) {
+          flushSadeSati();
+        }
+      }
+      ssBucket.push(p);
+    } else {
+      flushSadeSati();
+      const status: SadeSatiCycle['status'] = p.is_active
+        ? 'Active'
+        : p.end_date < todayIso
+          ? 'Completed'
+          : 'Upcoming';
+      cycles.push({
+        id: `${p.phase_code}-${p.start_date}`,
+        kind: p.phase_code === 'dhaiya_4th' ? 'dhaiya_4th' : 'dhaiya_8th',
+        title:
+          p.phase_code === 'dhaiya_4th'
+            ? 'Kantaka Shani · 4th Dhaiya'
+            : 'Ashtama Shani · 8th Dhaiya',
+        start_date: p.start_date,
+        end_date: p.end_date,
+        is_active: p.is_active,
+        status,
+        phases: [
+          {
+            short_label: p.phase_code === 'dhaiya_4th' ? '4th from Moon' : '8th from Moon',
+            rashi_name: p.saturn_rashi_name,
+            start_date: p.start_date,
+            end_date: p.end_date,
+            is_active: p.is_active,
+          },
+        ],
+      });
+    }
+  }
+  flushSadeSati();
+  return cycles;
+}
+
+function getDefaultSadeSatiIndex(cycles: SadeSatiCycle[]): number {
+  if (!cycles.length) return 0;
+  const activeIdx = cycles.findIndex((c) => c.is_active);
+  if (activeIdx >= 0) return activeIdx;
+  const upcomingIdx = cycles.findIndex((c) => c.status === 'Upcoming');
+  if (upcomingIdx >= 0) return upcomingIdx;
+  return cycles.length - 1;
 }
 
 function buildOverlayAstroState(
@@ -468,8 +618,31 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
     }
   };
 
+  const [sadeSatiCycles, setSadeSatiCycles] = useState<SadeSatiCycle[]>([]);
+  const [sadeSatiIdx, setSadeSatiIdx] = useState<number>(0);
+  const [loadingSadeSati, setLoadingSadeSati] = useState<boolean>(false);
+
   useEffect(() => {
     fetchWorkbench();
+    let cancelled = false;
+    setLoadingSadeSati(true);
+    fetch(`/api/v1/kundalis/${kundali.id}/sade-sati`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((periods: SadeSatiPeriodItem[]) => {
+        if (cancelled || !Array.isArray(periods)) return;
+        const grouped = groupSadeSatiCycles(periods);
+        setSadeSatiCycles(grouped);
+        setSadeSatiIdx(getDefaultSadeSatiIndex(grouped));
+      })
+      .catch(() => {
+        if (!cancelled) setSadeSatiCycles([]);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingSadeSati(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [kundali.id]);
 
   // Active verdict (Overview or H1..H12)
@@ -865,6 +1038,68 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        {/* BIRTH PANCHANGA STRIP (5-Limb Birth DNA — BPHS Ch. 3) */}
+        {payload.birth_panchanga && (
+          <section
+            data-testid="workbench-birth-panchanga"
+            aria-label="Native Birth Panchanga"
+            style={{
+              background: 'var(--surface)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--radius)',
+              padding: '8px 12px',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '10px',
+              fontSize: '11.5px',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: 'var(--accent)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <Calendar size={13} />
+              <span>Birth Panchanga</span>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px', flex: '1 1 auto' }}>
+              <span>
+                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Tithi:</strong>{' '}
+                <strong>{lang === 'hi' ? payload.birth_panchanga.tithi_name_hi : payload.birth_panchanga.tithi_name_en}</strong>{' '}
+                <span style={{ color: 'var(--text-muted)', fontSize: '10.5px' }}>({payload.birth_panchanga.tithi_lord})</span>
+              </span>
+              <span>
+                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Vara:</strong>{' '}
+                <strong>{lang === 'hi' ? payload.birth_panchanga.vara_name_hi : payload.birth_panchanga.vara_name_en}</strong>{' '}
+                <span style={{ color: 'var(--text-muted)', fontSize: '10.5px' }}>({payload.birth_panchanga.vara_lord})</span>
+              </span>
+              <span>
+                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Nakshatra:</strong>{' '}
+                <strong>
+                  {lang === 'hi' ? payload.birth_panchanga.nakshatra_name_hi : payload.birth_panchanga.nakshatra_name_en} · P{payload.birth_panchanga.nakshatra_pada}
+                </strong>{' '}
+                <span style={{ color: 'var(--text-muted)', fontSize: '10.5px' }}>({payload.birth_panchanga.nakshatra_lord})</span>
+              </span>
+              <span>
+                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Yoga:</strong>{' '}
+                <strong>{lang === 'hi' ? payload.birth_panchanga.yoga_name_hi : payload.birth_panchanga.yoga_name_en}</strong>
+              </span>
+              <span>
+                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Karana:</strong>{' '}
+                <strong>{lang === 'hi' ? payload.birth_panchanga.karana_name_hi : payload.birth_panchanga.karana_name_en}</strong>
+              </span>
+            </div>
+            <div
+              className="tabular-nums"
+              style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '11px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}
+              title="Birth Sunrise & Sunset (Local Time)"
+            >
+              <Sun size={12} color="var(--accent)" />
+              <span>
+                ↑ {payload.birth_panchanga.sunrise_local.slice(11, 16)} · ↓ {payload.birth_panchanga.sunset_local.slice(11, 16)}
+              </span>
+            </div>
+          </section>
+        )}
+
         {/* ZONE 1: 6-Step Falit Diagnostic Panel (Steps 1–5 Natal Promise Left | Step 6 Active Timing + Fruits/Cautions Right) */}
         <section
           aria-label="6-Step Falit Diagnostic Panel"
@@ -1131,6 +1366,119 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                     : ''}
                 </div>
               </div>
+            </div>
+
+            {/* Interactive Shani Sade Sati & Dhaiya Timeline */}
+            <div
+              data-testid="sade-sati-timeline-card"
+              style={{
+                background: 'var(--surface)',
+                border: '1px solid var(--border)',
+                borderRadius: 'var(--radius-sm)',
+                padding: '8px 10px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '6px',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                  <ShieldAlert size={12} color="var(--accent)" />
+                  <span style={{ fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em', color: 'var(--accent)' }}>
+                    Shani Sade Sati &amp; Dhaiya
+                  </span>
+                  {sadeSatiCycles[sadeSatiIdx] && (
+                    <span
+                      className="badge"
+                      style={{
+                        fontSize: '9.5px',
+                        padding: '1px 6px',
+                        color:
+                          sadeSatiCycles[sadeSatiIdx].status === 'Active'
+                            ? 'var(--danger)'
+                            : sadeSatiCycles[sadeSatiIdx].status === 'Upcoming'
+                              ? 'var(--accent)'
+                              : 'var(--text-muted)',
+                        borderColor:
+                          sadeSatiCycles[sadeSatiIdx].status === 'Active'
+                            ? 'var(--danger)'
+                            : 'var(--border)',
+                      }}
+                    >
+                      {sadeSatiCycles[sadeSatiIdx].status}
+                    </span>
+                  )}
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <button
+                    type="button"
+                    data-testid="sade-sati-prev"
+                    className="btn-secondary"
+                    disabled={sadeSatiIdx <= 0}
+                    onClick={() => setSadeSatiIdx((i) => Math.max(0, i - 1))}
+                    style={{ padding: '2px 6px', fontSize: '10px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}
+                    title="Previous Sade Sati / Dhaiya cycle"
+                  >
+                    <ChevronLeft size={11} /> Prev
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="sade-sati-active"
+                    className="btn-secondary"
+                    disabled={!sadeSatiCycles.length}
+                    onClick={() => setSadeSatiIdx(getDefaultSadeSatiIndex(sadeSatiCycles))}
+                    style={{ padding: '2px 6px', fontSize: '10px' }}
+                    title="Jump to Active or Next Upcoming cycle"
+                  >
+                    Active / Next
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="sade-sati-next"
+                    className="btn-secondary"
+                    disabled={sadeSatiIdx >= sadeSatiCycles.length - 1}
+                    onClick={() => setSadeSatiIdx((i) => Math.min(sadeSatiCycles.length - 1, i + 1))}
+                    style={{ padding: '2px 6px', fontSize: '10px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}
+                    title="Next Sade Sati / Dhaiya cycle"
+                  >
+                    Next <ChevronRight size={11} />
+                  </button>
+                </div>
+              </div>
+
+              {loadingSadeSati ? (
+                <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Computing 90-year Saturn transit cycles...</div>
+              ) : sadeSatiCycles[sadeSatiIdx] ? (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: 'wrap', fontSize: '11px' }}>
+                    <strong>{sadeSatiCycles[sadeSatiIdx].title}</strong>
+                    <span className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)', fontWeight: 600 }}>
+                      {sadeSatiCycles[sadeSatiIdx].start_date} → {sadeSatiCycles[sadeSatiIdx].end_date}
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                    {sadeSatiCycles[sadeSatiIdx].phases.map((ph, idx) => (
+                      <div
+                        key={`${ph.short_label}-${idx}`}
+                        style={{
+                          fontSize: '10px',
+                          padding: '2px 6px',
+                          borderRadius: 'var(--radius-sm)',
+                          background: ph.is_active ? 'var(--danger-bg)' : 'var(--surface-2)',
+                          border: `1px solid ${ph.is_active ? 'var(--danger)' : 'var(--border)'}`,
+                          color: ph.is_active ? 'var(--danger)' : 'var(--text-muted)',
+                        }}
+                      >
+                        <strong style={{ color: ph.is_active ? 'var(--danger)' : 'var(--text)' }}>{ph.short_label}</strong>
+                        {` · ${ph.rashi_name} (${ph.start_date.slice(0, 7)} to ${ph.end_date.slice(0, 7)})`}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>No Sade Sati / Dhaiya cycle data available.</div>
+              )}
             </div>
 
             {/* Timing Pillar Bars */}
@@ -1751,6 +2099,17 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                           <div className="tabular-nums" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                             {row.deg_dms}
                           </div>
+                          {row.speed !== null && row.speed !== undefined && (
+                            <div
+                              className="tabular-nums"
+                              data-testid={`graha-speed-${row.id}`}
+                              style={{ fontSize: '10px', color: row.speed < 0 ? 'var(--warning, #d97706)' : 'var(--text-muted)' }}
+                              title="Daily planetary motion (degrees per day)"
+                            >
+                              {row.speed >= 0 ? '+' : ''}
+                              {row.speed.toFixed(2)}°/d
+                            </div>
+                          )}
                         </td>
 
                         <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>

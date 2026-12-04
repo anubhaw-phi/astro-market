@@ -1,6 +1,4 @@
 import { useState, useEffect } from 'react';
-import enTranslations from './i18n/en.json';
-import hiTranslations from './i18n/hi.json';
 import type { ChartResponse } from './types/astro';
 import {
   fetchChart,
@@ -14,7 +12,6 @@ import { Header, type TopPageKey } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { DashaWorkbench } from './components/DashaWorkbench';
 import { AshtakavargaWorkbench } from './components/AshtakavargaWorkbench';
-import { HomeDashboard } from './components/HomeDashboard';
 import { ExportTab } from './components/ExportTab';
 import { PanchangPage } from './components/PanchangPage';
 import { MarketPage } from './components/MarketPage';
@@ -76,11 +73,6 @@ export default function App() {
     const next = lang === 'en' ? 'hi' : 'en';
     setLang(next);
     localStorage.setItem('astro_lang', next);
-  };
-
-  const t = (key: string): any => {
-    const dict = lang === 'hi' ? (hiTranslations as any) : (enTranslations as any);
-    return dict[key] !== undefined ? dict[key] : key;
   };
 
   // 3. Sidebar Collapsed State
@@ -153,9 +145,8 @@ export default function App() {
 
   const effectiveTimezone = resolveEffectiveTimezone(timezoneSelection, activeKundali?.timezone);
 
-  // Active Tab (Deduplicated: Chart D1 & Ashtakavarga merged into Overview; Mundane in top nav; Chakras grouped)
+  // Active Tab (Single-Glance Prediction Workbench is primary default view)
   type WorkbenchTab =
-    | 'dashboard'
     | 'workbench'
     | 'dashas'
     | 'ashtakavarga'
@@ -167,7 +158,7 @@ export default function App() {
     | 'bphs_ref'
     | 'export';
 
-  const [activeTab, setActiveTab] = useState<WorkbenchTab>('dashboard');
+  const [activeTab, setActiveTab] = useState<WorkbenchTab>('workbench');
   const [chakraSubView, setChakraSubView] = useState<'sarvatobhadra' | 'kota'>('sarvatobhadra');
   const [chartData, setChartData] = useState<ChartResponse | null>(null);
   const [isLoadingChart, setIsLoadingChart] = useState(false);
@@ -268,10 +259,9 @@ export default function App() {
     setEditingKundali(null);
   };
 
-  // Deduplicated workbench tabs (8 core analytical tabs; Chart D1 & Ashtakavarga merged into Overview)
+  // Streamlined workbench tabs (Workbench promoted as primary Overview / Workbench view)
   const tabs: Array<{ key: Exclude<WorkbenchTab, 'export'>; labelEn: string; labelHi: string }> = [
-    { key: 'dashboard', labelEn: 'Overview', labelHi: 'डैशबोर्ड' },
-    { key: 'workbench', labelEn: 'Workbench', labelHi: 'भविष्यवाणी पटल' },
+    { key: 'workbench', labelEn: 'Overview / Workbench', labelHi: 'मुख्य पटल / भविष्यवाणी' },
     { key: 'dashas', labelEn: 'Dashas', labelHi: 'दशा' },
     { key: 'ashtakavarga', labelEn: 'Ashtakavarga', labelHi: 'अष्टकवर्ग' },
     { key: 'strength', labelEn: 'Strength', labelHi: 'षड्बल व भाव बल' },
@@ -281,22 +271,6 @@ export default function App() {
     { key: 'compare', labelEn: 'Compare', labelHi: 'तुलना' },
     { key: 'bphs_ref', labelEn: 'Jyotisha Reference', labelHi: 'ज्योतिष संदर्भ' },
   ];
-
-  const handleNavigateFromDashboard = (tabKey: string) => {
-    if (tabKey === 'sarvatobhadra' || tabKey === 'kota') {
-      setChakraSubView(tabKey);
-      setActiveTab('chakras');
-      return;
-    }
-    if (tabKey === 'mundane') {
-      setTopPage('mundane');
-      return;
-    }
-    const valid = tabs.some((item) => item.key === tabKey) || tabKey === 'export';
-    if (valid) {
-      setActiveTab(tabKey as WorkbenchTab);
-    }
-  };
 
   const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
     let nextIdx: number | null = null;
@@ -586,21 +560,6 @@ export default function App() {
                     >
                       {chartError}
                     </div>
-                  )}
-
-                  {/* Tab: Overview (Charts + Planetary Positions + Core Tabs + Ashtakavarga) */}
-                  {activeTab === 'dashboard' && activeKundali && (
-                    <HomeDashboard
-                      kundali={activeKundali}
-                      chartData={chartData}
-                      chartStyle={chartStyle}
-                      lang={lang}
-                      showDegrees={showDegrees}
-                      rahuKetuExaltation="none"
-                      onNavigateToTab={handleNavigateFromDashboard}
-                      activeTz={effectiveTimezone}
-                      t={t}
-                    />
                   )}
 
                 {/* Tab: Single-Glance Prediction Workbench */}

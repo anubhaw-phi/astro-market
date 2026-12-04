@@ -35,6 +35,7 @@ from src.astro.constants import (
 from src.astro.dignity import calculate_planet_dignity
 from src.astro.drishti import get_sign_aspects_for_graha
 from src.astro.karakas import compute_charakarakas
+from src.astro.panchanga_s5 import WEEKDAY_LORDS, calculate_comprehensive_panchanga
 from src.astro.shadbala import calculate_shadbala, _has_neecha_bhanga
 from src.astro.special_lagnas import compute_special_lagnas
 from src.astro.time_utils import datetime_to_jd, format_dms
@@ -504,6 +505,7 @@ def build_prediction_workbench(
         "rashi_name": RASHIS[asc_rashi - 1],
         "deg_in_sign": round(asc_deg, 2),
         "deg_dms": chart_state.ascendant_deg_dms,
+        "speed": None,
         "d1_house": 1,
         "chalit_house": 1,
         "chalit_shifted": False,
@@ -589,6 +591,7 @@ def build_prediction_workbench(
             "rashi_name": RASHIS[g.rashi - 1],
             "deg_in_sign": round(g.degree, 2),
             "deg_dms": g.deg_dms,
+            "speed": round(g.speed, 2),
             "d1_house": g.house,
             "chalit_house": ch_h,
             "chalit_shifted": shifted,
@@ -1136,8 +1139,50 @@ def build_prediction_workbench(
         "transit_location": {"lat": t_lat, "lon": t_lon, "tz": t_tz},
     }
 
+    # 8. Birth Panchanga (5-Limb Birth DNA — BPHS Ch. 3)
+    birth_panch = calculate_comprehensive_panchanga(
+        dt_utc=chart_state.datetime_utc,
+        lat=chart_state.latitude,
+        lon=chart_state.longitude,
+        tz_str=chart_state.timezone,
+        natal_moon_nakshatra=grahas["moon"].nakshatra,
+        natal_moon_rashi=grahas["moon"].rashi,
+    )
+    tithi_idx = birth_panch.tithi.index
+    tithi_lord_cycle = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu"]
+    if tithi_idx == 15:
+        tithi_lord = "Moon"
+    elif tithi_idx == 30:
+        tithi_lord = "Rahu"
+    else:
+        tithi_lord = tithi_lord_cycle[(((tithi_idx - 1) % 15)) % 8]
+    vara_lord = WEEKDAY_LORDS[birth_panch.vara.index].title()
+    moon_g = grahas["moon"]
+
+    birth_panchanga = {
+        "tithi_name_en": birth_panch.tithi.name_en,
+        "tithi_name_hi": birth_panch.tithi.name_hi,
+        "tithi_lord": tithi_lord,
+        "vara_name_en": birth_panch.vara.name_en,
+        "vara_name_hi": birth_panch.vara.name_hi,
+        "vara_lord": vara_lord,
+        "nakshatra_name_en": birth_panch.nakshatra.name_en,
+        "nakshatra_name_hi": birth_panch.nakshatra.name_hi,
+        "nakshatra_pada": moon_g.pada,
+        "nakshatra_lord": moon_g.nakshatra_lord.title(),
+        "yoga_name_en": birth_panch.yoga.name_en,
+        "yoga_name_hi": birth_panch.yoga.name_hi,
+        "karana_name_en": birth_panch.karana.name_en,
+        "karana_name_hi": birth_panch.karana.name_hi,
+        "sunrise_local": birth_panch.solar_times.sunrise_local,
+        "sunset_local": birth_panch.solar_times.sunset_local,
+        "sunrise_utc": birth_panch.solar_times.sunrise_utc,
+        "sunset_utc": birth_panch.solar_times.sunset_utc,
+    }
+
     return {
         "target_datetime": t_dt.isoformat(),
+        "birth_panchanga": birth_panchanga,
         "overview": overview_summary,
         "life_areas": life_area_scores,
         "graha_crux": graha_crux_rows,
