@@ -261,7 +261,7 @@ export default function App() {
 
   // Streamlined workbench tabs (Workbench promoted as primary Overview / Workbench view)
   const tabs: Array<{ key: Exclude<WorkbenchTab, 'export'>; labelEn: string; labelHi: string }> = [
-    { key: 'workbench', labelEn: 'Overview / Workbench', labelHi: 'मुख्य पटल / भविष्यवाणी' },
+    { key: 'workbench', labelEn: 'Overview', labelHi: 'अवलोकन' },
     { key: 'dashas', labelEn: 'Dashas', labelHi: 'दशा' },
     { key: 'ashtakavarga', labelEn: 'Ashtakavarga', labelHi: 'अष्टकवर्ग' },
     { key: 'strength', labelEn: 'Strength', labelHi: 'षड्बल व भाव बल' },
