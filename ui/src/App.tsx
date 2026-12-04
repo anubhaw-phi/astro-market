@@ -13,7 +13,7 @@ import {
 import { Header, type TopPageKey } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { DashaWorkbench } from './components/DashaWorkbench';
-import { VargaWorkbench } from './components/VargaWorkbench';
+import { AshtakavargaWorkbench } from './components/AshtakavargaWorkbench';
 import { HomeDashboard } from './components/HomeDashboard';
 import { ExportTab } from './components/ExportTab';
 import { PanchangPage } from './components/PanchangPage';
@@ -158,7 +158,7 @@ export default function App() {
     | 'dashboard'
     | 'workbench'
     | 'dashas'
-    | 'vargas'
+    | 'ashtakavarga'
     | 'strength'
     | 'yogas'
     | 'varshaphal'
@@ -273,7 +273,7 @@ export default function App() {
     { key: 'dashboard', labelEn: 'Overview', labelHi: 'डैशबोर्ड' },
     { key: 'workbench', labelEn: 'Workbench', labelHi: 'भविष्यवाणी पटल' },
     { key: 'dashas', labelEn: 'Dashas', labelHi: 'दशा' },
-    { key: 'vargas', labelEn: 'Vargas', labelHi: 'वर्ग कुण्डली' },
+    { key: 'ashtakavarga', labelEn: 'Ashtakavarga', labelHi: 'अष्टकवर्ग' },
     { key: 'strength', labelEn: 'Strength', labelHi: 'षड्बल व भाव बल' },
     { key: 'yogas', labelEn: 'Yogas', labelHi: 'योग व दोष' },
     { key: 'varshaphal', labelEn: 'Varshaphal', labelHi: 'वर्षफल' },
@@ -619,9 +619,15 @@ export default function App() {
                   <DashaWorkbench kundali={activeKundali} lang={lang} activeTz={effectiveTimezone} />
                 )}
 
-                {/* Tab: Divisional Charts (S3: Shodashavarga D1..D60 & Vimshopaka Bala) */}
-                {activeTab === 'vargas' && (
-                  <VargaWorkbench kundali={activeKundali} lang={lang} chartStyle={chartStyle} />
+                {/* Tab: Ashtakavarga (SAV, BAV, Prastara 8x12, Shodhana & Pindas) */}
+                {activeTab === 'ashtakavarga' && activeKundali && (
+                  <AshtakavargaWorkbench
+                    key={`${activeKundali.id}-${activeKundali.local_datetime}-${activeKundali.lat}-${activeKundali.lon}`}
+                    kundali={activeKundali}
+                    lang={lang}
+                    chartStyle={chartStyle}
+                    ascRashi={chartData?.state.ascendant_rashi || 1}
+                  />
                 )}
 
                 {/* Tab: Strength (S7: Shadbala & Bhava Bala) */}
