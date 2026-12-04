@@ -1137,6 +1137,282 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
           </section>
         )}
 
+      {/* ZONE 2: Dual Interactive Chart Viewer — Single Row, Two Columns (Chart A + Chart B) */}
+      <section
+        aria-label="Dual Interactive Chart Viewer"
+        className="workbench-charts-row"
+      >
+        {/* Chart A Card */}
+        <div
+          data-testid="workbench-chart-a-card"
+          style={{
+            background: 'var(--surface)',
+            border: '1px solid var(--border)',
+            borderRadius: 'var(--radius)',
+            padding: '12px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '10px',
+            height: '100%',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <Layers size={15} color="var(--accent)" />
+              <strong style={{ fontSize: '13px' }}>
+                Chart A: D1 Rashi {showGocharOverlay ? '+ Gochar' : showChalitOverlay ? '(Chalit Shifts*)' : ''}
+              </strong>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                data-testid="toggle-chart-a-gochar"
+                className="badge"
+                onClick={() => {
+                  const next = !showGocharOverlay;
+                  setShowGocharOverlay(next);
+                  if (next) setShowChalitOverlay(false);
+                }}
+                title="Overlay live Gochar transits & Nadi ±3° proximity highlights onto Natal D1"
+                style={{
+                  cursor: 'pointer',
+                  fontSize: '11px',
+                  background: showGocharOverlay ? 'var(--info-bg)' : 'var(--surface-2)',
+                  color: showGocharOverlay ? 'var(--info)' : 'var(--text)',
+                  borderColor: showGocharOverlay ? 'var(--info)' : 'var(--border)',
+                }}
+              >
+                Gochar: {showGocharOverlay ? 'ON' : 'OFF'}
+              </button>
+              <button
+                type="button"
+                data-testid="toggle-chalit-overlay"
+                className="badge"
+                disabled={showGocharOverlay}
+                title={showGocharOverlay ? 'Disabled while Gochar overlay is active' : 'Toggle Sripati Bhava Chalit cusps'}
+                onClick={() => {
+                  const next = !showChalitOverlay;
+                  setShowChalitOverlay(next);
+                  if (next) setShowGocharOverlay(false);
+                }}
+                style={{
+                  cursor: showGocharOverlay ? 'not-allowed' : 'pointer',
+                  opacity: showGocharOverlay ? 0.5 : 1,
+                  fontSize: '11px',
+                  background: showChalitOverlay ? 'var(--accent)' : 'var(--surface-2)',
+                  color: showChalitOverlay ? '#fff' : 'var(--text)',
+                  borderColor: showChalitOverlay ? 'var(--accent)' : 'var(--border)',
+                }}
+              >
+                Bhava Chalit {showChalitOverlay ? 'ON' : 'OFF'}
+              </button>
+              <button
+                type="button"
+                data-testid="toggle-sav-overlay"
+                className="badge"
+                onClick={() => {
+                  const next = !showSavOverlay;
+                  setShowSavOverlay(next);
+                  if (next) setShowChartABav(false);
+                }}
+                style={{
+                  cursor: 'pointer',
+                  fontSize: '11px',
+                  background: showSavOverlay ? 'var(--accent-subtle)' : 'var(--surface-2)',
+                  color: showSavOverlay ? 'var(--accent)' : 'var(--text)',
+                  borderColor: showSavOverlay ? 'var(--accent)' : 'var(--border)',
+                }}
+              >
+                SAV {showSavOverlay ? 'ON' : 'OFF'}
+              </button>
+              <button
+                type="button"
+                data-testid="toggle-deg-overlay"
+                className="badge"
+                onClick={() => {
+                  const next = !localShowDegrees;
+                  setLocalShowDegrees(next);
+                  if (next) setShowChartABav(false);
+                }}
+                style={{
+                  cursor: 'pointer',
+                  fontSize: '11px',
+                  background: localShowDegrees ? 'var(--surface-2)' : 'transparent',
+                }}
+              >
+                Deg {localShowDegrees ? 'ON' : 'OFF'}
+              </button>
+              <button
+                type="button"
+                data-testid="toggle-chart-a-bav"
+                className="badge"
+                onClick={() => {
+                  const next = !showChartABav;
+                  setShowChartABav(next);
+                  if (next) {
+                    setShowSavOverlay(false);
+                    setLocalShowDegrees(false);
+                  }
+                }}
+                style={{
+                  cursor: 'pointer',
+                  fontSize: '11px',
+                  background: showChartABav ? 'var(--accent-subtle)' : 'var(--surface-2)',
+                  color: showChartABav ? 'var(--accent)' : 'var(--text-muted)',
+                  borderColor: showChartABav ? 'var(--accent)' : 'var(--border)',
+                }}
+              >
+                BAV {showChartABav ? 'ON' : 'OFF'}
+              </button>
+            </div>
+          </div>
+
+          <div style={{ maxWidth: '410px', width: '100%', margin: '0 auto' }}>
+            {chartStyle === 'north' ? (
+              <NorthIndianChart
+                state={chartAState}
+                lang={lang}
+                showDegrees={localShowDegrees}
+                compact
+                highlightedPlanets={shiftedPlanetSet ?? (focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined)}
+                savBySign={showSavOverlay ? payload.charts.sav : undefined}
+                planetBavByPlanet={showChartABav ? natalBavMap : undefined}
+                overlayTransitState={showGocharOverlay ? gocharTransitState : undefined}
+                overlayTransitBav={showGocharOverlay && showChartABav ? gocharPlanetBavMap : undefined}
+                overlayNadiHits={showGocharOverlay ? nadiProximityHits : undefined}
+              />
+            ) : (
+              <SouthIndianChart
+                state={chartAState}
+                lang={lang}
+                showDegrees={localShowDegrees}
+                compact
+                highlightedPlanets={shiftedPlanetSet ?? (focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined)}
+                savBySign={showSavOverlay ? payload.charts.sav : undefined}
+                planetBavByPlanet={showChartABav ? natalBavMap : undefined}
+                overlayTransitState={showGocharOverlay ? gocharTransitState : undefined}
+                overlayTransitBav={showGocharOverlay && showChartABav ? gocharPlanetBavMap : undefined}
+                overlayNadiHits={showGocharOverlay ? nadiProximityHits : undefined}
+              />
+            )}
+          </div>
+
+          {showSavOverlay && (
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '11px', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
+              <span>SAV Boxes inside Houses:</span>
+              <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 30+ Strong</span>
+              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 25–29 Moderate</span>
+              <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ &lt;25 Deficit</span>
+            </div>
+          )}
+
+          {showChartABav && (
+            <div
+              data-testid="chart-a-bav-legend"
+              style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '11px', color: 'var(--text-muted)', flexWrap: 'wrap' }}
+            >
+              <span>{showGocharOverlay ? 'Natal & Transit BAV (0–8):' : 'Natal Planet BAV (0–8):'}</span>
+              <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 5+ Strong</span>
+              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 4 Neutral</span>
+              <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ ≤3 Weak</span>
+            </div>
+          )}
+
+          {showGocharOverlay && (
+            <div
+              data-testid="chart-a-gochar-legend"
+              style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '11px', color: 'var(--text-muted)', flexWrap: 'wrap' }}
+            >
+              <span style={{ color: 'var(--info)', fontWeight: 700 }}>T· Cyan Pill = Gochar Planet</span>
+              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>Glow Ring = Nadi ±3° (Conj / 5th / 9th Trine)</span>
+            </div>
+          )}
+        </div>
+
+        {/* Chart B Card (D1–D60 Divisional Charts Only) */}
+        <div
+          data-testid="workbench-chart-b-card"
+          style={{
+            background: 'var(--surface)',
+            border: '1px solid var(--border)',
+            borderRadius: 'var(--radius)',
+            padding: '12px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '10px',
+            height: '100%',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+              <Eye size={15} color="var(--accent)" />
+              <strong style={{ fontSize: '13px' }}>Chart B:</strong>
+              <select
+                data-testid="chart-b-selector"
+                value={chartBMode}
+                onChange={(e) => {
+                  setAutoMatchedVarga(false);
+                  setChartBMode(e.target.value);
+                }}
+                style={{
+                  padding: '4px 8px',
+                  borderRadius: 'var(--radius-sm)',
+                  border: '1px solid var(--border)',
+                  background: 'var(--surface-2)',
+                  color: 'var(--text)',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                }}
+              >
+                {CHART_B_OPTIONS.map((opt) => (
+                  <option key={opt.key} value={opt.key}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <button
+              type="button"
+              data-testid="toggle-auto-sync-varga"
+              className="badge"
+              onClick={() => setAutoMatchedVarga((v) => !v)}
+              title="When ON, clicking any Life Area pill (H1–H12) automatically switches Chart B to that house's domain Varga (e.g., H7 → D9, H10 → D10). Manually picking a Varga turns Auto-Sync OFF."
+              style={{
+                cursor: 'pointer',
+                fontSize: '11px',
+                background: autoMatchedVarga ? 'var(--accent-subtle)' : 'var(--surface-2)',
+                color: autoMatchedVarga ? 'var(--accent)' : 'var(--text-muted)',
+                borderColor: autoMatchedVarga ? 'var(--accent)' : 'var(--border)',
+              }}
+            >
+              Auto-Sync Varga: {autoMatchedVarga ? 'ON' : 'OFF'}
+            </button>
+          </div>
+
+          <div style={{ maxWidth: '410px', width: '100%', margin: '0 auto' }}>
+            {chartStyle === 'north' ? (
+              <NorthIndianChart
+                state={chartBState}
+                lang={lang}
+                showDegrees={chartBMode === 'D1' ? localShowDegrees : false}
+                compact
+                highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
+              />
+            ) : (
+              <SouthIndianChart
+                state={chartBState}
+                lang={lang}
+                showDegrees={chartBMode === 'D1' ? localShowDegrees : false}
+                compact
+                highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
+              />
+            )}
+          </div>
+        </div>
+      </section>
+
         {/* ZONE 1: 6-Step Falit Diagnostic Panel (Steps 1–5 Natal Promise Left | Step 6 Active Timing + Fruits/Cautions Right) */}
         <section
           aria-label="6-Step Falit Diagnostic Panel"
@@ -1796,282 +2072,6 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               <div style={{ fontSize: '11px', color: 'var(--text-muted)', lineHeight: 1.35 }}>
                 No active Dasha affliction or elevated Gochar risk currently flagged for this Bhava.
               </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* ZONE 2: Dual Interactive Chart Viewer — Single Row, Two Columns (Chart A + Chart B) */}
-      <section
-        aria-label="Dual Interactive Chart Viewer"
-        className="workbench-charts-row"
-      >
-        {/* Chart A Card */}
-        <div
-          data-testid="workbench-chart-a-card"
-          style={{
-            background: 'var(--surface)',
-            border: '1px solid var(--border)',
-            borderRadius: 'var(--radius)',
-            padding: '12px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '10px',
-            height: '100%',
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Layers size={15} color="var(--accent)" />
-              <strong style={{ fontSize: '13px' }}>
-                Chart A: D1 Rashi {showGocharOverlay ? '+ Gochar' : showChalitOverlay ? '(Chalit Shifts*)' : ''}
-              </strong>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                data-testid="toggle-chart-a-gochar"
-                className="badge"
-                onClick={() => {
-                  const next = !showGocharOverlay;
-                  setShowGocharOverlay(next);
-                  if (next) setShowChalitOverlay(false);
-                }}
-                title="Overlay live Gochar transits & Nadi ±3° proximity highlights onto Natal D1"
-                style={{
-                  cursor: 'pointer',
-                  fontSize: '11px',
-                  background: showGocharOverlay ? 'var(--info-bg)' : 'var(--surface-2)',
-                  color: showGocharOverlay ? 'var(--info)' : 'var(--text)',
-                  borderColor: showGocharOverlay ? 'var(--info)' : 'var(--border)',
-                }}
-              >
-                Gochar: {showGocharOverlay ? 'ON' : 'OFF'}
-              </button>
-              <button
-                type="button"
-                data-testid="toggle-chalit-overlay"
-                className="badge"
-                disabled={showGocharOverlay}
-                title={showGocharOverlay ? 'Disabled while Gochar overlay is active' : 'Toggle Sripati Bhava Chalit cusps'}
-                onClick={() => {
-                  const next = !showChalitOverlay;
-                  setShowChalitOverlay(next);
-                  if (next) setShowGocharOverlay(false);
-                }}
-                style={{
-                  cursor: showGocharOverlay ? 'not-allowed' : 'pointer',
-                  opacity: showGocharOverlay ? 0.5 : 1,
-                  fontSize: '11px',
-                  background: showChalitOverlay ? 'var(--accent)' : 'var(--surface-2)',
-                  color: showChalitOverlay ? '#fff' : 'var(--text)',
-                  borderColor: showChalitOverlay ? 'var(--accent)' : 'var(--border)',
-                }}
-              >
-                Bhava Chalit {showChalitOverlay ? 'ON' : 'OFF'}
-              </button>
-              <button
-                type="button"
-                data-testid="toggle-sav-overlay"
-                className="badge"
-                onClick={() => {
-                  const next = !showSavOverlay;
-                  setShowSavOverlay(next);
-                  if (next) setShowChartABav(false);
-                }}
-                style={{
-                  cursor: 'pointer',
-                  fontSize: '11px',
-                  background: showSavOverlay ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                  color: showSavOverlay ? 'var(--accent)' : 'var(--text)',
-                  borderColor: showSavOverlay ? 'var(--accent)' : 'var(--border)',
-                }}
-              >
-                SAV {showSavOverlay ? 'ON' : 'OFF'}
-              </button>
-              <button
-                type="button"
-                data-testid="toggle-deg-overlay"
-                className="badge"
-                onClick={() => {
-                  const next = !localShowDegrees;
-                  setLocalShowDegrees(next);
-                  if (next) setShowChartABav(false);
-                }}
-                style={{
-                  cursor: 'pointer',
-                  fontSize: '11px',
-                  background: localShowDegrees ? 'var(--surface-2)' : 'transparent',
-                }}
-              >
-                Deg {localShowDegrees ? 'ON' : 'OFF'}
-              </button>
-              <button
-                type="button"
-                data-testid="toggle-chart-a-bav"
-                className="badge"
-                onClick={() => {
-                  const next = !showChartABav;
-                  setShowChartABav(next);
-                  if (next) {
-                    setShowSavOverlay(false);
-                    setLocalShowDegrees(false);
-                  }
-                }}
-                style={{
-                  cursor: 'pointer',
-                  fontSize: '11px',
-                  background: showChartABav ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                  color: showChartABav ? 'var(--accent)' : 'var(--text-muted)',
-                  borderColor: showChartABav ? 'var(--accent)' : 'var(--border)',
-                }}
-              >
-                BAV {showChartABav ? 'ON' : 'OFF'}
-              </button>
-            </div>
-          </div>
-
-          <div style={{ maxWidth: '410px', width: '100%', margin: '0 auto' }}>
-            {chartStyle === 'north' ? (
-              <NorthIndianChart
-                state={chartAState}
-                lang={lang}
-                showDegrees={localShowDegrees}
-                compact
-                highlightedPlanets={shiftedPlanetSet ?? (focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined)}
-                savBySign={showSavOverlay ? payload.charts.sav : undefined}
-                planetBavByPlanet={showChartABav ? natalBavMap : undefined}
-                overlayTransitState={showGocharOverlay ? gocharTransitState : undefined}
-                overlayTransitBav={showGocharOverlay && showChartABav ? gocharPlanetBavMap : undefined}
-                overlayNadiHits={showGocharOverlay ? nadiProximityHits : undefined}
-              />
-            ) : (
-              <SouthIndianChart
-                state={chartAState}
-                lang={lang}
-                showDegrees={localShowDegrees}
-                compact
-                highlightedPlanets={shiftedPlanetSet ?? (focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined)}
-                savBySign={showSavOverlay ? payload.charts.sav : undefined}
-                planetBavByPlanet={showChartABav ? natalBavMap : undefined}
-                overlayTransitState={showGocharOverlay ? gocharTransitState : undefined}
-                overlayTransitBav={showGocharOverlay && showChartABav ? gocharPlanetBavMap : undefined}
-                overlayNadiHits={showGocharOverlay ? nadiProximityHits : undefined}
-              />
-            )}
-          </div>
-
-          {showSavOverlay && (
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '11px', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
-              <span>SAV Boxes inside Houses:</span>
-              <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 30+ Strong</span>
-              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 25–29 Moderate</span>
-              <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ &lt;25 Deficit</span>
-            </div>
-          )}
-
-          {showChartABav && (
-            <div
-              data-testid="chart-a-bav-legend"
-              style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '11px', color: 'var(--text-muted)', flexWrap: 'wrap' }}
-            >
-              <span>{showGocharOverlay ? 'Natal & Transit BAV (0–8):' : 'Natal Planet BAV (0–8):'}</span>
-              <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 5+ Strong</span>
-              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 4 Neutral</span>
-              <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ ≤3 Weak</span>
-            </div>
-          )}
-
-          {showGocharOverlay && (
-            <div
-              data-testid="chart-a-gochar-legend"
-              style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '11px', color: 'var(--text-muted)', flexWrap: 'wrap' }}
-            >
-              <span style={{ color: 'var(--info)', fontWeight: 700 }}>T· Cyan Pill = Gochar Planet</span>
-              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>Glow Ring = Nadi ±3° (Conj / 5th / 9th Trine)</span>
-            </div>
-          )}
-        </div>
-
-        {/* Chart B Card (D1–D60 Divisional Charts Only) */}
-        <div
-          data-testid="workbench-chart-b-card"
-          style={{
-            background: 'var(--surface)',
-            border: '1px solid var(--border)',
-            borderRadius: 'var(--radius)',
-            padding: '12px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '10px',
-            height: '100%',
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-              <Eye size={15} color="var(--accent)" />
-              <strong style={{ fontSize: '13px' }}>Chart B:</strong>
-              <select
-                data-testid="chart-b-selector"
-                value={chartBMode}
-                onChange={(e) => {
-                  setAutoMatchedVarga(false);
-                  setChartBMode(e.target.value);
-                }}
-                style={{
-                  padding: '4px 8px',
-                  borderRadius: 'var(--radius-sm)',
-                  border: '1px solid var(--border)',
-                  background: 'var(--surface-2)',
-                  color: 'var(--text)',
-                  fontSize: '12px',
-                  fontWeight: 600,
-                }}
-              >
-                {CHART_B_OPTIONS.map((opt) => (
-                  <option key={opt.key} value={opt.key}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <button
-              type="button"
-              data-testid="toggle-auto-sync-varga"
-              className="badge"
-              onClick={() => setAutoMatchedVarga((v) => !v)}
-              title="When ON, clicking any Life Area pill (H1–H12) automatically switches Chart B to that house's domain Varga (e.g., H7 → D9, H10 → D10). Manually picking a Varga turns Auto-Sync OFF."
-              style={{
-                cursor: 'pointer',
-                fontSize: '11px',
-                background: autoMatchedVarga ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                color: autoMatchedVarga ? 'var(--accent)' : 'var(--text-muted)',
-                borderColor: autoMatchedVarga ? 'var(--accent)' : 'var(--border)',
-              }}
-            >
-              Auto-Sync Varga: {autoMatchedVarga ? 'ON' : 'OFF'}
-            </button>
-          </div>
-
-          <div style={{ maxWidth: '410px', width: '100%', margin: '0 auto' }}>
-            {chartStyle === 'north' ? (
-              <NorthIndianChart
-                state={chartBState}
-                lang={lang}
-                showDegrees={chartBMode === 'D1' ? localShowDegrees : false}
-                compact
-                highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
-              />
-            ) : (
-              <SouthIndianChart
-                state={chartBState}
-                lang={lang}
-                showDegrees={chartBMode === 'D1' ? localShowDegrees : false}
-                compact
-                highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
-              />
             )}
           </div>
         </div>
