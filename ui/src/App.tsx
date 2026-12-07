@@ -27,7 +27,7 @@ import { BphsReferenceTab } from './components/BphsReferenceTab';
 import { AnalysisWorkbenchTab } from './components/AnalysisWorkbenchTab';
 import { NewKundaliDialog } from './components/NewKundaliDialog';
 import { PrintPageView } from './components/PrintPageView';
-import { AlertTriangle, MapPin, Clock, Calendar, Pencil, FileDown, Info, X } from 'lucide-react';
+import { AlertTriangle, MapPin, Clock, Calendar, Pencil, FileDown, X } from 'lucide-react';
 import {
   getSavedTimezoneSelection,
   saveTimezoneSelection,
@@ -474,14 +474,6 @@ export default function App() {
                   <div className="workbench-context-bar">
                     <div className="workbench-profile-meta">
                       <h2 style={{ fontSize: '14px', fontWeight: 700, margin: 0 }}>{activeKundali.name}</h2>
-                      {activeKundali.id === defaultKundaliId && (
-                        <span
-                          className="badge"
-                          style={{ background: 'var(--accent-subtle)', color: 'var(--accent)', borderColor: 'var(--accent)' }}
-                        >
-                          {lang === 'hi' ? 'डिफ़ॉल्ट' : 'Default'}
-                        </span>
-                      )}
                       <button
                         type="button"
                         className="icon-btn"
@@ -495,18 +487,6 @@ export default function App() {
                         style={{ padding: '3px' }}
                       >
                         <Pencil size={12} />
-                      </button>
-
-                      <button
-                        type="button"
-                        className="icon-btn"
-                        id="btn-birth-info"
-                        onClick={() => setIsBirthInfoOpen(true)}
-                        title={lang === 'hi' ? 'जन्म विवरण' : 'Birth Details'}
-                        aria-label={lang === 'hi' ? 'जन्म विवरण' : 'Birth Details'}
-                        style={{ padding: '4px' }}
-                      >
-                        <Info size={13} />
                       </button>
 
                       <div className="workbench-meta-chips">
@@ -588,7 +568,7 @@ export default function App() {
                         }}
                       >
                         <FileDown size={13} />
-                        <span>{lang === 'hi' ? 'निर्यात / PDF' : 'Export / PDF'}</span>
+                        <span>{lang === 'hi' ? 'निर्यात' : 'Export'}</span>
                       </button>
                     </div>
                   </div>

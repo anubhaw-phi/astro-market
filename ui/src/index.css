@@ -1322,26 +1322,32 @@ html, body, #root {
     min-width: 44px;
     min-height: 44px;
   }
-  .app-sidebar {
+  .app-body > .app-sidebar {
     display: none !important;
+  }
+  .mobile-drawer-panel .app-sidebar {
+    display: flex !important;
+    width: 100% !important;
+    border-right: none !important;
   }
   .workbench-meta-chips {
     display: none !important;
   }
   .workbench-context-bar {
-    flex-direction: column;
-    align-items: stretch !important;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center !important;
+    justify-content: space-between;
     gap: 6px !important;
   }
   .workbench-profile-meta {
-    justify-content: space-between;
-    width: 100%;
+    width: auto;
   }
   .workbench-actions {
-    justify-content: flex-start;
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 6px;
+    justify-content: flex-end;
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 5px;
   }
 }
 
@@ -1429,7 +1435,7 @@ html, body, #root {
 }
 
 .tab-scroll-btn-inline {
-  display: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;

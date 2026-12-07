@@ -2600,8 +2600,8 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 )}
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px' }}>
-                <label style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '8px' }}>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0 }}>
                   <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}>Latitude</span>
                   <input
                     type="number"
@@ -2609,10 +2609,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                     placeholder={kundali.lat !== undefined ? String(kundali.lat) : 'Birth Lat'}
                     value={transitLat}
                     onChange={(e) => setTransitLat(e.target.value)}
-                    style={{ padding: '5px 7px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text)' }}
+                    style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '5px 7px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text)' }}
                   />
                 </label>
-                <label style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0 }}>
                   <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}>Longitude</span>
                   <input
                     type="number"
@@ -2620,16 +2620,16 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                     placeholder={kundali.lon !== undefined ? String(kundali.lon) : 'Birth Lon'}
                     value={transitLon}
                     onChange={(e) => setTransitLon(e.target.value)}
-                    style={{ padding: '5px 7px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text)' }}
+                    style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '5px 7px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text)' }}
                   />
                 </label>
-                <label style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0 }}>
                   <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}>Timezone</span>
                   <input
                     type="text"
                     value={transitTz}
                     onChange={(e) => setTransitTz(e.target.value)}
-                    style={{ padding: '5px 7px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text)' }}
+                    style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '5px 7px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text)' }}
                   />
                 </label>
               </div>
