@@ -524,7 +524,8 @@ export default function App() {
                           aria-pressed={chartStyle === 'north'}
                           onClick={() => setChartStyle('north')}
                         >
-                          {lang === 'hi' ? 'उत्तर' : 'North'}
+                          <span className="mobile-only">{lang === 'hi' ? 'उ' : 'N'}</span>
+                          <span className="desktop-only">{lang === 'hi' ? 'उत्तर' : 'North'}</span>
                         </button>
                         <button
                           type="button"
@@ -532,7 +533,8 @@ export default function App() {
                           aria-pressed={chartStyle === 'south'}
                           onClick={() => setChartStyle('south')}
                         >
-                          {lang === 'hi' ? 'दक्षिण' : 'South'}
+                          <span className="mobile-only">{lang === 'hi' ? 'द' : 'S'}</span>
+                          <span className="desktop-only">{lang === 'hi' ? 'दक्षिण' : 'South'}</span>
                         </button>
                       </div>
 
@@ -550,7 +552,10 @@ export default function App() {
                           fontWeight: showDegrees ? 600 : 500,
                         }}
                       >
-                        {lang === 'hi' ? (showDegrees ? 'अंश: चालू' : 'अंश: बंद') : (showDegrees ? 'Degrees: On' : 'Degrees: Off')}
+                        <span className="mobile-only">{lang === 'hi' ? 'अंश' : 'Deg'}</span>
+                        <span className="desktop-only">
+                          {lang === 'hi' ? (showDegrees ? 'अंश: चालू' : 'अंश: बंद') : (showDegrees ? 'Degrees: On' : 'Degrees: Off')}
+                        </span>
                       </button>
 
                       <button
@@ -558,6 +563,7 @@ export default function App() {
                         id="btn-open-export"
                         onClick={() => setActiveTab('export')}
                         aria-pressed={activeTab === 'export'}
+                        title={lang === 'hi' ? 'निर्यात / PDF' : 'Export / PDF'}
                         style={{
                           padding: '4px 10px',
                           fontSize: '11.5px',
@@ -568,7 +574,7 @@ export default function App() {
                         }}
                       >
                         <FileDown size={13} />
-                        <span>{lang === 'hi' ? 'निर्यात' : 'Export'}</span>
+                        <span className="desktop-only">{lang === 'hi' ? 'निर्यात' : 'Export'}</span>
                       </button>
                     </div>
                   </div>
