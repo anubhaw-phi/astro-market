@@ -644,6 +644,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
 
   const [sadeSatiCycles, setSadeSatiCycles] = useState<SadeSatiCycle[]>([]);
   const [sadeSatiIdx, setSadeSatiIdx] = useState<number>(0);
+  const [showSadeSatiDetails, setShowSadeSatiDetails] = useState<boolean>(false);
   const [loadingSadeSati, setLoadingSadeSati] = useState<boolean>(false);
   const [showAllFruits, setShowAllFruits] = useState<boolean>(false);
   const [showAllCautions, setShowAllCautions] = useState<boolean>(false);
@@ -1802,7 +1803,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   <span style={{ fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em', color: 'var(--accent)' }}>
                     Shani Sade Sati &amp; Dhaiya
                   </span>
-                  {sadeSatiCycles[sadeSatiIdx] && (
+                  {sadeSatiCycles[sadeSatiIdx] && (showSadeSatiDetails || sadeSatiCycles[sadeSatiIdx].status === 'Active') && (
                     <span
                       className="badge"
                       style={{
@@ -1831,7 +1832,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                     data-testid="sade-sati-prev"
                     className="btn-secondary"
                     disabled={sadeSatiIdx <= 0}
-                    onClick={() => setSadeSatiIdx((i) => Math.max(0, i - 1))}
+                    onClick={() => {
+                      setShowSadeSatiDetails(true);
+                      setSadeSatiIdx((i) => Math.max(0, i - 1));
+                    }}
                     style={{ padding: '2px 6px', fontSize: '10px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}
                     title="Previous Sade Sati / Dhaiya cycle"
                   >
@@ -1842,7 +1846,11 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                     data-testid="sade-sati-active"
                     className="btn-secondary"
                     disabled={!sadeSatiCycles.length}
-                    onClick={() => setSadeSatiIdx(getDefaultSadeSatiIndex(sadeSatiCycles))}
+                    onClick={() => {
+                      const defIdx = getDefaultSadeSatiIndex(sadeSatiCycles);
+                      setSadeSatiIdx(defIdx);
+                      setShowSadeSatiDetails(sadeSatiCycles[defIdx]?.status === 'Active');
+                    }}
                     style={{ padding: '2px 6px', fontSize: '10px' }}
                     title="Jump to Active or Next Upcoming cycle"
                   >
@@ -1853,7 +1861,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                     data-testid="sade-sati-next"
                     className="btn-secondary"
                     disabled={sadeSatiIdx >= sadeSatiCycles.length - 1}
-                    onClick={() => setSadeSatiIdx((i) => Math.min(sadeSatiCycles.length - 1, i + 1))}
+                    onClick={() => {
+                      setShowSadeSatiDetails(true);
+                      setSadeSatiIdx((i) => Math.min(sadeSatiCycles.length - 1, i + 1));
+                    }}
                     style={{ padding: '2px 6px', fontSize: '10px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}
                     title="Next Sade Sati / Dhaiya cycle"
                   >
@@ -1864,12 +1875,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
 
               {loadingSadeSati ? (
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Computing 90-year Saturn transit cycles...</div>
-              ) : sadeSatiCycles[sadeSatiIdx] ? (
+              ) : sadeSatiCycles[sadeSatiIdx] && (showSadeSatiDetails || sadeSatiCycles[sadeSatiIdx].status === 'Active') ? (
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: 'wrap', fontSize: '11px' }}>
                   <strong>
-                    {sadeSatiCycles[sadeSatiIdx].status === 'Active'
-                      ? sadeSatiCycles[sadeSatiIdx].title
-                      : `${sadeSatiCycles[sadeSatiIdx].title} (${sadeSatiCycles[sadeSatiIdx].status})`}
+                    {sadeSatiCycles[sadeSatiIdx].title.toLowerCase().includes('dhaiya') ? 'Dhaiya 2.5' : 'Sade Sati 7.5'}
                   </strong>
                   <span className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)', fontWeight: 600 }}>
                     {sadeSatiCycles[sadeSatiIdx].start_date} → {sadeSatiCycles[sadeSatiIdx].end_date}
