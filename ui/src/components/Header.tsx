@@ -3,7 +3,7 @@ import {
   Sun,
   Moon,
   Languages,
-  Menu,
+  PanelLeftOpen,
   Globe,
   Compass,
   Calendar,
@@ -75,7 +75,7 @@ export const Header: React.FC<Props> = ({
               padding: '6px',
             }}
           >
-            <Menu size={18} />
+            <PanelLeftOpen size={18} />
           </button>
         )}
 
