@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronRight, ChevronDown, AlertCircle, Info, Download, Calendar, X, Clock, Sparkles, Copy, Check } from 'lucide-react';
 import { API_BASE } from '../services/api';
-import { formatDateDDMMYYYY, formatDateTimeDDMMYYYY } from '../utils/timezone';
+import { formatDateDDMMYYYY, formatDateTimeDDMMYYYY, formatInSelectedZone } from '../utils/timezone';
 import { ScrollableTabBar } from './ScrollableTabBar';
 
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -661,21 +661,13 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
 
   return (
     <div className="workbench-section-stack">
-      {/* Unified System Tabs & Controls Toolbar */}
-      <div className="panel">
-        <div className="panel-header" style={{ flexWrap: 'wrap', gap: '8px' }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', flexWrap: 'wrap' }}>
+      {/* Unified System Tabs & Controls Toolbar (Sticky Top) */}
+      <div className="panel" style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--surface)' }}>
+        <div className="panel-header" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '4px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', width: '100%' }}>
             <span style={{ fontWeight: 700, fontSize: '13.5px', color: 'var(--text)' }}>Dashas</span>
-            <span id="dashas-running-as-of" style={{ fontSize: '11.5px', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-              Running as of {formatDateTimeDDMMYYYY(data?.as_of_local || asOfDate.replace('T', ' '))}
-            </span>
-          </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <span style={{ color: 'var(--text-muted)', fontSize: '11px', fontWeight: 500 }}>
-                {nameMode === 'hi' ? 'नाम:' : 'Names:'}
-              </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <div className="segmented-group" role="group" aria-label="Dasha Name Display">
                 {[
                   { id: 'en', label: 'EN' },
@@ -692,17 +684,22 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                   </button>
                 ))}
               </div>
-            </div>
 
-            <button
-              type="button"
-              onClick={() => setIsExportOpen(true)}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '3px 9px', fontSize: '11.5px', background: 'var(--surface)' }}
-            >
-              <Download size={13} />
-              <span>{nameMode === 'hi' ? 'दशा अनुसूची निर्यात' : 'Export Schedule'}</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setIsExportOpen(true)}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '3px 8px', fontSize: '11.5px', background: 'var(--surface)' }}
+                title="Export Dasha schedule"
+              >
+                <Download size={13} />
+                <span>{nameMode === 'hi' ? 'निर्यात' : 'Export'}</span>
+              </button>
+            </div>
           </div>
+
+          <span id="dashas-running-as-of" style={{ fontSize: '10.5px', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+            Running: {formatInSelectedZone(data?.as_of_utc || new Date().toISOString(), activeTz || 'Asia/Kolkata', { showTime: true, includeOffset: false })}
+          </span>
         </div>
 
         <ScrollableTabBar className="workbench-tablist" role="tablist" aria-label="Dasha Systems">
