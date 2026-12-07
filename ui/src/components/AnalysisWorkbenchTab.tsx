@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
-  Download,
   Eye,
   Layers,
   MapPin,
@@ -1004,104 +1003,62 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               <MapPin size={12} />
               <span>{transitCityLabel}</span>
             </button>
-            <button
-              type="button"
-              data-testid="btn-download-full-audit"
-              className="secondary-btn"
-              onClick={() => {
-                const params = new URLSearchParams();
-                if (targetDatetimeInput) {
-                  params.set('target_datetime', new Date(targetDatetimeInput).toISOString());
-                }
-                if (transitLat && transitLon) {
-                  params.set('lat', transitLat);
-                  params.set('lon', transitLon);
-                }
-                if (transitTz) {
-                  params.set('tz', transitTz);
-                }
-                const qs = params.toString() ? `?${params.toString()}` : '';
-                const url = `/api/v1/charts/${kundali.id}/full-audit-markdown${qs}`;
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `full_audit_${(kundali.name || kundali.id).toLowerCase().replace(/[^a-z0-9_-]+/g, '_')}.md`;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-              }}
-              style={{
-                fontSize: '11.5px',
-                padding: '4px 9px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-              }}
-              title="Download Full-Application Classical & Mathematical Audit (.md)"
-            >
-              <Download size={12} />
-              <span>Full Audit (.md)</span>
-            </button>
           </div>
         </div>
 
-        {/* Life-Area Quick Focus Pills */}
+        {/* Life-Area Focus Dropdown */}
         <div
           data-testid="life-area-pills"
           style={{
             display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
             flexWrap: 'wrap',
-            gap: '6px',
           }}
         >
-          <button
-            type="button"
-            data-testid="life-area-pill-0"
-            onClick={() => handleSelectLifeArea(0)}
-            className="badge"
+          <label
+            htmlFor="workbench-life-area-select"
             style={{
-              cursor: 'pointer',
-              padding: '5px 10px',
-              fontSize: '12px',
-              fontWeight: selectedHouse === 0 ? 700 : 500,
-              background: selectedHouse === 0 ? 'var(--accent)' : 'var(--surface-2)',
-              color: selectedHouse === 0 ? '#fff' : 'var(--text)',
-              borderColor: selectedHouse === 0 ? 'var(--accent)' : 'var(--border)',
+              fontSize: '11.5px',
+              fontWeight: 600,
+              color: 'var(--text-muted)',
+              whiteSpace: 'nowrap',
             }}
           >
-            {lang === 'hi' ? 'समग्र (Overview)' : 'Overview'} · {payload.overview.natal_promise_pct}% / {payload.overview.timing_favorability_pct}%
-          </button>
-
-          {Array.from({ length: 12 }, (_, idx) => idx + 1).map((h) => {
-            const area = payload.life_areas[String(h)];
-            const isActive = selectedHouse === h;
-            const isMirror = selectedHouse !== 0 && activeVerdict.bhavat_bhavam_house === h;
-            return (
-              <button
-                key={h}
-                type="button"
-                data-testid={`life-area-pill-${h}`}
-                onClick={() => handleSelectLifeArea(h)}
-                className="badge"
-                title={`Natal Promise ${area.natal_promise_pct}% | Timing ${area.timing_favorability_pct}%`}
-                style={{
-                  cursor: 'pointer',
-                  padding: '5px 9px',
-                  fontSize: '11.5px',
-                  fontWeight: isActive ? 700 : 500,
-                  background: isActive
-                    ? 'var(--accent)'
-                    : isMirror
-                      ? 'var(--accent-subtle)'
-                      : 'var(--surface-2)',
-                  color: isActive ? '#fff' : 'var(--text)',
-                  borderColor: isActive || isMirror ? 'var(--accent)' : 'var(--border)',
-                }}
-              >
-                {lang === 'hi' ? area.label_hi : area.label}
-                {isMirror ? ' (BB)' : ''}
-              </button>
-            );
-          })}
+            {lang === 'hi' ? 'भाव / क्षेत्र:' : 'Focus Area:'}
+          </label>
+          <select
+            id="workbench-life-area-select"
+            data-testid="life-area-select"
+            value={selectedHouse}
+            onChange={(e) => handleSelectLifeArea(Number(e.target.value))}
+            style={{
+              height: '30px',
+              fontSize: '12px',
+              fontWeight: 600,
+              padding: '0 10px',
+              borderRadius: 'var(--radius)',
+              border: '1px solid var(--border)',
+              background: 'var(--surface-2)',
+              color: 'var(--text)',
+              cursor: 'pointer',
+              minWidth: '210px',
+              maxWidth: '100%',
+            }}
+          >
+            <option value={0}>
+              {lang === 'hi' ? 'समग्र (Overview)' : 'Overview'} · {payload.overview.natal_promise_pct}% / {payload.overview.timing_favorability_pct}%
+            </option>
+            {Array.from({ length: 12 }, (_, idx) => idx + 1).map((h) => {
+              const area = payload.life_areas[String(h)];
+              const isMirror = selectedHouse !== 0 && activeVerdict.bhavat_bhavam_house === h;
+              return (
+                <option key={h} value={h}>
+                  {lang === 'hi' ? area.label_hi : area.label} ({area.natal_promise_pct}% / {area.timing_favorability_pct}%){isMirror ? ' (BB)' : ''}
+                </option>
+              );
+            })}
+          </select>
         </div>
       </section>
 

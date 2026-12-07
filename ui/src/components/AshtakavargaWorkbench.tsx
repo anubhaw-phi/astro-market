@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { API_BASE } from '../services/api';
 import { AshtakavargaChart } from './AshtakavargaChart';
+import { ScrollableTabBar } from './ScrollableTabBar';
 
 interface Props {
   kundali: any;
@@ -165,7 +166,7 @@ export const AshtakavargaWorkbench: React.FC<Props> = ({
       </div>
 
       {/* Unified Sub-Tab Strip */}
-      <div
+      <ScrollableTabBar
         className="workbench-tablist"
         role="tablist"
         aria-label={lang === 'hi' ? 'अष्टकवर्ग अनुभाग' : 'Ashtakavarga Views'}
@@ -224,7 +225,7 @@ export const AshtakavargaWorkbench: React.FC<Props> = ({
         >
           {lang === 'hi' ? 'शोधन व पिण्ड' : 'Shodhana & Pindas'}
         </button>
-      </div>
+      </ScrollableTabBar>
 
       {/* Content Grid: Chart + Active Data View (Full width on 17-col Shodhana) */}
       <div className={`av-body-grid ${activeSubTab === 'shodhana' ? 'is-wide' : ''}`}>

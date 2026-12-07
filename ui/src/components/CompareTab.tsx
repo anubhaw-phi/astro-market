@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { API_BASE, fetchChart } from '../services/api';
+import { ScrollableTabBar } from './ScrollableTabBar';
 import { formatDateTimeDDMMYYYY } from '../utils/timezone';
 import type { AstroState } from '../types/astro';
 import { NorthIndianChart } from './NorthIndianChart';
@@ -701,7 +702,7 @@ export const CompareTab: React.FC<Props> = ({ activeKundali, allKundalis, lang, 
           </div>
 
           {/* 6 Clean Views Switcher */}
-          <div className="compare-view-switcher">
+          <ScrollableTabBar className="compare-view-switcher" role="tablist" style={{ flexWrap: 'nowrap' }}>
             <button
               type="button"
               className={`compare-view-btn ${activeView === 'charts' ? 'active' : ''}`}
@@ -750,7 +751,7 @@ export const CompareTab: React.FC<Props> = ({ activeKundali, allKundalis, lang, 
               <Award size={13} style={{ marginRight: '4px', verticalAlign: 'middle' }} />
               {lang === 'hi' ? 'षड्बल (Strength)' : 'Strength'}
             </button>
-          </div>
+          </ScrollableTabBar>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <button
@@ -1088,12 +1089,6 @@ export const CompareTab: React.FC<Props> = ({ activeKundali, allKundalis, lang, 
                     ? (lang === 'hi' ? 'पीडीएफ तैयार हो रहा है...' : 'Generating PDF...')
                     : (lang === 'hi' ? 'पीडीएफ डाउनलोड करें' : 'Download PDF')}
                 </button>
-
-                {getActiveMarkdown() && (
-                  <span style={{ fontSize: '12px', color: 'var(--text)', fontWeight: 500, fontFamily: 'var(--font-mono)', background: 'var(--surface-2)', padding: '4px 8px', borderRadius: '4px', border: '1px solid var(--border)' }}>
-                    {getActiveMarkdown().length.toLocaleString()} chars • ~{Math.ceil(getActiveMarkdown().length / 4).toLocaleString()} tokens ({(new Blob([getActiveMarkdown()]).size / 1024).toFixed(1)} KB)
-                  </span>
-                )}
               </div>
             </div>
           </div>

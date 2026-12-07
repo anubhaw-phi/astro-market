@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Shield, BarChart3, Info, HelpCircle, Layers, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 import { API_BASE } from '../services/api';
+import { ScrollableTabBar } from './ScrollableTabBar';
 
 interface StrengthTabProps {
   kundali: any;
@@ -299,7 +300,7 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
             </button>
           </div>
 
-          <div className="workbench-tablist" role="tablist" aria-label="Strength Sections">
+          <ScrollableTabBar className="workbench-tablist" role="tablist" aria-label="Strength Sections">
             <button
               type="button"
               role="tab"
@@ -327,7 +328,7 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
             >
               {lang === 'hi' ? 'भाव बल (१२ भाव)' : 'Bhava Bala (12 Houses)'}
             </button>
-          </div>
+          </ScrollableTabBar>
         </div>
 
         {/* Info Panel (EN / HI) */}
