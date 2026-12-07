@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ScrollableTabBar } from './ScrollableTabBar';
 import type { CoreChartState } from '../types/astro';
 import { BookOpen, ChevronDown, ChevronUp } from 'lucide-react';
 
@@ -81,7 +82,7 @@ export const CoreChartSection: React.FC<CoreChartSectionProps> = ({ coreChart, l
           gap: '8px',
         }}
       >
-        <div
+        <ScrollableTabBar
           className="workbench-tablist"
           role="tablist"
           aria-label={lang === 'hi' ? 'कुण्डली विवरण' : 'Chart Details'}
@@ -108,7 +109,7 @@ export const CoreChartSection: React.FC<CoreChartSectionProps> = ({ coreChart, l
               </button>
             );
           })}
-        </div>
+        </ScrollableTabBar>
 
         <button
           type="button"

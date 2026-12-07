@@ -17,6 +17,7 @@ import {
 import { API_BASE } from '../services/api';
 import { DashaInsightsView, type DashaInsightsPayload } from './DashaInsightsView';
 import { DateDDMMYYYYInput, SegmentedTimeInput } from './DateInputs';
+import { ScrollableTabBar } from './ScrollableTabBar';
 
 const getCurrentLocalDateTime = () => {
   const now = new Date();
@@ -354,7 +355,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
             </span>
           </div>
 
-          <div
+          <ScrollableTabBar
             className="workbench-tablist"
             role="tablist"
             aria-label="Jyotisha Reference Sections"
@@ -392,7 +393,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                 ? `दशा फल एवं चेतावनी${kundali?.name ? ` (${kundali.name})` : ''}`
                 : `Active Dasha Insights${kundali?.name ? ` (${kundali.name})` : ''}`}
             </button>
-          </div>
+          </ScrollableTabBar>
         </div>
 
         {/* Fixed Contextual Control Row */}

@@ -1246,3 +1246,43 @@ tr:hover td {
 }
 
 
+
+/* Modern dynamic < and > scroll buttons for horizontal tablists */
+.scrollable-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: rgba(20, 22, 28, 0.92);
+  backdrop-filter: blur(6px);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.tab-scroll-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tab-scroll-btn-left {
+  left: 2px;
+}
+
+.tab-scroll-btn-right {
+  right: 2px;
+}

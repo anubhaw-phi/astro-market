@@ -21,6 +21,7 @@ import { MundaneTab } from './components/MundaneTab';
 import { StrengthTab } from './components/StrengthTab';
 import { YogasTab } from './components/YogasTab';
 import { VarshaphalTab } from './components/VarshaphalTab';
+import { ScrollableTabBar } from './components/ScrollableTabBar';
 import { CompareTab } from './components/CompareTab';
 import { BphsReferenceTab } from './components/BphsReferenceTab';
 import { AnalysisWorkbenchTab } from './components/AnalysisWorkbenchTab';
@@ -503,7 +504,7 @@ export default function App() {
                   )}
 
                   {/* Single-Row Keyboard-Accessible Tablist */}
-                  <div
+                  <ScrollableTabBar
                     className="workbench-tablist"
                     role="tablist"
                     aria-label={lang === 'hi' ? 'कुण्डली अनुभाग' : 'Kundali Workbench Sections'}
@@ -529,7 +530,7 @@ export default function App() {
                         </button>
                       );
                     })}
-                  </div>
+                  </ScrollableTabBar>
                 </div>
 
                 {/* Tab Content Body */}
