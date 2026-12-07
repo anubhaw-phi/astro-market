@@ -942,7 +942,8 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             gap: '10px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'nowrap', width: '100%', minWidth: 0 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', width: '100%' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'nowrap', flex: '0 1 auto', minWidth: 0 }}>
             <input
               type="datetime-local"
               data-testid="workbench-datetime-input"
@@ -1016,6 +1017,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             gap: '6px',
             flexWrap: 'nowrap',
             minWidth: 0,
+            flex: '1 1 220px',
           }}
         >
           <label
@@ -1063,6 +1065,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               );
             })}
           </select>
+        </div>
         </div>
       </section>
 
@@ -1188,7 +1191,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   borderColor: showGocharOverlay ? 'var(--info)' : 'var(--border)',
                 }}
               >
-                Gochar: {showGocharOverlay ? 'ON' : 'OFF'}
+                Gochar
               </button>
               <button
                 type="button"
@@ -1210,7 +1213,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   borderColor: showChalitOverlay ? 'var(--accent)' : 'var(--border)',
                 }}
               >
-                Bhava Chalit {showChalitOverlay ? 'ON' : 'OFF'}
+                Bhava Chalit
               </button>
               <button
                 type="button"
@@ -1229,7 +1232,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   borderColor: showSavOverlay ? 'var(--accent)' : 'var(--border)',
                 }}
               >
-                SAV {showSavOverlay ? 'ON' : 'OFF'}
+                SAV
               </button>
               <button
                 type="button"
@@ -1243,10 +1246,12 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 style={{
                   cursor: 'pointer',
                   fontSize: '11px',
-                  background: localShowDegrees ? 'var(--surface-2)' : 'transparent',
+                  background: localShowDegrees ? 'var(--accent-subtle)' : 'var(--surface-2)',
+                  color: localShowDegrees ? 'var(--accent)' : 'var(--text-muted)',
+                  borderColor: localShowDegrees ? 'var(--accent)' : 'var(--border)',
                 }}
               >
-                Deg {localShowDegrees ? 'ON' : 'OFF'}
+                Deg
               </button>
               <button
                 type="button"
@@ -1268,7 +1273,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   borderColor: showChartABav ? 'var(--accent)' : 'var(--border)',
                 }}
               >
-                BAV {showChartABav ? 'ON' : 'OFF'}
+                BAV
               </button>
             </div>
           </div>
@@ -1841,7 +1846,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                     style={{ padding: '2px 6px', fontSize: '10px' }}
                     title="Jump to Active or Next Upcoming cycle"
                   >
-                    Active / Next
+                    Active
                   </button>
                   <button
                     type="button"
@@ -1860,34 +1865,18 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               {loadingSadeSati ? (
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Computing 90-year Saturn transit cycles...</div>
               ) : sadeSatiCycles[sadeSatiIdx] ? (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: 'wrap', fontSize: '11px' }}>
-                    <strong>{sadeSatiCycles[sadeSatiIdx].title}</strong>
-                    <span className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)', fontWeight: 600 }}>
-                      {sadeSatiCycles[sadeSatiIdx].start_date} → {sadeSatiCycles[sadeSatiIdx].end_date}
-                    </span>
-                  </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
-                    {sadeSatiCycles[sadeSatiIdx].phases.map((ph, idx) => (
-                      <div
-                        key={`${ph.short_label}-${idx}`}
-                        style={{
-                          fontSize: '10px',
-                          padding: '2px 6px',
-                          borderRadius: 'var(--radius-sm)',
-                          background: ph.is_active ? 'var(--danger-bg)' : 'var(--surface-2)',
-                          border: `1px solid ${ph.is_active ? 'var(--danger)' : 'var(--border)'}`,
-                          color: ph.is_active ? 'var(--danger)' : 'var(--text-muted)',
-                        }}
-                      >
-                        <strong style={{ color: ph.is_active ? 'var(--danger)' : 'var(--text)' }}>{ph.short_label}</strong>
-                        {` · ${ph.rashi_name} (${ph.start_date.slice(0, 7)} to ${ph.end_date.slice(0, 7)})`}
-                      </div>
-                    ))}
-                  </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: 'wrap', fontSize: '11px' }}>
+                  <strong>
+                    {sadeSatiCycles[sadeSatiIdx].status === 'Active'
+                      ? sadeSatiCycles[sadeSatiIdx].title
+                      : `${sadeSatiCycles[sadeSatiIdx].title} (${sadeSatiCycles[sadeSatiIdx].status})`}
+                  </strong>
+                  <span className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)', fontWeight: 600 }}>
+                    {sadeSatiCycles[sadeSatiIdx].start_date} → {sadeSatiCycles[sadeSatiIdx].end_date}
+                  </span>
                 </div>
               ) : (
-                <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>No Sade Sati / Dhaiya cycle data available.</div>
+                <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>None</div>
               )}
             </div>
           </div>
@@ -1982,9 +1971,8 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                           color: 'var(--text)',
                           flex: '1 1 auto',
                           minWidth: 0,
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
+                          whiteSpace: 'normal',
+                          lineHeight: 1.35,
                         }}
                       >
                         {text}
@@ -2093,9 +2081,8 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                           color: 'var(--text)',
                           flex: '1 1 auto',
                           minWidth: 0,
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
+                          whiteSpace: 'normal',
+                          lineHeight: 1.35,
                         }}
                       >
                         {text}
