@@ -498,9 +498,9 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
 
             <div className="segmented-group" role="group" aria-label="Dasha Depth Level">
               {[
-                { lvl: 2 as const, label: '2 Levels (MD · AD)' },
-                { lvl: 3 as const, label: '3 Levels (MD · AD · PD)' },
-                { lvl: 4 as const, label: '4 Levels (MD · AD · PD · SD)' },
+                { lvl: 2 as const, label: '2L (MD·AD)' },
+                { lvl: 3 as const, label: '3L (MD·AD·PD)' },
+                { lvl: 4 as const, label: '4L (MD·AD·PD·SD)' },
               ].map((d) => (
                 <button
                   key={d.lvl}
@@ -509,13 +509,14 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                   className="segmented-btn"
                   aria-pressed={dashaMaxLevel === d.lvl}
                   onClick={() => setDashaMaxLevel(d.lvl)}
+                  style={{ whiteSpace: 'nowrap', fontSize: '11.5px' }}
                 >
                   {d.label}
                 </button>
               ))}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: 'auto', flexWrap: 'nowrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'nowrap' }}>
               <Calendar size={13} color="var(--text-muted)" style={{ flexShrink: 0 }} />
               <DateDDMMYYYYInput
                 value={targetDate}
