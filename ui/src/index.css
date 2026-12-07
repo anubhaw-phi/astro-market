@@ -1495,3 +1495,13 @@ html, body, #root {
   overflow-wrap: anywhere;
   word-break: break-word;
 }
+
+.desktop-table-cell {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  .desktop-table-cell {
+    display: table-cell !important;
+  }
+}

@@ -203,7 +203,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
   const [ashtottariVariant, setAshtottariVariant] = useState<string>('rahu_kendra_trikona');
 
   // Name display mode: 'both' (English + Hindi) | 'hi' (Hindi only) | 'en' (English only)
-  const [nameMode, setNameMode] = useState<'both' | 'hi' | 'en'>('both');
+  const [nameMode, setNameMode] = useState<'both' | 'hi' | 'en'>('en');
 
   const [data, setData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -212,7 +212,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
   // Sync with global header language button: when user toggles to Hindi, display bilingual/Hindi
   useEffect(() => {
     if (lang === 'hi') {
-      setNameMode('both');
+      setNameMode('en');
     }
   }, [lang]);
 
@@ -598,7 +598,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                   type="button"
                   className="desktop-only"
                   data-testid={`inspect-dasha-${nodeKey}`}
-                  title="Inspect Fruits & Cautions"
+                  title="Click to analyse"
                   onClick={(e) => {
                     e.stopPropagation();
                     openPeriodInsights(node, nodeKey);
@@ -619,7 +619,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                   }}
                 >
                   <Sparkles size={10} />
-                  <span>Inspect Fruits & Cautions</span>
+                  <span>Click to analyse</span>
                 </button>
               )}
               <span
@@ -631,16 +631,19 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                   whiteSpace: 'nowrap',
                 }}
               >
-                {formatDdMmmYyyy(node.start_local || node.start_utc)} → {formatDdMmmYyyy(node.end_local || node.end_utc)}
+                {formatDdMmmYyyy(node.start_local || node.start_utc)} → {formatDdMmmYyyy(node.end_local || node.end_utc)} ({formatHumanDuration(
+                  node.duration_days ??
+                    ((node.end_utc && node.start_utc ? Date.parse(node.end_utc) - Date.parse(node.start_utc) : 0) / 86400000),
+                )})
               </span>
             </td>
-            <td style={{ padding: '6px 12px', fontFamily: 'var(--font-mono)', fontSize: '11px', whiteSpace: 'nowrap' }}>
+            <td className="desktop-table-cell" style={{ padding: '6px 12px', fontFamily: 'var(--font-mono)', fontSize: '11px', whiteSpace: 'nowrap' }}>
               {formatDdMmmYyyy(node.start_local || node.start_utc)}
             </td>
-            <td style={{ padding: '6px 12px', fontFamily: 'var(--font-mono)', fontSize: '11px', whiteSpace: 'nowrap' }}>
+            <td className="desktop-table-cell" style={{ padding: '6px 12px', fontFamily: 'var(--font-mono)', fontSize: '11px', whiteSpace: 'nowrap' }}>
               {formatDdMmmYyyy(node.end_local || node.end_utc)}
             </td>
-            <td style={{ padding: '6px 12px', textAlign: 'right', color: 'var(--text-muted)', fontSize: '11px', whiteSpace: 'nowrap' }}>
+            <td className="desktop-table-cell" style={{ padding: '6px 12px', textAlign: 'right', color: 'var(--text-muted)', fontSize: '11px', whiteSpace: 'nowrap' }}>
               {formatHumanDuration(
                 node.duration_days ??
                   ((node.end_utc && node.start_utc ? Date.parse(node.end_utc) - Date.parse(node.start_utc) : 0) / 86400000),
@@ -674,7 +677,6 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
               </span>
               <div className="segmented-group" role="group" aria-label="Dasha Name Display">
                 {[
-                  { id: 'both', label: 'Both' },
                   { id: 'en', label: 'EN' },
                   { id: 'hi', label: 'HI' },
                 ].map((m) => (
