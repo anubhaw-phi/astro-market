@@ -7,8 +7,6 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Eye,
-  Layers,
   MapPin,
   ShieldAlert,
   Sparkles,
@@ -545,6 +543,12 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
 
   // Zone 1 selection: 0 = Overview, 1..12 = House focus
   const [selectedHouse, setSelectedHouse] = useState<number>(0);
+  const [selectedAlertModal, setSelectedAlertModal] = useState<{
+    kind: 'favorable' | 'caution';
+    title: string;
+    text: string;
+    citation?: string;
+  } | null>(null);
 
   // Zone 2 Chart A overlays (Gochar & Bhava Chalit are mutually exclusive; BAV is mutually exclusive with SAV & Deg)
   const [showGocharOverlay, setShowGocharOverlay] = useState<boolean>(false);
@@ -555,7 +559,6 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
 
   // Zone 2 Chart B mode (D1–D60 Divisional Charts) + auto-switch toggle
   const [chartBMode, setChartBMode] = useState<string>('D9');
-  const [autoMatchedVarga, setAutoMatchedVarga] = useState<boolean>(true);
 
   // Unified Analysis Location Modal state (defaults to birth chart location)
   const defaultCityLabel = kundali.place_name || 'Birth Location';
@@ -690,16 +693,16 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
     return payload.life_areas[String(selectedHouse)] || payload.overview;
   }, [payload, selectedHouse]);
 
-  // Auto-switch Chart B to domain Varga when selecting a Life Area pill (if autoMatchedVarga enabled)
+  // Always sync Chart B to domain Varga when selecting a Life Area (H1 & Overview -> D9)
   const handleSelectLifeArea = (houseNum: number) => {
     setSelectedHouse(houseNum);
     if (!payload) return;
-    if (houseNum === 0) {
-      if (autoMatchedVarga) setChartBMode('D9');
+    if (houseNum === 0 || houseNum === 1) {
+      setChartBMode('D9');
       return;
     }
     const targetArea = payload.life_areas[String(houseNum)];
-    if (targetArea && autoMatchedVarga) {
+    if (targetArea) {
       const v = targetArea.domain_varga === 'D1' ? 'D9' : targetArea.domain_varga;
       if (CHART_B_OPTIONS.some((o) => o.key === v)) {
         setChartBMode(v);
@@ -1161,9 +1164,8 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Layers size={15} color="var(--accent)" />
               <strong style={{ fontSize: '13px' }}>
-                Chart A: D1 Rashi {showGocharOverlay ? '+ Gochar' : showChalitOverlay ? '(Chalit Shifts*)' : ''}
+                <span className="desktop-only">Chart A: </span>D1 Rashi {showGocharOverlay ? '+ Gochar' : showChalitOverlay ? '(Chalit Shifts*)' : ''}
               </strong>
             </div>
 
@@ -1303,7 +1305,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
 
           {showSavOverlay && (
             <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '11px', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
-              <span>SAV Boxes inside Houses:</span>
+              <span>SAV:</span>
               <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 30+ Strong</span>
               <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 25–29 Moderate</span>
               <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ &lt;25 Deficit</span>
@@ -1349,14 +1351,25 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-              <Eye size={15} color="var(--accent)" />
-              <strong style={{ fontSize: '13px' }}>Chart B:</strong>
+              <strong className="desktop-only" style={{ fontSize: '13px' }}>Chart B:</strong>
               <select
                 data-testid="chart-b-selector"
                 value={chartBMode}
                 onChange={(e) => {
-                  setAutoMatchedVarga(false);
-                  setChartBMode(e.target.value);
+                  const nextV = e.target.value;
+                  setChartBMode(nextV);
+                  if (payload) {
+                    if (nextV === 'D9') {
+                      if (selectedHouse !== 0 && selectedHouse !== 1 && selectedHouse !== 7) {
+                        setSelectedHouse(7);
+                      }
+                    } else {
+                      const matchH = Array.from({ length: 12 }, (_, idx) => idx + 1).find(
+                        (h) => payload.life_areas[String(h)]?.domain_varga === nextV,
+                      );
+                      if (matchH) setSelectedHouse(matchH);
+                    }
+                  }
                 }}
                 style={{
                   padding: '4px 8px',
@@ -1375,23 +1388,6 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 ))}
               </select>
             </div>
-
-            <button
-              type="button"
-              data-testid="toggle-auto-sync-varga"
-              className="badge"
-              onClick={() => setAutoMatchedVarga((v) => !v)}
-              title="When ON, clicking any Life Area pill (H1–H12) automatically switches Chart B to that house's domain Varga (e.g., H7 → D9, H10 → D10). Manually picking a Varga turns Auto-Sync OFF."
-              style={{
-                cursor: 'pointer',
-                fontSize: '11px',
-                background: autoMatchedVarga ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                color: autoMatchedVarga ? 'var(--accent)' : 'var(--text-muted)',
-                borderColor: autoMatchedVarga ? 'var(--accent)' : 'var(--border)',
-              }}
-            >
-              Auto-Sync Varga: {autoMatchedVarga ? 'ON' : 'OFF'}
-            </button>
           </div>
 
           <div style={{ maxWidth: '410px', width: '100%', margin: '0 auto' }}>
@@ -1945,8 +1941,29 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   return (
                     <div
                       key={`fav-${i}`}
+                      role="button"
+                      tabIndex={0}
+                      onClick={() =>
+                        setSelectedAlertModal({
+                          kind: 'favorable',
+                          title: card.house_name || card.scope,
+                          text,
+                          citation: card.rule_citation || card.dasha_system,
+                        })
+                      }
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          setSelectedAlertModal({
+                            kind: 'favorable',
+                            title: card.house_name || card.scope,
+                            text,
+                            citation: card.rule_citation || card.dasha_system,
+                          });
+                        }
+                      }}
                       title={card.rule_citation ? `${text} (${card.rule_citation})` : text}
                       style={{
+                        cursor: 'pointer',
                         padding: '5px 8px',
                         borderRadius: 'var(--radius-sm)',
                         background: 'var(--success-bg)',
@@ -2035,8 +2052,29 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                   return (
                     <div
                       key={`warn-${i}`}
+                      role="button"
+                      tabIndex={0}
+                      onClick={() =>
+                        setSelectedAlertModal({
+                          kind: 'caution',
+                          title: card.house_name || card.scope,
+                          text,
+                          citation: card.rule_citation || card.dasha_system,
+                        })
+                      }
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          setSelectedAlertModal({
+                            kind: 'caution',
+                            title: card.house_name || card.scope,
+                            text,
+                            citation: card.rule_citation || card.dasha_system,
+                          });
+                        }
+                      }}
                       title={card.rule_citation ? `${text} (${card.rule_citation})` : text}
                       style={{
+                        cursor: 'pointer',
                         padding: '5px 8px',
                         borderRadius: 'var(--radius-sm)',
                         background: 'var(--danger-bg)',
@@ -2882,6 +2920,48 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
           </div>
         );
       })()}
+      {/* Alert Detail Modal (Favorable Fruits / Caution Alerts) */}
+      {selectedAlertModal && (
+        <div
+          className="responsive-sheet-backdrop"
+          data-testid="alert-detail-modal-backdrop"
+          onClick={() => setSelectedAlertModal(null)}
+        >
+          <div
+            className="responsive-sheet-panel"
+            data-testid="alert-detail-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+              <strong
+                style={{
+                  fontSize: '14px',
+                  color: selectedAlertModal.kind === 'favorable' ? 'var(--success)' : 'var(--danger)',
+                }}
+              >
+                {selectedAlertModal.title}
+              </strong>
+              <button
+                type="button"
+                className="icon-btn touch-target"
+                aria-label="Close alert details"
+                onClick={() => setSelectedAlertModal(null)}
+                style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.5, color: 'var(--text)' }}>
+              {selectedAlertModal.text}
+            </p>
+            {selectedAlertModal.citation && (
+              <div style={{ marginTop: '10px', fontSize: '11px', color: 'var(--text-muted)' }}>
+                Source: {selectedAlertModal.citation}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
