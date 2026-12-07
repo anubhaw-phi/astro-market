@@ -1318,9 +1318,13 @@ html, body, #root {
 
 /* 44x44px minimum touch target on mobile */
 @media (max-width: 767px) {
+  .app-header {
+    padding-inline: 4px !important;
+    gap: 4px !important;
+  }
   .touch-target {
-    min-width: 44px;
-    min-height: 44px;
+    min-width: 36px;
+    min-height: 40px;
   }
   .app-body > .app-sidebar {
     display: none !important;
@@ -1483,4 +1487,11 @@ html, body, #root {
   .panchang-two-col {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+.workbench-alerts-grid > div {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }

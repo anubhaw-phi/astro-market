@@ -145,13 +145,13 @@ export const Header: React.FC<Props> = ({
               borderRadius: 'var(--radius)',
               color: 'var(--text)',
               cursor: 'pointer',
-              maxWidth: '115px',
+              maxWidth: '88px',
               textOverflow: 'ellipsis',
             }}
             title={`Active Display Timezone: ${effectiveTimezone} (${fullZoneStr})`}
           >
-            <option value="browser">{fullZoneStr.split(' ')[0] || browserTz.split('/').pop()}</option>
-            {birthTz && <option value="birth">Birth ({birthTz.split('/').pop()})</option>}
+            <option value="browser">{browserTz.split('/').pop()?.replace(/_/g, ' ') || 'Local'}</option>
+            {birthTz && <option value="birth">{birthTz.split('/').pop()?.replace(/_/g, ' ')}</option>}
             <optgroup label="IANA Timezones">
               {timezones.map((tz) => (
                 <option key={tz} value={tz}>

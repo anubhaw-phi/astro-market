@@ -1093,9 +1093,22 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               fontSize: '11.5px',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: 'var(--accent)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              <Calendar size={13} />
-              <span>Birth Panchanga</span>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: 'var(--accent)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <Calendar size={13} />
+                <span>Birth Panchanga</span>
+              </div>
+              <div
+                className="tabular-nums"
+                style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '11px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}
+                title="Birth Sunrise & Sunset (Local Time)"
+              >
+                <Sun size={12} color="var(--accent)" />
+                <span>
+                  ↑ {payload.birth_panchanga.sunrise_local.slice(11, 16)} · ↓ {payload.birth_panchanga.sunset_local.slice(11, 16)}
+                  {payload.birth_panchanga.tz_abbr ? ` ${payload.birth_panchanga.tz_abbr}` : ''}
+                </span>
+              </div>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px', flex: '1 1 auto' }}>
               <span>
@@ -1122,17 +1135,6 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               <span>
                 <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Karana:</strong>{' '}
                 <strong>{lang === 'hi' ? payload.birth_panchanga.karana_name_hi : payload.birth_panchanga.karana_name_en}</strong>
-              </span>
-            </div>
-            <div
-              className="tabular-nums"
-              style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '11px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}
-              title="Birth Sunrise & Sunset (Local Time)"
-            >
-              <Sun size={12} color="var(--accent)" />
-              <span>
-                ↑ {payload.birth_panchanga.sunrise_local.slice(11, 16)} · ↓ {payload.birth_panchanga.sunset_local.slice(11, 16)}
-                {payload.birth_panchanga.tz_abbr ? ` ${payload.birth_panchanga.tz_abbr}` : ''}
               </span>
             </div>
           </section>
@@ -1908,6 +1910,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               display: 'flex',
               flexDirection: 'column',
               gap: '6px',
+              minWidth: 0,
+              maxWidth: '100%',
+              overflowWrap: 'anywhere',
+              wordBreak: 'break-word',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
