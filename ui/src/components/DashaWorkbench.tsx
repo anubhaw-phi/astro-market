@@ -2,6 +2,32 @@ import React, { useState, useEffect } from 'react';
 import { ChevronRight, ChevronDown, AlertCircle, Info, Download, Calendar, X, Clock, Sparkles } from 'lucide-react';
 import { API_BASE } from '../services/api';
 import { formatDateDDMMYYYY, formatDateTimeDDMMYYYY } from '../utils/timezone';
+import { ScrollableTabBar } from './ScrollableTabBar';
+
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const formatDdMmmYyyy = (iso?: string | null) => {
+  const m = (iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return iso || '';
+  const mon = MONTHS_SHORT[Number(m[2]) - 1] || m[2];
+  return `${m[3]}-${mon}-${m[1]}`;
+};
+
+const formatHumanDuration = (days: number) => {
+  if (!Number.isFinite(days) || days <= 0) return '0h';
+  if (days >= 365) {
+    const yrs = days / 365.25;
+    return `${yrs % 1 < 0.05 || yrs % 1 > 0.95 ? Math.round(yrs) : yrs.toFixed(1)}y`;
+  }
+  if (days >= 30) {
+    const mos = days / 30.4375;
+    return `${mos % 1 < 0.05 || mos % 1 > 0.95 ? Math.round(mos) : mos.toFixed(1)}m`;
+  }
+  if (days >= 1) {
+    return `${days % 1 < 0.05 || days % 1 > 0.95 ? Math.round(days) : days.toFixed(1)}d`;
+  }
+  const hrs = days * 24;
+  return `${Math.max(1, Math.round(hrs))}h`;
+};
 import { DateDDMMYYYYInput, DateTimeDDMMYYYYInput } from './DateInputs';
 import { DashaInsightsView, type DashaInsightsPayload } from './DashaInsightsView';
 
@@ -570,6 +596,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
               {canInspect && (
                 <button
                   type="button"
+                  className="desktop-only"
                   data-testid={`inspect-dasha-${nodeKey}`}
                   title="Inspect Fruits & Cautions"
                   onClick={(e) => {
@@ -578,7 +605,6 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                   }}
                   style={{
                     marginLeft: 'auto',
-                    display: 'inline-flex',
                     alignItems: 'center',
                     gap: '4px',
                     fontSize: '10px',
@@ -596,15 +622,29 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                   <span>Inspect Fruits & Cautions</span>
                 </button>
               )}
+              <span
+                className="mobile-only tabular-nums"
+                style={{
+                  marginLeft: 'auto',
+                  fontSize: '10px',
+                  color: 'var(--text-muted)',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {formatDdMmmYyyy(node.start_local || node.start_utc)} → {formatDdMmmYyyy(node.end_local || node.end_utc)}
+              </span>
             </td>
-            <td style={{ padding: '6px 12px', fontFamily: 'var(--font-mono)', fontSize: '11px' }}>
-              {formatDateTimeDDMMYYYY((node.start_local || node.start_utc || '').slice(0, 16))}
+            <td style={{ padding: '6px 12px', fontFamily: 'var(--font-mono)', fontSize: '11px', whiteSpace: 'nowrap' }}>
+              {formatDdMmmYyyy(node.start_local || node.start_utc)}
             </td>
-            <td style={{ padding: '6px 12px', fontFamily: 'var(--font-mono)', fontSize: '11px' }}>
-              {formatDateTimeDDMMYYYY((node.end_local || node.end_utc || '').slice(0, 16))}
+            <td style={{ padding: '6px 12px', fontFamily: 'var(--font-mono)', fontSize: '11px', whiteSpace: 'nowrap' }}>
+              {formatDdMmmYyyy(node.end_local || node.end_utc)}
             </td>
-            <td style={{ padding: '6px 12px', textAlign: 'right', color: 'var(--text-muted)', fontSize: '11px' }}>
-              {node.duration_days ? `${node.duration_days.toFixed(2)}d` : `${((node.end_utc ? Date.parse(node.end_utc) - Date.parse(node.start_utc) : 0) / 86400000).toFixed(1)}d`}
+            <td style={{ padding: '6px 12px', textAlign: 'right', color: 'var(--text-muted)', fontSize: '11px', whiteSpace: 'nowrap' }}>
+              {formatHumanDuration(
+                node.duration_days ??
+                  ((node.end_utc && node.start_utc ? Date.parse(node.end_utc) - Date.parse(node.start_utc) : 0) / 86400000),
+              )}
             </td>
           </tr>
 
@@ -662,12 +702,12 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
           </div>
         </div>
 
-        <div className="workbench-tablist" role="tablist" aria-label="Dasha Systems">
+        <ScrollableTabBar className="workbench-tablist" role="tablist" aria-label="Dasha Systems">
           {[
-            { id: 'vimshottari', label: nameMode === 'hi' ? 'विंशोत्तरी (120 वर्ष)' : 'Vimshottari (120y)' },
-            { id: 'yogini', label: nameMode === 'hi' ? 'योगिनी (36 वर्ष)' : 'Yogini (36y)' },
-            { id: 'chara', label: nameMode === 'hi' ? 'चर (जैमिनी / के.एन. राव)' : 'Chara (Jaimini)' },
-            { id: 'ashtottari', label: nameMode === 'hi' ? 'अष्टोत्तरी (108 वर्ष)' : 'Ashtottari (108y)' },
+            { id: 'vimshottari', label: nameMode === 'hi' ? 'विंशोत्तरी' : 'Vimshottari' },
+            { id: 'yogini', label: nameMode === 'hi' ? 'योगिनी' : 'Yogini' },
+            { id: 'chara', label: nameMode === 'hi' ? 'चर' : 'Chara' },
+            { id: 'ashtottari', label: nameMode === 'hi' ? 'अष्टोत्तरी' : 'Ashtottari' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -680,7 +720,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
               {tab.label}
             </button>
           ))}
-        </div>
+        </ScrollableTabBar>
       </div>
 
       {/* Secondary Controls Bar: Depth Selector + Range Filter + Jump Date */}

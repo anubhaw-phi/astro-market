@@ -574,7 +574,7 @@ export default function App() {
                         }}
                       >
                         <FileDown size={13} />
-                        <span className="desktop-only">{lang === 'hi' ? 'निर्यात' : 'Export'}</span>
+                        <span>{lang === 'hi' ? 'निर्यात' : 'Export'}</span>
                       </button>
                     </div>
                   </div>
