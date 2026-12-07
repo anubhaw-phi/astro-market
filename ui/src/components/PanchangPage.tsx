@@ -110,6 +110,7 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
 
   // Save place changes
   const handlePlaceChange = (newLat: number, newLon: number, name: string) => {
+    if (!Number.isFinite(newLat) || !Number.isFinite(newLon)) return;
     setLat(newLat);
     setLon(newLon);
     setPlaceName(name);
@@ -281,8 +282,9 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
                   }}
                 >
                   {placeResults.map((pl: any, idx: number) => {
-                    const pLat = Number(pl.lat);
-                    const pLon = Number(pl.lon);
+                    const pLat = Number(pl.lat ?? pl.latitude);
+                    const pLon = Number(pl.lon ?? pl.longitude);
+                    if (!Number.isFinite(pLat) || !Number.isFinite(pLon)) return null;
                     const label = pl.display_name || `${pl.name}${pl.country_code ? `, ${pl.country_code}` : ''}`;
                     return (
                       <button
