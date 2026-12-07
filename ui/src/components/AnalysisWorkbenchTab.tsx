@@ -1807,31 +1807,9 @@ const formatDdMmmYyyy = (iso: string) => {
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                  <ShieldAlert size={12} color="var(--accent)" />
-                  <span style={{ fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em', color: 'var(--accent)' }}>
-                    Shani Sade Sati &amp; Dhaiya
+                  <span style={{ fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em', color: 'var(--accent)', whiteSpace: 'nowrap' }}>
+                    Sade Sati / Dhaiya
                   </span>
-                  {sadeSatiCycles[sadeSatiIdx] && (showSadeSatiDetails || sadeSatiCycles[sadeSatiIdx].status === 'Active') && (
-                    <span
-                      className="badge"
-                      style={{
-                        fontSize: '9.5px',
-                        padding: '1px 6px',
-                        color:
-                          sadeSatiCycles[sadeSatiIdx].status === 'Active'
-                            ? 'var(--danger)'
-                            : sadeSatiCycles[sadeSatiIdx].status === 'Upcoming'
-                              ? 'var(--accent)'
-                              : 'var(--text-muted)',
-                        borderColor:
-                          sadeSatiCycles[sadeSatiIdx].status === 'Active'
-                            ? 'var(--danger)'
-                            : 'var(--border)',
-                      }}
-                    >
-                      {sadeSatiCycles[sadeSatiIdx].status}
-                    </span>
-                  )}
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -1888,9 +1866,30 @@ const formatDdMmmYyyy = (iso: string) => {
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Computing 90-year Saturn transit cycles...</div>
               ) : sadeSatiCycles[sadeSatiIdx] && (showSadeSatiDetails || sadeSatiCycles[sadeSatiIdx].status === 'Active') ? (
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: 'wrap', fontSize: '11px' }}>
-                  <strong>
-                    {sadeSatiCycles[sadeSatiIdx].title.toLowerCase().includes('dhaiya') ? 'Dhaiya 2.5' : 'Sade Sati 7.5'}
-                  </strong>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <strong>
+                      {sadeSatiCycles[sadeSatiIdx].title.toLowerCase().includes('dhaiya') ? 'Dhaiya 2.5y' : 'Sade Sati 7.5y'}
+                    </strong>
+                    <span
+                      className="badge"
+                      style={{
+                        fontSize: '9.5px',
+                        padding: '1px 6px',
+                        color:
+                          sadeSatiCycles[sadeSatiIdx].status === 'Active'
+                            ? 'var(--danger)'
+                            : sadeSatiCycles[sadeSatiIdx].status === 'Upcoming'
+                              ? 'var(--accent)'
+                              : 'var(--text-muted)',
+                        borderColor:
+                          sadeSatiCycles[sadeSatiIdx].status === 'Active'
+                            ? 'var(--danger)'
+                            : 'var(--border)',
+                      }}
+                    >
+                      {sadeSatiCycles[sadeSatiIdx].status}
+                    </span>
+                  </div>
                   <span className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)', fontWeight: 600 }}>
                     {formatDdMmmYyyy(sadeSatiCycles[sadeSatiIdx].start_date)} → {formatDdMmmYyyy(sadeSatiCycles[sadeSatiIdx].end_date)}
                   </span>
