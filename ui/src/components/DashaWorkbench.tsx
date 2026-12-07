@@ -14,19 +14,19 @@ const formatDdMmmYyyy = (iso?: string | null) => {
 
 const formatHumanDuration = (days: number) => {
   if (!Number.isFinite(days) || days <= 0) return '0h';
-  if (days >= 365) {
-    const yrs = days / 365.25;
-    return `${yrs % 1 < 0.05 || yrs % 1 > 0.95 ? Math.round(yrs) : yrs.toFixed(1)}y`;
+  if (days < 1) {
+    return `${Math.max(1, Math.round(days * 24))}h`;
   }
-  if (days >= 30) {
-    const mos = days / 30.4375;
-    return `${mos % 1 < 0.05 || mos % 1 > 0.95 ? Math.round(mos) : mos.toFixed(1)}m`;
-  }
-  if (days >= 1) {
-    return `${days % 1 < 0.05 || days % 1 > 0.95 ? Math.round(days) : days.toFixed(1)}d`;
-  }
-  const hrs = days * 24;
-  return `${Math.max(1, Math.round(hrs))}h`;
+  const totalDays = Math.round(days);
+  const y = Math.floor(totalDays / 365);
+  const remAfterY = totalDays % 365;
+  const m = Math.floor(remAfterY / 30);
+  const d = remAfterY % 30;
+  const parts: string[] = [];
+  if (y > 0) parts.push(`${y}y`);
+  if (m > 0) parts.push(`${m}m`);
+  if (d > 0 || parts.length === 0) parts.push(`${d}d`);
+  return parts.join(' ');
 };
 import { DateDDMMYYYYInput, DateTimeDDMMYYYYInput } from './DateInputs';
 import { DashaInsightsView, type DashaInsightsPayload } from './DashaInsightsView';
@@ -577,22 +577,6 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                 </span>
               )}
               <span>{label}</span>
-              {isRunning && (
-                <span
-                  style={{
-                    fontSize: '9px',
-                    fontWeight: 700,
-                    padding: '1px 5px',
-                    borderRadius: '10px',
-                    background: 'var(--accent)',
-                    color: 'var(--accent-text)',
-                    marginLeft: '4px',
-                    letterSpacing: '0.5px',
-                  }}
-                >
-                  RUNNING
-                </span>
-              )}
               {canInspect && (
                 <button
                   type="button"
@@ -1035,13 +1019,13 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                 <th style={{ padding: '6px 12px', textAlign: 'left', width: '38%' }}>
                   {nameMode === 'hi' ? 'दशा / क्रम' : nameMode === 'both' ? 'Period / Lineage (दशा / क्रम)' : 'Period / Lineage'}
                 </th>
-                <th style={{ padding: '6px 12px', textAlign: 'left', width: '22%' }}>
+                <th className="desktop-table-cell" style={{ padding: '6px 12px', textAlign: 'left', width: '22%' }}>
                   {nameMode === 'hi' ? 'प्रारम्भ तिथि' : nameMode === 'both' ? 'Start Date (प्रारम्भ)' : 'Start Date'}
                 </th>
-                <th style={{ padding: '6px 12px', textAlign: 'left', width: '22%' }}>
+                <th className="desktop-table-cell" style={{ padding: '6px 12px', textAlign: 'left', width: '22%' }}>
                   {nameMode === 'hi' ? 'समाप्ति तिथि' : nameMode === 'both' ? 'End Date (समाप्ति)' : 'End Date'}
                 </th>
-                <th style={{ padding: '6px 12px', textAlign: 'right', width: '18%' }}>
+                <th className="desktop-table-cell" style={{ padding: '6px 12px', textAlign: 'right', width: '18%' }}>
                   {nameMode === 'hi' ? 'अवधि' : nameMode === 'both' ? 'Duration (अवधि)' : 'Duration'} ({yearLengthLabel})
                 </th>
               </tr>
