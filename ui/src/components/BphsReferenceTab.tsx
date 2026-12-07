@@ -16,6 +16,20 @@ import {
 } from 'lucide-react';
 import { API_BASE } from '../services/api';
 import { DashaInsightsView, type DashaInsightsPayload } from './DashaInsightsView';
+import { DateDDMMYYYYInput, SegmentedTimeInput } from './DateInputs';
+
+const getCurrentLocalDateTime = () => {
+  const now = new Date();
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  const hh = String(now.getHours()).padStart(2, '0');
+  const min = String(now.getMinutes()).padStart(2, '0');
+  return {
+    date: `${yyyy}-${mm}-${dd}`,
+    time: `${hh}:${min}:00`,
+  };
+};
 
 interface BphsReferenceTabProps {
   kundali?: any;
@@ -164,7 +178,8 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
 
   const [dashaSystem, setDashaSystem] = useState<'vimshottari' | 'yogini' | 'chara'>('vimshottari');
   const [dashaMaxLevel, setDashaMaxLevel] = useState<2 | 3 | 4>(3);
-  const [targetDatetime, setTargetDatetime] = useState<string>('');
+  const [targetDate, setTargetDate] = useState<string>(() => getCurrentLocalDateTime().date);
+  const [targetTime, setTargetTime] = useState<string>(() => getCurrentLocalDateTime().time);
   const [dashaInsights, setDashaInsights] = useState<DashaInsightsPayload | null>(null);
   const [loadingInsights, setLoadingInsights] = useState<boolean>(false);
 
@@ -206,8 +221,9 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
       system: dashaSystem,
       max_level: String(dashaMaxLevel),
     });
-    if (targetDatetime) {
-      const parsed = new Date(targetDatetime);
+    if (targetDate && targetTime) {
+      const normalizedTime = targetTime.length === 5 ? `${targetTime}:00` : targetTime;
+      const parsed = new Date(`${targetDate}T${normalizedTime}`);
       if (!isNaN(parsed.getTime())) {
         qs.set('target_datetime', parsed.toISOString());
       }
@@ -227,7 +243,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
     return () => {
       cancelled = true;
     };
-  }, [kundali?.id, dashaSystem, dashaMaxLevel, targetDatetime]);
+  }, [kundali?.id, dashaSystem, dashaMaxLevel, targetDate, targetTime]);
 
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -499,20 +515,28 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
               ))}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: 'auto', flexWrap: 'wrap' }}>
               <Calendar size={13} color="var(--text-muted)" />
-              <input
-                type="datetime-local"
+              <DateDDMMYYYYInput
+                value={targetDate}
+                onChange={setTargetDate}
                 data-testid="bphs-dasha-date-input"
-                aria-label="Target Date and Time"
-                value={targetDatetime}
-                onChange={(e) => setTargetDatetime(e.target.value)}
-                style={{ height: '28px', fontSize: '11.5px', padding: '2px 8px' }}
+                aria-label="Target Date"
+              />
+              <SegmentedTimeInput
+                value={targetTime}
+                onChange={setTargetTime}
+                data-testid="bphs-dasha-time-input"
+                aria-label="Target Time"
               />
               <button
                 type="button"
                 data-testid="bphs-dasha-now-btn"
-                onClick={() => setTargetDatetime('')}
+                onClick={() => {
+                  const now = getCurrentLocalDateTime();
+                  setTargetDate(now.date);
+                  setTargetTime(now.time);
+                }}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -520,14 +544,14 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                   height: '28px',
                   fontSize: '11px',
                   padding: '0 9px',
-                  background: !targetDatetime ? 'var(--accent-subtle)' : 'var(--surface-2)',
-                  color: !targetDatetime ? 'var(--accent)' : 'var(--text)',
-                  borderColor: !targetDatetime ? 'var(--accent)' : 'var(--border)',
-                  fontWeight: !targetDatetime ? 700 : 500,
+                  background: 'var(--surface-2)',
+                  color: 'var(--text)',
+                  borderColor: 'var(--border)',
+                  fontWeight: 500,
                 }}
               >
                 <RotateCcw size={11} />
-                <span>{targetDatetime ? 'Reset to Now' : 'Current / Active Now'}</span>
+                <span>Reset to Now</span>
               </button>
             </div>
           </div>
