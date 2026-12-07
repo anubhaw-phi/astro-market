@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronRight, ChevronDown, AlertCircle, Info, Download, Calendar, X, Clock, Sparkles } from 'lucide-react';
+import { ChevronRight, ChevronDown, AlertCircle, Info, Download, Calendar, X, Clock, Sparkles, Copy, Check } from 'lucide-react';
 import { API_BASE } from '../services/api';
 import { formatDateDDMMYYYY, formatDateTimeDDMMYYYY } from '../utils/timezone';
 import { ScrollableTabBar } from './ScrollableTabBar';
@@ -297,6 +297,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
 
   // Export Modal state
   const [isExportOpen, setIsExportOpen] = useState<boolean>(false);
+  const [copiedExport, setCopiedExport] = useState<boolean>(false);
   const [exportLevel, setExportLevel] = useState<number>(3);
   const [exportFormat, setExportFormat] = useState<'markdown' | 'csv' | 'json'>('markdown');
   const [exportFrom, setExportFrom] = useState<string>(() => (kundali?.local_datetime ? kundali.local_datetime.slice(0, 10) : ''));
@@ -1239,6 +1240,45 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                 }}
               >
                 Cancel
+              </button>
+              <button
+                type="button"
+                disabled={isMarkdownRefused}
+                onClick={async () => {
+                  try {
+                    const params = new URLSearchParams({
+                      format: exportFormat,
+                      level: String(exportLevel),
+                      year_length: String(yearLength),
+                    });
+                    if (exportFrom) params.set('from', exportFrom);
+                    if (exportTo) params.set('to', exportTo);
+                    const res = await fetch(`${API_BASE}/kundalis/${kundali.id}/dashas/export?${params.toString()}`);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const text = await res.text();
+                    await navigator.clipboard.writeText(text);
+                    setCopiedExport(true);
+                    setTimeout(() => setCopiedExport(false), 2000);
+                  } catch (e) {
+                    console.error('Copy failed', e);
+                  }
+                }}
+                style={{
+                  padding: '6px 12px',
+                  fontSize: '11.5px',
+                  fontWeight: 600,
+                  background: 'var(--surface-2)',
+                  color: copiedExport ? 'var(--success)' : 'var(--text)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius)',
+                  cursor: isMarkdownRefused ? 'not-allowed' : 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                }}
+              >
+                {copiedExport ? <Check size={13} /> : <Copy size={13} />}
+                <span>{copiedExport ? 'Copied!' : 'Copy'}</span>
               </button>
               <button
                 type="button"
