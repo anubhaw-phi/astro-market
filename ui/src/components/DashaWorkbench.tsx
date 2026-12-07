@@ -459,7 +459,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
   const estRows = estimateExportRows();
   const isMarkdownRefused = estRows > 50000 && exportFormat === 'markdown';
 
-  const triggerExportDownload = () => {
+  const triggerExportDownload = async () => {
     if (!kundali || isMarkdownRefused) return;
     const q = new URLSearchParams({
       format: exportFormat,
@@ -469,7 +469,23 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
     if (exportFrom) q.set('from', exportFrom);
     if (exportTo) q.set('to', exportTo);
 
-    window.open(`${API_BASE}/kundalis/${kundali.id}/dashas/export?${q.toString()}`, '_blank');
+    try {
+      const res = await fetch(`${API_BASE}/kundalis/${kundali.id}/dashas/export?${q.toString()}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      const ext = exportFormat === 'markdown' ? 'md' : exportFormat;
+      const safeName = (kundali.name || kundali.id).toLowerCase().replace(/[^a-z0-9_-]+/g, '_');
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `dashas_${safeName}_L${exportLevel}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      console.error('Export download failed', e);
+    }
   };
 
   // Helper to test if a node is currently RUNNING based strictly on start <= as_of < end
