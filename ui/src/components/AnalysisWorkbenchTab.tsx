@@ -643,6 +643,14 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
   };
 
   const [sadeSatiCycles, setSadeSatiCycles] = useState<SadeSatiCycle[]>([]);
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const formatDdMmmYyyy = (iso: string) => {
+  const m = (iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return iso;
+  const mon = MONTHS_SHORT[Number(m[2]) - 1] || m[2];
+  return `${m[3]}-${mon}-${m[1]}`;
+};
+
   const [sadeSatiIdx, setSadeSatiIdx] = useState<number>(0);
   const [showSadeSatiDetails, setShowSadeSatiDetails] = useState<boolean>(false);
   const [loadingSadeSati, setLoadingSadeSati] = useState<boolean>(false);
@@ -1860,10 +1868,13 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                     type="button"
                     data-testid="sade-sati-next"
                     className="btn-secondary"
-                    disabled={sadeSatiIdx >= sadeSatiCycles.length - 1}
+                    disabled={showSadeSatiDetails && sadeSatiIdx >= sadeSatiCycles.length - 1}
                     onClick={() => {
-                      setShowSadeSatiDetails(true);
-                      setSadeSatiIdx((i) => Math.min(sadeSatiCycles.length - 1, i + 1));
+                      if (!showSadeSatiDetails) {
+                        setShowSadeSatiDetails(true);
+                      } else {
+                        setSadeSatiIdx((i) => Math.min(sadeSatiCycles.length - 1, i + 1));
+                      }
                     }}
                     style={{ padding: '2px 6px', fontSize: '10px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}
                     title="Next Sade Sati / Dhaiya cycle"
@@ -1881,7 +1892,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                     {sadeSatiCycles[sadeSatiIdx].title.toLowerCase().includes('dhaiya') ? 'Dhaiya 2.5' : 'Sade Sati 7.5'}
                   </strong>
                   <span className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)', fontWeight: 600 }}>
-                    {sadeSatiCycles[sadeSatiIdx].start_date} → {sadeSatiCycles[sadeSatiIdx].end_date}
+                    {formatDdMmmYyyy(sadeSatiCycles[sadeSatiIdx].start_date)} → {formatDdMmmYyyy(sadeSatiCycles[sadeSatiIdx].end_date)}
                   </span>
                 </div>
               ) : (
