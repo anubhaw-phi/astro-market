@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Compass,
   Eye,
   Layers,
   MapPin,
@@ -940,17 +939,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             gap: '10px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Compass size={17} color="var(--accent)" />
-            <strong style={{ fontSize: '14px' }}>
-              {lang === 'hi' ? 'एक-दृष्टि भविष्यवाणी पटल' : 'Single-Glance Prediction Workbench'}
-            </strong>
-            <span className="badge" style={{ fontSize: '11px', background: 'var(--surface-2)' }}>
-              {kundali.name}
-            </span>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'nowrap', width: '100%', minWidth: 0 }}>
             <input
               type="datetime-local"
               data-testid="workbench-datetime-input"
@@ -958,12 +947,14 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               value={targetDatetimeInput}
               onChange={(e) => setTargetDatetimeInput(e.target.value)}
               style={{
-                padding: '4px 8px',
+                padding: '3px 6px',
                 borderRadius: 'var(--radius-sm)',
                 border: '1px solid var(--border)',
                 background: 'var(--surface-2)',
                 color: 'var(--text)',
-                fontSize: '12px',
+                fontSize: '11px',
+                minWidth: 0,
+                flex: '1 1 auto',
               }}
             />
             <button
@@ -979,10 +970,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
                 );
               }}
               disabled={loading}
-              style={{ fontSize: '11.5px', padding: '4px 9px' }}
+              style={{ fontSize: '11px', padding: '3px 7px', whiteSpace: 'nowrap', flexShrink: 0 }}
               title="Snap to current live date & time"
             >
-              {loading ? 'Updating...' : 'Now'}
+              {loading ? '...' : 'Now'}
             </button>
             <button
               type="button"
@@ -990,30 +981,38 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               className="secondary-btn"
               onClick={() => setIsLocationModalOpen(true)}
               style={{
-                fontSize: '11.5px',
-                padding: '4px 9px',
+                fontSize: '11px',
+                padding: '3px 7px',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '4px',
+                gap: '3px',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+                maxWidth: '110px',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
                 borderColor: transitLat && transitLon ? 'var(--accent)' : undefined,
                 color: transitLat && transitLon ? 'var(--accent)' : undefined,
               }}
-              title="Change analysis location for Gochar & Muhurta"
+              title={transitCityLabel}
             >
-              <MapPin size={12} />
-              <span>{transitCityLabel}</span>
+              <MapPin size={11} style={{ flexShrink: 0 }} />
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {transitCityLabel.split(',')[0].trim()}
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Life-Area Focus Dropdown */}
+        {/* Life-Area Analyse Dropdown */}
         <div
           data-testid="life-area-pills"
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '8px',
-            flexWrap: 'wrap',
+            gap: '6px',
+            flexWrap: 'nowrap',
+            minWidth: 0,
           }}
         >
           <label
@@ -1023,9 +1022,10 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
               fontWeight: 600,
               color: 'var(--text-muted)',
               whiteSpace: 'nowrap',
+              flexShrink: 0,
             }}
           >
-            {lang === 'hi' ? 'भाव / क्षेत्र:' : 'Focus Area:'}
+            {lang === 'hi' ? 'विश्लेषण:' : 'Analyse:'}
           </label>
           <select
             id="workbench-life-area-select"
@@ -1033,16 +1033,17 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
             value={selectedHouse}
             onChange={(e) => handleSelectLifeArea(Number(e.target.value))}
             style={{
-              height: '30px',
-              fontSize: '12px',
+              height: '28px',
+              fontSize: '11.5px',
               fontWeight: 600,
-              padding: '0 10px',
+              padding: '0 8px',
               borderRadius: 'var(--radius)',
               border: '1px solid var(--border)',
               background: 'var(--surface-2)',
               color: 'var(--text)',
               cursor: 'pointer',
-              minWidth: '210px',
+              minWidth: 0,
+              flex: 1,
               maxWidth: '100%',
             }}
           >

@@ -88,10 +88,11 @@ export const Header: React.FC<Props> = ({
           value={topPage}
           onChange={(e) => onChangeTopPage(e.target.value as TopPageKey)}
           style={{
-            height: '34px',
-            fontSize: '12.5px',
+            height: '30px',
+            fontSize: '11.5px',
             fontWeight: 700,
-            padding: '0 8px',
+            padding: '0 6px',
+            maxWidth: '94px',
             borderRadius: 'var(--radius)',
             border: '1px solid var(--border)',
             background: 'var(--surface-2)',
