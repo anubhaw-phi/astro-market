@@ -36,6 +36,7 @@ export const DateDDMMYYYYInput: React.FC<DateInputProps> = ({
   const ddRef = useRef<HTMLInputElement>(null);
   const mmRef = useRef<HTMLInputElement>(null);
   const yyyyRef = useRef<HTMLInputElement>(null);
+  const freshClickRef = useRef<boolean>(false);
 
   useEffect(() => {
     const p = parseIso(value);
@@ -130,9 +131,25 @@ export const DateDDMMYYYYInput: React.FC<DateInputProps> = ({
         type="text"
         inputMode="numeric"
         value={dd}
+        onFocus={(e) => {
+          freshClickRef.current = true;
+          e.currentTarget.select();
+        }}
+        onMouseUp={(e) => {
+          if (freshClickRef.current) {
+            e.preventDefault();
+            e.currentTarget.select();
+            freshClickRef.current = false;
+          }
+        }}
+        onKeyDown={(e) => {
+          if (/^[0-9]$/.test(e.key) && e.currentTarget.selectionStart === e.currentTarget.selectionEnd && dd.length >= 2) {
+            e.preventDefault();
+            handleDdChange(e.key);
+          }
+        }}
         onChange={(e) => handleDdChange(e.target.value)}
         placeholder="DD"
-        maxLength={2}
         required={required}
         data-testid={dataTestId}
         style={{ ...segStyle, width: '2.4ch', minInlineSize: '2.4ch' }}
@@ -143,15 +160,31 @@ export const DateDDMMYYYYInput: React.FC<DateInputProps> = ({
         type="text"
         inputMode="numeric"
         value={mm}
+        onFocus={(e) => {
+          freshClickRef.current = true;
+          e.currentTarget.select();
+        }}
+        onMouseUp={(e) => {
+          if (freshClickRef.current) {
+            e.preventDefault();
+            e.currentTarget.select();
+            freshClickRef.current = false;
+          }
+        }}
         onChange={(e) => handleMmChange(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === 'Backspace' && !mm) {
             e.preventDefault();
             ddRef.current?.focus();
+            ddRef.current?.select();
+            return;
+          }
+          if (/^[0-9]$/.test(e.key) && e.currentTarget.selectionStart === e.currentTarget.selectionEnd && mm.length >= 2) {
+            e.preventDefault();
+            handleMmChange(e.key);
           }
         }}
         placeholder="MM"
-        maxLength={2}
         required={required}
         data-testid={dataTestId ? `${dataTestId}-mm` : undefined}
         style={{ ...segStyle, width: '2.6ch', minInlineSize: '2.6ch' }}
@@ -162,15 +195,31 @@ export const DateDDMMYYYYInput: React.FC<DateInputProps> = ({
         type="text"
         inputMode="numeric"
         value={yyyy}
+        onFocus={(e) => {
+          freshClickRef.current = true;
+          e.currentTarget.select();
+        }}
+        onMouseUp={(e) => {
+          if (freshClickRef.current) {
+            e.preventDefault();
+            e.currentTarget.select();
+            freshClickRef.current = false;
+          }
+        }}
         onChange={(e) => handleYyyyChange(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === 'Backspace' && !yyyy) {
             e.preventDefault();
             mmRef.current?.focus();
+            mmRef.current?.select();
+            return;
+          }
+          if (/^[0-9]$/.test(e.key) && e.currentTarget.selectionStart === e.currentTarget.selectionEnd && yyyy.length >= 4) {
+            e.preventDefault();
+            handleYyyyChange(e.key);
           }
         }}
         placeholder="YYYY"
-        maxLength={4}
         required={required}
         data-testid={dataTestId ? `${dataTestId}-yyyy` : undefined}
         style={{ ...segStyle, width: '4.4ch', minInlineSize: '4.4ch', flex: 1, textAlign: 'left' }}
@@ -355,6 +404,7 @@ export const SegmentedTimeInput: React.FC<TimeInputProps> = ({
   const hhRef = useRef<HTMLInputElement>(null);
   const mmRef = useRef<HTMLInputElement>(null);
   const ssRef = useRef<HTMLInputElement>(null);
+  const freshClickRef = useRef<boolean>(false);
 
   useEffect(() => {
     const p = parseTime(value);
@@ -442,9 +492,25 @@ export const SegmentedTimeInput: React.FC<TimeInputProps> = ({
           type="text"
           inputMode="numeric"
           value={hh}
+          onFocus={(e) => {
+            freshClickRef.current = true;
+            e.currentTarget.select();
+          }}
+          onMouseUp={(e) => {
+            if (freshClickRef.current) {
+              e.preventDefault();
+              e.currentTarget.select();
+              freshClickRef.current = false;
+            }
+          }}
+          onKeyDown={(e) => {
+            if (/^[0-9]$/.test(e.key) && e.currentTarget.selectionStart === e.currentTarget.selectionEnd && hh.length >= 2) {
+              e.preventDefault();
+              handleHhChange(e.key);
+            }
+          }}
           onChange={(e) => handleHhChange(e.target.value)}
           placeholder="HH"
-          maxLength={2}
           required={required}
           data-testid={dataTestId}
           style={{ ...segStyle, width: '2.4ch', minInlineSize: '2.4ch' }}
@@ -455,15 +521,31 @@ export const SegmentedTimeInput: React.FC<TimeInputProps> = ({
           type="text"
           inputMode="numeric"
           value={mm}
+          onFocus={(e) => {
+            freshClickRef.current = true;
+            e.currentTarget.select();
+          }}
+          onMouseUp={(e) => {
+            if (freshClickRef.current) {
+              e.preventDefault();
+              e.currentTarget.select();
+              freshClickRef.current = false;
+            }
+          }}
           onChange={(e) => handleMmChange(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Backspace' && !mm) {
               e.preventDefault();
               hhRef.current?.focus();
+              hhRef.current?.select();
+              return;
+            }
+            if (/^[0-9]$/.test(e.key) && e.currentTarget.selectionStart === e.currentTarget.selectionEnd && mm.length >= 2) {
+              e.preventDefault();
+              handleMmChange(e.key);
             }
           }}
           placeholder="MM"
-          maxLength={2}
           required={required}
           data-testid={dataTestId ? `${dataTestId}-mm` : undefined}
           style={{ ...segStyle, width: '2.6ch', minInlineSize: '2.6ch' }}
@@ -476,15 +558,31 @@ export const SegmentedTimeInput: React.FC<TimeInputProps> = ({
               type="text"
               inputMode="numeric"
               value={ss}
+              onFocus={(e) => {
+                freshClickRef.current = true;
+                e.currentTarget.select();
+              }}
+              onMouseUp={(e) => {
+                if (freshClickRef.current) {
+                  e.preventDefault();
+                  e.currentTarget.select();
+                  freshClickRef.current = false;
+                }
+              }}
               onChange={(e) => handleSsChange(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Backspace' && !ss) {
                   e.preventDefault();
                   mmRef.current?.focus();
+                  mmRef.current?.select();
+                  return;
+                }
+                if (/^[0-9]$/.test(e.key) && e.currentTarget.selectionStart === e.currentTarget.selectionEnd && ss.length >= 2) {
+                  e.preventDefault();
+                  handleSsChange(e.key);
                 }
               }}
               placeholder="SS"
-              maxLength={2}
               data-testid={dataTestId ? `${dataTestId}-ss` : undefined}
               style={{ ...segStyle, width: '2.4ch', minInlineSize: '2.4ch' }}
             />
