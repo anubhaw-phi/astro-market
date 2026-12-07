@@ -474,6 +474,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
+              justifyContent: 'space-between',
               gap: '10px',
             }}
           >
