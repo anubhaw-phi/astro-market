@@ -1286,3 +1286,173 @@ tr:hover td {
 .tab-scroll-btn-right {
   right: 2px;
 }
+
+/* ============================================================================
+   MOBILE-FIRST & ANDROID-READY RESPONSIVE SHELL (360px -> 768px -> 1024px)
+   ============================================================================ */
+html, body, #root {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+.app-header {
+  padding-top: env(safe-area-inset-top, 0px);
+  min-height: 48px;
+}
+
+.mobile-only {
+  display: inline-flex !important;
+}
+.desktop-only {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  .mobile-only {
+    display: none !important;
+  }
+  .desktop-only {
+    display: inline-flex !important;
+  }
+}
+
+/* 44x44px minimum touch target on mobile */
+@media (max-width: 767px) {
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .app-sidebar {
+    display: none !important;
+  }
+  .workbench-meta-chips {
+    display: none !important;
+  }
+  .workbench-context-bar {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 6px !important;
+  }
+  .workbench-profile-meta {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .workbench-actions {
+    justify-content: flex-start;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+/* Mobile Off-Canvas Kundali Drawer */
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: flex-start;
+}
+
+.mobile-drawer-panel {
+  width: min(85vw, 310px);
+  height: 100%;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* Mobile Bottom Sheet -> Desktop Centered Popover */
+.responsive-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.responsive-sheet-panel {
+  width: 100%;
+  max-width: 100%;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+}
+
+@media (min-width: 768px) {
+  .responsive-sheet-backdrop {
+    align-items: center;
+  }
+  .responsive-sheet-panel {
+    max-width: 420px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* Polished ScrollableTabBar: touch-snap on mobile, inline edge-docked buttons on desktop */
+.scrollable-tablist-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.scrollable-tablist {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scrollable-tablist > * {
+  scroll-snap-align: start;
+}
+
+.tab-scroll-btn-inline {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  margin-inline: 2px;
+  padding: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tab-scroll-btn-inline:hover {
+  background: var(--surface-2);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (min-width: 768px) {
+  .tab-scroll-btn-inline {
+    display: inline-flex;
+  }
+}

@@ -3,22 +3,16 @@ import {
   Sun,
   Moon,
   Languages,
-  PanelLeft,
+  Menu,
   Globe,
   Compass,
   Calendar,
   TrendingUp,
   Orbit,
-  User,
 } from 'lucide-react';
 import { getBrowserTimezone, getSupportedTimezones, getTimezoneOffsetAndAbbr } from '../utils/timezone';
 
 export type TopPageKey = 'astrology' | 'panchang' | 'mundane' | 'market';
-
-interface KundaliSummary {
-  id: string;
-  name: string;
-}
 
 interface Props {
   theme: 'light' | 'dark';
@@ -31,11 +25,7 @@ interface Props {
   onChangeTimezoneSelection: (tz: string) => void;
   effectiveTimezone: string;
   birthTz?: string;
-  activeChartId?: string | null;
-  kundalis?: KundaliSummary[];
-  onSelectKundaliId?: (id: string) => void;
-  isSidebarCollapsed?: boolean;
-  onToggleSidebar?: () => void;
+  onOpenMobileDrawer?: () => void;
 }
 
 export const Header: React.FC<Props> = ({
@@ -49,11 +39,7 @@ export const Header: React.FC<Props> = ({
   onChangeTimezoneSelection,
   effectiveTimezone,
   birthTz,
-  activeChartId,
-  kundalis = [],
-  onSelectKundaliId,
-  isSidebarCollapsed,
-  onToggleSidebar,
+  onOpenMobileDrawer,
 }) => {
   const browserTz = getBrowserTimezone();
   const timezones = getSupportedTimezones();
@@ -74,68 +60,54 @@ export const Header: React.FC<Props> = ({
 
   return (
     <header id="workbench-header" className="app-header">
-      {/* Left: Sidebar Toggle + Brand + Active Profile Switcher */}
-      <div className="app-header-left">
-        {onToggleSidebar && topPage === 'astrology' && (
+      {/* Left: Mobile Drawer Trigger + Brand */}
+      <div className="app-header-left" style={{ minWidth: 0 }}>
+        {onOpenMobileDrawer && topPage === 'astrology' && (
           <button
             type="button"
-            onClick={onToggleSidebar}
-            className="icon-btn"
-            id="btn-toggle-sidebar"
+            onClick={onOpenMobileDrawer}
+            className="icon-btn mobile-only touch-target"
+            id="btn-mobile-drawer"
+            aria-label={lang === 'hi' ? 'कुण्डली सूची खोलें' : 'Open Kundali Profiles'}
             style={{
-              display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: '5px',
-              color: isSidebarCollapsed ? 'var(--accent)' : 'var(--text-muted)',
+              padding: '6px',
             }}
-            title={
-              isSidebarCollapsed
-                ? lang === 'hi'
-                  ? 'साइडबार खोलें'
-                  : 'Expand Sidebar'
-                : lang === 'hi'
-                  ? 'साइडबार समेटें'
-                  : 'Collapse Sidebar'
-            }
           >
-            <PanelLeft size={16} />
+            <Menu size={18} />
           </button>
         )}
 
-        <span className="brand-mark">ASTRO-MARKET</span>
+        <span className="brand-mark desktop-only">ASTRO-MARKET</span>
 
-        {topPage === 'astrology' && kundalis.length > 0 && activeChartId && (
-          <div
-            className="active-profile-pill"
-            id="header-active-profile-pill"
-            title={lang === 'hi' ? 'चयनित कुण्डली' : 'Active Kundali'}
-          >
-            <User size={12} style={{ color: 'var(--accent)', flexShrink: 0 }} />
-            {onSelectKundaliId ? (
-              <select
-                id="header-profile-switcher"
-                aria-label={lang === 'hi' ? 'सक्रिय कुण्डली चुनें' : 'Select Active Kundali'}
-                value={activeChartId}
-                onChange={(e) => onSelectKundaliId(e.target.value)}
-              >
-                {kundalis.map((k) => (
-                  <option key={k.id} value={k.id}>
-                    {k.name}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {kundalis.find((k) => k.id === activeChartId)?.name || ''}
-              </span>
-            )}
-          </div>
-        )}
+        {/* Mobile Compact Domain Switcher */}
+        <select
+          aria-label={lang === 'hi' ? 'मुख्य अनुभाग' : 'Primary Section'}
+          className="mobile-only"
+          value={topPage}
+          onChange={(e) => onChangeTopPage(e.target.value as TopPageKey)}
+          style={{
+            height: '34px',
+            fontSize: '12.5px',
+            fontWeight: 700,
+            padding: '0 8px',
+            borderRadius: 'var(--radius)',
+            border: '1px solid var(--border)',
+            background: 'var(--surface-2)',
+            color: 'var(--text)',
+          }}
+        >
+          {navItems.map(({ key, labelEn, labelHi }) => (
+            <option key={key} value={key}>
+              {lang === 'hi' ? labelHi : labelEn}
+            </option>
+          ))}
+        </select>
       </div>
 
-      {/* Center: Global Top-Level Workspace Navigation */}
-      <nav className="top-nav" aria-label={lang === 'hi' ? 'मुख्य नेविगेशन' : 'Primary'}>
+      {/* Center: Global Top-Level Workspace Navigation (Desktop) */}
+      <nav className="top-nav desktop-only" aria-label={lang === 'hi' ? 'मुख्य नेविगेशन' : 'Primary'}>
         {navItems.map(({ key, id, labelEn, labelHi, Icon }) => {
           const isCurrent = topPage === key;
           return (
@@ -187,6 +159,7 @@ export const Header: React.FC<Props> = ({
             </optgroup>
           </select>
           <span
+            className="desktop-only"
             style={{
               fontSize: '10px',
               fontFamily: 'var(--font-mono)',

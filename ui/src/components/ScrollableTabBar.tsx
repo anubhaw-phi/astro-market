@@ -7,8 +7,9 @@ interface ScrollableTabBarProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Horizontal scrollable tab container with dynamic, modern < and > scroll buttons
- * that appear only on the side(s) where overflow content exists.
+ * Horizontal scrollable tab container:
+ * - Mobile (< 768px): smooth native touch scrolling with scroll-snap.
+ * - Desktop (>= 768px): inline edge-docked < and > buttons that never overlap tab labels.
  */
 export const ScrollableTabBar: React.FC<ScrollableTabBarProps> = ({
   children,
@@ -47,21 +48,13 @@ export const ScrollableTabBar: React.FC<ScrollableTabBarProps> = ({
   };
 
   return (
-    <div
-      style={{
-        position: 'relative',
-        display: 'flex',
-        alignItems: 'center',
-        minWidth: 0,
-        maxWidth: '100%',
-      }}
-    >
+    <div className="scrollable-tablist-wrap">
       {canLeft && (
         <button
           type="button"
           aria-label="Scroll tabs left"
           onClick={() => scrollByAmount(-scrollStep)}
-          className="tab-scroll-btn tab-scroll-btn-left"
+          className="tab-scroll-btn-inline"
         >
           <ChevronLeft size={14} strokeWidth={2.2} />
         </button>
@@ -70,13 +63,7 @@ export const ScrollableTabBar: React.FC<ScrollableTabBarProps> = ({
         ref={scrollerRef}
         onScroll={updateScrollState}
         className={`scrollable-tablist ${className}`.trim()}
-        style={{
-          overflowX: 'auto',
-          scrollbarWidth: 'none',
-          msOverflowStyle: 'none',
-          scrollBehavior: 'smooth',
-          ...style,
-        }}
+        style={style}
         {...rest}
       >
         {children}
@@ -86,7 +73,7 @@ export const ScrollableTabBar: React.FC<ScrollableTabBarProps> = ({
           type="button"
           aria-label="Scroll tabs right"
           onClick={() => scrollByAmount(scrollStep)}
-          className="tab-scroll-btn tab-scroll-btn-right"
+          className="tab-scroll-btn-inline"
         >
           <ChevronRight size={14} strokeWidth={2.2} />
         </button>

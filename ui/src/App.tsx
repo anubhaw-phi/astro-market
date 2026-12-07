@@ -27,7 +27,7 @@ import { BphsReferenceTab } from './components/BphsReferenceTab';
 import { AnalysisWorkbenchTab } from './components/AnalysisWorkbenchTab';
 import { NewKundaliDialog } from './components/NewKundaliDialog';
 import { PrintPageView } from './components/PrintPageView';
-import { AlertTriangle, MapPin, Clock, Calendar, Pencil, FileDown } from 'lucide-react';
+import { AlertTriangle, MapPin, Clock, Calendar, Pencil, FileDown, Info, X } from 'lucide-react';
 import {
   getSavedTimezoneSelection,
   saveTimezoneSelection,
@@ -82,6 +82,8 @@ export default function App() {
     if (saved !== null) return saved === 'true';
     return typeof window !== 'undefined' && window.innerWidth < 900;
   });
+  const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
+  const [isBirthInfoOpen, setIsBirthInfoOpen] = useState(false);
 
   useEffect(() => {
     localStorage.setItem('astro_sidebar_collapsed', String(isSidebarCollapsed));
@@ -302,14 +304,7 @@ export default function App() {
         onChangeTimezoneSelection={handleTimezoneChange}
         effectiveTimezone={effectiveTimezone}
         birthTz={activeKundali?.timezone}
-        activeChartId={activeKundali?.id || null}
-        kundalis={kundalis}
-        onSelectKundaliId={(id) => {
-          const found = kundalis.find((k) => k.id === id);
-          if (found) setActiveKundali(found);
-        }}
-        isSidebarCollapsed={isSidebarCollapsed}
-        onToggleSidebar={() => setIsSidebarCollapsed((v) => !v)}
+        onOpenMobileDrawer={() => setIsMobileDrawerOpen(true)}
       />
 
       {topPage === 'panchang' ? (
@@ -334,7 +329,113 @@ export default function App() {
       ) : (
         /* Main Workspace: Sidebar + Content */
         <div className="app-body">
-          {/* Left Sidebar */}
+          {/* Mobile Off-Canvas Kundali Drawer */}
+          {isMobileDrawerOpen && (
+            <div
+              className="mobile-drawer-backdrop"
+              data-testid="mobile-kundali-drawer-backdrop"
+              onClick={() => setIsMobileDrawerOpen(false)}
+            >
+              <div
+                className="mobile-drawer-panel"
+                data-testid="mobile-kundali-drawer"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '10px 12px',
+                    borderBottom: '1px solid var(--border)',
+                  }}
+                >
+                  <span style={{ fontWeight: 700, fontSize: '13px' }}>
+                    {lang === 'hi' ? 'कुण्डली सूची' : 'Kundali Profiles'}
+                  </span>
+                  <button
+                    type="button"
+                    className="icon-btn touch-target"
+                    aria-label="Close drawer"
+                    onClick={() => setIsMobileDrawerOpen(false)}
+                    style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+                <div style={{ flex: 1, overflowY: 'auto' }}>
+                  <Sidebar
+                    kundalis={kundalis}
+                    selectedId={activeKundali?.id || null}
+                    defaultKundaliId={defaultKundaliId}
+                    onSelect={(k) => {
+                      setActiveKundali(k);
+                      setIsMobileDrawerOpen(false);
+                    }}
+                    onNewClick={() => {
+                      setEditingKundali(null);
+                      setIsNewDialogOpen(true);
+                      setIsMobileDrawerOpen(false);
+                    }}
+                    onEdit={(k) => {
+                      setEditingKundali(k);
+                      setIsNewDialogOpen(true);
+                      setIsMobileDrawerOpen(false);
+                    }}
+                    onSetDefault={handleSetDefault}
+                    onDelete={handleDelete}
+                    onDuplicate={handleDuplicate}
+                    lang={lang}
+                    isCollapsed={false}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Birth Info Bottom Sheet / Popover */}
+          {isBirthInfoOpen && activeKundali && (
+            <div
+              className="responsive-sheet-backdrop"
+              data-testid="birth-info-sheet-backdrop"
+              onClick={() => setIsBirthInfoOpen(false)}
+            >
+              <div
+                className="responsive-sheet-panel"
+                data-testid="birth-info-sheet"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                  <span style={{ fontWeight: 700, fontSize: '14px' }}>{activeKundali.name} — {lang === 'hi' ? 'जन्म विवरण' : 'Birth Details'}</span>
+                  <button
+                    type="button"
+                    className="icon-btn touch-target"
+                    aria-label="Close birth details"
+                    onClick={() => setIsBirthInfoOpen(false)}
+                    style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12.5px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Calendar size={14} color="var(--accent)" />
+                    <span>{formatDateTimeDDMMYYYY(activeKundali.local_datetime.replace('T', ' '))}</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <MapPin size={14} color="var(--accent)" />
+                    <span>{activeKundali.place_name} ({activeKundali.lat.toFixed(4)}°, {activeKundali.lon.toFixed(4)}°)</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Clock size={14} color="var(--accent)" />
+                    <span>{activeKundali.timezone} ({activeKundali.utc_offset_used || '+05:30:00'})</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Left Sidebar (Desktop) */}
           <Sidebar
             kundalis={kundalis}
             selectedId={activeKundali?.id || null}
@@ -394,6 +495,18 @@ export default function App() {
                         style={{ padding: '3px' }}
                       >
                         <Pencil size={12} />
+                      </button>
+
+                      <button
+                        type="button"
+                        className="icon-btn"
+                        id="btn-birth-info"
+                        onClick={() => setIsBirthInfoOpen(true)}
+                        title={lang === 'hi' ? 'जन्म विवरण' : 'Birth Details'}
+                        aria-label={lang === 'hi' ? 'जन्म विवरण' : 'Birth Details'}
+                        style={{ padding: '4px' }}
+                      >
+                        <Info size={13} />
                       </button>
 
                       <div className="workbench-meta-chips">
