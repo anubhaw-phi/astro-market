@@ -643,6 +643,14 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
   };
 
   const [sadeSatiCycles, setSadeSatiCycles] = useState<SadeSatiCycle[]>([]);
+const SHORT_DASHA_MAP: Record<string, string> = {
+  Sun: 'Su', Moon: 'Mo', Mars: 'Ma', Mercury: 'Me', Jupiter: 'Ju', Venus: 'Ve', Saturn: 'Sa', Rahu: 'Ra', Ketu: 'Ke',
+  Aries: 'Ar', Taurus: 'Ta', Gemini: 'Ge', Cancer: 'Cn', Leo: 'Le', Virgo: 'Vi',
+  Libra: 'Li', Scorpio: 'Sc', Sagittarius: 'Sg', Capricorn: 'Cp', Aquarius: 'Aq', Pisces: 'Pi',
+  Mangala: 'Man', Pingala: 'Pin', Dhanya: 'Dha', Bhramari: 'Bhr', Bhadrika: 'Bha', Ulka: 'Ulk', Siddha: 'Sid', Sankata: 'San',
+};
+const shortDashaName = (name: string) => SHORT_DASHA_MAP[name] || name.slice(0, 3);
+
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const formatDdMmmYyyy = (iso: string) => {
   const m = (iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -1598,7 +1606,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
                       <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                        Vimshottari (45%)
+                        Vimshottari
                       </span>
                       {vimP && (
                         <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(vimP.sub_score) }}>
@@ -1611,12 +1619,14 @@ const formatDdMmmYyyy = (iso: string) => {
                         <div style={{ width: `${vimP.sub_score}%`, height: '100%', background: scoreColor(vimP.sub_score) }} />
                       </div>
                     )}
-                    <div style={{ fontWeight: 700, fontSize: '11.5px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>
-                      <span>{payload.timing_strip.vimshottari.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}</span>
-                      <Sparkles size={11} color="var(--accent)" />
-                    </div>
-                    <div style={{ fontSize: '10px', color: 'var(--text-muted)', lineHeight: 1.3 }}>
-                      Click to inspect Fruits &amp; Cautions
+                    <div style={{ fontWeight: 700, fontSize: '11.5px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px', minWidth: 0 }}>
+                      <span className="mobile-only" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {payload.timing_strip.vimshottari.chain.slice(0, 3).map((c) => shortDashaName(c.raw_name)).join(' > ')}
+                      </span>
+                      <span className="desktop-only" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {payload.timing_strip.vimshottari.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}
+                      </span>
+                      <Sparkles size={11} color="var(--accent)" style={{ flexShrink: 0 }} />
                     </div>
                   </button>
 
@@ -1634,7 +1644,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
                       <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                        Chara + Yogini (15%)
+                        Chara + Yogini
                       </span>
                       {secP && (
                         <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(secP.sub_score) }}>
@@ -1666,9 +1676,14 @@ const formatDdMmmYyyy = (iso: string) => {
                           textAlign: 'left',
                         }}
                       >
-                        <span>
+                        <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           <strong style={{ color: 'var(--accent)' }}>Chara:</strong>{' '}
-                          {payload.timing_strip.chara.chain.slice(0, 2).map((c) => c.raw_name).join(' > ')}
+                          <span className="mobile-only">
+                            {payload.timing_strip.chara.chain.slice(0, 2).map((c) => shortDashaName(c.raw_name)).join(' > ')}
+                          </span>
+                          <span className="desktop-only">
+                            {payload.timing_strip.chara.chain.slice(0, 2).map((c) => c.raw_name).join(' > ')}
+                          </span>
                         </span>
                         <Sparkles size={10} color="var(--accent)" />
                       </button>
@@ -1690,9 +1705,14 @@ const formatDdMmmYyyy = (iso: string) => {
                           textAlign: 'left',
                         }}
                       >
-                        <span>
+                        <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           <strong style={{ color: 'var(--accent)' }}>Yogini:</strong>{' '}
-                          {payload.timing_strip.yogini.chain.slice(0, 2).map((c) => c.raw_name).join(' > ')}
+                          <span className="mobile-only">
+                            {payload.timing_strip.yogini.chain.slice(0, 2).map((c) => shortDashaName(c.raw_name)).join(' > ')}
+                          </span>
+                          <span className="desktop-only">
+                            {payload.timing_strip.yogini.chain.slice(0, 2).map((c) => c.raw_name).join(' > ')}
+                          </span>
                         </span>
                         <Sparkles size={10} color="var(--accent)" />
                       </button>
@@ -1721,7 +1741,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
                       <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                        Gochar + BAV (25%)
+                        Gochar + BAV
                       </span>
                       {gocP && (
                         <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(gocP.sub_score) }}>
@@ -1739,9 +1759,6 @@ const formatDdMmmYyyy = (iso: string) => {
                       {payload.timing_strip.double_transits.length > 0
                         ? ` · DT: ${payload.timing_strip.double_transits.map((h) => `H${h}`).join(', ')}`
                         : ''}
-                    </div>
-                    <div style={{ fontSize: '10px', color: 'var(--text-muted)', lineHeight: 1.3 }}>
-                      Click to inspect score breakdown
                     </div>
                   </button>
 
@@ -1783,14 +1800,13 @@ const formatDdMmmYyyy = (iso: string) => {
                     <div style={{ fontSize: '11px', fontWeight: 700 }}>
                       VL {payload.timing_strip.varshaphal.varsha_lagna_name} · Muntha {payload.timing_strip.varshaphal.muntha_name} (H{payload.timing_strip.varshaphal.muntha_house})
                     </div>
-                    <div style={{ fontSize: '10px', color: 'var(--text-muted)', lineHeight: 1.3, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      <Activity size={10} color="var(--accent)" />
-                      <span>Click to inspect score breakdown</span>
-                    </div>
                   </button>
                 </div>
               );
             })()}
+            <div style={{ fontSize: '10px', color: 'var(--text-muted)', textAlign: 'right' }}>
+              Tap any card for details
+            </div>
 
             {/* Interactive Shani Sade Sati & Dhaiya Timeline */}
             <div
