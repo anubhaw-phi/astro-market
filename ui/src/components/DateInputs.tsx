@@ -327,6 +327,7 @@ interface TimeInputProps {
   onChange: (hhmmss: string) => void;
   style?: React.CSSProperties;
   required?: boolean;
+  hideSecondsToggle?: boolean;
   'data-testid'?: string;
 }
 
@@ -336,6 +337,7 @@ export const SegmentedTimeInput: React.FC<TimeInputProps> = ({
   onChange,
   style,
   required,
+  hideSecondsToggle = false,
   'data-testid': dataTestId,
 }) => {
   const parseTime = (val: string) => {
@@ -493,33 +495,35 @@ export const SegmentedTimeInput: React.FC<TimeInputProps> = ({
           </>
         )}
       </div>
-      <button
-        type="button"
-        data-testid="toggle-time-seconds"
-        className="badge"
-        onClick={() => {
-          const next = !showSec;
-          setShowSec(next);
-          if (!next) {
-            setSs('00');
-            emitIfComplete(hh, mm, '00', false);
-          } else {
-            setTimeout(() => ssRef.current?.focus(), 0);
-          }
-        }}
-        style={{
-          cursor: 'pointer',
-          fontSize: '10.5px',
-          padding: '2px 7px',
-          whiteSpace: 'nowrap',
-          background: showSec ? 'var(--accent-subtle)' : 'var(--surface-2)',
-          color: showSec ? 'var(--accent)' : 'var(--text-muted)',
-          borderColor: showSec ? 'var(--accent)' : 'var(--border)',
-        }}
-        title="Toggle seconds for Birth Time Rectification (BTR) / Prashna"
-      >
-        {showSec ? '− sec' : '+ sec'}
-      </button>
+      {!hideSecondsToggle && (
+        <button
+          type="button"
+          data-testid="toggle-time-seconds"
+          className="badge"
+          onClick={() => {
+            const next = !showSec;
+            setShowSec(next);
+            if (!next) {
+              setSs('00');
+              emitIfComplete(hh, mm, '00', false);
+            } else {
+              setTimeout(() => ssRef.current?.focus(), 0);
+            }
+          }}
+          style={{
+            cursor: 'pointer',
+            fontSize: '10.5px',
+            padding: '2px 7px',
+            whiteSpace: 'nowrap',
+            background: showSec ? 'var(--accent-subtle)' : 'var(--surface-2)',
+            color: showSec ? 'var(--accent)' : 'var(--text-muted)',
+            borderColor: showSec ? 'var(--accent)' : 'var(--border)',
+          }}
+          title="Toggle seconds for Birth Time Rectification (BTR) / Prashna"
+        >
+          {showSec ? '− sec' : '+ sec'}
+        </button>
+      )}
     </div>
   );
 };

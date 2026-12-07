@@ -515,17 +515,20 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
               ))}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: 'auto', flexWrap: 'wrap' }}>
-              <Calendar size={13} color="var(--text-muted)" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: 'auto', flexWrap: 'nowrap' }}>
+              <Calendar size={13} color="var(--text-muted)" style={{ flexShrink: 0 }} />
               <DateDDMMYYYYInput
                 value={targetDate}
                 onChange={setTargetDate}
+                style={{ width: 'auto', flexShrink: 0 }}
                 data-testid="bphs-dasha-date-input"
                 aria-label="Target Date"
               />
               <SegmentedTimeInput
                 value={targetTime}
                 onChange={setTargetTime}
+                hideSecondsToggle
+                style={{ width: 'auto', flexShrink: 0 }}
                 data-testid="bphs-dasha-time-input"
                 aria-label="Target Time"
               />
@@ -548,10 +551,12 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
                   color: 'var(--text)',
                   borderColor: 'var(--border)',
                   fontWeight: 500,
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
                 }}
               >
                 <RotateCcw size={11} />
-                <span>Reset to Now</span>
+                <span>Now</span>
               </button>
             </div>
           </div>
