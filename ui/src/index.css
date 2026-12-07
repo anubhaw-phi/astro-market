@@ -1462,3 +1462,25 @@ html, body, #root {
     display: inline-flex;
   }
 }
+
+/* Responsive Panchang Grids (single-column on mobile, 2-column on md+) */
+.panchang-main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.panchang-two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .panchang-main-grid {
+    grid-template-columns: minmax(320px, 1fr) 340px;
+  }
+  .panchang-two-col {
+    grid-template-columns: 1fr 1fr;
+  }
+}

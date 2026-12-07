@@ -299,7 +299,7 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
               {dayError}
             </div>
           )}
-          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(320px, 1fr) 340px', gap: 'var(--space-3)' }}>
+          <div className="panchang-main-grid">
           {/* Left Column: Limbs, Transitions, Horas & Choghadiya */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
             {/* Primary 5 Limbs Card */}
@@ -386,7 +386,7 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
 
             {/* Hora & Choghadiya Grids */}
             {pState && (
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-3)' }}>
+              <div className="panchang-two-col">
                 {/* 24 Hora Schedule */}
                 <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: 'var(--space-3)' }}>
                   <div style={{ fontWeight: 600, fontSize: '12.5px', marginBottom: '8px' }}>
