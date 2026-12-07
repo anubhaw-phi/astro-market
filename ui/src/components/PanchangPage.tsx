@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Sun,
   Moon,
@@ -38,6 +38,37 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
   const [placeName, setPlaceName] = useState<string>(() => {
     return localStorage.getItem('astro_last_place') || 'New Delhi, India';
   });
+  const [placeQuery, setPlaceQuery] = useState<string>(() => {
+    return localStorage.getItem('astro_last_place') || 'New Delhi, India';
+  });
+  const [placeResults, setPlaceResults] = useState<any[]>([]);
+  const [showPlaceDropdown, setShowPlaceDropdown] = useState(false);
+  const skipPlaceSearchRef = useRef(false);
+
+  useEffect(() => {
+    if (skipPlaceSearchRef.current) {
+      skipPlaceSearchRef.current = false;
+      return;
+    }
+    const q = placeQuery.trim();
+    if (q.length < 2 || q === placeName) {
+      setPlaceResults([]);
+      return;
+    }
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`${API_BASE}/places?q=${encodeURIComponent(q)}&limit=8`);
+        if (res.ok) {
+          const data = await res.json();
+          setPlaceResults(Array.isArray(data) ? data : data.results || []);
+          setShowPlaceDropdown(true);
+        }
+      } catch {
+        setPlaceResults([]);
+      }
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [placeQuery, placeName]);
 
   // Calendar Month State
   const [calYear, setCalYear] = useState<number>(new Date().getFullYear());
@@ -205,28 +236,86 @@ export const PanchangPage: React.FC<Props> = ({ activeTz, lang, kundalis }) => {
 
           {/* Place & Date Controls */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', color: 'var(--text-muted)' }}>
-              <MapPin size={13} />
-              <select
-                value={`${lat},${lon}`}
+            <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', color: 'var(--text-muted)' }}>
+              <MapPin size={13} style={{ flexShrink: 0 }} />
+              <input
+                type="text"
+                data-testid="panchang-place-input"
+                aria-label={lang === 'hi' ? 'स्थान खोजें' : 'Search city or location'}
+                value={placeQuery}
                 onChange={(e) => {
-                  const [nLat, nLon] = e.target.value.split(',').map(Number);
-                  const matchK = kundalis?.find((k: any) => Math.abs(k.lat - nLat) < 0.01 && Math.abs(k.lon - nLon) < 0.01);
-                  handlePlaceChange(nLat, nLon, matchK ? matchK.place_name : `${nLat.toFixed(2)}N, ${nLon.toFixed(2)}E`);
+                  setPlaceQuery(e.target.value);
+                  setShowPlaceDropdown(true);
                 }}
-                style={{ padding: '3px 6px', fontSize: '11.5px', background: 'var(--surface)' }}
-              >
-                <option value={`${lat},${lon}`}>{placeName}</option>
-                {kundalis?.map((k: any) => (
-                  <option key={k.id} value={`${k.lat},${k.lon}`}>
-                    {k.place_name} ({k.name})
-                  </option>
-                ))}
-                <option value="28.6139,77.2090">New Delhi, India (28.61N, 77.21E)</option>
-                <option value="25.3176,82.9739">Varanasi (25.32N, 82.97E)</option>
-                <option value="23.1765,75.7885">Ujjain (23.18N, 75.79E)</option>
-                <option value="12.9716,77.5946">Bengaluru (12.97N, 77.59E)</option>
-              </select>
+                onFocus={() => {
+                  if (placeResults.length > 0) setShowPlaceDropdown(true);
+                }}
+                onBlur={() => setTimeout(() => setShowPlaceDropdown(false), 150)}
+                placeholder={lang === 'hi' ? 'शहर टाइप करें...' : 'Type city...'}
+                style={{
+                  padding: '4px 8px',
+                  fontSize: '11.5px',
+                  background: 'var(--surface)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius)',
+                  color: 'var(--text)',
+                  width: '185px',
+                  maxWidth: '100%',
+                }}
+              />
+              {showPlaceDropdown && placeResults.length > 0 && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: '100%',
+                    left: '18px',
+                    zIndex: 50,
+                    marginTop: '3px',
+                    width: '250px',
+                    maxHeight: '210px',
+                    overflowY: 'auto',
+                    background: 'var(--surface)',
+                    border: '1px solid var(--border)',
+                    borderRadius: 'var(--radius)',
+                    boxShadow: '0 6px 20px rgba(0,0,0,0.25)',
+                  }}
+                >
+                  {placeResults.map((pl: any, idx: number) => {
+                    const pLat = Number(pl.lat);
+                    const pLon = Number(pl.lon);
+                    const label = pl.display_name || `${pl.name}${pl.country_code ? `, ${pl.country_code}` : ''}`;
+                    return (
+                      <button
+                        key={`${label}-${idx}`}
+                        type="button"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          skipPlaceSearchRef.current = true;
+                          handlePlaceChange(pLat, pLon, label);
+                          setPlaceQuery(label);
+                          setPlaceResults([]);
+                          setShowPlaceDropdown(false);
+                        }}
+                        style={{
+                          width: '100%',
+                          justifyContent: 'flex-start',
+                          textAlign: 'left',
+                          padding: '6px 8px',
+                          border: 'none',
+                          borderBottom: '1px solid var(--border)',
+                          borderRadius: 0,
+                          fontSize: '11.5px',
+                          background: 'transparent',
+                          color: 'var(--text)',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {label} ({pLat.toFixed(2)}, {pLon.toFixed(2)})
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             {subTab === 'day' && (
