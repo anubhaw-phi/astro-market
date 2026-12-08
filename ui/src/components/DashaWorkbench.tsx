@@ -629,7 +629,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
                   }}
                 >
                   <Sparkles size={10} />
-                  <span>Click to analyse</span>
+                  <span>{nameMode === 'hi' ? 'विश्लेषण देखें' : 'Click to analyse'}</span>
                 </button>
               )}
               <span

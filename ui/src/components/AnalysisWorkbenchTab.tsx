@@ -1185,7 +1185,9 @@ const formatDdMmmYyyy = (iso: string) => {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <strong style={{ fontSize: '13px' }}>
-                <span className="desktop-only">Chart A: </span>D1 Rashi {showGocharOverlay ? '+ Gochar' : showChalitOverlay ? '(Chalit Shifts*)' : ''}
+                <span className="desktop-only">{lang === 'hi' ? 'चार्ट A: ' : 'Chart A: '}</span>
+                {lang === 'hi' ? 'D1 राशि' : 'D1 Rashi'}{' '}
+                {showGocharOverlay ? (lang === 'hi' ? '+ गोचर' : '+ Gochar') : showChalitOverlay ? (lang === 'hi' ? '(चलित परिवर्तन*)' : '(Chalit Shifts*)') : ''}
               </strong>
             </div>
 
@@ -1208,7 +1210,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   borderColor: showGocharOverlay ? 'var(--info)' : 'var(--border)',
                 }}
               >
-                Gochar
+                {lang === 'hi' ? 'गोचर' : 'Gochar'}
               </button>
               <button
                 type="button"
@@ -1230,7 +1232,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   borderColor: showChalitOverlay ? 'var(--accent)' : 'var(--border)',
                 }}
               >
-                Bhava Chalit
+                {lang === 'hi' ? 'भाव चलित' : 'Bhava Chalit'}
               </button>
               <button
                 type="button"
@@ -1249,7 +1251,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   borderColor: showSavOverlay ? 'var(--accent)' : 'var(--border)',
                 }}
               >
-                SAV
+                {lang === 'hi' ? 'सर्वाष्टकवर्ग (SAV)' : 'SAV'}
               </button>
               <button
                 type="button"
@@ -1268,7 +1270,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   borderColor: localShowDegrees ? 'var(--accent)' : 'var(--border)',
                 }}
               >
-                Deg
+                {lang === 'hi' ? 'अंश' : 'Deg'}
               </button>
               <button
                 type="button"
@@ -1373,7 +1375,7 @@ const formatDdMmmYyyy = (iso: string) => {
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-              <strong className="desktop-only" style={{ fontSize: '13px' }}>Chart B:</strong>
+              <strong className="desktop-only" style={{ fontSize: '13px' }}>{lang === 'hi' ? 'चार्ट B:' : 'Chart B:'}</strong>
               <select
                 data-testid="chart-b-selector"
                 value={chartBMode}
@@ -2048,7 +2050,7 @@ const formatDdMmmYyyy = (iso: string) => {
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--danger)', fontSize: '11.5px', fontWeight: 700 }}>
-                <AlertTriangle size={13} /> Caution / Risk Alerts
+                <AlertTriangle size={13} /> {lang === 'hi' ? 'सावधानी / जोखिम संकेत' : 'Caution / Risk Alerts'}
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span className="tabular-nums" style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
