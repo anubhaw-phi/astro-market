@@ -185,3 +185,11 @@ Personal Kundali databases (`data/app.db*`) and chart JSON exports (`kundali*.js
    - macOS Terminal: `curl -s -X POST http://127.0.0.1:8000/api/v1/kundalis/import -H "Content-Type: application/json" --data-binary @kundali_workbench_export.json`
 
 *(Alternatively, for a full SQLite snapshot including trade journals, use `GET /api/v1/database/backup` and `POST /api/v1/database/restore`.)*
+
+---
+
+## PDF export on restricted networks
+
+PDF export needs Chromium. Run: uv run playwright install chromium. On a restricted network, install it on an unrestricted machine, or use the HTML export and print to PDF from the browser.
+
+If copying Playwright Chromium from an unrestricted machine onto this machine, copy the Playwright browser cache directory (`ms-playwright` / Chromium folder) and point `PLAYWRIGHT_BROWSERS_PATH` to that folder before starting the backend.

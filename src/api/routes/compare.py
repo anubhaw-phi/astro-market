@@ -229,7 +229,11 @@ def compare_kundalis_pdf(
 ):
     """Returns downloadable paginated A4 PDF for chart comparison."""
     from fastapi import Response
-    from src.export.pdf_service import build_compare_document_html, generate_pdf_from_html
+    from src.export.pdf_service import (
+        ChromiumMissingError,
+        build_compare_document_html,
+        generate_pdf_from_html,
+    )
 
     ka = db.get_kundali(kundali_a)
     if not ka:
@@ -278,12 +282,15 @@ def compare_kundalis_pdf(
             "subject": "Comparative Synastry Analysis",
         }
 
-    pdf_bytes = generate_pdf_from_html(
-        html_content=html,
-        prefix="compare_pdf",
-        save_screenshots=True,
-        metadata=metadata,
-    )
+    try:
+        pdf_bytes = generate_pdf_from_html(
+            html_content=html,
+            prefix="compare_pdf",
+            save_screenshots=True,
+            metadata=metadata,
+        )
+    except ChromiumMissingError as e:
+        raise HTTPException(status_code=503, detail=str(e))
 
     filename = f"compare_{kundali_a}_{kundali_b}_{p_norm}_{'share' if share else 'full'}.pdf"
     return Response(

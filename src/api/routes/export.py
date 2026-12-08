@@ -16,7 +16,11 @@ router = APIRouter(prefix="/api/v1/export", tags=["Export"])
 from typing import Optional, List, Dict
 from pydantic import BaseModel, Field
 from src.storage.app_db import AppDatabase, get_default_app_db_path
-from src.export.pdf_service import build_print_document_html, generate_pdf_from_html
+from src.export.pdf_service import (
+    ChromiumMissingError,
+    build_print_document_html,
+    generate_pdf_from_html,
+)
 
 def get_app_db() -> AppDatabase:
     return AppDatabase(get_default_app_db_path())
@@ -74,6 +78,8 @@ def export_pdf(
                 "Content-Disposition": f"attachment; filename=kundali_{req.kundali_id}_{req.preset}.pdf",
             },
         )
+    except ChromiumMissingError as e:
+        raise HTTPException(status_code=503, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"PDF generation failed: {str(e)}")
 

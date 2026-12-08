@@ -66,3 +66,11 @@
 - Added a single shared portable helper `format_utc_offset_hhmm(dt, fmt=None)` in `src/astro/time_utils.py` producing `±HH:MM` (or `strftime(fmt) ±HH:MM`) across Python 3.11 on Windows, macOS, and Linux, and replaced all 16 `"%:z"` calls in `src/astro/compare.py`.
 - Added `tests/test_compare_dasha_offset.py` testing offsets `+05:30`, `-03:30`, and `+00:00`, plus asserting `res.dasha_comparison is not None` and `res.warnings == []` across all compare sections.
 - Executed the full 40-test pytest suite against a temporary `APP_DB_PATH` (`40 passed, 1 warning in 14.26s`) with `data/app.db` untouched, and made one local commit (no push).
+
+## TASK Item 7 Missing-Chromium Handling for PDF Export
+
+- Simulated missing Chromium without uninstalling anything using a nonexistent `PLAYWRIGHT_BROWSERS_PATH` and failing Playwright browser launches; observed today's behavior (`200` fallback to Edge when `PLAYWRIGHT_BROWSERS_PATH` alone pointed to a nonexistent path on Windows, and `500` `{"detail":"PDF generation failed: BrowserType.launch: Executable doesn't exist..."}` when no fallback browser could launch).
+- Added `CHROMIUM_MISSING_MESSAGE` and `ChromiumMissingError` in `src/export/pdf_service.py` (skipping system Edge/Chrome fallback when `PLAYWRIGHT_BROWSERS_PATH` explicitly points to a nonexistent path, and raising `ChromiumMissingError` whenever no Chromium browser can launch), and mapped `ChromiumMissingError` to HTTP `503` in `src/api/routes/export.py` (`POST /api/v1/export/pdf`) and `src/api/routes/compare.py` (`GET /api/v1/compare/pdf` / `/api/v1/kundalis/compare/pdf`).
+- Added `tests/test_pdf_missing_chromium.py` (3 tests covering missing `PLAYWRIGHT_BROWSERS_PATH`, all-launch-failure 503, and verifying `/api/v1/health` + `POST /api/v1/export/html` keep working without Chromium); captured raw failing-before output (`2 failed, 1 passed`) and passing-after output (`3 passed`).
+- Added `"PDF export on restricted networks"` heading with the exact instruction to `docs/SETUP.md`.
+- Verified the full 43-test suite passes against a temporary `APP_DB_PATH` (`43 passed, 1 warning in 12.60s`) with `data/app.db` untouched.

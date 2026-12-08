@@ -27,6 +27,19 @@ import zoneinfo
 from src.astro.core import AstroEngine
 from src.astro.constants import RASHIS, NAKSHATRAS
 
+CHROMIUM_MISSING_MESSAGE = (
+    "PDF export needs Chromium. Run: uv run playwright install chromium. "
+    "On a restricted network, install it on an unrestricted machine, or use "
+    "the HTML export and print to PDF from the browser."
+)
+
+
+class ChromiumMissingError(RuntimeError):
+    """Raised when Playwright Chromium (and any fallback browser) is unavailable."""
+
+    def __init__(self, message: str = CHROMIUM_MISSING_MESSAGE) -> None:
+        super().__init__(message)
+
 
 def _fmt_dmy(text: Optional[str]) -> str:
     """Formats any ISO YYYY-MM-DD[T| ]... date token as DD-MM-YYYY."""
@@ -1341,21 +1354,28 @@ def generate_pdf_from_html(
     )
 
     def _render() -> bytes:
-        with sync_playwright() as p:
-            browser = None
-            last_err = None
-            for launch_kw in (
+        browsers_path = os.environ.get("PLAYWRIGHT_BROWSERS_PATH", "").strip()
+        explicit_missing_path = bool(browsers_path) and browsers_path != "0" and not os.path.isdir(browsers_path)
+        launch_candidates = (
+            ({"headless": True},)
+            if explicit_missing_path
+            else (
                 {"headless": True},
                 {"headless": True, "channel": "msedge", "args": ["--disable-gpu", "--disable-dev-shm-usage"]},
                 {"headless": True, "channel": "chrome", "args": ["--disable-gpu", "--disable-dev-shm-usage"]},
-            ):
+            )
+        )
+        with sync_playwright() as p:
+            browser = None
+            last_err = None
+            for launch_kw in launch_candidates:
                 try:
                     browser = p.chromium.launch(**launch_kw)
                     break
                 except Exception as exc:
                     last_err = exc
             if browser is None:
-                raise last_err  # type: ignore[misc]
+                raise ChromiumMissingError(CHROMIUM_MISSING_MESSAGE) from last_err
             context = browser.new_context(viewport={"width": 1280, "height": 1600})
             page = context.new_page()
 
