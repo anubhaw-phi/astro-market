@@ -59,3 +59,10 @@
 - **Bug 3 (`src/api/routes/panchang.py`, `tests/test_panchang_export.py`)**: Added `kundali_id`, `db`, and `engine` parameters to `export_panchang` and passed them to `get_panchang_day` in `mode=day`; tested `day` and `month` modes across both `csv` and `markdown` formats. Committed separately.
 - Scanned `src/` for remaining silent `except Exception: pass` and unlogged fallback handlers without modifying them.
 - Executed full 38-test suite against a temporary `APP_DB_PATH` (`38 passed, 1 warning in 23.02s`) with `data/app.db` untouched.
+
+## TASK F-2 Portable UTC Offset Formatting for Dasha Comparison
+
+- Located all 16 `strftime("%:z")` calls in `src/astro/compare.py` (lines 1806–1891).
+- Added a single shared portable helper `format_utc_offset_hhmm(dt, fmt=None)` in `src/astro/time_utils.py` producing `±HH:MM` (or `strftime(fmt) ±HH:MM`) across Python 3.11 on Windows, macOS, and Linux, and replaced all 16 `"%:z"` calls in `src/astro/compare.py`.
+- Added `tests/test_compare_dasha_offset.py` testing offsets `+05:30`, `-03:30`, and `+00:00`, plus asserting `res.dasha_comparison is not None` and `res.warnings == []` across all compare sections.
+- Executed the full 40-test pytest suite against a temporary `APP_DB_PATH` (`40 passed, 1 warning in 14.26s`) with `data/app.db` untouched, and made one local commit (no push).

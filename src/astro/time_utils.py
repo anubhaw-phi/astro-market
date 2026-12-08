@@ -67,6 +67,19 @@ def format_offset_display(td_or_val: Union[timedelta, str]) -> str:
     return f"{sign}{hours:02d}:{minutes:02d}:{seconds:02d}"
 
 
+def format_utc_offset_hhmm(dt: datetime, fmt: Optional[str] = None) -> str:
+    """Portably format a datetime's UTC offset as ±HH:MM (or `strftime(fmt) ±HH:MM` when `fmt` is set)."""
+    offset = dt.utcoffset() or timedelta(0)
+    total_minutes = int(round(offset.total_seconds() / 60))
+    sign = "+" if total_minutes >= 0 else "-"
+    total_minutes = abs(total_minutes)
+    hours, minutes = divmod(total_minutes, 60)
+    offset_str = f"{sign}{hours:02d}:{minutes:02d}"
+    if fmt:
+        return f"{dt.strftime(fmt)} {offset_str}"
+    return offset_str
+
+
 def resolve_timezone_and_utc(
     dt_naive: datetime,
     tz_name: str,

@@ -45,6 +45,7 @@ from src.astro.arudhas import compute_arudhas
 from src.astro.special_lagnas import compute_special_lagnas
 from src.astro.upagrahas import compute_all_upagrahas
 from src.astro.panchanga_s5 import calculate_comprehensive_panchanga
+from src.astro.time_utils import format_utc_offset_hhmm
 
 
 logger = logging.getLogger(__name__)
@@ -1803,9 +1804,9 @@ def compare_two_charts(
                         lord_hi=GRAHA_NAMES_HI.get(lvl.lord.lower(), lvl.lord),
                         start_utc=lvl.start_utc.isoformat(),
                         end_utc=lvl.end_utc.isoformat(),
-                        start_local=sl.strftime("%Y-%m-%d %H:%M:%S %:z"),
-                        end_local=el.strftime("%Y-%m-%d %H:%M:%S %:z"),
-                        offset=sl.strftime("%:z"),
+                        start_local=format_utc_offset_hhmm(sl, "%Y-%m-%d %H:%M:%S"),
+                        end_local=format_utc_offset_hhmm(el, "%Y-%m-%d %H:%M:%S"),
+                        offset=format_utc_offset_hhmm(sl),
                     ))
 
                 tree_a = build_vimshottari_dasha_tree(b_dt_a, moon_a_lon, include_pratyantardasha=False)
@@ -1824,9 +1825,9 @@ def compare_two_charts(
                             lord_hi=GRAHA_NAMES_HI.get(m.lord.lower(), m.lord),
                             start_utc=m.start_utc.isoformat(),
                             end_utc=m.end_utc.isoformat(),
-                            start_local=sl.strftime("%Y-%m-%d %:z"),
-                            end_local=el.strftime("%Y-%m-%d %:z"),
-                            offset=sl.strftime("%:z"),
+                            start_local=format_utc_offset_hhmm(sl, "%Y-%m-%d"),
+                            end_local=format_utc_offset_hhmm(el, "%Y-%m-%d"),
+                            offset=format_utc_offset_hhmm(sl),
                         ))
                 lineage_a = " > ".join([lvl.lord.capitalize() for lvl in r_a.levels[:4]])
 
@@ -1847,9 +1848,9 @@ def compare_two_charts(
                         lord_hi=GRAHA_NAMES_HI.get(lvl.lord.lower(), lvl.lord),
                         start_utc=lvl.start_utc.isoformat(),
                         end_utc=lvl.end_utc.isoformat(),
-                        start_local=sl.strftime("%Y-%m-%d %H:%M:%S %:z"),
-                        end_local=el.strftime("%Y-%m-%d %H:%M:%S %:z"),
-                        offset=sl.strftime("%:z"),
+                        start_local=format_utc_offset_hhmm(sl, "%Y-%m-%d %H:%M:%S"),
+                        end_local=format_utc_offset_hhmm(el, "%Y-%m-%d %H:%M:%S"),
+                        offset=format_utc_offset_hhmm(sl),
                     ))
 
                 tree_b = build_vimshottari_dasha_tree(b_dt_b, moon_b_lon, include_pratyantardasha=False)
@@ -1868,27 +1869,29 @@ def compare_two_charts(
                             lord_hi=GRAHA_NAMES_HI.get(m.lord.lower(), m.lord),
                             start_utc=m.start_utc.isoformat(),
                             end_utc=m.end_utc.isoformat(),
-                            start_local=sl.strftime("%Y-%m-%d %:z"),
-                            end_local=el.strftime("%Y-%m-%d %:z"),
-                            offset=sl.strftime("%:z"),
+                            start_local=format_utc_offset_hhmm(sl, "%Y-%m-%d"),
+                            end_local=format_utc_offset_hhmm(el, "%Y-%m-%d"),
+                            offset=format_utc_offset_hhmm(sl),
                         ))
                 lineage_b = " > ".join([lvl.lord.capitalize() for lvl in r_b.levels[:4]])
 
-            as_of_loc_a = eval_dt.astimezone(disp_tz_a).strftime("%Y-%m-%d %H:%M:%S %:z")
-            as_of_loc_b = eval_dt.astimezone(disp_tz_b).strftime("%Y-%m-%d %H:%M:%S %:z")
+            as_of_dt_a = eval_dt.astimezone(disp_tz_a)
+            as_of_dt_b = eval_dt.astimezone(disp_tz_b)
+            as_of_loc_a = format_utc_offset_hhmm(as_of_dt_a, "%Y-%m-%d %H:%M:%S")
+            as_of_loc_b = format_utc_offset_hhmm(as_of_dt_b, "%Y-%m-%d %H:%M:%S")
 
             dasha_comp = CompareDashaInfo(
                 as_of_utc=eval_dt.isoformat(),
                 chart_a=ChartDashaInfo(
                     as_of_local=as_of_loc_a,
-                    offset=eval_dt.astimezone(disp_tz_a).strftime("%:z"),
+                    offset=format_utc_offset_hhmm(as_of_dt_a),
                     lineage_str=lineage_a,
                     levels=levels_a,
                     next_mds=next_mds_a,
                 ),
                 chart_b=ChartDashaInfo(
                     as_of_local=as_of_loc_b,
-                    offset=eval_dt.astimezone(disp_tz_b).strftime("%:z"),
+                    offset=format_utc_offset_hhmm(as_of_dt_b),
                     lineage_str=lineage_b,
                     levels=levels_b,
                     next_mds=next_mds_b,
