@@ -2,6 +2,19 @@ import type { ChartResponse, ReferenceChartItem, AstroEventItem } from '../types
 
 export const API_BASE = 'http://127.0.0.1:8000/api/v1';
 
+export function getActiveLang(): 'en' | 'hi' {
+  try {
+    return localStorage.getItem('astro_lang') === 'hi' ? 'hi' : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
+export function withLang(url: string, lang: string = getActiveLang()): string {
+  const sep = url.includes('?') ? '&' : '?';
+  return `${url}${sep}lang=${encodeURIComponent(lang)}`;
+}
+
 export async function fetchChart(params: {
   datetime_str: string;
   latitude: number;

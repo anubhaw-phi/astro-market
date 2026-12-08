@@ -1119,7 +1119,7 @@ const formatDdMmmYyyy = (iso: string) => {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: 'var(--accent)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 <Calendar size={13} />
-                <span>Birth Panchanga</span>
+                <span>{lang === 'hi' ? 'जन्म पञ्चाङ्ग' : 'Birth Panchanga'}</span>
               </div>
               <div
                 className="tabular-nums"
@@ -1135,28 +1135,28 @@ const formatDdMmmYyyy = (iso: string) => {
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px', flex: '1 1 auto' }}>
               <span>
-                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Tithi:</strong>{' '}
+                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{lang === 'hi' ? 'तिथि:' : 'Tithi:'}</strong>{' '}
                 <strong>{lang === 'hi' ? payload.birth_panchanga.tithi_name_hi : payload.birth_panchanga.tithi_name_en}</strong>{' '}
                 <span style={{ color: 'var(--text-muted)', fontSize: '10.5px' }}>({payload.birth_panchanga.tithi_lord})</span>
               </span>
               <span>
-                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Vara:</strong>{' '}
+                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{lang === 'hi' ? 'वार:' : 'Vara:'}</strong>{' '}
                 <strong>{lang === 'hi' ? payload.birth_panchanga.vara_name_hi : payload.birth_panchanga.vara_name_en}</strong>{' '}
                 <span style={{ color: 'var(--text-muted)', fontSize: '10.5px' }}>({payload.birth_panchanga.vara_lord})</span>
               </span>
               <span>
-                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Nakshatra:</strong>{' '}
+                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{lang === 'hi' ? 'नक्षत्र:' : 'Nakshatra:'}</strong>{' '}
                 <strong>
                   {lang === 'hi' ? payload.birth_panchanga.nakshatra_name_hi : payload.birth_panchanga.nakshatra_name_en}
                 </strong>{' '}
                 <span style={{ color: 'var(--text-muted)', fontSize: '10.5px' }}>({payload.birth_panchanga.nakshatra_lord})</span>
               </span>
               <span>
-                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Yoga:</strong>{' '}
+                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{lang === 'hi' ? 'योग:' : 'Yoga:'}</strong>{' '}
                 <strong>{lang === 'hi' ? payload.birth_panchanga.yoga_name_hi : payload.birth_panchanga.yoga_name_en}</strong>
               </span>
               <span>
-                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Karana:</strong>{' '}
+                <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{lang === 'hi' ? 'करण:' : 'Karana:'}</strong>{' '}
                 <strong>{lang === 'hi' ? payload.birth_panchanga.karana_name_hi : payload.birth_panchanga.karana_name_en}</strong>
               </span>
             </div>
@@ -1805,7 +1805,7 @@ const formatDdMmmYyyy = (iso: string) => {
               );
             })()}
             <div style={{ fontSize: '10px', color: 'var(--text-muted)', textAlign: 'right' }}>
-              Tap any card for details
+              {lang === 'hi' ? 'विवरण के लिए किसी भी कार्ड पर टैप करें' : 'Tap any card for details'}
             </div>
 
             {/* Interactive Shani Sade Sati & Dhaiya Timeline */}
@@ -1824,7 +1824,7 @@ const formatDdMmmYyyy = (iso: string) => {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <span style={{ fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em', color: 'var(--accent)', whiteSpace: 'nowrap' }}>
-                    Sade Sati / Dhaiya
+                    {lang === 'hi' ? 'साढ़ेसाती / ढैय्या' : 'Sade Sati / Dhaiya'}
                   </span>
                 </div>
 
@@ -1911,7 +1911,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   </span>
                 </div>
               ) : (
-                <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>None</div>
+                <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{lang === 'hi' ? 'कोई नहीं' : 'None'}</div>
               )}
             </div>
           </div>
@@ -1938,7 +1938,7 @@ const formatDdMmmYyyy = (iso: string) => {
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--success)', fontSize: '11.5px', fontWeight: 700 }}>
-                <CheckCircle2 size={13} /> Favorable Fruits
+                <CheckCircle2 size={13} /> {lang === 'hi' ? 'शुभ फल' : 'Favorable Fruits'}
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span className="tabular-nums" style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
@@ -2585,7 +2585,7 @@ const formatDdMmmYyyy = (iso: string) => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <MapPin size={16} color="var(--accent)" />
-                <strong style={{ fontSize: '14px' }}>Select Analysis Location</strong>
+                <strong style={{ fontSize: '14px' }}>{lang === 'hi' ? 'विश्लेषण स्थान चुनें' : 'Select Analysis Location'}</strong>
               </div>
               <button
                 type="button"

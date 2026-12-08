@@ -188,7 +188,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
     let cancelled = false;
     setIsLoading(true);
     setError(null);
-    fetch(`${API_BASE}/bphs-reference`)
+    fetch(`${API_BASE}/bphs-reference?lang=${encodeURIComponent(lang || 'en')}`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -221,6 +221,7 @@ export const BphsReferenceTab: React.FC<BphsReferenceTabProps> = ({ kundali, lan
       kundali_id: kundali.id,
       system: dashaSystem,
       max_level: String(dashaMaxLevel),
+      lang: lang || 'en',
     });
     if (targetDate && targetTime) {
       const normalizedTime = targetTime.length === 5 ? `${targetTime}:00` : targetTime;
