@@ -1,0 +1,53 @@
+# Prompt Log
+
+## TASK R-A Ground-Truth Inventory and Per-File Test Execution
+
+- Performed read-only ground-truth inventory of the codebase (`src/`, `src/api/routes/`, `ui/src/components/`, `tests/`, `config/`, `sql/`, `data/`, `uv.lock`, `ui/package-lock.json`).
+- Verified all 5 test files in `tests/` (`test_bphs_reference.py`: 8 passed, `test_comprehensive_qa.py`: 7 passed, `test_hi_localization.py`: 2 passed, `test_shadbala_and_exports.py`: 6 passed, `test_workbench_service.py`: 4 passed; 27 total) sequentially with a hard 120s timeout and temporary `APP_DB_PATH` databases without modifying `data/app.db`.
+- Checked Python module imports (86 OK, 1 failed: `src.market.sweeper` missing `scripts`), FastAPI startup (`GET /` and `GET /api/v1/health` 200 OK), and UI production build (`tsc -b && vite build` succeeded in 386ms).
+- Cataloged missing referenced files/directories (`data/ephe`, `scripts/*`, `data/duckdb/astro_features.duckdb`, `data/market/market.duckdb`, `data/events`, `screenshots/`, `docs/screens/`), dead/unimported Python and UI modules, and status of all 16 requested feature areas. No code files were modified.
+
+## TASK R-A2 Verification of R-A Claims
+
+- Inspected `app.routes` on `src.api.main:app` (both raw objects and expanded `_IncludedRouter` children + live `TestClient` `/openapi.json`): `app.routes` holds 27 top-level objects (22 `_IncludedRouter`, 4 docs/schema `Route`, 1 `/` `APIRoute`) which expand to **101** `(method, path)` pairs (**93** application method+path pairs across **84** unique paths and **81** distinct handler functions, plus **8** built-in docs/schema `GET`/`HEAD` routes); explained the R-A `71` count gap.
+- Recorded `data/app.db` size and SHA-256 before and after running the full `pytest` suite (27 passed across 5 files) without `APP_DB_PATH`; verified `data/app.db` was completely unchanged and no `-wal` or `-shm` files were created.
+- Conducted a paths-only privacy scan across tracked and untracked files, printed `.gitignore` and `git ls-files` coverage for `data/`, `tests/`, and `docs/`, and verified `data/*.txt` classical texts are untracked. No code files were modified and no birth data was logged.
+
+## TASK R-A3 Remove Real Personal Data from Tracked Files
+
+- Replaced real personal identifiers and chart coordinates in `README.md`, `tests/test_comprehensive_qa.py` (renamed `chart_1_anubhaw` to `chart_1_synthetic` with `"Test Native"` and a public city), and `tests/test_workbench_service.py` without modifying any test assertions or git history.
+- Renamed `docs/audit_report_anubhaw.md` to `docs/audit_report_synthetic.md` via `git mv` and regenerated its contents using `build_full_audit_markdown` on the synthetic chart.
+- Added `data/BhriguNandi_Nadi.txt` and `data/Phaldipika.txt` to `.gitignore` while keeping both files on disk.
+- Re-ran the full pytest suite against a temporary `APP_DB_PATH` (`27 passed, 1 warning in 37.34s`), verified `data/app.db` SHA-256 remained unchanged, and verified zero tracked files contain real personal tokens.
+
+## TASK R-A3b Verify Privacy Fix and Commit
+
+- Audited all assertions in `tests/test_workbench_service.py` (63 assertions) and `tests/test_comprehensive_qa.py` (46 assertions), classifying each as a fixed value or a self-consistency rule.
+- Verified `docs/audit_report_synthetic.md` had used `true_node` and regenerated it using `mean_node` (approved default), then re-ran all 27 pytest tests against a temporary `APP_DB_PATH` (`27 passed, 1 warning in 49.34s`).
+- Reviewed `chart_2` through `chart_5` in `tests/test_comprehensive_qa.py` by label and place only (all invented/historical/public).
+- Added `data/nadi/`, `data/phaladeepika/`, and `data/prashna/` to `.gitignore`.
+- Created one local git commit (`Replace personal data with synthetic chart; ignore book texts`) without pushing and without touching `data/app.db`.
+
+## TASK R-A4 Restore Swiss Ephemeris Data Files
+
+- Created `scripts/download_ephemeris.py` to download `sepl_18.se1`, `semo_18.se1`, and `seas_18.se1` from official Swiss Ephemeris mirrors into `data/ephe/`, skip existing files, print sizes and SHA-256 digests, verify against `data/ephe/CHECKSUMS.txt`, and print cross-platform manual instructions if network is blocked.
+- Downloaded all 3 `.se1` files into `data/ephe/` and generated `data/ephe/CHECKSUMS.txt` (trackable in git while `.se1` files remain gitignored).
+- Set `ALLOW_MOSHIER=false` in `.env` (matching `.env.example` and `config/default_settings.yaml`), added startup ephemeris validation in `src/api/main.py`, and updated `src/api/routes/health.py` to report `ephemeris_mode` (`"swiss_files"` or `"moshier"`), `ephe_path`, and per-file presence in `ephe_files`.
+- Verified normal startup (`swiss_files`), loud startup failure when ephemeris path is missing (`EphemerisMissingError`, exit code 3), and Moshier mode response when `ALLOW_MOSHIER=true`; computed Moshier vs Swiss arc-second differences on the synthetic chart only.
+- Created `docs/SETUP.md` (linked from `README.md`) covering Windows PowerShell and macOS Terminal setup, the Two-Machines determinism rule, and export/import chart transfer without git.
+- Re-ran the full test suite with a temporary `APP_DB_PATH` (`27 passed, 1 warning in 9.96s`); left `data/app.db` untouched and left changes uncommitted for review.
+
+## TASK R-A3c Neutral Test Name and Tracked File Year Scan
+
+- Renamed the remaining age-tagged Yogini/Chara test function in `tests/test_comprehensive_qa.py` to `test_yogini_and_chara_active_in_2026_synthetic` without changing its assertions or input data.
+- Scanned all tracked files (excluding `config/reference_charts.yaml`, `uv.lock`, and `ui/package-lock.json`) for test names, IDs, labels, comments, and filenames containing a 4-digit historical/epoch year in the target range (`47` line/path hits cataloged by `file:line | kind` without editing them).
+- Executed the full pytest suite against a temporary `APP_DB_PATH` (`27 passed, 1 warning in 31.28s`) with `data/app.db` untouched.
+- Committed `tests/test_comprehensive_qa.py` locally with commit message `"Neutral test name"` (no push; R-A4 working-tree edits left uncommitted for review).
+
+## TASK R-A4b Finish Ephemeris Setup and Track Prompt Log
+
+- Created shared `src/api/dependencies.py` (`get_ephe_settings`, `get_engine`) reading `EPHE_PATH` and `ALLOW_MOSHIER` (defaulting `ALLOW_MOSHIER` to `false`), removed hardcoded `allow_moshier=True` from all 16 `get_engine()` definitions and `kundalis.py`, and shared settings with `src/api/main.py` and `src/api/routes/health.py`.
+- Confirmed `test_ephe_startup.py` was only a scratch script and did not exist in `tests/`; added `tests/test_ephemeris_health.py` with 5 tests covering (a) missing ephe + `ALLOW_MOSHIER=false` startup failure, (b) missing ephe + `ALLOW_MOSHIER=true` health `"moshier"`, (c) present files health `"swiss_files"`, (d) route call failing loudly with `EphemerisMissingError` when files are missing and `ALLOW_MOSHIER=false`, and (e) verifying the normal test suite runs in Swiss files mode (`swieph` / `swiss_files`).
+- Executed the full 32-test pytest suite against a temporary `APP_DB_PATH` (`32 passed, 1 warning in 10.25s`) with `data/app.db` untouched.
+- Committed all R-A4 and R-A4b changes in `"Enforce Swiss ephemeris files, health check, setup guide"`, then verified `docs/SETUP.md` end-to-end on Windows PowerShell in a fresh temporary clone (macOS steps were not run on this Windows host).
+- Appended this entry and committed `docs/report/Prompt_log.md` under `"Track prompt log"` (no push).
