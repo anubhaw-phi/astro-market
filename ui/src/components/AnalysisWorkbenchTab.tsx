@@ -24,6 +24,8 @@ import {
   formatDignity,
   formatAvastha,
   formatHouseShort,
+  formatKarana,
+  formatYogini,
 } from '../i18n/jyotishaGlossary';
 
 interface AuditItem {
@@ -681,6 +683,7 @@ export const AnalysisWorkbenchTab: React.FC<Props> = ({
         params.set('transit_lon', customLoc.lon);
       }
       if (customLoc?.tz) params.set('transit_tz', customLoc.tz);
+      params.set('lang', lang || 'en');
       const qs = params.toString() ? `?${params.toString()}` : '';
       const res = await fetch(`/api/v1/kundalis/${kundali.id}/workbench${qs}`);
       if (!res.ok) {
@@ -755,7 +758,7 @@ const formatDdMmmYyyy = (iso: string) => {
     return () => {
       cancelled = true;
     };
-  }, [kundali.id]);
+  }, [kundali.id, lang]);
 
   // Active verdict (Overview or H1..H12)
   const activeVerdict: LifeAreaVerdict | null = useMemo(() => {
@@ -1191,19 +1194,25 @@ const formatDdMmmYyyy = (iso: string) => {
               <span>
                 <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{lang === 'hi' ? 'तिथि:' : 'Tithi:'}</strong>{' '}
                 <strong>{lang === 'hi' ? payload.birth_panchanga.tithi_name_hi : payload.birth_panchanga.tithi_name_en}</strong>{' '}
-                <span style={{ color: 'var(--text-muted)', fontSize: '10.5px' }}>({payload.birth_panchanga.tithi_lord})</span>
+                <span style={{ color: 'var(--text-muted)', fontSize: '10.5px' }}>
+                  ({formatGraha(payload.birth_panchanga.tithi_lord, lang)})
+                </span>
               </span>
               <span>
                 <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{lang === 'hi' ? 'वार:' : 'Vara:'}</strong>{' '}
                 <strong>{lang === 'hi' ? payload.birth_panchanga.vara_name_hi : payload.birth_panchanga.vara_name_en}</strong>{' '}
-                <span style={{ color: 'var(--text-muted)', fontSize: '10.5px' }}>({payload.birth_panchanga.vara_lord})</span>
+                <span style={{ color: 'var(--text-muted)', fontSize: '10.5px' }}>
+                  ({formatGraha(payload.birth_panchanga.vara_lord, lang)})
+                </span>
               </span>
               <span>
                 <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{lang === 'hi' ? 'नक्षत्र:' : 'Nakshatra:'}</strong>{' '}
                 <strong>
                   {lang === 'hi' ? payload.birth_panchanga.nakshatra_name_hi : payload.birth_panchanga.nakshatra_name_en}
                 </strong>{' '}
-                <span style={{ color: 'var(--text-muted)', fontSize: '10.5px' }}>({payload.birth_panchanga.nakshatra_lord})</span>
+                <span style={{ color: 'var(--text-muted)', fontSize: '10.5px' }}>
+                  ({formatGraha(payload.birth_panchanga.nakshatra_lord, lang)})
+                </span>
               </span>
               <span>
                 <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{lang === 'hi' ? 'योग:' : 'Yoga:'}</strong>{' '}
@@ -1211,7 +1220,13 @@ const formatDdMmmYyyy = (iso: string) => {
               </span>
               <span>
                 <strong style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{lang === 'hi' ? 'करण:' : 'Karana:'}</strong>{' '}
-                <strong>{lang === 'hi' ? payload.birth_panchanga.karana_name_hi : payload.birth_panchanga.karana_name_en}</strong>
+                <strong>
+                  {formatKarana(
+                    (lang === 'hi' ? payload.birth_panchanga.karana_name_hi : payload.birth_panchanga.karana_name_en) ||
+                      payload.birth_panchanga.karana_name_en,
+                    lang,
+                  )}
+                </strong>
               </span>
             </div>
           </section>
@@ -1769,10 +1784,10 @@ const formatDdMmmYyyy = (iso: string) => {
                         <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           <strong style={{ color: 'var(--accent)' }}>{lang === 'hi' ? 'योगिनी:' : 'Yogini:'}</strong>{' '}
                           <span className="mobile-only">
-                            {payload.timing_strip.yogini.chain.slice(0, 2).map((c) => shortDashaName(c.raw_name)).join(' > ')}
+                            {payload.timing_strip.yogini.chain.slice(0, 2).map((c) => (lang === 'hi' ? formatYogini(c.raw_name, 'hi') : shortDashaName(c.raw_name))).join(' > ')}
                           </span>
                           <span className="desktop-only">
-                            {payload.timing_strip.yogini.chain.slice(0, 2).map((c) => c.raw_name).join(' > ')}
+                            {payload.timing_strip.yogini.chain.slice(0, 2).map((c) => formatYogini(c.raw_name, lang)).join(' > ')}
                           </span>
                         </span>
                         <Sparkles size={10} color="var(--accent)" />

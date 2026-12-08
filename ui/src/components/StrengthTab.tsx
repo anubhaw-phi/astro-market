@@ -179,7 +179,7 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
     setIsLoading(true);
     setError(null);
 
-    fetch(`${API_BASE}/kundalis/${kundali.id}/shadbala`)
+    fetch(`${API_BASE}/kundalis/${kundali.id}/shadbala?lang=${encodeURIComponent(lang || 'en')}`)
       .then(async (res) => {
         if (!res.ok) {
           const errJson = await res.json().catch(() => null);
@@ -190,7 +190,7 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
       .then((resData) => setData(resData))
       .catch((err) => setError(err.message || 'Error loading strength data'))
       .finally(() => setIsLoading(false));
-  }, [kundali]);
+  }, [kundali, lang]);
 
   const getStrengthPct = (p: any): number =>
     typeof p?.strength_pct === 'number' ? p.strength_pct : Math.round((p?.ratio ?? 0) * 1000) / 10;

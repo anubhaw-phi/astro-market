@@ -12,10 +12,16 @@
     "exaltation_sign": "Aries",
     "exaltation_peak_deg": 10.0,
     "moolatrikona_sign_range": "Leo 0°–20°",
-    "own_signs": ["Leo"],
+    "own_signs": [
+      "Leo"
+    ],
     "debilitation_sign": "Libra",
     "debilitation_peak_deg": 10.0,
-    "sthira_karaka_for_houses": [1, 9, 10],
+    "sthira_karaka_for_houses": [
+      1,
+      9,
+      10
+    ],
     "body_parts_and_ailments": [
       "Heart, spine, right eye, bones, and pituitary vitality",
       "High blood pressure, fevers, inflammation, migraines, and visual strain"
@@ -42,6 +48,31 @@
       "Ego clashes with authorities/regulators, public criticism, or loss of sponsorship",
       "Fatigue, cardiovascular/blood-pressure tension, eye strain, or burnout",
       "Indecisive self-doubt or rigid pride causing missed partnerships"
+    ],
+    "sanskrit_name_hi": "सूर्य",
+    "natural_nature_hi": "क्रूर / पाप (सत्व)",
+    "tatva_hi": "अग्नि",
+    "guna_hi": "सत्व",
+    "classical_karakatwas_hi": [
+      "आत्मा, इच्छाशक्ति एवं आत्म-तेज",
+      "पिता, राज-सत्ता और सरकारी संरक्षण",
+      "हृदय, अस्थियाँ एवं दायाँ नेत्र",
+      "प्रशासनिक पद, मंदिर एवं साहस"
+    ],
+    "modern_era_karakatwas_hi": [
+      "शीर्ष कार्यकारी नेतृत्व, संस्थापक और नीति-निर्माता",
+      "केंद्रीय बैंक, स्वर्ण एवं सौर/ऊर्जा क्षेत्र",
+      "व्यक्तिगत नेतृत्व अधिकार और विश्वसनीय पहचान"
+    ],
+    "strong_ishta_fruits_hi": [
+      "स्पष्ट कार्यकारी अधिकार, सम्मानित प्रतिष्ठा और दबाव में निर्णायक नेतृत्व",
+      "उत्तम जीवन शक्ति, पिता/संस्थागत सहयोग और करियर उन्नति",
+      "बाहरी स्वीकृति के बिना भी आत्मविश्वासपूर्ण प्रामाणिकता"
+    ],
+    "afflicted_kashta_warnings_hi": [
+      "अधिकारियों या नियामकों से अहं का टकराव, सार्वजनिक आलोचना या संरक्षण हानि",
+      "थकान, रक्तचाप/हृदय तनाव, नेत्र थकान या बर्नआउट",
+      "कठोर अभिमान या अनिर्णय के कारण साझेदारी अवसर छूटना"
     ]
   },
   {
@@ -57,10 +88,14 @@
     "exaltation_sign": "Taurus",
     "exaltation_peak_deg": 3.0,
     "moolatrikona_sign_range": "Taurus 3°–30°",
-    "own_signs": ["Cancer"],
+    "own_signs": [
+      "Cancer"
+    ],
     "debilitation_sign": "Scorpio",
     "debilitation_peak_deg": 3.0,
-    "sthira_karaka_for_houses": [4],
+    "sthira_karaka_for_houses": [
+      4
+    ],
     "body_parts_and_ailments": [
       "Mind, lungs, blood fluids, breasts, left eye, and lymphatic balance",
       "Sleep disruption, fluid retention, anxiety, mood swings, and cold/respiratory issues"
@@ -87,6 +122,29 @@
       "Overthinking, mood volatility, insomnia, and reactive decision-making",
       "Domestic stress, mother's health worries, or liquidity swings",
       "Emotional fatigue when Paksha Bala is weak or close to Amavasya/Ketu"
+    ],
+    "sanskrit_name_hi": "चंद्र",
+    "natural_nature_hi": "सौम्य / शुभ (पक्षबल आधारित)",
+    "tatva_hi": "जल",
+    "guna_hi": "सत्व",
+    "classical_karakatwas_hi": [
+      "मन, भावनाएँ, स्मृति एवं मानसिक शांति",
+      "माता, जन-संपर्क, कृषि और जल स्रोत",
+      "रक्त, तरल पदार्थ, वक्ष और बायाँ नेत्र"
+    ],
+    "modern_era_karakatwas_hi": [
+      "जन-मनोविज्ञान, उपभोक्ता धारणा और तरल पूँजी बाजार",
+      "आतिथ्य, स्वास्थ्य सेवा, पोषण और रचनात्मक अंतर्ज्ञान"
+    ],
+    "strong_ishta_fruits_hi": [
+      "भावनात्मक संतुलन, स्पष्ट अंतर्ज्ञान और गहन मानसिक स्थिरता",
+      "जन-समर्थन, मातृ व पारिवारिक सहयोग और अनुकूल कार्य-प्रवाह",
+      "सही समय पर बाजार और मानवीय भावनाओं की परख"
+    ],
+    "afflicted_kashta_warnings_hi": [
+      "अति-चिंतन, मनोदशा में उतार-चढ़ाव, अनिद्रा और प्रतिक्रियात्मक निर्णय",
+      "अस्थिर भावनाओं के कारण घबराहट में वित्तीय या व्यक्तिगत चूक",
+      "माता के स्वास्थ्य या घरेलू शांति को लेकर चिंता"
     ]
   },
   {
@@ -102,10 +160,16 @@
     "exaltation_sign": "Capricorn",
     "exaltation_peak_deg": 28.0,
     "moolatrikona_sign_range": "Aries 0°–12°",
-    "own_signs": ["Aries", "Scorpio"],
+    "own_signs": [
+      "Aries",
+      "Scorpio"
+    ],
     "debilitation_sign": "Cancer",
     "debilitation_peak_deg": 28.0,
-    "sthira_karaka_for_houses": [3, 6],
+    "sthira_karaka_for_houses": [
+      3,
+      6
+    ],
     "body_parts_and_ailments": [
       "Muscular strength, bone marrow, hemoglobin/blood, and head trauma resilience",
       "Inflammation, cuts, burns, surgery, hypertension, and impulsive injuries"
@@ -131,6 +195,29 @@
       "Impulsive anger, rushed decisions, technical incidents, or legal/sibling friction",
       "Physical cuts, fever, acute inflammation, or vehicle/machinery accidents",
       "Aggression alienating allies or premature stop-loss breaches"
+    ],
+    "sanskrit_name_hi": "मंगल (कुज)",
+    "natural_nature_hi": "क्रूर / पाप (तमस)",
+    "tatva_hi": "अग्नि",
+    "guna_hi": "तमस",
+    "classical_karakatwas_hi": [
+      "साहस, पराक्रम, ऊर्जा और रक्षा शक्ति",
+      "भाई-बहन, भूमि, अचल संपत्ति और शल्य चिकित्सा",
+      "रक्त, मज्जा, मांसपेशियाँ और तकनीकी दक्षता"
+    ],
+    "modern_era_karakatwas_hi": [
+      "इंजीनियरिंग, रक्षा, सेमीकंडक्टर, बुनियादी ढाँचा और विनिर्माण",
+      "तीव्र निष्पादन, प्रतिस्पर्धी खेल, रियल एस्टेट और सर्जरी"
+    ],
+    "strong_ishta_fruits_hi": [
+      "निडर कार्य-निष्पादन, तकनीकी समस्या-समाधान और प्रतिद्वंद्वियों पर विजय",
+      "अचल संपत्ति में वृद्धि, शारीरिक स्फूर्ति और त्वरित निर्णय क्षमता",
+      "संकट में दृढ़ रक्षात्मक व रणनीतिक पहल"
+    ],
+    "afflicted_kashta_warnings_hi": [
+      "आवेगपूर्ण क्रोध, जल्दबाजी में निर्णय, तकनीकी दुर्घटना या कानूनी/भाई-बहन विवाद",
+      "रक्तचाप, चोट, सूजन या अनावश्यक टकराव",
+      "धैर्य की कमी से दीर्घकालिक संबंधों या परियोजनाओं को क्षति"
     ]
   },
   {
@@ -146,10 +233,16 @@
     "exaltation_sign": "Virgo",
     "exaltation_peak_deg": 15.0,
     "moolatrikona_sign_range": "Virgo 15°–20°",
-    "own_signs": ["Gemini", "Virgo"],
+    "own_signs": [
+      "Gemini",
+      "Virgo"
+    ],
     "debilitation_sign": "Pisces",
     "debilitation_peak_deg": 15.0,
-    "sthira_karaka_for_houses": [4, 10],
+    "sthira_karaka_for_houses": [
+      4,
+      10
+    ],
     "body_parts_and_ailments": [
       "Skin, peripheral nerves, speech organs, hands, and thyroid/respiratory agility",
       "Nervous anxiety, allergies/eczema, speech fatigue, and cognitive scatteredness"
@@ -175,6 +268,29 @@
       "Analysis paralysis, nervous restlessness, misread contracts, or data bugs",
       "Miscommunication with clients/teams, skin sensitivity, or over-trading noise",
       "Mental burnout from context-switching when combust or retrograde-afflicted"
+    ],
+    "sanskrit_name_hi": "बुध",
+    "natural_nature_hi": "सौम्य (युति-अनुसार)",
+    "tatva_hi": "पृथ्वी",
+    "guna_hi": "रजस",
+    "classical_karakatwas_hi": [
+      "बुद्धि, तर्क, गणित, वाणी और लेखन",
+      "व्यापार, वाणिज्य, लेखा और संपादन",
+      "त्वचा, स्नायु तंत्र और मातुल (मामा) पक्ष"
+    ],
+    "modern_era_karakatwas_hi": [
+      "सॉफ्टवेयर, डेटा एनालिटिक्स, एल्गोरिदमिक ट्रेडिंग और मीडिया",
+      "अनुबंध, कानून, संचार नेटवर्क और बहु-भाषा कौशल"
+    ],
+    "strong_ishta_fruits_hi": [
+      "तीक्ष्ण विश्लेषण, प्रभावशाली लेखन/वाक्पटुता और लाभकारी व्यापारिक सूझबूझ",
+      "अनुबंधों व डेटा में सटीकता तथा शीघ्र सीखने की क्षमता",
+      "व्यापार, तकनीक और बौद्धिक कार्यों में निरंतर प्रगति"
+    ],
+    "afflicted_kashta_warnings_hi": [
+      "अति-विश्लेषण से अवरोध, स्नायविक बेचैनी, अनुबंध पढ़ने में चूक या डेटा त्रुटि",
+      "असंबद्ध जानकारी के कारण भ्रम या संवाद विवाद",
+      "त्वचा या तंत्रिका-थकान से कार्यक्षमता में कमी"
     ]
   },
   {
@@ -190,10 +306,19 @@
     "exaltation_sign": "Cancer",
     "exaltation_peak_deg": 5.0,
     "moolatrikona_sign_range": "Sagittarius 0°–10°",
-    "own_signs": ["Sagittarius", "Pisces"],
+    "own_signs": [
+      "Sagittarius",
+      "Pisces"
+    ],
     "debilitation_sign": "Capricorn",
     "debilitation_peak_deg": 5.0,
-    "sthira_karaka_for_houses": [2, 5, 9, 10, 11],
+    "sthira_karaka_for_houses": [
+      2,
+      5,
+      9,
+      10,
+      11
+    ],
     "body_parts_and_ailments": [
       "Liver, adipose tissue, pancreas/glycemic balance, arteries, and thighs",
       "Weight gain, sluggish liver/lipids, diabetes tendency, or over-indulgence"
@@ -219,6 +344,29 @@
       "Over-optimism, mispriced risk, blind faith in weak counterparties, or complacency",
       "Legal/regulatory delays, liver/metabolic sluggishness, or weight gain",
       "Value misalignment or strained mentorship dynamics"
+    ],
+    "sanskrit_name_hi": "गुरु (बृहस्पति)",
+    "natural_nature_hi": "परम सौम्य / शुभ",
+    "tatva_hi": "आकाश",
+    "guna_hi": "सत्व",
+    "classical_karakatwas_hi": [
+      "विवेक, धर्म, ज्ञान, वेद और नैतिकता",
+      "संतान, गुरु, धन-कोष और न्याय",
+      "यकृत, वसा तंत्र और आध्यात्मिक उन्नति"
+    ],
+    "modern_era_karakatwas_hi": [
+      "रणनीतिक सलाहकार, संस्थागत वित्त, उच्च शिक्षा और विधि व्यवस्था",
+      "दीर्घकालिक पूँजी निर्माण, नीति-निर्माण और नैतिक नेतृत्व"
+    ],
+    "strong_ishta_fruits_hi": [
+      "उत्तम रणनीतिक निर्णय, सौभाग्य की रक्षा और सम्मानित सलाहकार प्रतिष्ठा",
+      "संतान, शिक्षा, धर्म और स्थायी संपत्ति में समृद्धि",
+      "कठिन समय में भी विवेकपूर्ण मार्गदर्शन और संरक्षण"
+    ],
+    "afflicted_kashta_warnings_hi": [
+      "अति-आशावाद, जोखिम का कम आकलन, कमजोर पक्षों पर अंधविश्वास या लापरवाही",
+      "वित्तीय या कानूनी नियमों की अनदेखी से क्षति",
+      "यकृत/वजन या वैचारिक हठ से समस्या"
     ]
   },
   {
@@ -234,10 +382,15 @@
     "exaltation_sign": "Pisces",
     "exaltation_peak_deg": 27.0,
     "moolatrikona_sign_range": "Libra 0°–15°",
-    "own_signs": ["Taurus", "Libra"],
+    "own_signs": [
+      "Taurus",
+      "Libra"
+    ],
     "debilitation_sign": "Virgo",
     "debilitation_peak_deg": 27.0,
-    "sthira_karaka_for_houses": [7],
+    "sthira_karaka_for_houses": [
+      7
+    ],
     "body_parts_and_ailments": [
       "Reproductive system, kidneys, throat/skin luster, and endocrine balance",
       "Urinary/renal sensitivity, hormonal imbalance, sugar cravings, and luxury fatigue"
@@ -263,6 +416,29 @@
       "Relationship friction, vanity spending, boundary compromises, or unmet romantic expectations",
       "Kidney/hormonal strain or distraction via comfort-seeking and indulgence",
       "Undervalued creative contracts when combust or heavily afflicted"
+    ],
+    "sanskrit_name_hi": "शुक्र",
+    "natural_nature_hi": "सौम्य / शुभ",
+    "tatva_hi": "जल",
+    "guna_hi": "रजस",
+    "classical_karakatwas_hi": [
+      "प्रेम, विवाह, दांपत्य सुख और कला",
+      "वाहन, विलासिता, वस्त्र, रत्न और सौंदर्य",
+      "वीर्य, प्रजनन स्वास्थ्य और कूटनीति"
+    ],
+    "modern_era_karakatwas_hi": [
+      "डिजाइन, लक्जरी ब्रांड, मीडिया-मनोरंजन, फिनटेक और आतिथ्य",
+      "उच्च-मूल्य ग्राहक संबंध, सौंदर्यशास्त्र और कूटनीतिक समझौते"
+    ],
+    "strong_ishta_fruits_hi": [
+      "सौहार्दपूर्ण संबंध, आकर्षक रचनात्मक दृष्टि और शालीन कूटनीति",
+      "भौतिक सुख-सुविधाएँ, कलात्मक यश और संतोषजनक वित्तीय प्रवाह",
+      "विपरीत परिस्थितियों को भी मधुर संवाद से सुलझाने की कला"
+    ],
+    "afflicted_kashta_warnings_hi": [
+      "संबंधों में तनाव, दिखावे पर व्यय, सीमाओं का समझौता या अधूरी अपेक्षाएँ",
+      "भोग-विलास या आलस्य से लक्ष्य में विलंब",
+      "हार्मोनल/मधुमेह संवेदनशीलता या साझेदारी असंतोष"
     ]
   },
   {
@@ -278,10 +454,18 @@
     "exaltation_sign": "Libra",
     "exaltation_peak_deg": 20.0,
     "moolatrikona_sign_range": "Aquarius 0°–20°",
-    "own_signs": ["Capricorn", "Aquarius"],
+    "own_signs": [
+      "Capricorn",
+      "Aquarius"
+    ],
     "debilitation_sign": "Aries",
     "debilitation_peak_deg": 20.0,
-    "sthira_karaka_for_houses": [6, 8, 10, 12],
+    "sthira_karaka_for_houses": [
+      6,
+      8,
+      10,
+      12
+    ],
     "body_parts_and_ailments": [
       "Bones, knees, joints, teeth, chronic Vata balance, and longevity endurance",
       "Arthritis, chronic fatigue, stiffness, melancholia, and slow-healing conditions"
@@ -307,6 +491,29 @@
       "Prolonged delays, heavy bureaucratic friction, isolation, or pessimistic inertia",
       "Joint/knee/dental stiffness, chronic exhaustion, or slow recovery",
       "Overbearing workload without timely recognition when weak in Shadbala"
+    ],
+    "sanskrit_name_hi": "शनि",
+    "natural_nature_hi": "क्रूर / पाप (दुःख कारक)",
+    "tatva_hi": "वायु",
+    "guna_hi": "तमस",
+    "classical_karakatwas_hi": [
+      "आयु, अनुशासन, श्रम, न्याय और वैराग्य",
+      "सेवा, कृषि, खनिज, लोहा और दीर्घकालिक संरचना",
+      "हड्डियाँ, जोड़, स्नायु और दीर्घ रोग"
+    ],
+    "modern_era_karakatwas_hi": [
+      "संस्थागत प्रशासन, भारी उद्योग, ऊर्जा/खनन और दीर्घकालिक अवसंरचना",
+      "कानूनी अनुपालन, कड़ा परिश्रम और समय-परीक्षित स्थिरता"
+    ],
+    "strong_ishta_fruits_hi": [
+      "अटूट कार्य-अनुशासन, टिकाऊ संस्थागत करियर आधार और धैर्य",
+      "न्यायपूर्ण निर्णय, दीर्घायु और समय के साथ निरंतर संचय",
+      "कठिन दायित्वों को शांत और व्यवस्थित ढंग से पूरा करने की क्षमता"
+    ],
+    "afflicted_kashta_warnings_hi": [
+      "दीर्घ विलंब, नौकरशाही अड़चनें, अकेलापन या निराशावादी जड़ता",
+      "जोड़ों/हड्डियों में दर्द, पुरानी थकान या कार्य का अत्यधिक दबाव",
+      "भय या अत्यधिक संदेह के कारण समय पर अवसर चूकना"
     ]
   },
   {
@@ -322,7 +529,9 @@
     "exaltation_sign": "Taurus",
     "exaltation_peak_deg": 20.0,
     "moolatrikona_sign_range": "Virgo / Gemini (classical variant)",
-    "own_signs": ["Aquarius"],
+    "own_signs": [
+      "Aquarius"
+    ],
     "debilitation_sign": "Scorpio",
     "debilitation_peak_deg": 20.0,
     "sthira_karaka_for_houses": [],
@@ -351,6 +560,28 @@
       "Speculative overreach, FOMO bubbles, deceptive counterparties, or sudden shocks",
       "Restless dissatisfaction, insomnia, erratic pivots, and murky compliance risk",
       "Amplifies dispositor weaknesses when dispositor Shadbala is low or combust"
+    ],
+    "sanskrit_name_hi": "राहु (उत्तरायण छाया ग्रह)",
+    "natural_nature_hi": "पाप / छाया",
+    "tatva_hi": "वायु",
+    "guna_hi": "तमस",
+    "classical_karakatwas_hi": [
+      "तीव्र महत्वाकांक्षा, विदेशी भूमि, अपरंपरागत मार्ग और विस्तार",
+      "माया, कूटनीति, गूढ़ ज्ञान और विष/औषधि"
+    ],
+    "modern_era_karakatwas_hi": [
+      "एआई, क्रिप्टो, वैश्विक बाजार, मास मीडिया और विघटनकारी तकनीक",
+      "सीमा-पार व्यवसाय, बड़े पैमाने पर लीवरेज और नवाचार"
+    ],
+    "strong_ishta_fruits_hi": [
+      "तीव्र अपरंपरागत सफलता, वैश्विक/विदेशी विस्तार और बड़े पैमाने पर प्रभाव",
+      "जटिल आधुनिक प्रणालियों और बाजार चक्रों की अद्भुत समझ",
+      "लीक से हटकर अवसरों को पहचानने की क्षमता"
+    ],
+    "afflicted_kashta_warnings_hi": [
+      "अत्यधिक सट्टा जोखिम, भ्रमपूर्ण बुलबुले, कपटी साझेदार या आकस्मिक झटके",
+      "दिशाहीन बेचैनी, गोपनीय विवाद या प्रतिष्ठा में उतार-चढ़ाव",
+      "अति-लोभ के कारण स्थापित संतुलन बिगड़ना"
     ]
   },
   {
@@ -366,7 +597,9 @@
     "exaltation_sign": "Scorpio",
     "exaltation_peak_deg": 20.0,
     "moolatrikona_sign_range": "Pisces / Sagittarius (classical variant)",
-    "own_signs": ["Scorpio"],
+    "own_signs": [
+      "Scorpio"
+    ],
     "debilitation_sign": "Taurus",
     "debilitation_peak_deg": 20.0,
     "sthira_karaka_for_houses": [],
@@ -395,6 +628,28 @@
       "Sudden detachment, missed material follow-through, self-doubt, or isolation",
       "Unexplained delays, sudden exits/separations, or hard-to-diagnose somatic issues",
       "Feeling invisible or unmotivated in worldly competitions when dispositor is weak"
+    ],
+    "sanskrit_name_hi": "केतु (दक्षिणायन छाया ग्रह)",
+    "natural_nature_hi": "पाप / छाया (मोक्ष कारक)",
+    "tatva_hi": "अग्नि",
+    "guna_hi": "तमस",
+    "classical_karakatwas_hi": [
+      "मोक्ष, वैराग्य, सूक्ष्म अंतर्ज्ञान, मंत्र और ज्योतिष",
+      "गहन शोध, शल्य चिकित्सा और आकस्मिक घटनाएँ"
+    ],
+    "modern_era_karakatwas_hi": [
+      "डीप-टेक शोध, क्वांटम/डेटा फॉरेंसिक, आध्यात्मिक विज्ञान और सटीक अभियांत्रिकी",
+      "शोर-शराबे से दूर रहकर सटीक अंतर्दृष्टि प्राप्त करना"
+    ],
+    "strong_ishta_fruits_hi": [
+      "शल्य-सटीक एकाग्रता, आकस्मिक अंतर्ज्ञान और अस्थिरता में शांत अनासक्ति",
+      "गहन शोध, आध्यात्मिक साधना और जटिल समस्याओं की जड़ तक पहुँच",
+      "सांसारिक दबावों से अप्रभावित रहकर स्पष्ट निर्णय"
+    ],
+    "afflicted_kashta_warnings_hi": [
+      "अचानक वैराग्य/अरुचि, भौतिक अनुवर्ती कार्य छूटना, आत्म-संदेह या अलगाव",
+      "स्पष्ट कारण के बिना अस्थिरता या संवाद से दूरी",
+      "अज्ञात भय या दिशा-भ्रम"
     ]
   }
 ]

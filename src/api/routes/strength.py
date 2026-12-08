@@ -27,6 +27,7 @@ def get_kundali_shadbala(
         "bphs",
         description="Minimum requirement standard: 'bphs' (Sun=6.5 Rupas) or 'raman' (Sun=5.0 Rupas)",
     ),
+    lang: str = Query("en", description="Language code: 'en' or 'hi'"),
     db: AppDatabase = Depends(get_app_db),
     engine: AstroEngine = Depends(get_engine),
 ):
@@ -60,6 +61,7 @@ def get_kundali_shadbala(
         lon=k["lon"],
         ayanamsa_id=ayanamsa_id,
         shadbala_standard=shadbala_standard,
+        lang=lang,
     )
 
     return report

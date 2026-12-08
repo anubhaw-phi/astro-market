@@ -31,6 +31,7 @@ def _compute_workbench_response(
     transit_lat: Optional[float] = None,
     transit_lon: Optional[float] = None,
     transit_tz: Optional[str] = None,
+    lang: str = "en",
 ):
     record = db.get_kundali(kundali_id)
     if not record:
@@ -78,6 +79,7 @@ def _compute_workbench_response(
         transit_lat=transit_lat,
         transit_lon=transit_lon,
         transit_tz=transit_tz,
+        lang=lang,
     )
 
 
@@ -89,6 +91,7 @@ def get_kundali_workbench(
     transit_lat: Optional[float] = Query(None, ge=-90.0, le=90.0),
     transit_lon: Optional[float] = Query(None, ge=-180.0, le=180.0),
     transit_tz: Optional[str] = Query(None),
+    lang: str = Query("en", description="Language code: 'en' or 'hi'"),
     db: AppDatabase = Depends(get_app_db),
     engine: AstroEngine = Depends(get_engine),
 ):
@@ -101,6 +104,7 @@ def get_kundali_workbench(
         transit_lat=transit_lat,
         transit_lon=transit_lon,
         transit_tz=transit_tz,
+        lang=lang,
     )
 
 
@@ -112,6 +116,7 @@ def get_workbench_query(
     transit_lat: Optional[float] = Query(None, ge=-90.0, le=90.0),
     transit_lon: Optional[float] = Query(None, ge=-180.0, le=180.0),
     transit_tz: Optional[str] = Query(None),
+    lang: str = Query("en", description="Language code: 'en' or 'hi'"),
     db: AppDatabase = Depends(get_app_db),
     engine: AstroEngine = Depends(get_engine),
 ):
@@ -124,6 +129,7 @@ def get_workbench_query(
         transit_lat=transit_lat,
         transit_lon=transit_lon,
         transit_tz=transit_tz,
+        lang=lang,
     )
 
 

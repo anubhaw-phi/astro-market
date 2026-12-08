@@ -122,7 +122,7 @@ export const NorthIndianChart: React.FC<Props> = ({
       if (activeExalt[g.planet] === g.rashi) dignSymbol = '↑';
       else if (activeDebil[g.planet] === g.rashi) dignSymbol = '↓';
 
-      let nameLabel = `${isTransit ? 'T·' : ''}${abbr}${dignSymbol}`;
+      let nameLabel = `${isTransit ? (lang === 'hi' ? 'गो·' : 'T·') : ''}${abbr}${dignSymbol}`;
       if (g.retrograde) nameLabel += '(R)';
       if (g.combust) nameLabel += '(C)';
       if (g.vargottama) nameLabel += '(V)';

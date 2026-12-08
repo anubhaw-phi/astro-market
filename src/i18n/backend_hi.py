@@ -46,16 +46,27 @@ STRENGTH_TIER_HI = {
     "Strong": "बली",
     "Moderate": "मध्यम",
     "Weak": "निर्बल",
+    "Weak / Afflicted": "निर्बल / पीड़ित",
 }
 
 WORKBENCH_TERMS_HI = {
     "Neutral Baseline": "सामान्य आधार",
     "Sade Sati / Dhaiya": "साढ़ेसाती / ढैय्या",
     "Double Transit": "द्वि-गोचर",
+    "Double Transit (Ju + Sa)": "द्वि-गोचर (गुरु + शनि)",
     "Muntha Placement": "मुंथा स्थिति",
     "Varsheshwara": "वर्षेश्वर",
+    "Active Mudda Dasha": "सक्रिय मुद्दा दशा",
+    "Nadi ±3°": "नाड़ी ±3°",
     "Disciplined / Effort-Driven": "अनुशासित / परिश्रम-प्रधान",
+    "Grace / Benefic-Aligned": "शुभ / सौम्य-प्रधान",
+    "Turbulent / Friction-Prone": "संघर्षपूर्ण / अवरोध-प्रधान",
+    "Balanced / Mixed": "संतुलित / मिश्रित",
     "Yogakaraka Proxy": "योगकारक प्रतिनिधि",
+    "Dispositor Shadbala & Dignity": "राशिस्वामी षड्बल एवं स्थिति",
+    "D1 Sign Dignity": "D1 राशि स्थिति",
+    "House Placement & SAV Potency": "भाव स्थिति एवं SAV क्षमता",
+    "D9 Navamsha Dignity & Graha Drishti": "D9 नवांश एवं ग्रह दृष्टि",
 }
 
 

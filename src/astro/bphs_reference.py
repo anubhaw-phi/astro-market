@@ -103,17 +103,33 @@ def load_grahas_bphs(path: Optional[Path] = None) -> List[Dict[str, Any]]:
     return _cached_grahas(str(target.resolve()))
 
 
-def load_bphs_reference() -> Dict[str, Any]:
+def load_bphs_reference(lang: str = "en") -> Dict[str, Any]:
     """Returns combined BPHS reference payload for API & RAG agents."""
     bhavas = load_bhavas_bphs()
     grahas = load_grahas_bphs()
+    if lang == "hi":
+        bhavas_out = []
+        for b in bhavas:
+            item = dict(b)
+            for k in ("sanskrit_name", "classification", "classical_significations", "favorable_triggers", "unfavorable_triggers"):
+                if f"{k}_hi" in item:
+                    item[k] = item[f"{k}_hi"]
+            bhavas_out.append(item)
+        grahas_out = []
+        for g in grahas:
+            item = dict(g)
+            for k in ("sanskrit_name", "natural_nature", "tatva", "guna", "classical_karakatwas", "modern_era_karakatwas", "strong_ishta_fruits", "afflicted_kashta_warnings"):
+                if f"{k}_hi" in item:
+                    item[k] = item[f"{k}_hi"]
+            grahas_out.append(item)
+        bhavas, grahas = bhavas_out, grahas_out
     return {
         "bhavas": bhavas,
         "grahas": grahas,
         "meta": {
             "bhavas_count": len(bhavas),
             "grahas_count": len(grahas),
-            "source": "Brihat Parashara Hora Shastra (BPHS Ch. 3, 11–23, 27–28, 32, 47)",
+            "source": "बृहत्पाराशर होराशास्त्र (BPHS अध्याय 3, 11–23, 27–28, 32, 47)" if lang == "hi" else "Brihat Parashara Hora Shastra (BPHS Ch. 3, 11–23, 27–28, 32, 47)",
         },
     }
 
@@ -572,6 +588,7 @@ def _evaluate_single_system_insights(
     chalit_map: Dict[str, int],
     target_dt_utc: Optional[datetime],
     lineage_override: Optional[List[str]],
+    lang: str = "en",
 ) -> Dict[str, Any]:
     """Computes deduplicated Dasha insights for a single system (vimshottari/yogini/chara)."""
     lagna_rashi = int(state_dict.get("ascendant_rashi") or 1)
@@ -652,11 +669,15 @@ def _evaluate_single_system_insights(
         b_ref = bhavas_by_num[house_num]
         key = (kind, house_num)
         bucket = house_buckets.get(key)
-        items = (
-            list(b_ref["favorable_triggers"]["fruits"])
-            if kind == "favorable"
-            else list(b_ref["unfavorable_triggers"]["warnings"])
-        )
+        if lang == "hi":
+            fav_src = b_ref.get("favorable_triggers_hi") or b_ref["favorable_triggers"]
+            unfav_src = b_ref.get("unfavorable_triggers_hi") or b_ref["unfavorable_triggers"]
+            h_name = f"भाव {house_num} {b_ref.get('sanskrit_name_hi') or b_ref['sanskrit_name']}"
+        else:
+            fav_src = b_ref["favorable_triggers"]
+            unfav_src = b_ref["unfavorable_triggers"]
+            h_name = f"H{house_num} {b_ref['sanskrit_name']}"
+        items = list(fav_src["fruits"]) if kind == "favorable" else list(unfav_src["warnings"])
         if bucket is None:
             bucket = {
                 "kind": kind,
@@ -664,7 +685,7 @@ def _evaluate_single_system_insights(
                 "planet": primary_planet,
                 "source_type": "house",
                 "house": house_num,
-                "house_name": f"H{house_num} {b_ref['sanskrit_name']}",
+                "house_name": h_name,
                 "rule_citation": b_ref["bphs_chapters"],
                 "trigger_badges": [],
                 "details": [],
@@ -693,11 +714,18 @@ def _evaluate_single_system_insights(
             return
         key = (kind, planet)
         bucket = planet_buckets.get(key)
-        items = (
-            list(g_ref["strong_ishta_fruits"])
-            if kind == "favorable"
-            else list(g_ref["afflicted_kashta_warnings"])
-        )
+        if lang == "hi":
+            items = (
+                list(g_ref.get("strong_ishta_fruits_hi") or g_ref["strong_ishta_fruits"])
+                if kind == "favorable"
+                else list(g_ref.get("afflicted_kashta_warnings_hi") or g_ref["afflicted_kashta_warnings"])
+            )
+        else:
+            items = (
+                list(g_ref["strong_ishta_fruits"])
+                if kind == "favorable"
+                else list(g_ref["afflicted_kashta_warnings"])
+            )
         if bucket is None:
             bucket = {
                 "kind": kind,
@@ -1061,6 +1089,7 @@ def evaluate_active_dasha_insights(
     max_level: int = 3,
     target_dt_utc: Optional[datetime] = None,
     lineage_override: Optional[List[str]] = None,
+    lang: str = "en",
 ) -> Dict[str, Any]:
     """Deterministically evaluates active Dasha Fruits & Warnings up to max_level (1..4).
 
@@ -1119,6 +1148,7 @@ def evaluate_active_dasha_insights(
                 chalit_map=chalit_map,
                 target_dt_utc=target_dt_utc,
                 lineage_override=None,
+                lang=lang,
             )
             for sys_key in ("vimshottari", "yogini", "chara")
         }
@@ -1138,4 +1168,5 @@ def evaluate_active_dasha_insights(
         chalit_map=chalit_map,
         target_dt_utc=target_dt_utc,
         lineage_override=lineage_override,
+        lang=lang,
     )

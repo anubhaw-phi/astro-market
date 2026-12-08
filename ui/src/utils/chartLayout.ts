@@ -16,19 +16,19 @@ export const PLANET_ABBR_EN: Record<string, string> = {
 };
 
 /**
- * Romanized Jyotish codes used inside chart diagrams in Hindi mode
- * (`Su, Ch, Ma, Bu, Gu, Sk, Sa, Ra, Ke`).
+ * Devanagari Jyotish abbreviations used inside chart diagrams in Hindi mode
+ * (`सू, चं, मं, बु, गु, शु, श, रा, के`).
  */
 export const PLANET_ABBR_HI: Record<string, string> = {
-  sun: 'Su',
-  moon: 'Ch',
-  mars: 'Ma',
-  mercury: 'Bu',
-  jupiter: 'Gu',
-  venus: 'Sk',
-  saturn: 'Sa',
-  rahu: 'Ra',
-  ketu: 'Ke',
+  sun: 'सू',
+  moon: 'चं',
+  mars: 'मं',
+  mercury: 'बु',
+  jupiter: 'गु',
+  venus: 'शु',
+  saturn: 'श',
+  rahu: 'रा',
+  ketu: 'के',
 };
 
 export function getPlanetChartAbbr(planet: string, lang: 'en' | 'hi'): string {

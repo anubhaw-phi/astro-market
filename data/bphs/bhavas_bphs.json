@@ -3,8 +3,13 @@
     "house": 1,
     "sanskrit_name": "Tanu Bhava",
     "bphs_chapters": "BPHS Ch. 11 v. 2; Ch. 12 vv. 1–15; Ch. 32 v. 14",
-    "classification": ["Kendra", "Trikona"],
-    "sthira_karakas": ["sun"],
+    "classification": [
+      "Kendra",
+      "Trikona"
+    ],
+    "sthira_karakas": [
+      "sun"
+    ],
     "bhavat_bhavam_house": 1,
     "body_parts_health": [
       "Head, cranium, brain, and facial structure",
@@ -53,14 +58,46 @@
         "Indecisiveness, imposter syndrome, or self-sabotage during high-visibility phases",
         "Over-identification with setbacks causing scattered direction or burnout"
       ]
-    }
+    },
+    "sanskrit_name_hi": "तनु भाव",
+    "classification_hi": [
+      "केंद्र",
+      "त्रिकोण"
+    ],
+    "favorable_triggers_hi": {
+      "criteria": "लग्न (प्रथम भाव) पर शुभ ग्रहों की दृष्टि/स्थिति, लग्नेश बली (षड्बल >= 100% व इष्ट > कष्ट) और लग्न SAV >= 28।",
+      "fruits": [
+        "उत्तम शारीरिक शक्ति, स्पष्ट निर्णय क्षमता और आत्मविश्वासपूर्ण नेतृत्व",
+        "स्वाभाविक प्रतिष्ठा एवं विश्वसनीयता जिससे अवसर सहज प्राप्त होते हैं",
+        "कठिन परिस्थितियों में भी संतुलित और स्थिर व्यक्तित्व"
+      ]
+    },
+    "unfavorable_triggers_hi": {
+      "criteria": "लग्न पर पाप ग्रहों का प्रभाव, लग्नेश कमजोर या त्रिक भाव (6/8/12) में स्थित, और लग्न SAV < 25।",
+      "warnings": [
+        "कमजोर जीवन शक्ति, तनावजनित थकान, सिरदर्द या जीवनशैली से जुड़ी समस्याएँ",
+        "निर्णय लेने में अनिर्णय, आत्म-संदेह या छवि को नुकसान",
+        "अनावश्यक टकराव या दीर्घकालिक लक्ष्यों से भटकाव"
+      ]
+    },
+    "classical_significations_hi": [
+      "शरीर, रूप-रंग, स्वास्थ्य एवं जन्म परिस्थितियाँ",
+      "आयु, जीवन शक्ति और रोग प्रतिरोधक क्षमता",
+      "बुद्धि, स्वभाव, आत्मसम्मान एवं व्यक्तिगत गरिमा",
+      "यश, सामाजिक प्रतिष्ठा और समग्र जीवन दिशा"
+    ]
   },
   {
     "house": 2,
     "sanskrit_name": "Dhana Bhava",
     "bphs_chapters": "BPHS Ch. 11 v. 3; Ch. 13 vv. 1–12; Ch. 32 v. 15",
-    "classification": ["Panaphara", "Maraka"],
-    "sthira_karakas": ["jupiter"],
+    "classification": [
+      "Panaphara",
+      "Maraka"
+    ],
+    "sthira_karakas": [
+      "jupiter"
+    ],
     "bhavat_bhavam_house": 3,
     "body_parts_health": [
       "Face, right eye, mouth, teeth, tongue, and throat",
@@ -109,14 +146,45 @@
         "Harsh, misunderstood, or defensive speech triggering family or client friction",
         "Dental, throat, dietary, or right-eye strain during high-pressure periods"
       ]
-    }
+    },
+    "sanskrit_name_hi": "धन भाव",
+    "classification_hi": [
+      "पणफर",
+      "मारक"
+    ],
+    "favorable_triggers_hi": {
+      "criteria": "द्वितीय भाव एवं धनेश पर शुभ प्रभाव, गुरु का बल और द्वितीय भाव SAV >= 28।",
+      "fruits": [
+        "तरल धन में निरंतर वृद्धि, बचत संचय और विवेकपूर्ण पूँजी संरक्षण",
+        "प्रभावशाली वाणी, विश्वसनीय संवाद और पारिवारिक सहयोग",
+        "दीर्घकालिक वित्तीय स्थिरता और सुरक्षित निवेश परिणाम"
+      ]
+    },
+    "unfavorable_triggers_hi": {
+      "criteria": "द्वितीयेश पीड़ित या त्रिक भाव में, पाप ग्रहों से युति/दृष्टि, और SAV < 25।",
+      "warnings": [
+        "नकदी प्रवाह में रिसाव, आवेगपूर्ण खर्च या बैंक संचय में कमी",
+        "कठोर या गलत समझी जाने वाली वाणी से पारिवारिक/व्यावसायिक तनाव",
+        "भोजन, दंत या नेत्र संबंधी अस्थिरता और वित्तीय अनुशासनहीनता"
+      ]
+    },
+    "classical_significations_hi": [
+      "संचित धन, तरल नकदी, स्वर्ण एवं वित्तीय भंडार",
+      "वाणी, अभिव्यक्ति, सत्य और गायन क्षमता",
+      "प्रारंभिक परिवार, भोजन, नेत्र एवं मुख"
+    ]
   },
   {
     "house": 3,
     "sanskrit_name": "Sahaja Bhava",
     "bphs_chapters": "BPHS Ch. 11 v. 4; Ch. 14 vv. 1–14; Ch. 32 v. 16",
-    "classification": ["Apoklima", "Upachaya"],
-    "sthira_karakas": ["mars"],
+    "classification": [
+      "Apoklima",
+      "Upachaya"
+    ],
+    "sthira_karakas": [
+      "mars"
+    ],
     "bhavat_bhavam_house": 5,
     "body_parts_health": [
       "Arms, hands, shoulders, collarbone, and upper chest",
@@ -164,14 +232,45 @@
         "Friction with younger siblings, peers, or neighbors over boundaries",
         "Shoulder/wrist repetitive strain, travel delays, or ENT sensitivity"
       ]
-    }
+    },
+    "sanskrit_name_hi": "सहज भाव",
+    "classification_hi": [
+      "उपचय",
+      "आपोक्लिम"
+    ],
+    "favorable_triggers_hi": {
+      "criteria": "तृतीयेश एवं मंगल बली, तृतीय भाव में उपचय बल और शुभ दृष्टि।",
+      "fruits": [
+        "निर्णायक पहल, साहसिक जोखिम लेने की क्षमता और समयबद्ध कार्य-निष्पादन",
+        "प्रभावी लेखन, संचार, विपणन एवं तकनीकी कौशल में सफलता",
+        "भाई-बहनों व सहयोगियों से सार्थक तालमेल और लघु यात्राओं से लाभ"
+      ]
+    },
+    "unfavorable_triggers_hi": {
+      "criteria": "तृतीयेश या मंगल पीड़ित, अनावश्यक पाप प्रभाव या अत्यधिक कमजोर बल।",
+      "warnings": [
+        "टालमटोल, नई पहल शुरू करने में झिझक या संवाद में गलतफहमी",
+        "भाई-बहनों, पड़ोसियों या सहकर्मियों से मतभेद व ऊर्जा का अपव्यय",
+        "अनुबंध या दस्तावेज़ों में जल्दबाजी से त्रुटि"
+      ]
+    },
+    "classical_significations_hi": [
+      "साहस, पराक्रम, प्रयास और स्व-निर्मित कौशल",
+      "छोटे भाई-बहन, पड़ोसी, संचार एवं लघु यात्राएँ",
+      "भुजाएँ, कंधे, श्रवण शक्ति और लेखन कला"
+    ]
   },
   {
     "house": 4,
     "sanskrit_name": "Sukha Bhava",
     "bphs_chapters": "BPHS Ch. 11 v. 5; Ch. 15 vv. 1–12; Ch. 32 v. 16",
-    "classification": ["Kendra"],
-    "sthira_karakas": ["moon", "mercury"],
+    "classification": [
+      "Kendra"
+    ],
+    "sthira_karakas": [
+      "moon",
+      "mercury"
+    ],
     "bhavat_bhavam_house": 7,
     "body_parts_health": [
       "Chest, heart, lungs, and ribcage",
@@ -219,14 +318,44 @@
         "Unexpected repair expenses for home, vehicle, or computing infrastructure",
         "Anxiety around mother's well-being or relocation turbulence"
       ]
-    }
+    },
+    "sanskrit_name_hi": "सुख भाव",
+    "classification_hi": [
+      "केंद्र"
+    ],
+    "favorable_triggers_hi": {
+      "criteria": "चतुर्थेश व चंद्र/शुक्र बली, चतुर्थ भाव पर शुभ दृष्टि और SAV >= 28।",
+      "fruits": [
+        "मानसिक शांति, पारिवारिक सौहार्द और माता व घर का पूर्ण सुख",
+        "अचल संपत्ति, भूमि, वाहन एवं स्थायी परिसंपत्तियों में वृद्धि",
+        "भावनात्मक स्थिरता और उच्च शिक्षा या आधारभूत ज्ञान में प्रगति"
+      ]
+    },
+    "unfavorable_triggers_hi": {
+      "criteria": "चतुर्थ भाव पर क्रूर ग्रहों का प्रभाव, चतुर्थेश त्रिक में या चंद्र पीड़ित।",
+      "warnings": [
+        "आंतरिक बेचैनी, नींद में व्यवधान या घर-संपत्ति के रखरखाव से जुड़ी चिंता",
+        "वाहन या रियल एस्टेट निर्णयों में विलंब अथवा अनावश्यक व्यय",
+        "मातृ-पक्ष या निवास स्थान में अस्थिरता व तनाव"
+      ]
+    },
+    "classical_significations_hi": [
+      "माता, गृह सुख, हृदय एवं मानसिक शांति",
+      "भूमि, भवन, अचल संपत्ति और वाहन",
+      "प्रारंभिक शिक्षा, पैतृक स्थान और जनसमर्थन"
+    ]
   },
   {
     "house": 5,
     "sanskrit_name": "Putra Bhava",
     "bphs_chapters": "BPHS Ch. 11 v. 6; Ch. 16 vv. 1–26; Ch. 32 v. 17",
-    "classification": ["Trikona", "Panaphara"],
-    "sthira_karakas": ["jupiter"],
+    "classification": [
+      "Trikona",
+      "Panaphara"
+    ],
+    "sthira_karakas": [
+      "jupiter"
+    ],
     "bhavat_bhavam_house": 9,
     "body_parts_health": [
       "Upper abdomen, stomach, digestive fire, and solar plexus",
@@ -274,14 +403,45 @@
         "Creative block, anxiety over children/mentees, or romantic misunderstandings",
         "Gastric acidity, stress ulcers, or decision fatigue"
       ]
-    }
+    },
+    "sanskrit_name_hi": "पुत्र भाव",
+    "classification_hi": [
+      "त्रिकोण"
+    ],
+    "favorable_triggers_hi": {
+      "criteria": "पंचमेश व गुरु बली, पंचम भाव में शुभ ग्रह या केंद्र-त्रिकोण संबंध।",
+      "fruits": [
+        "तीक्ष्ण रणनीतिक बुद्धि, सही समय पर अंतर्ज्ञान और मौलिक बौद्धिक सृजन",
+        "शेयर/निवेश में विवेकपूर्ण लाभ, मंत्र-साधना एवं संतान सुख",
+        "पूर्व पुण्य बल से अनायास अनुकूल अवसर और सलाहकार सम्मान"
+      ]
+    },
+    "unfavorable_triggers_hi": {
+      "criteria": "पंचमेश नीच/त्रिक भाव में, पंचम पर राहु-शनि आदि का तीव्र पाप प्रभाव।",
+      "warnings": [
+        "अति-सट्टेबाजी का जोखिम, केंद्रित निवेश में गिरावट या गलत निर्णय",
+        "संतान या शिक्षा संबंधी चिंता तथा पाचन/उदर संवेदनशीलता",
+        "भावनात्मक आवेग में रणनीतिक अनुशासन भंग होना"
+      ]
+    },
+    "classical_significations_hi": [
+      "बुद्धि, विवेक, मंत्र, पूर्व पुण्य और रचनात्मकता",
+      "संतान, शिक्षा, परामर्श एवं निवेश अनुमान"
+    ]
   },
   {
     "house": 6,
     "sanskrit_name": "Ari Bhava",
     "bphs_chapters": "BPHS Ch. 11 v. 7; Ch. 17 vv. 1–16; Ch. 32 vv. 16–19",
-    "classification": ["Upachaya", "Dusthana", "Apoklima"],
-    "sthira_karakas": ["mars", "saturn"],
+    "classification": [
+      "Upachaya",
+      "Dusthana",
+      "Apoklima"
+    ],
+    "sthira_karakas": [
+      "mars",
+      "saturn"
+    ],
     "bhavat_bhavam_house": 11,
     "body_parts_health": [
       "Intestines, lower abdomen, kidneys, and metabolic elimination",
@@ -329,14 +489,44 @@
         "Recurring digestive/inflammatory flare-ups or exhaustion from overwork",
         "Workplace friction, vendor failures, or costly operational errors"
       ]
-    }
+    },
+    "sanskrit_name_hi": "अरि (रिपु) भाव",
+    "classification_hi": [
+      "दुस्थान",
+      "उपचय"
+    ],
+    "favorable_triggers_hi": {
+      "criteria": "षष्ठेश व मंगल/शनि उपचय बल से युक्त और विपरीत राजयोग अथवा रोग-शत्रु हंता स्थिति।",
+      "fruits": [
+        "प्रतिस्पर्धियों पर निर्णायक विजय, कानूनी विवादों का स्वच्छ समाधान और ऋण मुक्ति",
+        "सेवा, चिकित्सा, अनुपालन और कठिन परिचालन कार्यों में दक्षता",
+        "उत्तम रोग प्रतिरोधक क्षमता और दैनिक कार्य-अनुशासन"
+      ]
+    },
+    "unfavorable_triggers_hi": {
+      "criteria": "षष्ठेश लग्नेश को पीड़ित करे, अत्यधिक पाप प्रभाव या 6वें भाव में कमजोर ग्रह।",
+      "warnings": [
+        "बढ़ता ऋण/ब्याज बोझ, अनुपालन दंड या दीर्घकालिक विवाद",
+        "कार्यस्थल पर शत्रुता, टीम में टकराव या पाचन/सूजन संबंधी अस्वस्थता",
+        "सेवा शर्तों में प्रतिकूल बदलाव या अत्यधिक कार्यभार"
+      ]
+    },
+    "classical_significations_hi": [
+      "शत्रु, प्रतिस्पर्धा, ऋण, रोग एवं कानूनी विवाद",
+      "दैनिक सेवा, श्रम, अधीनस्थ और रोग-उपचार"
+    ]
   },
   {
     "house": 7,
     "sanskrit_name": "Yuvati Bhava",
     "bphs_chapters": "BPHS Ch. 11 v. 8; Ch. 18 vv. 1–18; Ch. 32 v. 18",
-    "classification": ["Kendra", "Maraka"],
-    "sthira_karakas": ["venus"],
+    "classification": [
+      "Kendra",
+      "Maraka"
+    ],
+    "sthira_karakas": [
+      "venus"
+    ],
     "bhavat_bhavam_house": 1,
     "body_parts_health": [
       "Pelvic region, lower back, kidneys, bladder, and reproductive organs",
@@ -384,14 +574,44 @@
         "Client churn, unfavorable terms in agreements, or partner-related stress",
         "Lower-back, kidney, or reproductive-health sensitivity"
       ]
-    }
+    },
+    "sanskrit_name_hi": "युवती भाव",
+    "classification_hi": [
+      "केंद्र",
+      "मारक"
+    ],
+    "favorable_triggers_hi": {
+      "criteria": "सप्तमेश व शुक्र/गुरु बली, सप्तम भाव पर शुभ दृष्टि और नवांश (D9) स्थिरता।",
+      "fruits": [
+        "सौहार्दपूर्ण दांपत्य/साझेदारी संबंध और उच्च-विश्वास वाले ग्राहक संबंध",
+        "व्यावसायिक अनुबंधों, व्यापार विस्तार और विदेशी संपर्कों से लाभ",
+        "सार्वजनिक छवि एवं सहयोगियों के साथ संतुलित लेन-देन"
+      ]
+    },
+    "unfavorable_triggers_hi": {
+      "criteria": "सप्तम भाव में क्रूर ग्रह, सप्तमेश कमजोर/पीड़ित या शुक्र अस्त/नीच।",
+      "warnings": [
+        "दांपत्य तनाव, सह-संस्थापकों से अपेक्षाओं का टकराव या अनुबंध विवाद",
+        "साझेदारी में अविश्वास, कानूनी नोटिस या ग्राहक हानि",
+        "व्यापारिक वार्ताओं में अनावश्यक देरी या प्रतिष्ठा पर आँच"
+      ]
+    },
+    "classical_significations_hi": [
+      "विवाह, जीवनसाथी, व्यापारिक साझेदारी और अनुबंध",
+      "जनसंपर्क, व्यापारिक लेन-देन और दीर्घ यात्राएँ"
+    ]
   },
   {
     "house": 8,
     "sanskrit_name": "Randhra Bhava",
     "bphs_chapters": "BPHS Ch. 11 v. 9; Ch. 19 vv. 1–14; Ch. 32 v. 19",
-    "classification": ["Dusthana", "Panaphara"],
-    "sthira_karakas": ["saturn"],
+    "classification": [
+      "Dusthana",
+      "Panaphara"
+    ],
+    "sthira_karakas": [
+      "saturn"
+    ],
     "bhavat_bhavam_house": 3,
     "body_parts_health": [
       "Chronic/latent vulnerabilities, excretory system, and reproductive organs",
@@ -439,14 +659,45 @@
         "Chronic health flare-ups, surgical interventions, or prolonged uncertainty",
         "Trust breaches, hidden reputational leaks, or intense psychological overwhelm"
       ]
-    }
+    },
+    "sanskrit_name_hi": "रंध्र भाव",
+    "classification_hi": [
+      "दुस्थान",
+      "पणफर"
+    ],
+    "favorable_triggers_hi": {
+      "criteria": "अष्टमेश स्वराशि या विपरीत राजयोग में, तथा शनि/लग्नेश द्वारा आयु-रक्षा।",
+      "fruits": [
+        "गूढ़ शोध में सफलता, जाँच-पड़ताल में दक्षता और संकट में शांत नेतृत्व",
+        "बीमा, विरासत, कर-योजना और आकस्मिक संसाधनों से लाभ",
+        "गहन रूपांतरण और दीर्घायु का आधार"
+      ]
+    },
+    "unfavorable_triggers_hi": {
+      "criteria": "अष्टम भाव पर तीव्र पाप प्रभाव, अष्टमेश लग्न/चंद्र को पीड़ित करे।",
+      "warnings": [
+        "आकस्मिक व्यवधान, अप्रत्याशित कर/बीमा देनदारी या अनपेक्षित हानि",
+        "दीर्घकालिक थकान, गुप्त विरोध या गोपनीय जानकारी का रिसाव",
+        "अत्यधिक जोखिम भरे कदमों से अचानक अस्थिरता"
+      ]
+    },
+    "classical_significations_hi": [
+      "आयु, आकस्मिक परिवर्तन, शोध एवं गूढ़ विद्या",
+      "विरासत, बीमा, कर एवं संकट प्रबंधन"
+    ]
   },
   {
     "house": 9,
     "sanskrit_name": "Dharma Bhava",
     "bphs_chapters": "BPHS Ch. 11 v. 10; Ch. 20 vv. 1–16; Ch. 32 vv. 14–17",
-    "classification": ["Trikona", "Apoklima"],
-    "sthira_karakas": ["sun", "jupiter"],
+    "classification": [
+      "Trikona",
+      "Apoklima"
+    ],
+    "sthira_karakas": [
+      "sun",
+      "jupiter"
+    ],
     "bhavat_bhavam_house": 5,
     "body_parts_health": [
       "Hips, thighs, arterial circulation, and sciatic pathways",
@@ -494,14 +745,47 @@
         "Dogmatic thinking, loss of confidence in long-term vision, or missed timing",
         "Thigh/hip strain or exhaustion during long international travel"
       ]
-    }
+    },
+    "sanskrit_name_hi": "धर्म भाव",
+    "classification_hi": [
+      "त्रिकोण",
+      "आपोक्लिम"
+    ],
+    "favorable_triggers_hi": {
+      "criteria": "नवमेश व गुरु बली, नवम भाव में शुभ ग्रह या धर्म-कर्माधिपति योग।",
+      "fruits": [
+        "समय पर भाग्य का साथ, दैवीय संरक्षण और वरिष्ठ गुरुओं से मार्ग खुलना",
+        "उच्च शिक्षा, प्रकाशन, दीर्घ यात्रा और अंतर्राष्ट्रीय विस्तार में सफलता",
+        "नैतिक स्पष्टता, पिता का सहयोग और दीर्घकालिक समृद्धि"
+      ]
+    },
+    "unfavorable_triggers_hi": {
+      "criteria": "नवमेश त्रिक में/नीच, नवम भाव पर तीव्र पाप प्रभाव।",
+      "warnings": [
+        "पिता, गुरुजनों, शैक्षणिक बोर्ड या नियामक/वीज़ा प्रक्रिया में अड़चन",
+        "प्रयास के अनुरूप भाग्य का मंद समर्थन या योजना में विलंब",
+        "सिद्धांतों व व्यावहारिक आवश्यकताओं के बीच द्वंद्व"
+      ]
+    },
+    "classical_significations_hi": [
+      "भाग्य, धर्म, गुरु, पिता एवं उच्च ज्ञान",
+      "दीर्घ यात्रा, तीर्थ, कानून और नैतिक मूल्य"
+    ]
   },
   {
     "house": 10,
     "sanskrit_name": "Karma Bhava",
     "bphs_chapters": "BPHS Ch. 11 v. 11; Ch. 21 vv. 1–14; Ch. 32 vv. 14–19",
-    "classification": ["Kendra", "Upachaya"],
-    "sthira_karakas": ["sun", "mercury", "jupiter", "saturn"],
+    "classification": [
+      "Kendra",
+      "Upachaya"
+    ],
+    "sthira_karakas": [
+      "sun",
+      "mercury",
+      "jupiter",
+      "saturn"
+    ],
     "bhavat_bhavam_house": 7,
     "body_parts_health": [
       "Knees, patella, skeletal joints, and postural backbone",
@@ -548,14 +832,44 @@
         "Public criticism, compliance scrutiny, or mismatched effort-to-recognition ratio",
         "Knee pain, joint stiffness, or overwork fatigue"
       ]
-    }
+    },
+    "sanskrit_name_hi": "कर्म भाव",
+    "classification_hi": [
+      "केंद्र",
+      "उपचय"
+    ],
+    "favorable_triggers_hi": {
+      "criteria": "दशमेश बली केंद्र/त्रिकोण में, सूर्य/शनि/बुध शुभ और दशम SAV >= 30।",
+      "fruits": [
+        "करियर में उन्नति, पदोन्नति, उच्च-स्तरीय उत्तरदायित्व और सार्वजनिक सम्मान",
+        "व्यवसाय और प्रशासनिक निर्णयों में स्थायी प्रतिष्ठा व सफलता",
+        "नेतृत्व भूमिकाओं का विस्तार और कर्म-फल की पूर्ण प्राप्ति"
+      ]
+    },
+    "unfavorable_triggers_hi": {
+      "criteria": "दशमेश त्रिक भाव में/कमजोर, दशम भाव पर क्रूर पाप दृष्टि या SAV < 25।",
+      "warnings": [
+        "करियर में ठहराव, कार्यस्थल पर सत्ता संघर्ष या अवांछित भूमिका परिवर्तन",
+        "वरिष्ठ अधिकारियों से मतभेद, सार्वजनिक आलोचना या कार्य-भार दबाव",
+        "लक्ष्यों की पूर्ति में अनावश्यक देरी"
+      ]
+    },
+    "classical_significations_hi": [
+      "कर्म, आजीविका, पद, अधिकार एवं राज्य-सम्मान",
+      "सार्वजनिक प्रतिष्ठा, शासन और व्यावसायिक उपलब्धियाँ"
+    ]
   },
   {
     "house": 11,
     "sanskrit_name": "Labha Bhava",
     "bphs_chapters": "BPHS Ch. 11 v. 12; Ch. 22 vv. 1–10; Ch. 32 v. 17",
-    "classification": ["Upachaya", "Panaphara"],
-    "sthira_karakas": ["jupiter"],
+    "classification": [
+      "Upachaya",
+      "Panaphara"
+    ],
+    "sthira_karakas": [
+      "jupiter"
+    ],
     "bhavat_bhavam_house": 9,
     "body_parts_health": [
       "Calves, shins, ankles, and left ear",
@@ -602,14 +916,44 @@
         "Tension with elder siblings or group/network politics",
         "Ankle/calf injuries or left-ear sensitivity"
       ]
-    }
+    },
+    "sanskrit_name_hi": "लाभ भाव",
+    "classification_hi": [
+      "उपचय",
+      "पणफर"
+    ],
+    "favorable_triggers_hi": {
+      "criteria": "एकादशेश बली, एकादश भाव में ग्रहों का शुभ योग और एकादश SAV >= 30।",
+      "fruits": [
+        "मजबूत वास्तविक लाभ, बोनस, और बहु-स्रोत नकदी प्रवाह में विस्तार",
+        "प्रभावशाली नेटवर्क, मित्रों व बड़े भाई-बहनों से ठोस लाभ",
+        "महत्वाकांक्षी लक्ष्यों और इच्छाओं की पूर्ति"
+      ]
+    },
+    "unfavorable_triggers_hi": {
+      "criteria": "एकादशेश त्रिक में/अस्त, एकादश पर पाप प्रभाव या SAV < 25।",
+      "warnings": [
+        "प्राप्ति में विलंब, अनुमान से कम लाभ या अविश्वसनीय परिचितों से हानि",
+        "नेटवर्क या मित्रों के माध्यम से गलत निवेश सलाह",
+        "आय स्रोतों में अस्थायी अवरोध"
+      ]
+    },
+    "classical_significations_hi": [
+      "आय, लाभ, उपलब्धि, इच्छा-पूर्ति एवं सामाजिक नेटवर्क",
+      "बड़े भाई-बहन, मित्र मंडली और दीर्घकालिक प्रतिफल"
+    ]
   },
   {
     "house": 12,
     "sanskrit_name": "Vyaya Bhava",
     "bphs_chapters": "BPHS Ch. 11 v. 13; Ch. 23 vv. 1–14; Ch. 32 v. 19",
-    "classification": ["Dusthana", "Apoklima"],
-    "sthira_karakas": ["saturn"],
+    "classification": [
+      "Dusthana",
+      "Apoklima"
+    ],
+    "sthira_karakas": [
+      "saturn"
+    ],
     "bhavat_bhavam_house": 11,
     "body_parts_health": [
       "Feet, soles, left eye, and lymphatic/sleep architecture",
@@ -657,6 +1001,31 @@
         "Insomnia, isolation stress, or feeling drained without visible ROI",
         "Left-eye strain, foot/ankle fatigue, or hidden opposition"
       ]
-    }
+    },
+    "sanskrit_name_hi": "व्यय भाव",
+    "classification_hi": [
+      "दुस्थान",
+      "आपोक्लिम"
+    ],
+    "favorable_triggers_hi": {
+      "criteria": "द्वादशेश स्वराशि/शुभ युत, विदेश/आध्यात्मिक या निवेश-परक शुभ संबंध।",
+      "fruits": [
+        "उत्पादक पूँजी निवेश, लाभकारी विदेशी/दूरस्थ आय और शांत निद्रा",
+        "दान, आध्यात्मिक उन्नति और अनावश्यक बोझ से मुक्ति",
+        "अंतर्राष्ट्रीय परियोजनाओं व एकांत शोध में सफलता"
+      ]
+    },
+    "unfavorable_triggers_hi": {
+      "criteria": "द्वादशेश लग्न/धन भाव को पीड़ित करे, पाप ग्रह द्वादश में अनियंत्रित हों।",
+      "warnings": [
+        "अनियोजित नकदी खर्च, डूबत हानि, जुर्माना या अप्रत्याशित चिकित्सा/यात्रा व्यय",
+        "अनिद्रा, अलगाव, गुप्त हानि या विदेशी मामलों में उलझन",
+        "बचत पर लगातार व्यय का दबाव"
+      ]
+    },
+    "classical_significations_hi": [
+      "व्यय, हानि, विदेश प्रवास, शय्या सुख और मोक्ष",
+      "एकांत, दान, अस्पताल एवं गुप्त शत्रु/परिस्थिति"
+    ]
   }
 ]

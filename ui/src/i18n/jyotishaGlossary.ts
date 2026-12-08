@@ -181,3 +181,40 @@ export function formatHouseShort(houseNum: number, lang: Lang | string = 'en'): 
   if (lang === 'hi') return HOUSE_SHORT_HI[houseNum] || `भाव ${houseNum}`;
   return HOUSE_SHORT_EN[houseNum] || `H${houseNum}`;
 }
+
+const KARANA_HI: Record<string, string> = {
+  bava: 'बव',
+  balava: 'बालव',
+  kaulava: 'कौलव',
+  taitila: 'तैतिल',
+  gara: 'गर',
+  garaja: 'गरज',
+  vanija: 'वणिज',
+  vishti: 'विष्टि (भद्रा)',
+  bhadra: 'भद्रा',
+  shakuni: 'शकुनि',
+  chatushpada: 'चतुष्पाद',
+  naga: 'नाग',
+  kimstughna: 'किंस्तुघ्न',
+};
+
+const YOGINI_HI: Record<string, string> = {
+  mangala: 'मंगला',
+  pingala: 'पिंगला',
+  dhanya: 'धान्या',
+  bhramari: 'भ्रामरी',
+  bhadrika: 'भद्रिका',
+  ulka: 'उल्का',
+  siddha: 'सिद्धा',
+  sankata: 'संकटा',
+};
+
+export function formatKarana(karana: string, lang: Lang | string = 'en'): string {
+  if (lang !== 'hi' || !karana) return karana;
+  return KARANA_HI[karana.trim().toLowerCase()] || karana;
+}
+
+export function formatYogini(name: string, lang: Lang | string = 'en'): string {
+  if (lang !== 'hi' || !name) return name;
+  return YOGINI_HI[name.trim().toLowerCase()] || name;
+}

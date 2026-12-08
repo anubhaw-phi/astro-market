@@ -39,6 +39,7 @@ def _compute_kundali_dasha_insights(
     lineage_csv: Optional[str],
     db: AppDatabase,
     engine: AstroEngine,
+    lang: str = "en",
 ):
     k = db.get_kundali(kundali_id)
     if not k:
@@ -111,6 +112,7 @@ def _compute_kundali_dasha_insights(
         max_level=max_level,
         target_dt_utc=target_dt,
         lineage_override=lineage_override,
+        lang=lang,
     )
     result["target_datetime"] = target_dt.isoformat()
     return result
@@ -118,10 +120,10 @@ def _compute_kundali_dasha_insights(
 
 @router.get("/api/v1/bphs-reference")
 @router.get("/api/bphs-reference")
-def get_bphs_reference():
+def get_bphs_reference(lang: str = Query("en", description="Language code: 'en' or 'hi'")):
     """Returns the structured BPHS 12 Bhavas and 9 Grahas reference datasets."""
     try:
-        return load_bphs_reference()
+        return load_bphs_reference(lang=lang)
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Failed to load BPHS reference: {exc}")
 
@@ -135,6 +137,7 @@ def get_bphs_dasha_insights(
     system: Literal["vimshottari", "yogini", "chara", "all"] = Query("vimshottari"),
     max_level: int = Query(3, ge=1, le=4, description="Dasha depth level (1=MD .. 4=SD)"),
     lineage: Optional[str] = Query(None, description="Optional comma-separated lineage override (e.g., Mercury,Saturn,Venus)"),
+    lang: str = Query("en", description="Language code: 'en' or 'hi'"),
     db: AppDatabase = Depends(get_app_db),
     engine: AstroEngine = Depends(get_engine),
 ):
@@ -147,6 +150,7 @@ def get_bphs_dasha_insights(
         lineage_csv=lineage,
         db=db,
         engine=engine,
+        lang=lang,
     )
 
 
@@ -159,6 +163,7 @@ def get_kundali_dasha_insights(
     system: Literal["vimshottari", "yogini", "chara", "all"] = Query("vimshottari"),
     max_level: int = Query(3, ge=1, le=4, description="Dasha depth level (1=MD .. 4=SD)"),
     lineage: Optional[str] = Query(None, description="Optional comma-separated lineage override"),
+    lang: str = Query("en", description="Language code: 'en' or 'hi'"),
     db: AppDatabase = Depends(get_app_db),
     engine: AstroEngine = Depends(get_engine),
 ):
@@ -171,4 +176,5 @@ def get_kundali_dasha_insights(
         lineage_csv=lineage,
         db=db,
         engine=engine,
+        lang=lang,
     )

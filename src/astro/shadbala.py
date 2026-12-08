@@ -59,6 +59,7 @@ from src.astro.drishti import get_sign_aspects_for_graha
 from src.astro.ashtakavarga import compute_ashtakavarga
 from src.astro.arudhas import compute_arudhas
 from src.astro.special_lagnas import compute_special_lagnas
+from src.i18n.backend_hi import localize_term
 from src.astro.vargas import (
     calculate_varga_sign,
     EXALTATION_RASHIS,
@@ -693,6 +694,7 @@ def calculate_shadbala(
     lon: float,
     ayanamsa_id: str = "lahiri_chitra_paksha",
     shadbala_standard: Literal["bphs", "raman"] = "bphs",
+    lang: str = "en",
 ) -> ShadbalaReport:
     """Computes comprehensive 6-fold Shadbala for 7 planets and Bhava Bala for 12 houses.
     
@@ -964,6 +966,7 @@ def calculate_shadbala(
         dt_utc=dt_utc,
         lat=lat,
         lon=lon,
+        lang=lang,
     )
 
     return ShadbalaReport(
@@ -1157,6 +1160,7 @@ def _compute_nodal_strengths(
     dt_utc: Any,
     lat: float,
     lon: float,
+    lang: str = "en",
 ) -> Dict[str, NodalStrength]:
     """Computes 4-pillar Chaya Graha (Rahu & Ketu) composite potency assessment."""
     if "rahu" not in chart_state.grahas or "ketu" not in chart_state.grahas:
@@ -1390,7 +1394,7 @@ def _compute_nodal_strengths(
         pillars = [
             NodalPillarBreakdown(
                 key="dispositor_shadbala",
-                name="Dispositor Shadbala & Dignity",
+                name=localize_term("Dispositor Shadbala & Dignity", lang),
                 citation="BPHS Ch. 34 v. 16",
                 weight_pct=45,
                 raw_score=p1_raw,
@@ -1399,7 +1403,7 @@ def _compute_nodal_strengths(
             ),
             NodalPillarBreakdown(
                 key="d1_dignity",
-                name="D1 Sign Dignity",
+                name=localize_term("D1 Sign Dignity", lang),
                 citation="BPHS Ch. 47 vv. 34–36",
                 weight_pct=20,
                 raw_score=p2_raw,
@@ -1408,7 +1412,7 @@ def _compute_nodal_strengths(
             ),
             NodalPillarBreakdown(
                 key="house_sav",
-                name="House Placement & SAV Potency",
+                name=localize_term("House Placement & SAV Potency", lang),
                 citation="BPHS Ch. 34 v. 17 & Ch. 47 v. 73",
                 weight_pct=20,
                 raw_score=p3_raw,
@@ -1417,7 +1421,7 @@ def _compute_nodal_strengths(
             ),
             NodalPillarBreakdown(
                 key="d9_drishti",
-                name="D9 Navamsha Dignity & Graha Drishti",
+                name=localize_term("D9 Navamsha Dignity & Graha Drishti", lang),
                 citation="BPHS Ch. 47 v. 38",
                 weight_pct=15,
                 raw_score=p4_raw,
@@ -1434,7 +1438,7 @@ def _compute_nodal_strengths(
             nakshatra_name=nak_name,
             pada=g.pada,
             composite_pct=composite,
-            tier=tier,
+            tier=localize_term(tier, lang),
             pillars=pillars,
             dispositor_name=disp,
             dispositor_house=disp_house,
@@ -1447,9 +1451,9 @@ def _compute_nodal_strengths(
             d9_sign=d9_sign,
             d9_dignity=d9_dig_label,
             aspects_and_conjunctions=aspects_list,
-            result_tendency=result_tendency,
+            result_tendency=localize_term(result_tendency, lang),
             tendency_reason=tendency_reason,
-            functional_role=functional_role,
+            functional_role=localize_term(functional_role, lang),
             nakshatra_lord_summary=nak_lord_summary,
             arudha_and_special_links=arudha_links,
         )

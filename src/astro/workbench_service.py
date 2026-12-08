@@ -33,6 +33,7 @@ from src.astro.constants import (
     get_nakshatra_lord,
 )
 from src.astro.dignity import calculate_planet_dignity
+from src.i18n.backend_hi import localize_term
 from src.astro.drishti import get_sign_aspects_for_graha
 from src.astro.karakas import compute_charakarakas
 from src.astro.panchanga_s5 import WEEKDAY_LORDS, calculate_comprehensive_panchanga
@@ -254,6 +255,7 @@ def build_prediction_workbench(
     transit_lat: Optional[float] = None,
     transit_lon: Optional[float] = None,
     transit_tz: Optional[str] = None,
+    lang: str = "en",
 ) -> Dict[str, Any]:
     """Computes the complete Single-Glance Prediction Workbench payload."""
     if dt_utc.tzinfo is None:
@@ -284,6 +286,7 @@ def build_prediction_workbench(
         lat=lat,
         lon=lon,
         ayanamsa_id=ayanamsa_id,
+        lang=lang,
     )
     ashtakavarga = compute_ashtakavarga(
         ascendant_rashi=asc_rashi,
@@ -370,6 +373,7 @@ def build_prediction_workbench(
         system="vimshottari",
         max_level=3,
         target_dt_utc=t_dt,
+        lang=lang,
     )
     yog_insights = evaluate_active_dasha_insights(
         chart_data=chart_payload_for_dasha,
@@ -378,6 +382,7 @@ def build_prediction_workbench(
         system="yogini",
         max_level=3,
         target_dt_utc=t_dt,
+        lang=lang,
     )
     cha_insights = evaluate_active_dasha_insights(
         chart_data=chart_payload_for_dasha,
@@ -386,6 +391,7 @@ def build_prediction_workbench(
         system="chara",
         max_level=3,
         target_dt_utc=t_dt,
+        lang=lang,
     )
 
     # 4. Precompute planet strength, dignity, Ishta/Kashta, BAV, and incoming house aspects
@@ -1126,7 +1132,7 @@ def build_prediction_workbench(
             "domain_varga": dom_varga,
             "label": HOUSE_LIFE_AREA_LABELS[h]["short"],
             "label_hi": HOUSE_LIFE_AREA_LABELS[h]["hi"],
-            "bphs_name": bphs_entry.get("sanskrit_name", f"Bhava {h}"),
+            "bphs_name": (bphs_entry.get("sanskrit_name_hi") or bphs_entry.get("sanskrit_name", f"भाव {h}")) if lang == "hi" else bphs_entry.get("sanskrit_name", f"Bhava {h}"),
             "bphs_citation": bphs_entry.get("bphs_chapters", "BPHS"),
             "natal_promise_pct": natal_promise_pct,
             "timing_favorability_pct": timing_favorability_pct,
@@ -1146,7 +1152,7 @@ def build_prediction_workbench(
             },
             "favorable_alerts": fav_alerts[:4],
             "caution_alerts": warn_alerts[:4],
-            "bphs_significations": (bphs_entry.get("classical_significations") or [])[:5],
+            "bphs_significations": ((bphs_entry.get("classical_significations_hi") or bphs_entry.get("classical_significations") or []) if lang == "hi" else (bphs_entry.get("classical_significations") or []))[:5],
         }
 
     # Overview executive aggregation across all 12 houses
@@ -1361,9 +1367,21 @@ def build_prediction_workbench(
         "favorable_alerts": (vim_insights.get("favorable_fruits") or [])[:4],
         "caution_alerts": (vim_insights.get("caution_warnings") or [])[:4],
         "bphs_significations": [
-            f"Top Natal Areas: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in top_natal)}",
-            f"Peak Timing Areas: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in top_timing)}",
-            f"Monitor Caution: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in caution_houses)}",
+            (
+                f"प्रमुख जन्म क्षेत्र: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['hi'] for h in top_natal)}"
+                if lang == "hi"
+                else f"Top Natal Areas: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in top_natal)}"
+            ),
+            (
+                f"सर्वोत्तम गोचर/दशा क्षेत्र: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['hi'] for h in top_timing)}"
+                if lang == "hi"
+                else f"Peak Timing Areas: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in top_timing)}"
+            ),
+            (
+                f"सावधानी क्षेत्र: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['hi'] for h in caution_houses)}"
+                if lang == "hi"
+                else f"Monitor Caution: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in caution_houses)}"
+            ),
         ],
     }
     overview_summary["natal_promise_pct"] = round(
@@ -1455,6 +1473,14 @@ def build_prediction_workbench(
         "sunset_local": birth_panch.solar_times.sunset_local,
         "tz_abbr": birth_tz_abbr,
     }
+
+    if lang == "hi":
+        overview_summary["bphs_name"] = "समग्र द्वादश भाव एवं ग्रह समेकन"
+        for area in [overview_summary] + list(life_area_scores.values()):
+            for pill in (area.get("timing_breakdown") or {}).values():
+                for it in pill.get("audit_items") or []:
+                    if "label" in it:
+                        it["label"] = localize_term(it["label"], "hi")
 
     return {
         "target_datetime": t_dt.isoformat(),
