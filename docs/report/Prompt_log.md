@@ -74,3 +74,10 @@
 - Added `tests/test_pdf_missing_chromium.py` (3 tests covering missing `PLAYWRIGHT_BROWSERS_PATH`, all-launch-failure 503, and verifying `/api/v1/health` + `POST /api/v1/export/html` keep working without Chromium); captured raw failing-before output (`2 failed, 1 passed`) and passing-after output (`3 passed`).
 - Added `"PDF export on restricted networks"` heading with the exact instruction to `docs/SETUP.md`.
 - Verified the full 43-test suite passes against a temporary `APP_DB_PATH` (`43 passed, 1 warning in 12.60s`) with `data/app.db` untouched.
+
+## TASK R-B Client and Technical Review Report
+
+- Committed pending Item 7 changes (`src/export/pdf_service.py`, `src/api/routes/export.py`, `src/api/routes/compare.py`, `tests/test_pdf_missing_chromium.py`, `docs/SETUP.md`, `docs/report/Prompt_log.md`) under commit `"Clear 503 when Chromium is missing"`.
+- Re-ran verification commands cleanly: `uv run pytest --collect-only -q` (`43` tests across `11` files), full pytest suite with temporary `APP_DB_PATH` (`43 passed, 1 warning in 13.61s`), live `/openapi.json` (`84` paths, `93` HTTP operations across `22` tags + root), `/api/v1/health` (`swiss_files` active), `ui/` Vite build (`1,963` modules in `1.38s`) and `oxlint` (`26` errors, `77` warnings across `43` files), top-level folder file/LOC inventory, dependency license inspection (`AGPLv3` on `pyswisseph`/`pyjhora`, dual license on `pymupdf`), silent `except Exception: pass` scan (`24` blocks across `src/`), and Swiss vs Moshier arc-second delta on the synthetic chart only.
+- Authored `docs/report/CLIENT_REPORT.md` covering all 10 required sections with zero personal data, zero path usernames, and zero `[?]` markers.
+- Ran automated read-only PII/username/birth-data scan against `docs/report/CLIENT_REPORT.md` (`PASS`), left `data/app.db` untouched, and committed `docs/report/CLIENT_REPORT.md` (`"Add client report"`).
