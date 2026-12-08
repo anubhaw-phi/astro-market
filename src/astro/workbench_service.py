@@ -752,10 +752,18 @@ def build_prediction_workbench(
         shifted_in = [p for p in chalit_occ_set if p not in d1_occ]
         a1_sub = _clamp(bhava_rel_pct * 0.82 + 12.0 + drishti_adj + occ_shift_adj)
         a1_pts = round(a1_sub * 0.25, 2)
-        a1_reasons = [
-            f"D1 Occupants: {', '.join(p.title() for p in d1_occ) or 'Empty'} · Chalit: {', '.join(p.title() for p in chalit_occ) or 'Empty'} · Bhavat Bhavam: H{_bhavat_bhavam_house(h)}.",
-            f"Bhava Bala #{bhava_rank} ({bhava_bala_val:.1f}v · {bhava_rel_pct:.1f}% rel.), net Bhavdrishti {bhavdrishti_val:+.1f}.",
-        ]
+        if lang == "hi":
+            occ_d1_hi = ", ".join(localize_term(p.title(), "hi") for p in d1_occ) or "खाली"
+            occ_ch_hi = ", ".join(localize_term(p.title(), "hi") for p in chalit_occ) or "खाली"
+            a1_reasons = [
+                f"D1 में ग्रह: {occ_d1_hi} · चलित में: {occ_ch_hi} · भावत-भावम्: भाव {_bhavat_bhavam_house(h)}.",
+                f"भाव बल #{bhava_rank} ({bhava_bala_val:.1f}v · {bhava_rel_pct:.1f}%), कुल भावदृष्टि {bhavdrishti_val:+.1f}.",
+            ]
+        else:
+            a1_reasons = [
+                f"D1 Occupants: {', '.join(p.title() for p in d1_occ) or 'Empty'} · Chalit: {', '.join(p.title() for p in chalit_occ) or 'Empty'} · Bhavat Bhavam: H{_bhavat_bhavam_house(h)}.",
+                f"Bhava Bala #{bhava_rank} ({bhava_bala_val:.1f}v · {bhava_rel_pct:.1f}% rel.), net Bhavdrishti {bhavdrishti_val:+.1f}.",
+            ]
 
         # A2. Bhavesha Strength (25%)
         lord_pct = min(_get_planet_strength_pct(lord), 100.0)
@@ -782,9 +790,24 @@ def build_prediction_workbench(
         a2_sub = _clamp(lord_pct * 0.48 + lord_dig_score * 0.30 + lord_ik_ratio * 22.0 + placement_bonus)
         a2_pts = round(a2_sub * 0.25, 2)
         lord_ik_str = f"I:{lord_ish:.1f}/K:{lord_kas:.1f}" if (lord_ish is not None and lord_kas is not None) else "I/K: —"
-        a2_reasons = [
-            f"Bhavapati {lord.title()} in H{lord_h} · {lord_pct:.0f}% Shadbala · {lord_dig.dignity.replace('_', ' ').title()} ({PANCHADHA_LABELS.get(lord_dig.panchadha_relationship, '')}) · {lord_ik_str} ({placement_note})."
-        ]
+        if lang == "hi":
+            if lord_h in (1, 5, 9, 4, 7, 10):
+                p_note_hi = f"शुभ केंद्र/त्रिकोण भाव {lord_h} में स्थित"
+            elif lord_h in (6, 8, 12):
+                p_note_hi = (
+                    f"विपरीत राजयोग स्थिति (भाव {h} का स्वामी भाव {lord_h} में)"
+                    if is_vipareeta
+                    else f"दुस्थान भाव {lord_h} में स्थित (संघर्ष या देरी)"
+                )
+            else:
+                p_note_hi = f"भाव {lord_h} में स्थित"
+            a2_reasons = [
+                f"भावेश {localize_term(lord.title(), 'hi')} भाव {lord_h} में · {lord_pct:.0f}% षड्बल · {lord_ik_str} ({p_note_hi})."
+            ]
+        else:
+            a2_reasons = [
+                f"Bhavapati {lord.title()} in H{lord_h} · {lord_pct:.0f}% Shadbala · {lord_dig.dignity.replace('_', ' ').title()} ({PANCHADHA_LABELS.get(lord_dig.panchadha_relationship, '')}) · {lord_ik_str} ({placement_note})."
+            ]
 
         # A3. Sthira Karaka Strength (20%)
         karakas = STHIRA_KARAKAS_BY_HOUSE[h]
@@ -801,7 +824,14 @@ def build_prediction_workbench(
             karaka_notes.append(f"{kp.title()} (H{grahas[kp].house} · {kp_pct:.0f}%{kp_ik_str})")
         a3_sub = _clamp(sum(karaka_scores) / max(1, len(karaka_scores)))
         a3_pts = round(a3_sub * 0.20, 2)
-        a3_reasons = [f"Sthira Karaka(s): {'; '.join(karaka_notes)}."]
+        if lang == "hi":
+            k_hi = [
+                f"{localize_term(kp.title(), 'hi')} (भाव {grahas[kp].house} · {min(_get_planet_strength_pct(kp), 100.0):.0f}%)"
+                for kp in karakas
+            ]
+            a3_reasons = [f"स्थिर कारक: {'; '.join(k_hi)}."]
+        else:
+            a3_reasons = [f"Sthira Karaka(s): {'; '.join(karaka_notes)}."]
 
         # A4. Nakshatra Lord & Varga Confirmation (15%)
         lord_nak_lord = grahas[lord].nakshatra_lord.lower()
@@ -817,9 +847,14 @@ def build_prediction_workbench(
         a4_sub = _clamp(nl_score * 0.50 + varga_score * 0.50)
         a4_pts = round(a4_sub * 0.15, 2)
         lord_nak_name = NAKSHATRAS[grahas[lord].nakshatra - 1]
-        a4_reasons = [
-            f"{lord.title()} in {lord_nak_name} (P{grahas[lord].pada}) → Nak Lord {lord_nak_lord.title()} (H{nl_h} · {nl_pct:.0f}%); {dom_varga} dignity: {varga_dig.replace('_', ' ').title()}."
-        ]
+        if lang == "hi":
+            a4_reasons = [
+                f"{localize_term(lord.title(), 'hi')} {lord_nak_name} नक्षत्र (चरण {grahas[lord].pada}) में → नक्षत्र स्वामी {localize_term(lord_nak_lord.title(), 'hi')} (भाव {nl_h} · {nl_pct:.0f}%); {dom_varga} स्थिति: {varga_dig.replace('_', ' ')}."
+            ]
+        else:
+            a4_reasons = [
+                f"{lord.title()} in {lord_nak_name} (P{grahas[lord].pada}) → Nak Lord {lord_nak_lord.title()} (H{nl_h} · {nl_pct:.0f}%); {dom_varga} dignity: {varga_dig.replace('_', ' ').title()}."
+            ]
 
         # A5. Ashtakavarga Capacity (15%)
         if sav_bindus >= 30:
@@ -841,9 +876,21 @@ def build_prediction_workbench(
             if _get_planet_natal_bav(kp) is not None
         ]
         karaka_bav_str = f" · Karaka BAV: {', '.join(karaka_bav_parts)}" if karaka_bav_parts else ""
-        a5_reasons = [
-            f"H{h} SAV = {sav_bindus} bindus ({sav_tier}); Bhavapati {lord.title()} BAV = {lord_bav}/8{karaka_bav_str}."
-        ]
+        if lang == "hi":
+            sav_tier_hi = localize_term(sav_tier, "hi")
+            k_bav_hi = [
+                f"{localize_term(kp.title(), 'hi')} {_get_planet_natal_bav(kp)}/8"
+                for kp in karakas
+                if _get_planet_natal_bav(kp) is not None
+            ]
+            k_bav_str_hi = f" · कारक BAV: {', '.join(k_bav_hi)}" if k_bav_hi else ""
+            a5_reasons = [
+                f"भाव {h} SAV = {sav_bindus} बिंदु ({sav_tier_hi}); भावेश {localize_term(lord.title(), 'hi')} BAV = {lord_bav}/8{k_bav_str_hi}."
+            ]
+        else:
+            a5_reasons = [
+                f"H{h} SAV = {sav_bindus} bindus ({sav_tier}); Bhavapati {lord.title()} BAV = {lord_bav}/8{karaka_bav_str}."
+            ]
 
         natal_promise_pct = round(_clamp(a1_pts + a2_pts + a3_pts + a4_pts + a5_pts), 1)
 
@@ -1137,6 +1184,10 @@ def build_prediction_workbench(
             "natal_promise_pct": natal_promise_pct,
             "timing_favorability_pct": timing_favorability_pct,
             "timing_risk_pct": timing_risk_pct,
+            "timing_status": localize_term(
+                "Favorable Window" if timing_favorability_pct >= 65 else ("Mixed / Selective" if timing_favorability_pct >= 45 else "Caution / High Friction"),
+                lang,
+            ),
             "natal_breakdown": {
                 "bhava_strength": {"weight": 25, "sub_score": round(a1_sub, 1), "points": a1_pts, "reasons": a1_reasons, "score_reasons": a1_reasons},
                 "bhavesha_strength": {"weight": 25, "sub_score": round(a2_sub, 1), "points": a2_pts, "reasons": a2_reasons, "score_reasons": a2_reasons},
@@ -1270,12 +1321,20 @@ def build_prediction_workbench(
         "natal_promise_pct": ov_natal,
         "timing_favorability_pct": ov_timing,
         "timing_risk_pct": round(100.0 - ov_timing, 1),
+        "timing_status": localize_term(
+            "Favorable Window" if ov_timing >= 65 else ("Mixed / Selective" if ov_timing >= 45 else "Caution / High Friction"),
+            lang,
+        ),
         "natal_breakdown": {
             "bhava_strength": {
                 "weight": 25,
                 "sub_score": round(sum(life_area_scores[str(h)]["natal_breakdown"]["bhava_strength"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
                 "points": round(sum(life_area_scores[str(h)]["natal_breakdown"]["bhava_strength"]["points"] for h in range(1, 13)) / 12.0, 2),
-                "reasons": [f"Strongest promise pillars: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in top_natal)}."],
+                "reasons": [
+                    f"सबसे मजबूत क्षेत्र: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['hi'] for h in top_natal)}."
+                    if lang == "hi"
+                    else f"Strongest promise pillars: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in top_natal)}."
+                ],
                 "score_reasons": [
                     f"Top Natal Bhavas: {', '.join(HOUSE_LIFE_AREA_LABELS[h]['short'] for h in top_natal)}.",
                     f"Weighted average across 12 Bhavas based on Bhava Bala, Bhavdrishti, and Chalit occupancy.",
@@ -1285,7 +1344,11 @@ def build_prediction_workbench(
                 "weight": 25,
                 "sub_score": round(sum(life_area_scores[str(h)]["natal_breakdown"]["bhavesha_strength"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
                 "points": round(sum(life_area_scores[str(h)]["natal_breakdown"]["bhavesha_strength"]["points"] for h in range(1, 13)) / 12.0, 2),
-                "reasons": [f"Lagna Lord {RASHI_LORDS[asc_rashi].title()} at {_get_planet_strength_pct(RASHI_LORDS[asc_rashi]):.0f}% Shadbala in H{grahas[RASHI_LORDS[asc_rashi]].house}."],
+                "reasons": [
+                    f"लग्नेश {localize_term(RASHI_LORDS[asc_rashi].title(), 'hi')} का षड्बल {_get_planet_strength_pct(RASHI_LORDS[asc_rashi]):.0f}% (भाव {grahas[RASHI_LORDS[asc_rashi]].house} में)."
+                    if lang == "hi"
+                    else f"Lagna Lord {RASHI_LORDS[asc_rashi].title()} at {_get_planet_strength_pct(RASHI_LORDS[asc_rashi]):.0f}% Shadbala in H{grahas[RASHI_LORDS[asc_rashi]].house}."
+                ],
                 "score_reasons": [
                     f"Lagna Lord {RASHI_LORDS[asc_rashi].title()}: {_get_planet_strength_pct(RASHI_LORDS[asc_rashi]):.0f}% Shadbala in H{grahas[RASHI_LORDS[asc_rashi]].house}.",
                     "Combines Bhavapati Shadbala %, Panchadha Maitri dignity, and Ishta/Kashta Phala.",
@@ -1295,7 +1358,11 @@ def build_prediction_workbench(
                 "weight": 20,
                 "sub_score": round(sum(life_area_scores[str(h)]["natal_breakdown"]["sthira_karaka_strength"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
                 "points": round(sum(life_area_scores[str(h)]["natal_breakdown"]["sthira_karaka_strength"]["points"] for h in range(1, 13)) / 12.0, 2),
-                "reasons": [f"Jupiter {_get_planet_strength_pct('jupiter'):.0f}% · Venus {_get_planet_strength_pct('venus'):.0f}% · Sun {_get_planet_strength_pct('sun'):.0f}%."],
+                "reasons": [
+                    f"गुरु {_get_planet_strength_pct('jupiter'):.0f}% · शुक्र {_get_planet_strength_pct('venus'):.0f}% · सूर्य {_get_planet_strength_pct('sun'):.0f}%."
+                    if lang == "hi"
+                    else f"Jupiter {_get_planet_strength_pct('jupiter'):.0f}% · Venus {_get_planet_strength_pct('venus'):.0f}% · Sun {_get_planet_strength_pct('sun'):.0f}%."
+                ],
                 "score_reasons": [
                     f"Jupiter {_get_planet_strength_pct('jupiter'):.0f}% · Venus {_get_planet_strength_pct('venus'):.0f}% · Sun {_get_planet_strength_pct('sun'):.0f}%.",
                     f"Moon {_get_planet_strength_pct('moon'):.0f}% · Mars {_get_planet_strength_pct('mars'):.0f}% · Mercury {_get_planet_strength_pct('mercury'):.0f}% · Saturn {_get_planet_strength_pct('saturn'):.0f}%.",
@@ -1305,14 +1372,22 @@ def build_prediction_workbench(
                 "weight": 15,
                 "sub_score": round(sum(life_area_scores[str(h)]["natal_breakdown"]["nakshatra_varga"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
                 "points": round(sum(life_area_scores[str(h)]["natal_breakdown"]["nakshatra_varga"]["points"] for h in range(1, 13)) / 12.0, 2),
-                "reasons": ["Cross-checked Nakshatra dispositors & primary domain Vargas (D2/D4/D7/D9/D10/D20)."],
+                "reasons": [
+                    "नक्षत्र स्वामी और मुख्य वर्ग चार्ट (D2/D4/D7/D9/D10/D20) की जांच की गई।"
+                    if lang == "hi"
+                    else "Cross-checked Nakshatra dispositors & primary domain Vargas (D2/D4/D7/D9/D10/D20)."
+                ],
                 "score_reasons": ["Cross-checked each Bhavapati's Nakshatra dispositor & domain Varga dignity (D2, D4, D7, D9, D10, D20)."],
             },
             "ashtakavarga_capacity": {
                 "weight": 15,
                 "sub_score": round(sum(life_area_scores[str(h)]["natal_breakdown"]["ashtakavarga_capacity"]["sub_score"] for h in range(1, 13)) / 12.0, 1),
                 "points": round(sum(life_area_scores[str(h)]["natal_breakdown"]["ashtakavarga_capacity"]["points"] for h in range(1, 13)) / 12.0, 2),
-                "reasons": [f"Peak SAV houses: {top_sav_str}."],
+                "reasons": [
+                    f"सबसे मजबूत SAV भाव: {top_sav_str.replace('H', 'भाव ')}."
+                    if lang == "hi"
+                    else f"Peak SAV houses: {top_sav_str}."
+                ],
                 "score_reasons": [f"Peak SAV houses: {top_sav_str}.", "Combines House SAV capacity (65%) + Bhavapati Natal BAV (35%)."],
             },
         },

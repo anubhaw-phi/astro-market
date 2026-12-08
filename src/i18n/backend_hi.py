@@ -1,4 +1,4 @@
-"""Backend Hindi (Devanagari) localization dictionaries for Jyotisha & Workbench outputs."""
+"""Backend practical/conversational Hindi (व्यावहारिक हिंदी) localization dictionaries."""
 
 GRAHA_HI = {
     "Sun": "सूर्य",
@@ -32,46 +32,51 @@ DIGNITY_HI = {
     "Exalted": "उच्च",
     "Moolatrikona": "मूलत्रिकोण",
     "Own Sign": "स्वराशि",
-    "Great Friend": "अधिमित्र",
+    "Great Friend": "परम मित्र",
     "Friend": "मित्र",
-    "Neutral": "सम",
+    "Neutral": "सम (तटस्थ)",
     "Enemy": "शत्रु",
-    "Bitter Enemy": "अधिशत्रु",
+    "Bitter Enemy": "कट्टर शत्रु",
     "Debilitated": "नीच",
     "Neecha Bhanga": "नीचभंग",
 }
 
 STRENGTH_TIER_HI = {
-    "Very Strong": "अति बली",
-    "Strong": "बली",
+    "Very Strong": "बहुत मजबूत",
+    "Strong": "मजबूत",
     "Moderate": "मध्यम",
-    "Weak": "निर्बल",
-    "Weak / Afflicted": "निर्बल / पीड़ित",
+    "Weak": "कमजोर",
+    "Weak / Afflicted": "कमजोर / पीड़ित",
+    "Deficit": "कम",
 }
 
 WORKBENCH_TERMS_HI = {
     "Neutral Baseline": "सामान्य आधार",
     "Sade Sati / Dhaiya": "साढ़ेसाती / ढैय्या",
-    "Double Transit": "द्वि-गोचर",
-    "Double Transit (Ju + Sa)": "द्वि-गोचर (गुरु + शनि)",
-    "Muntha Placement": "मुंथा स्थिति",
-    "Varsheshwara": "वर्षेश्वर",
-    "Active Mudda Dasha": "सक्रिय मुद्दा दशा",
+    "Double Transit": "डबल ट्रांजिट (दोहरा गोचर)",
+    "Double Transit (Ju + Sa)": "डबल ट्रांजिट (गुरु + शनि)",
+    "Muntha Placement": "मुंथा की स्थिति",
+    "Varsheshwara": "वर्षेश्वर (साल का स्वामी)",
+    "Active Mudda Dasha": "वर्तमान मुद्दा दशा",
     "Nadi ±3°": "नाड़ी ±3°",
-    "Disciplined / Effort-Driven": "अनुशासित / परिश्रम-प्रधान",
-    "Grace / Benefic-Aligned": "शुभ / सौम्य-प्रधान",
-    "Turbulent / Friction-Prone": "संघर्षपूर्ण / अवरोध-प्रधान",
-    "Balanced / Mixed": "संतुलित / मिश्रित",
-    "Yogakaraka Proxy": "योगकारक प्रतिनिधि",
-    "Dispositor Shadbala & Dignity": "राशिस्वामी षड्बल एवं स्थिति",
-    "D1 Sign Dignity": "D1 राशि स्थिति",
-    "House Placement & SAV Potency": "भाव स्थिति एवं SAV क्षमता",
-    "D9 Navamsha Dignity & Graha Drishti": "D9 नवांश एवं ग्रह दृष्टि",
+    "Favorable Window": "अनुकूल समय",
+    "Caution / High Friction": "सावधानी का समय",
+    "Mixed / Selective": "मिला-जुला समय",
+    "Disciplined / Effort-Driven": "मेहनत और अनुशासन से सफलता",
+    "Grace / Benefic-Aligned": "शुभ और आसान सहयोग",
+    "Turbulent / Friction-Prone": "रुकावट और संघर्ष वाला",
+    "Balanced / Mixed": "मिला-जुला और संतुलित",
+    "Yogakaraka Proxy": "योगकारक सहयोगी",
+    "Dispositor Shadbala & Dignity": "राशि स्वामी की ताकत और स्थिति",
+    "D1 Sign Dignity": "D1 राशि में स्थिति",
+    "House Placement & SAV Potency": "भाव की स्थिति और SAV क्षमता",
+    "D9 Navamsha Dignity & Graha Drishti": "D9 नवांश और ग्रह दृष्टि",
+    "Empty": "खाली",
 }
 
 
 def localize_term(term: str, lang: str = "en") -> str:
-    """Translate a known Jyotisha or Workbench term to Hindi when lang == 'hi'."""
+    """Translate a known Jyotisha or Workbench term to conversational Hindi when lang == 'hi'."""
     if lang != "hi" or not term:
         return term
     for mapping in (
@@ -83,4 +88,7 @@ def localize_term(term: str, lang: str = "en") -> str:
     ):
         if term in mapping:
             return mapping[term]
+        title_t = term.strip().title()
+        if title_t in mapping:
+            return mapping[title_t]
     return term

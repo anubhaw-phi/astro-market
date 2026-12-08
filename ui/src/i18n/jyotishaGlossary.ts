@@ -218,3 +218,39 @@ export function formatYogini(name: string, lang: Lang | string = 'en'): string {
   if (lang !== 'hi' || !name) return name;
   return YOGINI_HI[name.trim().toLowerCase()] || name;
 }
+
+const GRAHA_SHORT_HI: Record<string, string> = {
+  sun: 'सू',
+  moon: 'चं',
+  mars: 'मं',
+  mercury: 'बु',
+  jupiter: 'गु',
+  venus: 'शु',
+  saturn: 'श',
+  rahu: 'रा',
+  ketu: 'के',
+  lagna: 'लग्न',
+  asc: 'लग्न',
+  ascendant: 'लग्न',
+};
+
+const GRAHA_SHORT_EN: Record<string, string> = {
+  sun: 'Su',
+  moon: 'Mo',
+  mars: 'Ma',
+  mercury: 'Me',
+  jupiter: 'Ju',
+  venus: 'Ve',
+  saturn: 'Sa',
+  rahu: 'Ra',
+  ketu: 'Ke',
+  lagna: 'Asc',
+  asc: 'Asc',
+  ascendant: 'Asc',
+};
+
+export function formatGrahaShort(planetId: string, lang: Lang | string = 'en'): string {
+  const key = (planetId || '').trim().toLowerCase();
+  if (lang === 'hi') return GRAHA_SHORT_HI[key] ?? planetId.slice(0, 2);
+  return GRAHA_SHORT_EN[key] ?? planetId.slice(0, 2);
+}

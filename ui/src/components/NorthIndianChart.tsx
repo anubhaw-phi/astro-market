@@ -3,8 +3,8 @@ import type { AstroState } from '../types/astro';
 import {
   getNorthLayoutCoords,
   getNorthPlanetFontSize,
-  getPlanetChartAbbr,
 } from '../utils/chartLayout';
+import { formatGrahaShort } from '../i18n/jyotishaGlossary';
 
 interface Props {
   state: AstroState;
@@ -117,14 +117,14 @@ export const NorthIndianChart: React.FC<Props> = ({
 
   const pushGrahaList = (grahaMap: AstroState['grahas'], isTransit: boolean) => {
     Object.values(grahaMap).forEach((g) => {
-      const abbr = getPlanetChartAbbr(g.planet, lang);
+      const abbr = formatGrahaShort(g.planet, lang);
       let dignSymbol = '';
       if (activeExalt[g.planet] === g.rashi) dignSymbol = '↑';
       else if (activeDebil[g.planet] === g.rashi) dignSymbol = '↓';
 
       let nameLabel = `${isTransit ? (lang === 'hi' ? 'गो·' : 'T·') : ''}${abbr}${dignSymbol}`;
-      if (g.retrograde) nameLabel += '(R)';
-      if (g.combust) nameLabel += '(C)';
+      if (g.retrograde) nameLabel += lang === 'hi' ? '(व)' : '(R)';
+      if (g.combust) nameLabel += lang === 'hi' ? '(अ)' : '(C)';
       if (g.vargottama) nameLabel += '(V)';
 
       const degLabel = g.deg_dms === '—' || g.degree === null || g.degree === undefined

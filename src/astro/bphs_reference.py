@@ -111,15 +111,32 @@ def load_bphs_reference(lang: str = "en") -> Dict[str, Any]:
         bhavas_out = []
         for b in bhavas:
             item = dict(b)
-            for k in ("sanskrit_name", "classification", "classical_significations", "favorable_triggers", "unfavorable_triggers"):
-                if f"{k}_hi" in item:
+            for k in (
+                "sanskrit_name",
+                "classification",
+                "body_parts_health",
+                "classical_significations",
+                "modern_era_domains",
+                "favorable_triggers",
+                "unfavorable_triggers",
+            ):
+                if f"{k}_hi" in item and item[f"{k}_hi"] is not None:
                     item[k] = item[f"{k}_hi"]
             bhavas_out.append(item)
         grahas_out = []
         for g in grahas:
             item = dict(g)
-            for k in ("sanskrit_name", "natural_nature", "tatva", "guna", "classical_karakatwas", "modern_era_karakatwas", "strong_ishta_fruits", "afflicted_kashta_warnings"):
-                if f"{k}_hi" in item:
+            for k in (
+                "sanskrit_name",
+                "natural_nature",
+                "tatva",
+                "guna",
+                "classical_karakatwas",
+                "modern_era_karakatwas",
+                "strong_ishta_fruits",
+                "afflicted_kashta_warnings",
+            ):
+                if f"{k}_hi" in item and item[f"{k}_hi"] is not None:
                     item[k] = item[f"{k}_hi"]
             grahas_out.append(item)
         bhavas, grahas = bhavas_out, grahas_out
