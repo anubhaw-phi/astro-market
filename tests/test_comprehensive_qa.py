@@ -295,7 +295,7 @@ def test_bphs_reference_and_exports_module_f(tmp_path):
         app.dependency_overrides.clear()
 
 
-def test_1955_elder_yogini_and_chara_active_in_2026():
+def test_yogini_and_chara_active_in_2026_synthetic():
     """Verify 1955-08-15 chart has active Yogini (4x36y) and Chara (2x12 Rashi) periods in 2026 (age 71)."""
     from src.astro.dasha_systems import (
         compute_chara_dasha_tree,
