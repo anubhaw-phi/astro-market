@@ -51,3 +51,11 @@
 - Executed the full 32-test pytest suite against a temporary `APP_DB_PATH` (`32 passed, 1 warning in 10.25s`) with `data/app.db` untouched.
 - Committed all R-A4 and R-A4b changes in `"Enforce Swiss ephemeris files, health check, setup guide"`, then verified `docs/SETUP.md` end-to-end on Windows PowerShell in a fresh temporary clone (macOS steps were not run on this Windows host).
 - Appended this entry and committed `docs/report/Prompt_log.md` under `"Track prompt log"` (no push).
+
+## TASK F-1 Fix Three Known Bugs and Scan Silent Swallowing
+
+- **Bug 1 (`src/astro/compare.py`, `tests/test_compare_bugs.py`)**: Fixed `compute_charakarakas` input tuple shape and `.assignments` lookup so Chara Karakas and Arudha Padas render; fixed `SadeSatiPeriod.phase_name_en` access so active Sade Sati and transit rows render; removed the forced `+6` Ketu divisional sign override so Ketu matches `build_shodashavarga_state`; replaced silent `except Exception: pass` blocks with logging and a `warnings` list on `ChartCompareResult`. Committed separately.
+- **Bug 2 (`src/api/routes/compare.py`, `tests/test_compare_route_naive_tz.py`)**: Imported `datetime.timezone` so legacy naive `datetime_utc` rows (`tzinfo is None`) do not raise `NameError`. Committed separately.
+- **Bug 3 (`src/api/routes/panchang.py`, `tests/test_panchang_export.py`)**: Added `kundali_id`, `db`, and `engine` parameters to `export_panchang` and passed them to `get_panchang_day` in `mode=day`; tested `day` and `month` modes across both `csv` and `markdown` formats. Committed separately.
+- Scanned `src/` for remaining silent `except Exception: pass` and unlogged fallback handlers without modifying them.
+- Executed full 38-test suite against a temporary `APP_DB_PATH` (`38 passed, 1 warning in 23.02s`) with `data/app.db` untouched.
