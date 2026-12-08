@@ -14,6 +14,7 @@ Governing Principles:
 """
 
 from datetime import datetime, timezone
+import logging
 import math
 from typing import Dict, List, Optional, Tuple, Any
 from pydantic import BaseModel, Field, ConfigDict
@@ -44,6 +45,17 @@ from src.astro.arudhas import compute_arudhas
 from src.astro.special_lagnas import compute_special_lagnas
 from src.astro.upagrahas import compute_all_upagrahas
 from src.astro.panchanga_s5 import calculate_comprehensive_panchanga
+
+
+logger = logging.getLogger(__name__)
+
+
+def _record_compare_warning(warnings: Optional[List[str]], section: str, exc: Exception) -> None:
+    """Log a comparison sub-section failure and append a user-visible warning entry."""
+    msg = f"{section}: {type(exc).__name__}: {exc}"
+    logger.warning("Compare section failure - %s", msg, exc_info=True)
+    if warnings is not None:
+        warnings.append(msg)
 
 
 RASHI_NAMES_EN: Dict[int, str] = {
@@ -424,6 +436,7 @@ class ChartCompareResult(BaseModel):
     strength_comparison: Optional[CompareStrengthInfo] = None
     chart_a_state: Optional[Any] = None
     chart_b_state: Optional[Any] = None
+    warnings: List[str] = Field(default_factory=list)
     confidence_note: str = (
         "Descriptive geometric and Parashari drishti placements only. "
         "Strictly zero compatibility scores, quality ratings, or predictive claims."
@@ -453,6 +466,7 @@ def build_compare_parameter_groups(
     tz_b: str = "Asia/Kolkata",
     as_of: Optional[str] = None,
     varsha_year: Optional[int] = None,
+    warnings: Optional[List[str]] = None,
 ) -> List[CompareGroup]:
     """Generates all 12 side-by-side parameter comparison groups reusing core astro engine functions."""
     groups: List[CompareGroup] = []
@@ -485,7 +499,8 @@ def build_compare_parameter_groups(
         import zoneinfo
         disp_tz_a = zoneinfo.ZoneInfo(tz_a)
         disp_tz_b = zoneinfo.ZoneInfo(tz_b)
-    except Exception:
+    except Exception as exc:
+        _record_compare_warning(warnings, "timezone", exc)
         disp_tz_a = timezone.utc
         disp_tz_b = timezone.utc
 
@@ -658,16 +673,8 @@ def build_compare_parameter_groups(
                 pa_pos = ca.planets.get(p)
                 pb_pos = cb.planets.get(p)
                 if pa_pos and pb_pos:
-                    if p == "ketu" and "rahu" in ca.planets and "rahu" in cb.planets:
-                        rahu_r_a = ca.planets["rahu"].rashi
-                        rahu_r_b = cb.planets["rahu"].rashi
-                        r_a_val = ((rahu_r_a + 6) % 12) or 12
-                        r_b_val = ((rahu_r_b + 6) % 12) or 12
-                        sign_a_name = RASHIS[r_a_val - 1].capitalize()
-                        sign_b_name = RASHIS[r_b_val - 1].capitalize()
-                    else:
-                        sign_a_name = RASHIS[pa_pos.rashi - 1].capitalize()
-                        sign_b_name = RASHIS[pb_pos.rashi - 1].capitalize()
+                    sign_a_name = RASHIS[pa_pos.rashi - 1].capitalize()
+                    sign_b_name = RASHIS[pb_pos.rashi - 1].capitalize()
                     diff_str, is_diff = format_category_diff(sign_a_name, sign_b_name)
                     varga_rows.append(CompareRow(
                         feature=f"{vc} {p.capitalize()} Sign",
@@ -677,7 +684,8 @@ def build_compare_parameter_groups(
                         diff=diff_str,
                         is_diff=is_diff,
                     ))
-    except Exception:
+    except Exception as exc:
+        _record_compare_warning(warnings, "vargas", exc)
         # Fallback rows if full state not available
         for vc in ["D1", "D9"]:
             varga_rows.append(CompareRow(
@@ -730,8 +738,8 @@ def build_compare_parameter_groups(
             ))
 
         # Invariant BAV totals removed per synastry audit to prevent static constant diffs
-    except Exception:
-        pass
+    except Exception as exc:
+        _record_compare_warning(warnings, "ashtakavarga", exc)
     groups.append(CompareGroup(id="ashtakavarga", title="Ashtakavarga (SAV & BAV)", title_hi="अष्टकवर्ग", rows=av_rows))
 
     # 5. Dashas Group
@@ -742,7 +750,8 @@ def build_compare_parameter_groups(
             eval_dt = dt_parser.parse(as_of)
             if eval_dt.tzinfo is None:
                 eval_dt = eval_dt.replace(tzinfo=timezone.utc)
-        except Exception:
+        except Exception as exc:
+            _record_compare_warning(warnings, "as_of", exc)
             eval_dt = datetime.now(timezone.utc)
     else:
         eval_dt = datetime.now(timezone.utc)
@@ -823,7 +832,8 @@ def build_compare_parameter_groups(
             diff=tl_diff,
             is_diff=is_tl_diff,
         ))
-    except Exception:
+    except Exception as exc:
+        _record_compare_warning(warnings, "dashas", exc)
         dasha_rows.append(CompareRow(feature="Vimshottari Dasha System", value_type="category", val_a="120 Years Cycle", val_b="120 Years Cycle", diff="Same", is_diff=False))
     groups.append(CompareGroup(id="dashas", title="Dashas (Vimshottari, Yogini, Chara)", title_hi="दशा प्रणालियाँ", rows=dasha_rows))
 
@@ -886,8 +896,8 @@ def build_compare_parameter_groups(
                     diff=diff_str,
                     is_diff=is_diff,
                 ))
-    except Exception:
-        pass
+    except Exception as exc:
+        _record_compare_warning(warnings, "shadbala", exc)
     if not shadbala_rows:
         shadbala_rows.append(CompareRow(feature="Shadbala Calculation", value_type="category", val_a="Computed per natal time", val_b="Computed per natal time", diff="Same", is_diff=False))
     groups.append(CompareGroup(id="shadbala", title="Shadbala & Bhava Bala", title_hi="षड्बल एवं भाव बल", rows=shadbala_rows))
@@ -922,8 +932,8 @@ def build_compare_parameter_groups(
                 diff=diff_str,
                 is_diff=is_diff,
             ))
-    except Exception:
-        pass
+    except Exception as exc:
+        _record_compare_warning(warnings, "yogas_doshas", exc)
     if not yoga_rows:
         yoga_rows.append(CompareRow(feature="Yogas Evaluation", value_type="set", val_a="Classical BPHS Yogas", val_b="Classical BPHS Yogas", diff="Same", is_diff=False))
     groups.append(CompareGroup(id="yogas_doshas", title="Yogas & Doshas", title_hi="योग एवं दोष", rows=yoga_rows))
@@ -1005,14 +1015,24 @@ def build_compare_parameter_groups(
                     ))
 
         # Chara Karakas
-        g_degs_a = {p: _unpack_g(grahas_a[p])[1] for p in ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn"] if p in grahas_a}
-        g_degs_b = {p: _unpack_g(grahas_b[p])[1] for p in ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn"] if p in grahas_b}
+        g_degs_a = {
+            p: (_unpack_g(grahas_a[p])[1], _unpack_g(grahas_a[p])[2])
+            for p in ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn"]
+            if p in grahas_a
+        }
+        g_degs_b = {
+            p: (_unpack_g(grahas_b[p])[1], _unpack_g(grahas_b[p])[2])
+            for p in ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn"]
+            if p in grahas_b
+        }
         if g_degs_a and g_degs_b:
             kar_a = compute_charakarakas(g_degs_a)
             kar_b = compute_charakarakas(g_degs_b)
+            kar_map_a = {a.symbol: a.planet for a in kar_a.assignments}
+            kar_map_b = {a.symbol: a.planet for a in kar_b.assignments}
             for code, name, _ in KARAKA_NAMES_7:
-                p_a = kar_a.karakas.get(code, "").capitalize()
-                p_b = kar_b.karakas.get(code, "").capitalize()
+                p_a = kar_map_a.get(code, "").capitalize()
+                p_b = kar_map_b.get(code, "").capitalize()
                 diff_str, is_diff = format_category_diff(p_a, p_b)
                 panch_rows.append(CompareRow(
                     feature=f"Chara Karaka {name} ({code})",
@@ -1040,8 +1060,8 @@ def build_compare_parameter_groups(
                 diff=diff_str,
                 is_diff=is_diff,
             ))
-    except Exception:
-        pass
+    except Exception as exc:
+        _record_compare_warning(warnings, "panchanga_special", exc)
     if not panch_rows:
         panch_rows.append(CompareRow(feature="Panchanga Calendar System", value_type="category", val_a="Amanta/Purnimanta", val_b="Amanta/Purnimanta", diff="Same", is_diff=False))
     groups.append(CompareGroup(id="panchanga_special", title="Panchanga & Special Factors", title_hi="पञ्चाङ्ग व विशेष कारक", rows=panch_rows))
@@ -1066,8 +1086,8 @@ def build_compare_parameter_groups(
             lon=geo_lon_b,
         )
 
-        phase_a = tr_a.current_sade_sati_status.phase if tr_a.current_sade_sati_status else "Not Active"
-        phase_b = tr_b.current_sade_sati_status.phase if tr_b.current_sade_sati_status else "Not Active"
+        phase_a = tr_a.current_sade_sati_status.phase_name_en if tr_a.current_sade_sati_status else "Not Active"
+        phase_b = tr_b.current_sade_sati_status.phase_name_en if tr_b.current_sade_sati_status else "Not Active"
         diff_str, is_diff = format_category_diff(phase_a, phase_b)
         transit_rows.append(CompareRow(
             feature="Sade Sati Status (as-of)",
@@ -1103,8 +1123,8 @@ def build_compare_parameter_groups(
                     diff=diff_str,
                     is_diff=is_diff,
                 ))
-    except Exception:
-        pass
+    except Exception as exc:
+        _record_compare_warning(warnings, "transits", exc)
     if not transit_rows:
         transit_rows.append(CompareRow(feature="Gochar Transits", value_type="category", val_a="Ephemeris Gochar", val_b="Ephemeris Gochar", diff="Same", is_diff=False))
     groups.append(CompareGroup(id="transits", title="Transits (Gochar) & Sade Sati", title_hi="गोचर एवं साढ़े साती", rows=transit_rows))
@@ -1166,8 +1186,8 @@ def build_compare_parameter_groups(
                 diff=diff_str,
                 is_diff=is_diff,
             ))
-    except Exception:
-        pass
+    except Exception as exc:
+        _record_compare_warning(warnings, "varshaphal", exc)
     if not vp_rows:
         vp_rows.append(CompareRow(feature="Varshaphal Method", value_type="category", val_a="Tropical Sun Return", val_b="Tropical Sun Return", diff="Same", is_diff=False))
     groups.append(CompareGroup(id="varshaphal", title="Varshaphal (Annual Return)", title_hi="वर्षफल", rows=vp_rows))
@@ -1201,8 +1221,8 @@ def build_compare_parameter_groups(
                 if as_of_parsed.tzinfo is None:
                     as_of_parsed = as_of_parsed.replace(tzinfo=timezone.utc)
                 eval_dt = as_of_parsed
-            except Exception:
-                pass
+            except Exception as exc:
+                _record_compare_warning(warnings, "sarvatobhadra_kota_as_of", exc)
 
         m_lon_a, m_rashi_a = _unpack_g(grahas_a["moon"])[3], _unpack_g(grahas_a["moon"])[0]
         m_lon_b, m_rashi_b = _unpack_g(grahas_b["moon"])[3], _unpack_g(grahas_b["moon"])[0]
@@ -1230,8 +1250,8 @@ def build_compare_parameter_groups(
             diff=diff_str,
             is_diff=is_diff,
         ))
-    except Exception:
-        pass
+    except Exception as exc:
+        _record_compare_warning(warnings, "sarvatobhadra_kota", exc)
     if not chakra_rows:
         chakra_rows.append(CompareRow(feature="Chakra Grid Basis", value_type="category", val_a="81-cell SBC Grid", val_b="81-cell SBC Grid", diff="Same", is_diff=False))
     groups.append(CompareGroup(id="sarvatobhadra_kota", title="Sarvatobhadra & Kota Chakra", title_hi="सर्वतोभद्र एवं कोटा चक्र", rows=chakra_rows))
@@ -1714,6 +1734,8 @@ def compare_two_charts(
     overlay_svg_north = render_compare_overlay_svg(chart_a, chart_b, chart_a_label, chart_b_label, style="north")
     overlay_svg_south = render_compare_overlay_svg(chart_a, chart_b, chart_a_label, chart_b_label, style="south")
 
+    warnings: List[str] = []
+
     # 11. Parameter Comparison Groups
     groups = build_compare_parameter_groups(
         chart_a=chart_a,
@@ -1734,6 +1756,7 @@ def compare_two_charts(
         tz_b=tz_b,
         as_of=as_of,
         varsha_year=varsha_year,
+        warnings=warnings,
     )
 
     # 12. Dasha Lineage & Timeline for 4-View Compare
@@ -1742,7 +1765,8 @@ def compare_two_charts(
         import zoneinfo
         disp_tz_a = zoneinfo.ZoneInfo(tz_a)
         disp_tz_b = zoneinfo.ZoneInfo(tz_b)
-    except Exception:
+    except Exception as exc:
+        _record_compare_warning(warnings, "dasha_comparison_timezone", exc)
         disp_tz_a = timezone.utc
         disp_tz_b = timezone.utc
 
@@ -1870,8 +1894,8 @@ def compare_two_charts(
                     next_mds=next_mds_b,
                 ),
             )
-        except Exception:
-            pass
+        except Exception as exc:
+            _record_compare_warning(warnings, "dasha_comparison", exc)
 
     # 13. Ashtakavarga Comparison (SAV & BAV in each chart's own Lagna frame + Differences)
     av_comp: Optional[CompareAshtakavargaInfo] = None
@@ -1960,8 +1984,8 @@ def compare_two_charts(
                 chart_b_lagna_rashi=lagna_b_rashi,
                 items=items_dict,
             )
-    except Exception:
-        pass
+    except Exception as exc:
+        _record_compare_warning(warnings, "ashtakavarga_comparison", exc)
 
     # 14. Strength Comparison (Shadbala & Bhava Bala Side by Side)
     strength_comp: Optional[CompareStrengthInfo] = None
@@ -2031,8 +2055,8 @@ def compare_two_charts(
                 bhavas=bhava_strengths,
                 disclaimer="BPHS Ch. 27–30 Shadbala & Bhava Bala calculations",
             )
-    except Exception:
-        pass
+    except Exception as exc:
+        _record_compare_warning(warnings, "strength_comparison", exc)
 
     return ChartCompareResult(
         chart_a_summary=chart_a_summary,
@@ -2053,5 +2077,6 @@ def compare_two_charts(
         strength_comparison=strength_comp,
         chart_a_state=chart_a,
         chart_b_state=chart_b,
+        warnings=warnings,
     )
 
