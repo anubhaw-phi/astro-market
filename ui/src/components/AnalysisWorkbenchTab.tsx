@@ -1006,17 +1006,17 @@ const formatDdMmmYyyy = (iso: string) => {
           flexShrink: 0,
         }}
       >
-        {/* Header + Target Date Control */}
+        {/* Header + Target Date Control + Analyse Dropdown (Single Row on Wide Screens, Responsive Wrap on Mobile) */}
         <div
           style={{
             display: 'flex',
+            flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '10px',
+            gap: '8px',
+            width: '100%',
           }}
         >
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', width: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'nowrap', flex: '0 1 auto', minWidth: 0 }}>
             <input
               type="datetime-local"
@@ -1080,20 +1080,20 @@ const formatDdMmmYyyy = (iso: string) => {
               </span>
             </button>
           </div>
-        </div>
 
-        {/* Life-Area Analyse Dropdown */}
-        <div
-          data-testid="life-area-pills"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            flexWrap: 'nowrap',
-            minWidth: 0,
-            flex: '1 1 220px',
-          }}
-        >
+          {/* Life-Area Analyse Dropdown */}
+          <div
+            data-testid="life-area-pills"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              flexWrap: 'nowrap',
+              minWidth: 0,
+              flex: '1 1 240px',
+              maxWidth: '460px',
+            }}
+          >
           <label
             htmlFor="workbench-life-area-select"
             style={{
@@ -1139,7 +1139,7 @@ const formatDdMmmYyyy = (iso: string) => {
               );
             })}
           </select>
-        </div>
+          </div>
         </div>
       </section>
 
