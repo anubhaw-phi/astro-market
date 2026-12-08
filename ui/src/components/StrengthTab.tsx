@@ -2,6 +2,21 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Shield, BarChart3, Info, HelpCircle, Layers, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 import { API_BASE } from '../services/api';
 import { ScrollableTabBar } from './ScrollableTabBar';
+import { formatGraha, formatRashi, formatNakshatra, formatDignity, formatStrengthTier } from '../i18n/jyotishaGlossary';
+
+const NODE_PILLAR_HI: Record<string, string> = {
+  'Dispositor Shadbala & Dignity': 'राशिस्वामी षड्बल एवं स्थिति',
+  'D1 Sign Dignity': 'D1 राशि स्थिति',
+  'House Placement & SAV Potency': 'भाव स्थिति एवं SAV क्षमता',
+  'D9 Navamsha Dignity & Graha Drishti': 'D9 नवांश एवं ग्रह दृष्टि',
+};
+
+const NODE_TENDENCY_HI: Record<string, string> = {
+  'Disciplined / Effort-Driven': 'अनुशासित / परिश्रम-प्रधान',
+  'Balanced / Mixed': 'संतुलित / मिश्रित',
+  'Naturally Supportive': 'सहज सहायक / शुभ',
+  'Karmic / Challenging': 'कर्म-प्रधान / संघर्षपूर्ण',
+};
 
 interface StrengthTabProps {
   kundali: any;
@@ -488,13 +503,13 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
                               testId={`overview-nodal-row-${nodeKey}`}
                               left={
                                 <>
-                                  {meta?.glyph || ''} Rank #{idx + 1} — {getPlanetLabel(nodeKey, lang)}
+                                  {meta?.glyph || ''} {lang === 'hi' ? `क्रम #${idx + 1}` : `Rank #${idx + 1}`} — {getPlanetLabel(nodeKey, lang)}
                                   <span style={{ color: 'var(--text-muted)', fontWeight: 400, fontSize: '11px', marginLeft: '6px' }}>
-                                    ({ns.d1_sign} · H{ns.house_num})
+                                    ({formatRashi(ns.d1_sign, lang)} · {lang === 'hi' ? `भा${ns.house_num}` : `H${ns.house_num}`})
                                   </span>
                                 </>
                               }
-                              right={`${pct.toFixed(0)}% / 100% (${ns.tier})`}
+                              right={`${pct.toFixed(0)}% / 100% (${formatStrengthTier(ns.tier, lang)})`}
                               barPct={pct}
                               barColor={barColor}
                               thresholdLeftPct={65}
@@ -519,7 +534,8 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
                               </span>
                               {ns.result_tendency && (
                                 <span>
-                                  <strong>{lang === 'hi' ? 'प्रवृत्ति:' : 'Tendency:'}</strong> {ns.result_tendency}
+                                  <strong>{lang === 'hi' ? 'प्रवृत्ति:' : 'Tendency:'}</strong>{' '}
+                                  {lang === 'hi' ? (NODE_TENDENCY_HI[ns.result_tendency] || ns.result_tendency) : ns.result_tendency}
                                 </span>
                               )}
                             </div>
@@ -960,7 +976,7 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
                           <span>{nodeLabel}</span>
                         </div>
                         <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                          {ns.d1_sign} · H{ns.house_num} · {ns.nakshatra_name} (Pada {ns.pada})
+                          {formatRashi(ns.d1_sign, lang)} · {lang === 'hi' ? `भा${ns.house_num}` : `H${ns.house_num}`} · {formatNakshatra(ns.nakshatra_name, ns.pada, lang)}
                         </div>
                       </div>
 
@@ -990,7 +1006,7 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
                             border: `1px solid ${tierColor.bd}`,
                           }}
                         >
-                          {ns.tier}
+                          {formatStrengthTier(ns.tier, lang)}
                         </span>
                       </div>
                     </div>
@@ -1008,7 +1024,8 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
                           <div key={pl.key} style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px', fontSize: '11.5px' }}>
                               <span style={{ fontWeight: 600 }} title={pl.citation}>
-                                {pl.name} <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>({pl.weight_pct}%)</span>
+                                {lang === 'hi' ? (NODE_PILLAR_HI[pl.name] || pl.name) : pl.name}{' '}
+                                <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>({pl.weight_pct}%)</span>
                               </span>
                               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', whiteSpace: 'nowrap' }}>
                                 {pl.raw_score.toFixed(0)}/100 → <strong style={{ color: 'var(--accent)' }}>+{pl.weighted_points.toFixed(1)} pts</strong>
@@ -1061,21 +1078,24 @@ export const StrengthTab: React.FC<StrengthTabProps> = ({ kundali, lang = 'en' }
                     {/* Key Factual Pills */}
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', fontSize: '11px' }}>
                       <span className="badge" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
-                        Dispositor: {getPlanetLabel(ns.dispositor_name, lang)} ({ns.dispositor_strength_pct.toFixed(0)}%, H{ns.dispositor_house}
-                        {ns.dispositor_neecha_bhanga ? ', Neecha Bhanga' : ''}
-                        {ns.dispositor_combust ? ', Combust' : ''})
+                        {lang === 'hi' ? 'राशिस्वामी:' : 'Dispositor:'} {formatGraha(getPlanetLabel(ns.dispositor_name, lang), lang)} ({ns.dispositor_strength_pct.toFixed(0)}%, {lang === 'hi' ? `भा${ns.dispositor_house}` : `H${ns.dispositor_house}`}
+                        {ns.dispositor_neecha_bhanga ? (lang === 'hi' ? ', नीचभंग' : ', Neecha Bhanga') : ''}
+                        {ns.dispositor_combust ? (lang === 'hi' ? ', अस्त' : ', Combust') : ''})
                       </span>
                       <span className="badge" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
-                        D1: {ns.d1_sign_dignity}
+                        D1: {formatDignity(ns.d1_sign_dignity, lang)}
                       </span>
                       <span className="badge" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
-                        House SAV: {ns.house_sav}/337
+                        {lang === 'hi' ? 'भाव SAV:' : 'House SAV:'} {ns.house_sav}/337
                       </span>
                       <span className="badge" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
-                        D9: {ns.d9_sign} ({ns.d9_dignity})
+                        D9: {formatRashi(ns.d9_sign, lang)} ({formatDignity(ns.d9_dignity, lang)})
                       </span>
                       <span className="badge" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
-                        Drishti/Conj: {ns.aspects_and_conjunctions?.length ? ns.aspects_and_conjunctions.join(', ') : 'None'}
+                        {lang === 'hi' ? 'दृष्टि/युति:' : 'Drishti/Conj:'}{' '}
+                        {ns.aspects_and_conjunctions?.length
+                          ? ns.aspects_and_conjunctions.join(', ')
+                          : (lang === 'hi' ? 'कोई नहीं' : 'None')}
                       </span>
                     </div>
 

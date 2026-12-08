@@ -17,6 +17,14 @@ import type { AstroState } from '../types/astro';
 import { NorthIndianChart } from './NorthIndianChart';
 import { SouthIndianChart } from './SouthIndianChart';
 import { DashaInsightsView, type DashaInsightsPayload } from './DashaInsightsView';
+import {
+  formatGraha,
+  formatRashi,
+  formatNakshatra,
+  formatDignity,
+  formatAvastha,
+  formatHouseShort,
+} from '../i18n/jyotishaGlossary';
 
 interface AuditItem {
   label: string;
@@ -305,6 +313,22 @@ const CHART_B_OPTIONS: Array<{ key: string; label: string }> = [
   { key: 'D60', label: 'D60 Shashtiamsa (Karma Root)' },
 ];
 
+const CHART_B_LABELS_HI: Record<string, string> = {
+  D9: 'D9 नवांश (आत्मा / जीवनसाथी)',
+  D1: 'D1 राशि (जन्म कुण्डली)',
+  D2: 'D2 होरा (धन)',
+  D3: 'D3 द्रेक्काण (भाई-बहन / पराक्रम)',
+  D4: 'D4 चतुर्थांश (संपत्ति / वाहन)',
+  D7: 'D7 सप्तांश (संतान / बुद्धि)',
+  D10: 'D10 दशमांश (कर्म / प्रतिष्ठा)',
+  D12: 'D12 द्वादशांश (माता-पिता / वंश)',
+  D16: 'D16 षोडशांश (वाहन / सुख)',
+  D20: 'D20 विंशांश (आध्यात्मिकता)',
+  D24: 'D24 चतुर्विंशांश (विद्या / शिक्षा)',
+  D30: 'D30 त्रिशांश (अनिष्ट / कष्ट)',
+  D60: 'D60 षष्ट्यांश (कर्म मूल)',
+};
+
 const PILLAR_LABELS: Record<string, string> = {
   bhava_strength: 'Step 1 · Bhava (House) · 25%',
   bhavesha_strength: 'Step 2 · Bhavapati (Lord) · 25%',
@@ -316,6 +340,36 @@ const PILLAR_LABELS: Record<string, string> = {
   gochar_transit_bav: 'Gochar + Transit BAV (25%)',
   varshaphal_alignment: 'Varshaphal Muntha/Lord (15%)',
 };
+
+const PILLAR_LABELS_HI: Record<string, string> = {
+  bhava_strength: 'चरण १ · भाव बल · 25%',
+  bhavesha_strength: 'चरण २ · भावेश बल · 25%',
+  sthira_karaka_strength: 'चरण ३ · स्थिर कारक · 20%',
+  nakshatra_varga: 'चरण ४ · नक्षत्र एवं वर्ग · 15%',
+  ashtakavarga_capacity: 'चरण ५ · अष्टकवर्ग (SAV/BAV) · 15%',
+  vimshottari_dasha: 'विंशोत्तरी MD>AD>PD (45%)',
+  secondary_dashas: 'चर + योगिनी (15%)',
+  gochar_transit_bav: 'गोचर + BAV (25%)',
+  varshaphal_alignment: 'वर्षफल मुंथा/वर्षेश (15%)',
+};
+
+const SCOPE_HI: Record<string, string> = {
+  Mahadasha: 'महादशा',
+  Antardasha: 'अंतर्दशा',
+  Pratyantardasha: 'प्रत्यंतर्दशा',
+  Sookshmadasha: 'सूक्ष्मदशा',
+};
+
+function localizeAlertTitle(houseName: string | undefined, scope: string, lang: string): string {
+  const raw = houseName || scope;
+  if (lang !== 'hi') return raw;
+  if (SCOPE_HI[raw]) return SCOPE_HI[raw];
+  const m = raw.match(/^H(\d+)\s+(.*)$/);
+  if (m) {
+    return formatHouseShort(Number(m[1]), 'hi');
+  }
+  return SCOPE_HI[scope] || raw;
+}
 
 function scoreColor(pct: number): string {
   if (pct >= 68) return 'var(--success)';
@@ -994,7 +1048,7 @@ const formatDdMmmYyyy = (iso: string) => {
               style={{ fontSize: '11px', padding: '3px 7px', whiteSpace: 'nowrap', flexShrink: 0 }}
               title="Snap to current live date & time"
             >
-              {loading ? '...' : 'Now'}
+              {loading ? '...' : (lang === 'hi' ? 'अभी' : 'Now')}
             </button>
             <button
               type="button"
@@ -1330,9 +1384,9 @@ const formatDdMmmYyyy = (iso: string) => {
           {showSavOverlay && (
             <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '11px', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
               <span>SAV:</span>
-              <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ 30+ Strong</span>
-              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ 25–29 Moderate</span>
-              <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ &lt;25 Deficit</span>
+              <span style={{ color: 'var(--success)', fontWeight: 700 }}>■ {lang === 'hi' ? '30+ बली' : '30+ Strong'}</span>
+              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>■ {lang === 'hi' ? '25–29 मध्यम' : '25–29 Moderate'}</span>
+              <span style={{ color: 'var(--danger)', fontWeight: 700 }}>■ {lang === 'hi' ? '<25 न्यून' : '<25 Deficit'}</span>
             </div>
           )}
 
@@ -1407,7 +1461,7 @@ const formatDdMmmYyyy = (iso: string) => {
               >
                 {CHART_B_OPTIONS.map((opt) => (
                   <option key={opt.key} value={opt.key}>
-                    {opt.label}
+                    {lang === 'hi' ? (CHART_B_LABELS_HI[opt.key] || opt.label) : opt.label}
                   </option>
                 ))}
               </select>
@@ -1467,16 +1521,16 @@ const formatDdMmmYyyy = (iso: string) => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
               <div>
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Steps 1–5 · Natal Promise
+                  {lang === 'hi' ? 'चरण १–५ · जन्म कुण्डली क्षमता' : 'Steps 1–5 · Natal Promise'}
                 </div>
                 <strong style={{ fontSize: '14px' }}>
                   {activeVerdict.bphs_name}
                 </strong>
                 {selectedHouse !== 0 && (
                   <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                    Bhavapati: <strong>{titleCase(activeVerdict.bhavesha)}</strong> · Karakas:{' '}
-                    <strong>{activeVerdict.sthira_karakas.map(titleCase).join(', ')}</strong> · Mirror:{' '}
-                    <strong>H{activeVerdict.bhavat_bhavam_house}</strong>
+                    {lang === 'hi' ? 'भावेश:' : 'Bhavapati:'} <strong>{formatGraha(titleCase(activeVerdict.bhavesha), lang)}</strong> · {lang === 'hi' ? 'कारक:' : 'Karakas:'}{' '}
+                    <strong>{activeVerdict.sthira_karakas.map((k) => formatGraha(titleCase(k), lang)).join(', ')}</strong> · {lang === 'hi' ? 'प्रतिबिम्ब:' : 'Mirror:'}{' '}
+                    <strong>{lang === 'hi' ? `भाव ${activeVerdict.bhavat_bhavam_house}` : `H${activeVerdict.bhavat_bhavam_house}`}</strong>
                   </div>
                 )}
               </div>
@@ -1512,7 +1566,9 @@ const formatDdMmmYyyy = (iso: string) => {
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                    <span style={{ fontWeight: 600, color: 'var(--text)' }}>{PILLAR_LABELS[k] || k}</span>
+                    <span style={{ fontWeight: 600, color: 'var(--text)' }}>
+                      {lang === 'hi' ? (PILLAR_LABELS_HI[k] || PILLAR_LABELS[k] || k) : (PILLAR_LABELS[k] || k)}
+                    </span>
                     <strong className="tabular-nums" style={{ fontSize: '11px', color: scoreColor(p.sub_score) }}>
                       {p.points} / {p.weight} pts ({p.sub_score}%)
                     </strong>
@@ -1546,13 +1602,16 @@ const formatDdMmmYyyy = (iso: string) => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
               <div>
                 <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  Step 6 · Active Timing &amp; Risk
+                  {lang === 'hi' ? 'चरण ६ · वर्तमान दशा एवं गोचर प्रभाव' : 'Step 6 · Active Timing & Risk'}
                 </div>
                 <strong style={{ fontSize: '14px' }}>
-                  {selectedHouse === 0 ? '3 Dashas + Gochar + Varshaphal' : `H${selectedHouse} Timing Activation`}
+                  {selectedHouse === 0
+                    ? (lang === 'hi' ? '३ दशाएँ + गोचर + वर्षफल' : '3 Dashas + Gochar + Varshaphal')
+                    : (lang === 'hi' ? `भाव ${selectedHouse} समय सक्रियता` : `H${selectedHouse} Timing Activation`)}
                 </strong>
                 <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                  Risk Pressure: <strong style={{ color: scoreColor(100 - activeVerdict.timing_risk_pct) }}>{activeVerdict.timing_risk_pct}%</strong>
+                  {lang === 'hi' ? 'जोखिम दबाव:' : 'Risk Pressure:'}{' '}
+                  <strong style={{ color: scoreColor(100 - activeVerdict.timing_risk_pct) }}>{activeVerdict.timing_risk_pct}%</strong>
                 </div>
               </div>
               <div
@@ -1608,7 +1667,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
                       <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                        Vimshottari
+                        {lang === 'hi' ? 'विंशोत्तरी' : 'Vimshottari'}
                       </span>
                       {vimP && (
                         <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(vimP.sub_score) }}>
@@ -1626,7 +1685,7 @@ const formatDdMmmYyyy = (iso: string) => {
                         {payload.timing_strip.vimshottari.chain.slice(0, 3).map((c) => shortDashaName(c.raw_name)).join(' > ')}
                       </span>
                       <span className="desktop-only" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        {payload.timing_strip.vimshottari.chain.slice(0, 3).map((c) => c.raw_name).join(' > ')}
+                        {payload.timing_strip.vimshottari.chain.slice(0, 3).map((c) => formatGraha(c.raw_name, lang)).join(' > ')}
                       </span>
                       <Sparkles size={11} color="var(--accent)" style={{ flexShrink: 0 }} />
                     </div>
@@ -1646,7 +1705,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
                       <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                        Chara + Yogini
+                        {lang === 'hi' ? 'चर + योगिनी' : 'Chara + Yogini'}
                       </span>
                       {secP && (
                         <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(secP.sub_score) }}>
@@ -1679,12 +1738,12 @@ const formatDdMmmYyyy = (iso: string) => {
                         }}
                       >
                         <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                          <strong style={{ color: 'var(--accent)' }}>Chara:</strong>{' '}
+                          <strong style={{ color: 'var(--accent)' }}>{lang === 'hi' ? 'चर:' : 'Chara:'}</strong>{' '}
                           <span className="mobile-only">
                             {payload.timing_strip.chara.chain.slice(0, 2).map((c) => shortDashaName(c.raw_name)).join(' > ')}
                           </span>
                           <span className="desktop-only">
-                            {payload.timing_strip.chara.chain.slice(0, 2).map((c) => c.raw_name).join(' > ')}
+                            {payload.timing_strip.chara.chain.slice(0, 2).map((c) => formatRashi(c.raw_name, lang)).join(' > ')}
                           </span>
                         </span>
                         <Sparkles size={10} color="var(--accent)" />
@@ -1708,7 +1767,7 @@ const formatDdMmmYyyy = (iso: string) => {
                         }}
                       >
                         <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                          <strong style={{ color: 'var(--accent)' }}>Yogini:</strong>{' '}
+                          <strong style={{ color: 'var(--accent)' }}>{lang === 'hi' ? 'योगिनी:' : 'Yogini:'}</strong>{' '}
                           <span className="mobile-only">
                             {payload.timing_strip.yogini.chain.slice(0, 2).map((c) => shortDashaName(c.raw_name)).join(' > ')}
                           </span>
@@ -1743,7 +1802,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
                       <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                        Gochar + BAV
+                        {lang === 'hi' ? 'गोचर + BAV' : 'Gochar + BAV'}
                       </span>
                       {gocP && (
                         <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(gocP.sub_score) }}>
@@ -1757,9 +1816,12 @@ const formatDdMmmYyyy = (iso: string) => {
                       </div>
                     )}
                     <div style={{ fontSize: '11px', fontWeight: 700 }}>
-                      Sade Sati: {formatSadeSati(payload.timing_strip.sade_sati_status)}
+                      {lang === 'hi' ? 'साढ़ेसाती:' : 'Sade Sati:'}{' '}
+                      {formatSadeSati(payload.timing_strip.sade_sati_status) === 'None' && lang === 'hi'
+                        ? 'कोई नहीं'
+                        : formatSadeSati(payload.timing_strip.sade_sati_status)}
                       {payload.timing_strip.double_transits.length > 0
-                        ? ` · DT: ${payload.timing_strip.double_transits.map((h) => `H${h}`).join(', ')}`
+                        ? ` · ${lang === 'hi' ? 'द्वि-गोचर:' : 'DT:'} ${payload.timing_strip.double_transits.map((h) => (lang === 'hi' ? `भा${h}` : `H${h}`)).join(', ')}`
                         : ''}
                     </div>
                   </button>
@@ -1786,7 +1848,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
                       <span style={{ fontSize: '10px', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-                        Varshaphal ({payload.timing_strip.varshaphal.target_year})
+                        {lang === 'hi' ? 'वर्षफल' : 'Varshaphal'} ({payload.timing_strip.varshaphal.target_year})
                       </span>
                       {varP && (
                         <strong className="tabular-nums" style={{ fontSize: '10.5px', color: scoreColor(varP.sub_score) }}>
@@ -1800,7 +1862,9 @@ const formatDdMmmYyyy = (iso: string) => {
                       </div>
                     )}
                     <div style={{ fontSize: '11px', fontWeight: 700 }}>
-                      VL {payload.timing_strip.varshaphal.varsha_lagna_name} · Muntha {payload.timing_strip.varshaphal.muntha_name} (H{payload.timing_strip.varshaphal.muntha_house})
+                      {lang === 'hi' ? 'वर्ष लग्न' : 'VL'} {formatRashi(payload.timing_strip.varshaphal.varsha_lagna_name, lang)} ·{' '}
+                      {lang === 'hi' ? 'मुंथा' : 'Muntha'} {formatRashi(payload.timing_strip.varshaphal.muntha_name, lang)}{' '}
+                      ({lang === 'hi' ? `भाव ${payload.timing_strip.varshaphal.muntha_house}` : `H${payload.timing_strip.varshaphal.muntha_house}`})
                     </div>
                   </button>
                 </div>
@@ -1843,7 +1907,7 @@ const formatDdMmmYyyy = (iso: string) => {
                     style={{ padding: '2px 6px', fontSize: '10px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}
                     title="Previous Sade Sati / Dhaiya cycle"
                   >
-                    <ChevronLeft size={11} /> Prev
+                    <ChevronLeft size={11} /> {lang === 'hi' ? 'पिछला' : 'Prev'}
                   </button>
                   <button
                     type="button"
@@ -1858,7 +1922,7 @@ const formatDdMmmYyyy = (iso: string) => {
                     style={{ padding: '2px 6px', fontSize: '10px' }}
                     title="Jump to Active or Next Upcoming cycle"
                   >
-                    Active
+                    {lang === 'hi' ? 'सक्रिय' : 'Active'}
                   </button>
                   <button
                     type="button"
@@ -1875,7 +1939,7 @@ const formatDdMmmYyyy = (iso: string) => {
                     style={{ padding: '2px 6px', fontSize: '10px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}
                     title="Next Sade Sati / Dhaiya cycle"
                   >
-                    Next <ChevronRight size={11} />
+                    {lang === 'hi' ? 'अगला' : 'Next'} <ChevronRight size={11} />
                   </button>
                 </div>
               </div>
@@ -1886,7 +1950,9 @@ const formatDdMmmYyyy = (iso: string) => {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: 'wrap', fontSize: '11px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <strong>
-                      {sadeSatiCycles[sadeSatiIdx].title.toLowerCase().includes('dhaiya') ? 'Dhaiya 2.5y' : 'Sade Sati 7.5y'}
+                      {sadeSatiCycles[sadeSatiIdx].title.toLowerCase().includes('dhaiya')
+                        ? (lang === 'hi' ? 'ढैय्या 2.5 वर्ष' : 'Dhaiya 2.5y')
+                        : (lang === 'hi' ? 'साढ़ेसाती 7.5 वर्ष' : 'Sade Sati 7.5y')}
                     </strong>
                     <span
                       className="badge"
@@ -1905,7 +1971,13 @@ const formatDdMmmYyyy = (iso: string) => {
                             : 'var(--border)',
                       }}
                     >
-                      {sadeSatiCycles[sadeSatiIdx].status}
+                      {lang === 'hi'
+                        ? (sadeSatiCycles[sadeSatiIdx].status === 'Active'
+                            ? 'सक्रिय'
+                            : sadeSatiCycles[sadeSatiIdx].status === 'Upcoming'
+                              ? 'आगामी'
+                              : 'पूर्ण')
+                        : sadeSatiCycles[sadeSatiIdx].status}
                     </span>
                   </div>
                   <span className="tabular-nums" style={{ fontSize: '10.5px', color: 'var(--text-muted)', fontWeight: 600 }}>
@@ -1944,7 +2016,7 @@ const formatDdMmmYyyy = (iso: string) => {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span className="tabular-nums" style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
-                  {activeVerdict.favorable_alerts.length} active
+                  {activeVerdict.favorable_alerts.length} {lang === 'hi' ? 'सक्रिय' : 'active'}
                 </span>
                 {activeVerdict.favorable_alerts.length > 3 && (
                   <button
@@ -1954,7 +2026,9 @@ const formatDdMmmYyyy = (iso: string) => {
                     onClick={() => setShowAllFruits((v) => !v)}
                     style={{ padding: '1px 6px', fontSize: '10px' }}
                   >
-                    {showAllFruits ? 'Show less' : `+${activeVerdict.favorable_alerts.length - 3} more`}
+                    {showAllFruits
+                      ? (lang === 'hi' ? 'कम दिखाएं' : 'Show less')
+                      : `+${activeVerdict.favorable_alerts.length - 3} ${lang === 'hi' ? 'और देखें' : 'more'}`}
                   </button>
                 )}
               </div>
@@ -1972,7 +2046,7 @@ const formatDdMmmYyyy = (iso: string) => {
                       onClick={() =>
                         setSelectedAlertModal({
                           kind: 'favorable',
-                          title: card.house_name || card.scope,
+                          title: localizeAlertTitle(card.house_name, card.scope, lang),
                           text,
                           citation: card.rule_citation || card.dasha_system,
                         })
@@ -1981,7 +2055,7 @@ const formatDdMmmYyyy = (iso: string) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           setSelectedAlertModal({
                             kind: 'favorable',
-                            title: card.house_name || card.scope,
+                            title: localizeAlertTitle(card.house_name, card.scope, lang),
                             text,
                             citation: card.rule_citation || card.dasha_system,
                           });
@@ -2001,7 +2075,7 @@ const formatDdMmmYyyy = (iso: string) => {
                       }}
                     >
                       <strong style={{ color: 'var(--success)', fontSize: '11px', whiteSpace: 'nowrap', flexShrink: 0 }}>
-                        {card.house_name || card.scope}
+                        {localizeAlertTitle(card.house_name, card.scope, lang)}
                       </strong>
                       <span
                         style={{
@@ -2054,7 +2128,7 @@ const formatDdMmmYyyy = (iso: string) => {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span className="tabular-nums" style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
-                  {activeVerdict.caution_alerts.length} active
+                  {activeVerdict.caution_alerts.length} {lang === 'hi' ? 'सक्रिय' : 'active'}
                 </span>
                 {activeVerdict.caution_alerts.length > 3 && (
                   <button
@@ -2064,7 +2138,9 @@ const formatDdMmmYyyy = (iso: string) => {
                     onClick={() => setShowAllCautions((v) => !v)}
                     style={{ padding: '1px 6px', fontSize: '10px' }}
                   >
-                    {showAllCautions ? 'Show less' : `+${activeVerdict.caution_alerts.length - 3} more`}
+                    {showAllCautions
+                      ? (lang === 'hi' ? 'कम दिखाएं' : 'Show less')
+                      : `+${activeVerdict.caution_alerts.length - 3} ${lang === 'hi' ? 'और देखें' : 'more'}`}
                   </button>
                 )}
               </div>
@@ -2082,7 +2158,7 @@ const formatDdMmmYyyy = (iso: string) => {
                       onClick={() =>
                         setSelectedAlertModal({
                           kind: 'caution',
-                          title: card.house_name || card.scope,
+                          title: localizeAlertTitle(card.house_name, card.scope, lang),
                           text,
                           citation: card.rule_citation || card.dasha_system,
                         })
@@ -2091,7 +2167,7 @@ const formatDdMmmYyyy = (iso: string) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           setSelectedAlertModal({
                             kind: 'caution',
-                            title: card.house_name || card.scope,
+                            title: localizeAlertTitle(card.house_name, card.scope, lang),
                             text,
                             citation: card.rule_citation || card.dasha_system,
                           });
@@ -2111,7 +2187,7 @@ const formatDdMmmYyyy = (iso: string) => {
                       }}
                     >
                       <strong style={{ color: 'var(--danger)', fontSize: '11px', whiteSpace: 'nowrap', flexShrink: 0 }}>
-                        {card.house_name || card.scope}
+                        {localizeAlertTitle(card.house_name, card.scope, lang)}
                       </strong>
                       <span
                         style={{
@@ -2163,9 +2239,13 @@ const formatDdMmmYyyy = (iso: string) => {
       >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
             <div>
-              <strong style={{ fontSize: '14px' }}>Master 9-Graha + Lagna Falit Crux</strong>
+              <strong style={{ fontSize: '14px' }}>
+                {lang === 'hi' ? 'मुख्य ९-ग्रह एवं लग्न फलित सार' : 'Master 9-Graha + Lagna Falit Crux'}
+              </strong>
               <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
-                Badges: ↑ Exalted · ↓ Debil · NB Neecha Bhanga · R Retro · C Combust · V Vargottama · Click a Graha row for Varga D2–D60 breakdown
+                {lang === 'hi'
+                  ? 'संकेत: ↑ उच्च · ↓ नीच · NB नीचभंग · R वक्री · C अस्त · V वर्गोत्तम · वर्ग (D2–D60) विवरण हेतु किसी ग्रह पंक्ति पर क्लिक करें'
+                  : 'Badges: ↑ Exalted · ↓ Debil · NB Neecha Bhanga · R Retro · C Combust · V Vargottama · Click a Graha row for Varga D2–D60 breakdown'}
               </div>
             </div>
             {grahaSortKey !== 'default' && (
@@ -2175,7 +2255,7 @@ const formatDdMmmYyyy = (iso: string) => {
                 onClick={() => setGrahaSortKey('default')}
                 style={{ fontSize: '11px', padding: '3px 8px' }}
               >
-                Reset Order
+                {lang === 'hi' ? 'क्रम रीसेट' : 'Reset Order'}
               </button>
             )}
           </div>
@@ -2191,18 +2271,18 @@ const formatDdMmmYyyy = (iso: string) => {
             >
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)', background: 'var(--surface-2)', textAlign: 'left' }}>
-                  <th style={{ padding: '7px 8px' }}>Graha & State</th>
-                  <th style={{ padding: '7px 8px' }}>Sign & Deg</th>
+                  <th style={{ padding: '7px 8px' }}>{lang === 'hi' ? 'ग्रह एवं स्थिति' : 'Graha & State'}</th>
+                  <th style={{ padding: '7px 8px' }}>{lang === 'hi' ? 'राशि एवं अंश' : 'Sign & Deg'}</th>
                   <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleGrahaSort('house')}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                      D1→Chalit <ArrowDownUp size={11} />
+                      {lang === 'hi' ? 'D1→चलित' : 'D1→Chalit'} <ArrowDownUp size={11} />
                     </span>
                   </th>
-                  <th style={{ padding: '7px 8px' }}>Dignity / Maitri / Avastha</th>
-                  <th style={{ padding: '7px 8px' }}>Nakshatra & Lord Condition</th>
+                  <th style={{ padding: '7px 8px' }}>{lang === 'hi' ? 'स्थिति / मैत्री / अवस्था' : 'Dignity / Maitri / Avastha'}</th>
+                  <th style={{ padding: '7px 8px' }}>{lang === 'hi' ? 'नक्षत्र एवं स्वामी स्थिति' : 'Nakshatra & Lord Condition'}</th>
                   <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleGrahaSort('strength')}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                      Strength / I:K <ArrowDownUp size={11} />
+                      {lang === 'hi' ? 'बल / इष्ट:कष्ट' : 'Strength / I:K'} <ArrowDownUp size={11} />
                     </span>
                   </th>
                   <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleGrahaSort('bav')}>
@@ -2212,7 +2292,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   </th>
                   <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleGrahaSort('vargas')}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                      Vargas <ArrowDownUp size={11} />
+                      {lang === 'hi' ? 'वर्ग' : 'Vargas'} <ArrowDownUp size={11} />
                     </span>
                   </th>
                 </tr>
@@ -2235,7 +2315,7 @@ const formatDdMmmYyyy = (iso: string) => {
                       >
                         <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
-                            <strong>{row.name}</strong>
+                            <strong>{formatGraha(row.name, lang)}</strong>
                             {row.karaka && (
                               <span className="badge" style={{ fontSize: '10px', padding: '1px 5px' }}>
                                 {row.karaka}
@@ -2257,13 +2337,13 @@ const formatDdMmmYyyy = (iso: string) => {
                           </div>
                           {!row.is_lagna && row.owned_houses.length > 0 && (
                             <div style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
-                              Lords: {row.owned_houses.map((x) => `H${x}`).join(', ')}
+                              {lang === 'hi' ? 'स्वामी:' : 'Lords:'} {row.owned_houses.map((x) => (lang === 'hi' ? `भा${x}` : `H${x}`)).join(', ')}
                             </div>
                           )}
                         </td>
 
                         <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
-                          <div>{row.rashi_name}</div>
+                          <div>{formatRashi(row.rashi_name, lang)}</div>
                           <div className="tabular-nums" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                             {row.deg_dms}
                           </div>
@@ -2282,27 +2362,30 @@ const formatDdMmmYyyy = (iso: string) => {
 
                         <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
                           <span className="tabular-nums" style={{ fontWeight: 700 }}>
-                            H{row.d1_house}
-                            {row.chalit_shifted ? ` → H${row.chalit_house}` : ''}
+                            {lang === 'hi' ? `भा${row.d1_house}` : `H${row.d1_house}`}
+                            {row.chalit_shifted ? (lang === 'hi' ? ` → भा${row.chalit_house}` : ` → H${row.chalit_house}`) : ''}
                           </span>
                           {row.chalit_shifted && (
-                            <div style={{ fontSize: '10px', color: 'var(--accent)' }}>Chalit Shift</div>
+                            <div style={{ fontSize: '10px', color: 'var(--accent)' }}>
+                              {lang === 'hi' ? 'चलित परिवर्तन' : 'Chalit Shift'}
+                            </div>
                           )}
                         </td>
 
                         <td style={{ padding: '7px 8px' }}>
-                          <div style={{ fontWeight: 600 }}>{row.dignity_label}</div>
+                          <div style={{ fontWeight: 600 }}>{formatDignity(row.dignity_label, lang)}</div>
                           <div style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
-                            {row.panchadha_maitri} · {row.baladi_avastha} · {row.jagradadi_avastha}
+                            {formatDignity(row.panchadha_maitri, lang)} · {formatAvastha(row.baladi_avastha, lang)} · {formatAvastha(row.jagradadi_avastha, lang)}
                           </div>
                         </td>
 
                         <td style={{ padding: '7px 8px' }}>
                           <div style={{ fontWeight: 600 }}>
-                            {row.nakshatra} (P{row.nakshatra_pada})
+                            {formatNakshatra(row.nakshatra, row.nakshatra_pada, lang)}
                           </div>
                           <div style={{ fontSize: '10.5px', color: 'var(--text-muted)' }}>
-                            Lord: <strong>{titleCase(nlc.lord)}</strong> · H{nlc.house} · {nlc.dignity_tag} ·{' '}
+                            {lang === 'hi' ? 'स्वामी:' : 'Lord:'} <strong>{formatGraha(titleCase(nlc.lord), lang)}</strong> ·{' '}
+                            {lang === 'hi' ? `भा${nlc.house}` : `H${nlc.house}`} · {formatDignity(nlc.dignity_tag, lang)} ·{' '}
                             <span style={{ color: grahaStrengthColor(nlc.lord, nlc.shadbala_pct), fontWeight: 700 }}>
                               {nlc.shadbala_pct}%
                             </span>
@@ -2403,9 +2486,13 @@ const formatDdMmmYyyy = (iso: string) => {
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
             <div>
-              <strong style={{ fontSize: '14px' }}>12-Bhava Falit Crux Matrix</strong>
+              <strong style={{ fontSize: '14px' }}>
+                {lang === 'hi' ? 'द्वादश भाव फलित सारणी' : '12-Bhava Falit Crux Matrix'}
+              </strong>
               <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
-                Click any house row to focus Zone 1 & highlight its Bhavat Bhavam mirror, Bhavesha, and Sthira Karakas
+                {lang === 'hi'
+                  ? 'भाव, भावेश, स्थिर कारक और भावत्-भावम् प्रतिबिम्ब देखने हेतु किसी भाव पंक्ति पर क्लिक करें'
+                  : 'Click any house row to focus Zone 1 & highlight its Bhavat Bhavam mirror, Bhavesha, and Sthira Karakas'}
               </div>
             </div>
           </div>
@@ -2423,18 +2510,18 @@ const formatDdMmmYyyy = (iso: string) => {
                 <tr style={{ borderBottom: '1px solid var(--border)', background: 'var(--surface-2)', textAlign: 'left' }}>
                   <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleBhavaSort('house')}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                      House <ArrowDownUp size={11} />
+                      {lang === 'hi' ? 'भाव' : 'House'} <ArrowDownUp size={11} />
                     </span>
                   </th>
                   <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleBhavaSort('lord_str')}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                      Rashi & Ruler <ArrowDownUp size={11} />
+                      {lang === 'hi' ? 'राशि एवं भावेश' : 'Rashi & Ruler'} <ArrowDownUp size={11} />
                     </span>
                   </th>
-                  <th style={{ padding: '7px 8px' }}>Occupants (D1 / Chalit)</th>
+                  <th style={{ padding: '7px 8px' }}>{lang === 'hi' ? 'स्थित ग्रह (D1 / चलित)' : 'Occupants (D1 / Chalit)'}</th>
                   <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleBhavaSort('rank')}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                      Bhava Bala <ArrowDownUp size={11} />
+                      {lang === 'hi' ? 'भाव बल' : 'Bhava Bala'} <ArrowDownUp size={11} />
                     </span>
                   </th>
                   <th style={{ padding: '7px 8px', cursor: 'pointer' }} onClick={() => toggleBhavaSort('sav')}>
@@ -2442,9 +2529,9 @@ const formatDdMmmYyyy = (iso: string) => {
                       SAV <ArrowDownUp size={11} />
                     </span>
                   </th>
-                  <th style={{ padding: '7px 8px' }}>Double Transit</th>
-                  <th style={{ padding: '7px 8px' }}>Graha & Rashi Drishti</th>
-                  <th style={{ padding: '7px 8px' }}>Arudha & Special Lagnas</th>
+                  <th style={{ padding: '7px 8px' }}>{lang === 'hi' ? 'द्वि-गोचर' : 'Double Transit'}</th>
+                  <th style={{ padding: '7px 8px' }}>{lang === 'hi' ? 'ग्रह एवं राशि दृष्टि' : 'Graha & Rashi Drishti'}</th>
+                  <th style={{ padding: '7px 8px' }}>{lang === 'hi' ? 'आरूढ़ एवं विशेष लग्न' : 'Arudha & Special Lagnas'}</th>
                 </tr>
               </thead>
               <tbody>
@@ -2467,16 +2554,18 @@ const formatDdMmmYyyy = (iso: string) => {
                       }}
                     >
                       <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
-                        <strong>H{row.house}</strong>{' '}
+                        <strong>{lang === 'hi' ? `भाव ${row.house}` : `H${row.house}`}</strong>{' '}
                         <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}>
-                          {row.label_short.replace(/^H\d+\s*/, '')}
+                          {lang === 'hi'
+                            ? formatHouseShort(row.house, 'hi').replace(/^भाव \d+\s*/, '')
+                            : row.label_short.replace(/^H\d+\s*/, '')}
                         </span>
                       </td>
 
                       <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
-                        <div>{titleCase(row.rashi_name)}</div>
+                        <div>{formatRashi(titleCase(row.rashi_name), lang)}</div>
                         <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                          {titleCase(row.lord)} (H{row.lord_house} ·{' '}
+                          {formatGraha(titleCase(row.lord), lang)} ({lang === 'hi' ? `भा${row.lord_house}` : `H${row.lord_house}`} ·{' '}
                           <span style={{ color: grahaStrengthColor(row.lord, row.lord_shadbala_pct), fontWeight: 700 }}>
                             {row.lord_shadbala_pct}%
                           </span>
@@ -2485,10 +2574,11 @@ const formatDdMmmYyyy = (iso: string) => {
                       </td>
 
                       <td style={{ padding: '7px 8px' }}>
-                        {row.d1_occupants.length > 0 ? row.d1_occupants.map(titleCase).join(', ') : '—'}
+                        {row.d1_occupants.length > 0 ? row.d1_occupants.map((o) => formatGraha(titleCase(o), lang)).join(', ') : '—'}
                         {row.chalit_occupants.join(',') !== row.d1_occupants.join(',') && (
                           <div style={{ fontSize: '10.5px', color: 'var(--accent)' }}>
-                            Chalit: {row.chalit_occupants.map(titleCase).join(', ') || 'Empty'}
+                            {lang === 'hi' ? 'चलित:' : 'Chalit:'}{' '}
+                            {row.chalit_occupants.map((o) => formatGraha(titleCase(o), lang)).join(', ') || (lang === 'hi' ? 'रिक्त' : 'Empty')}
                           </div>
                         )}
                       </td>
@@ -2511,7 +2601,7 @@ const formatDdMmmYyyy = (iso: string) => {
                       <td style={{ padding: '7px 8px', whiteSpace: 'nowrap' }}>
                         {row.double_transit.active ? (
                           <span className="badge" style={{ color: 'var(--success)', background: 'var(--success-bg)', fontSize: '10.5px' }}>
-                            Ju+Sa Active
+                            {lang === 'hi' ? 'गुरु+शनि सक्रिय' : 'Ju+Sa Active'}
                           </span>
                         ) : (
                           <span style={{ color: 'var(--text-muted)' }}>—</span>
@@ -2601,7 +2691,7 @@ const formatDdMmmYyyy = (iso: string) => {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '12px' }}>
               <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <span style={{ fontWeight: 600 }}>Search City / Location</span>
+                <span style={{ fontWeight: 600 }}>{lang === 'hi' ? 'शहर / स्थान खोजें' : 'Search City / Location'}</span>
                 <input
                   type="text"
                   data-testid="modal-location-city-search"
@@ -2671,7 +2761,7 @@ const formatDdMmmYyyy = (iso: string) => {
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '8px' }}>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0 }}>
-                  <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}>Latitude</span>
+                  <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}>{lang === 'hi' ? 'अक्षांश' : 'Latitude'}</span>
                   <input
                     type="number"
                     step="0.01"
@@ -2682,7 +2772,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   />
                 </label>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0 }}>
-                  <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}>Longitude</span>
+                  <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}>{lang === 'hi' ? 'देशांतर' : 'Longitude'}</span>
                   <input
                     type="number"
                     step="0.01"
@@ -2693,7 +2783,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   />
                 </label>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0 }}>
-                  <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}>Timezone</span>
+                  <span style={{ color: 'var(--text-muted)', fontSize: '11px' }}>{lang === 'hi' ? 'समय क्षेत्र' : 'Timezone'}</span>
                   <input
                     type="text"
                     value={transitTz}
@@ -2721,7 +2811,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   fetchWorkbench(isoDt);
                 }}
               >
-                Reset to Birth Location
+                {lang === 'hi' ? 'जन्म स्थान पर रीसेट' : 'Reset to Birth Location'}
               </button>
               <div style={{ display: 'flex', gap: '8px' }}>
                 <button
@@ -2729,7 +2819,7 @@ const formatDdMmmYyyy = (iso: string) => {
                   className="secondary-btn"
                   onClick={() => setIsLocationModalOpen(false)}
                 >
-                  Cancel
+                  {lang === 'hi' ? 'रद्द करें' : 'Cancel'}
                 </button>
                 <button
                   type="button"
@@ -2744,7 +2834,7 @@ const formatDdMmmYyyy = (iso: string) => {
                     );
                   }}
                 >
-                  Apply Location
+                  {lang === 'hi' ? 'स्थान लागू करें' : 'Apply Location'}
                 </button>
               </div>
             </div>
@@ -2789,7 +2879,9 @@ const formatDdMmmYyyy = (iso: string) => {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <ShieldAlert size={16} color="var(--accent)" />
                 <strong style={{ fontSize: '15px' }}>
-                  {titleCase(dashaModalSystem)} Dasha Fruits & Caution Warnings
+                  {lang === 'hi'
+                    ? `${dashaModalSystem === 'vimshottari' ? 'विंशोत्तरी' : dashaModalSystem === 'chara' ? 'चर' : 'योगिनी'} दशा फल एवं सावधानियाँ`
+                    : `${titleCase(dashaModalSystem)} Dasha Fruits & Caution Warnings`}
                 </strong>
               </div>
               <button
@@ -2853,8 +2945,10 @@ const formatDdMmmYyyy = (iso: string) => {
                   <Activity size={16} color="var(--accent)" />
                   <strong style={{ fontSize: '15px' }}>
                     {isGochar
-                      ? 'Gochar & Transit BAV Score Audit'
-                      : `Varshaphal (${payload.timing_strip.varshaphal.target_year}) Score Audit`}
+                      ? (lang === 'hi' ? 'गोचर एवं BAV अंक विवरण' : 'Gochar & Transit BAV Score Audit')
+                      : (lang === 'hi'
+                          ? `वर्षफल (${payload.timing_strip.varshaphal.target_year}) अंक विवरण`
+                          : `Varshaphal (${payload.timing_strip.varshaphal.target_year}) Score Audit`)}
                   </strong>
                   {pillar && (
                     <span
