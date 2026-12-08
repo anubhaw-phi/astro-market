@@ -717,7 +717,10 @@ def export_panchang(
     lat: float = Query(23.8, description="Latitude"),
     lon: float = Query(86.45, description="Longitude"),
     tz: str = Query("Asia/Kolkata", description="IANA Timezone"),
+    kundali_id: Optional[str] = Query(None, description="Optional kundali for Tarabala/Chandrabala"),
     format: str = Query("markdown", description="'markdown' or 'csv'"),
+    db: AppDatabase = Depends(get_app_db),
+    engine: AstroEngine = Depends(get_engine),
 ):
     """Exports Panchang day or month view formatted in the selected timezone."""
     active_tz = _resolve_tz(tz, "Asia/Kolkata")
@@ -726,7 +729,15 @@ def export_panchang(
     if mode == "day":
         if not date_str:
             date_str = date.today().isoformat()
-        res = get_panchang_day(date_str=date_str, lat=lat, lon=lon, tz=str(active_tz))
+        res = get_panchang_day(
+            date_str=date_str,
+            lat=lat,
+            lon=lon,
+            tz=str(active_tz),
+            kundali_id=kundali_id,
+            db=db,
+            engine=engine,
+        )
         st = res["state"]
 
         if fmt == "csv":
