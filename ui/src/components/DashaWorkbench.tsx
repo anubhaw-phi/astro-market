@@ -4,6 +4,15 @@ import { API_BASE } from '../services/api';
 import { formatDateDDMMYYYY, formatDateTimeDDMMYYYY, formatInSelectedZone } from '../utils/timezone';
 import { ScrollableTabBar } from './ScrollableTabBar';
 
+const formatLocalDateTimeInput = (d: Date = new Date()) => {
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  const hh = String(d.getHours()).padStart(2, '0');
+  const min = String(d.getMinutes()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+};
+
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const formatDdMmmYyyy = (iso?: string | null) => {
   const m = (iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -174,7 +183,7 @@ function getNowLocalString(tz: string = 'Asia/Kolkata'): string {
     const findPart = (t: string) => parts.find((p) => p.type === t)?.value || '';
     return `${findPart('year')}-${findPart('month')}-${findPart('day')}T${findPart('hour')}:${findPart('minute')}`;
   } catch {
-    return new Date().toISOString().slice(0, 16);
+    return formatLocalDateTimeInput(new Date());
   }
 }
 
@@ -433,7 +442,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
   };
 
   const jumpToToday = () => {
-    setAsOfDate(new Date().toISOString().slice(0, 16));
+    setAsOfDate(formatLocalDateTimeInput(new Date()));
   };
 
   const yearLengthLabel =
@@ -662,7 +671,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
   return (
     <div className="workbench-section-stack">
       {/* Unified System Tabs & Controls Toolbar (Sticky Top) */}
-      <div className="panel" style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--surface)' }}>
+      <div className="panel" style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--surface)', boxShadow: '0 -16px 0 var(--bg)' }}>
         <div className="panel-header" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '4px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', width: '100%' }}>
             <span style={{ fontWeight: 700, fontSize: '13.5px', color: 'var(--text)' }}>Dashas</span>
@@ -900,7 +909,7 @@ export const DashaWorkbench: React.FC<DashaWorkbenchProps> = ({ kundali, lang = 
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <Clock size={15} color="var(--accent)" />
               <span style={{ fontWeight: 600, fontSize: '12.5px' }}>
-                Active Running Lineage ({data.running_summary})
+                Active Running Dasha
               </span>
             </div>
             <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
