@@ -1127,7 +1127,7 @@ const formatDdMmmYyyy = (iso: string) => {
             }}
           >
             <option value={0}>
-              {lang === 'hi' ? 'समग्र (Overview)' : 'Overview'} · {payload.overview.natal_promise_pct}% / {payload.overview.timing_favorability_pct}%
+              {lang === 'hi' ? 'समग्र (Overview)' : 'OverAll (Overview)'} · {payload.overview.natal_promise_pct}% / {payload.overview.timing_favorability_pct}%
             </option>
             {Array.from({ length: 12 }, (_, idx) => idx + 1).map((h) => {
               const area = payload.life_areas[String(h)];
