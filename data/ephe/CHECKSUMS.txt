@@ -1,0 +1,5 @@
+# Swiss Ephemeris data file SHA-256 checksums (1800-2400 CE: sepl_18, semo_18, seas_18)
+# Source: https://github.com/aloistr/swisseph/tree/master/ephe
+9f057b316b1890a7f9340d0bf92db96edbab4939dbcc54762b62f6a70a059eb0  sepl_18.se1
+1ca07bd67c24374d77226180c20a4f9996cba013697894810518e7eb582ca4f7  semo_18.se1
+911a60ed2d706049dab426c03ebc58978fbef20ffd22f9ad957daa2a721e7d89  seas_18.se1

@@ -15,6 +15,8 @@ from typing import Optional, List, Dict, Any
 from fastapi import APIRouter, HTTPException, Query, UploadFile, File, Response, Depends
 from fastapi.responses import FileResponse, JSONResponse
 
+from src.api.dependencies import get_engine
+from src.astro.core import AstroEngine
 from src.storage.app_db import AppDatabase, get_default_app_db_path
 from src.api.schemas import (
     KundaliCreate,
@@ -151,6 +153,7 @@ def get_kundali_core_chart(
     gulika_mandi_mode: str = Query("middle", description="'middle', 'start', or 'end'"),
     hora_lagna_mode: str = Query("continuous", description="'continuous' or 'discrete'"),
     db: AppDatabase = Depends(get_app_db),
+    engine: AstroEngine = Depends(get_engine),
 ):
     """Calculates S1a Core Chart Analysis (Bhavas, Dignity, Special Lagnas, Upagrahas, Karakas)."""
     record = db.get_kundali(kundali_id)
@@ -158,10 +161,7 @@ def get_kundali_core_chart(
         raise HTTPException(status_code=404, detail="Kundali not found")
 
     from dateutil import parser as dt_parser
-    from src.astro.core import AstroEngine
     from src.astro.core_chart import build_core_chart_state
-
-    engine = AstroEngine(ephe_path="data/ephe", allow_moshier=True)
     dt_utc = dt_parser.parse(record["datetime_utc"])
 
     state = engine.get_state(

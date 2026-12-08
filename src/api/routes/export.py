@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, HTTPException, Depends, Response
 from dateutil import parser as dt_parser
 
+from src.api.dependencies import get_engine
 from src.api.schemas import ExportMarkdownRequest
 from src.astro.core import AstroEngine
 from src.astro.dasha import get_running_dasha
@@ -19,10 +20,6 @@ from src.export.pdf_service import build_print_document_html, generate_pdf_from_
 
 def get_app_db() -> AppDatabase:
     return AppDatabase(get_default_app_db_path())
-
-
-def get_engine() -> AstroEngine:
-    return AstroEngine(ephe_path="data/ephe", allow_moshier=True)
 
 
 class ExportPdfRequest(BaseModel):

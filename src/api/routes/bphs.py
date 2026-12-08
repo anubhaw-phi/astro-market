@@ -14,6 +14,7 @@ from src.astro.bphs_reference import (
     load_bphs_reference,
     load_grahas_bphs,
 )
+from src.api.dependencies import get_engine
 from src.astro.core import AstroEngine
 from src.astro.dasha import get_running_dasha
 from src.astro.shadbala import calculate_shadbala
@@ -25,10 +26,6 @@ router = APIRouter(tags=["BPHS Reference"])
 
 def get_app_db() -> AppDatabase:
     return AppDatabase(get_default_app_db_path())
-
-
-def get_engine() -> AstroEngine:
-    return AstroEngine(ephe_path="data/ephe", allow_moshier=True)
 
 
 def _compute_kundali_dasha_insights(

@@ -6,6 +6,8 @@ A local-first Vedic Astrology Workbench & Quantitative Market Research Engine po
 
 ## 1. Quick Start (Fresh Clone)
 
+See the full cross-platform checklist (Windows PowerShell & macOS Terminal), checksum verification, Two-Machines rule, and chart transfer guide in [`docs/SETUP.md`](docs/SETUP.md).
+
 ### Prerequisites
 - Python `>= 3.11` (see [`pyproject.toml`](pyproject.toml))
 - [`uv`](https://docs.astral.sh/uv/) (`brew install uv` on macOS)

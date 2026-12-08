@@ -1,13 +1,11 @@
 """FastAPI route: /api/v1/reference-charts"""
 
 from fastapi import APIRouter, HTTPException, Depends
+from src.api.dependencies import get_engine
 from src.astro.reference import load_reference_charts
 from src.astro.core import AstroEngine
 
 router = APIRouter(prefix="/api/v1", tags=["Reference Charts"])
-
-def get_engine() -> AstroEngine:
-    return AstroEngine(ephe_path="data/ephe", allow_moshier=True)
 
 @router.get("/reference-charts")
 def get_reference_charts(engine: AstroEngine = Depends(get_engine)):

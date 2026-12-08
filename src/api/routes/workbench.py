@@ -7,6 +7,7 @@ from typing import Optional
 from dateutil import parser as dt_parser
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 
+from src.api.dependencies import get_engine
 from src.astro.audit_export_service import build_full_audit_markdown
 from src.astro.core import AstroEngine
 from src.astro.workbench_service import build_prediction_workbench
@@ -17,10 +18,6 @@ router = APIRouter(tags=["Prediction Workbench"])
 
 def get_app_db() -> AppDatabase:
     return AppDatabase(get_default_app_db_path())
-
-
-def get_engine() -> AstroEngine:
-    return AstroEngine(ephe_path="data/ephe", allow_moshier=True)
 
 
 def _compute_workbench_response(

@@ -12,15 +12,12 @@ from src.astro.chakra.sarvatobhadra import (
     SARVATOBHADRA_GRID_TEMPLATE,
     NAKSHATRAS_28,
 )
+from src.api.dependencies import get_engine
 from src.astro.chakra.kota import compute_kota_chakra_state
 from src.storage.app_db import AppDatabase, get_default_app_db_path
 from src.astro.core import AstroEngine
 
 router = APIRouter(prefix="/api/v1/chakra", tags=["Chakra Engines (S6)"])
-
-
-def get_engine() -> AstroEngine:
-    return AstroEngine(ephe_path="data/ephe", allow_moshier=True)
 
 
 def get_app_db() -> AppDatabase:

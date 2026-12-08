@@ -6,15 +6,12 @@ Classical reference: BPHS Chapters 66-72.
 from fastapi import APIRouter, HTTPException, Depends
 from dateutil import parser as dt_parser
 
+from src.api.dependencies import get_engine
 from src.astro.core import AstroEngine
 from src.astro.ashtakavarga import compute_ashtakavarga
 from src.storage.app_db import AppDatabase, get_default_app_db_path
 
 router = APIRouter(prefix="/api/v1", tags=["Ashtakavarga"])
-
-
-def get_engine() -> AstroEngine:
-    return AstroEngine(ephe_path="data/ephe", allow_moshier=True)
 
 
 def get_app_db() -> AppDatabase:

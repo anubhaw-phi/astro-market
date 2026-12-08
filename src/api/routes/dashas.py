@@ -11,6 +11,7 @@ from fastapi.responses import PlainTextResponse
 from dateutil import parser as dt_parser
 from pydantic import BaseModel, Field
 
+from src.api.dependencies import get_engine
 from src.astro.core import AstroEngine
 from src.astro.time_utils import datetime_to_jd
 from src.storage.app_db import AppDatabase, get_default_app_db_path
@@ -40,10 +41,6 @@ from src.astro.dasha_systems import (
 from src.astro.bhava_chalit import compute_bhava_chalit, BhavaChalitState
 
 router = APIRouter(prefix="/api/v1", tags=["Dashas & Chalit"])
-
-
-def get_engine() -> AstroEngine:
-    return AstroEngine(ephe_path="data/ephe", allow_moshier=True)
 
 
 def get_app_db() -> AppDatabase:

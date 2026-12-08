@@ -1,11 +1,15 @@
 """FastAPI application entry point."""
 
+import os
+from contextlib import asynccontextmanager
 from dotenv import load_dotenv
 load_dotenv()
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from src.api.dependencies import get_ephe_settings
+from src.astro.adapter import SwissEphemerisAdapter
 from src.astro.core import ENGINE_VERSION
 from src.api.routes.chart import router as chart_router
 from src.api.routes.events import router as events_router
@@ -30,10 +34,20 @@ from src.api.routes.compare import router as compare_router
 from src.api.routes.bphs import router as bphs_router
 from src.api.routes.workbench import router as workbench_router
 
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Verify Swiss Ephemeris files on startup unless ALLOW_MOSHIER is explicitly enabled."""
+    ephe_path, allow_moshier = get_ephe_settings()
+    SwissEphemerisAdapter(ephe_path=str(ephe_path), allow_moshier=allow_moshier)
+    yield
+
+
 app = FastAPI(
     title="Astro-Market Research Engine API",
     description="High-Precision Deterministic Vedic Astrology Engine & Storage Services",
     version=ENGINE_VERSION,
+    lifespan=lifespan,
 )
 
 # CORS Middleware (Local-first web app on macOS)

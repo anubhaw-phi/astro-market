@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from dateutil import parser as dt_parser
 from fastapi import APIRouter, HTTPException, Depends, Query
 
+from src.api.dependencies import get_engine
 from src.astro.core import AstroEngine
 from src.astro.shadbala import calculate_shadbala, ShadbalaReport
 from src.storage.app_db import AppDatabase, get_default_app_db_path
@@ -14,10 +15,6 @@ router = APIRouter(prefix="/api/v1", tags=["strength"])
 
 def get_app_db() -> AppDatabase:
     return AppDatabase(get_default_app_db_path())
-
-
-def get_engine() -> AstroEngine:
-    return AstroEngine(ephe_path="data/ephe", allow_moshier=True)
 
 
 @router.get("/kundalis/{kundali_id}/shadbala", response_model=ShadbalaReport)

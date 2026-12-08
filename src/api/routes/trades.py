@@ -4,6 +4,7 @@ from typing import Optional, List, Dict, Any
 from fastapi import APIRouter, HTTPException, Depends, Body, UploadFile, File, Form
 from pydantic import BaseModel, Field
 
+from src.api.dependencies import get_engine
 from src.storage.app_db import AppDatabase, get_default_app_db_path
 from src.astro.core import AstroEngine
 from src.market.journal import (
@@ -21,10 +22,6 @@ router = APIRouter(prefix="/api/v1/trades", tags=["Trade Journal"])
 
 def get_app_db() -> AppDatabase:
     return AppDatabase(get_default_app_db_path())
-
-
-def get_engine() -> AstroEngine:
-    return AstroEngine(ephe_path="data/ephe", allow_moshier=True)
 
 
 class ColumnPreviewRequest(BaseModel):

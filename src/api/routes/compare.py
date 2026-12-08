@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from dateutil import parser as dt_parser
 
+from src.api.dependencies import get_engine
 from src.astro.core import AstroEngine
 from src.astro.compare import (
     compare_two_charts,
@@ -18,10 +19,6 @@ from src.storage.app_db import AppDatabase, get_default_app_db_path
 
 
 router = APIRouter(prefix="/api/v1", tags=["compare"])
-
-
-def get_engine() -> AstroEngine:
-    return AstroEngine(ephe_path="data/ephe", allow_moshier=True)
 
 
 def get_app_db() -> AppDatabase:
