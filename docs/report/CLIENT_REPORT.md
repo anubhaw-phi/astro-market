@@ -1,0 +1,215 @@
+# Client & Technical Review Report — Astro-Market Research Workbench
+
+## 1. Overview
+
+Astro-Market Research Workbench is a local-first desktop/web application that combines a deterministic Vedic (Parashari & Tajika) astrology calculation engine with a local trade journal and planned statistical market-research workspace. It is built for an individual researcher or astrology practitioner who wants multi-tradition chart computation, bilingual English/Hindi output, two-chart comparison, and printable A4 PDF, HTML, or Markdown reports running locally on Windows or macOS without external cloud APIs. The core astrology and export workflows run against local Swiss Ephemeris data files and local storage (`SQLite` and `DuckDB`/`Parquet`), while the quantitative market-research and classical RAG chat capabilities remain planned work.
+
+## 2. Architecture
+
+- **Backend**: Python 3.11 + `FastAPI` (`Uvicorn`), exposing `84` API paths (`93` HTTP operations) across astrological engines, chart storage, exports, BPHS reference rules, and local trade journaling (`src/`).
+- **Frontend**: `React` + `TypeScript` single-page application bundled with `Vite`, providing bilingual (`en`/`hi`) workbench tabs, North/South Indian SVG charts, and a print route (`/print/:kundaliId`) (`ui/`).
+- **Storage**: `SQLite` (`data/app.db`) stores saved Kundali profiles, folders, tags, and trade journal logs; `DuckDB` + `Parquet` provide analytical storage (`sql/`, `src/storage/`). Static reference tables (`BPHS` JSONs, city gazetteer) live on local disk.
+- **Ephemeris**: `pyswisseph` (`2.10.03`) configured with downloaded Swiss Ephemeris data files (`data/ephe/*.se1`) and strict startup validation (`ALLOW_MOSHIER=false`). Server-side PDF export uses `Playwright` headless Chromium + `PyMuPDF`.
+
+```mermaid
+flowchart LR
+    UI["React + Vite UI (ui/)"] -->|REST JSON| API["FastAPI Backend (src/api/)"]
+    API --> ENG["Astro Engines (src/astro/)"]
+    ENG --> SWE["Swiss Ephemeris (pyswisseph + data/ephe/*.se1)"]
+    API --> EXP["Export Engine (Markdown / HTML / Playwright PDF)"]
+    API --> SQL["SQLite App DB (Kundalis, Tags, Trade Journal)"]
+    API --> DUCK["DuckDB / Parquet Storage"]
+```
+
+### Codebase Footprint (Measured Top-Level Folders)
+
+Counts exclude generated/dependency folders (`.git`, `.venv`, `node_modules`, `dist`, `__pycache__`, `.pytest_cache`). Text/code line counts cover `.py`, `.ts`, `.tsx`, `.js`, `.jsx`, `.css`, `.html`, `.sql`, `.md`, `.yaml`, `.yml`, and `.toml` files.
+
+| Folder | Total Files | Text / Code Files | Lines of Code / Docs |
+| --- | ---: | ---: | ---: |
+| `src/` | 88 | 88 | 31,398 |
+| `ui/` | 64 | 48 | 25,758 |
+| `tests/` | 11 | 11 | 1,872 |
+| `docs/` | 4 | 4 | 838 |
+| `(root)` | 6 | 2 | 218 |
+| `scripts/` | 1 | 1 | 202 |
+| `sql/` | 1 | 1 | 165 |
+| `config/` | 3 | 3 | 102 |
+| `data/` | 15 | 0 | 0 |
+| **Total** | **193** | **158** | **60,553** |
+
+*(Note: `data/` contains binary SQLite/ephemeris/places databases and gitignored local `.txt` reference texts excluded from source line counts.)*
+
+---
+
+## 3. Feature Status Matrix
+
+All sample references below use the synthetic chart **`Test Native`** (`1992-07-15 10:30:00 IST`, `Jaipur, India`, `26.9124, 75.7873`, `Lahiri Chitra Paksha`, `mean_node`).
+
+| Feature | What it does | Status | Evidence | Confidence |
+| --- | --- | --- | --- | --- |
+| Charts | D1 sidereal positions, Nakshatras/Padas, Dignity, Avasthas, Sripati Bhava Chalit cusps, CRUD profiles | Working | `test_comprehensive_qa.py` (`test_modules_a_to_e_invariants` across 5 charts); `test_ephemeris_health.py` (`POST /api/v1/chart`) | Verified |
+| Vargas | Shodashavarga (`D1`–`D60`, 16 charts x 9 planets) calculations and API | Working | `test_comprehensive_qa.py` (`D1`–`D60` sign & 9-planet checks); `test_compare_bugs.py` (Ketu parity); `test_shadbala_and_exports.py` | Verified |
+| Dashas | Vimshottari, Yogini, Chara, Ashtottari 6-level trees, CSV/text export, and active BPHS house insights | Working | `test_comprehensive_qa.py`; `test_bphs_reference.py` (`evaluate_active_dasha_insights`, API endpoints); `test_compare_dasha_offset.py` | Verified |
+| Shadbala | 7-planet Sthana/Dig/Kaala/Cheshta/Naisargika/Drik strengths, BPHS/Raman thresholds, Ishta/Kashta, Rahu/Ketu 4-pillar nodal strength | Working | `test_shadbala_and_exports.py` (6 tests); `test_comprehensive_qa.py`; `test_hi_localization.py` | Verified |
+| Bhava Bala | House strength (`Bhavadhipati + Bhavdig + Bhavdrishti`) for all 12 houses | Working | `test_comprehensive_qa.py` (`test_modules_a_to_e_invariants` across 5 charts) | Verified |
+| Ashtakavarga | 337-bindu SAV, 8-source BAV (`0`–`8`), Prastara tables, Trikona/Ekadhipatya Shodhana, Rashi/Graha/Shodhya Pinda | Working | `test_comprehensive_qa.py` (`total_sav_bindus == 337`, Pinda invariants); `test_workbench_service.py` | Verified |
+| Yogas and doshas | Classical Yoga detection and Manglik/Kaal Sarp/other Dosha rules via API & UI tab | Working | Endpoints exist (`GET /api/v1/kundalis/{id}/yogas`, `/doshas`, `/bulk-yogas-doshas`) and UI builds (`YogasTab.tsx`); no dedicated pytest assertions | Not verified |
+| Varshaphal | Annual Solar Return (`Tajika`), Mudda Dasha (`sun_fixed`), workbench alignment points (`0`–`15`) | Working | `test_comprehensive_qa.py` (`varshaphal_alignment` bounds); `test_workbench_service.py` (`test_gochar_and_varshaphal_audit_matches_chart_b`) | Verified |
+| Gochar and Sade Sati | Transit evaluation (`0`–`25` pts against natal BAV), Nadi orbs, and multi-cycle Sade Sati / Dhaiya timeline | Working | `test_comprehensive_qa.py`; `test_workbench_service.py`; `test_compare_bugs.py` | Verified |
+| Panchang and Muhurta | 5-limb Panchanga (Vara Sunrise-to-Sunrise, Tithi, Nakshatra, Yoga, Karana), Month Calendar, CSV/Markdown export, rule-based Muhurta Finder | Partial | Panchang + CSV/Markdown export verified (`test_comprehensive_qa.py`, `test_panchang_export.py`); `POST /api/v1/panchang/muhurta` exists in code/UI but has no pytest test | Verified (Panchang); Not verified (Muhurta) |
+| Matchmaking | Ashtakoota 36-point compatibility scoring, Avakhada tables, Manglik cross-check, Marriage Muhurta endpoint | Working | `POST /api/v1/panchang/marriage-muhurta` and `src/astro/matching.py` wired in `PanchangPage.tsx`; no automated pytest tests | Not verified |
+| Sarvatobhadra and Kota | 9x9 Sarvatobhadra Chakra (28 nakshatras, 3-ray vedhas) and 4-quadrangle Kota Chakra engines & UI | Working | `test_shadbala_and_exports.py` (`compute_kota_chakra_state`, `compute_sarvatobhadra_state`); 5 routes + UI components built | Verified |
+| Compare | Side-by-side 2-chart comparison: Pancha-tattva, Chara Karakas, Arudha Padas, Vargas, Sade Sati, Dasha windows, Share anonymization, Markdown/PDF | Working | `test_compare_bugs.py` (3 tests); `test_compare_dasha_offset.py` (2 tests); `test_compare_route_naive_tz.py` (1 test) | Verified |
+| PDF and Markdown export | Full Audit Markdown, Standard Markdown, standalone HTML export, and Playwright Chromium A4 PDF (HTTP `503` when Chromium is missing) | Working | `test_comprehensive_qa.py` (Audit/Markdown/PDF `%PDF` 200); `test_workbench_service.py`; `test_pdf_missing_chromium.py` (3 tests) | Verified |
+| Trade journal | Local CSV/JSON trade log import, journal listing, linkage to Kundalis, and empirical summary analytics (`src/market/journal.py`) | Working | 7 routes under `Trade Journal` + `TradeJournal.tsx` built; no automated pytest coverage | Not verified |
+| Market research tab | Price charts with astro overlays, Forward Astro Calendar, Sarvatobhadra by Date, Hypothesis Lab & Benjamini-Hochberg FDR ledger | Planned | UI renders static card descriptions + `3,392 Tested \| 0 Validated \| Explore Mode` badge (`MarketPage.tsx`); `src/market/sweeper.py` fails import (missing `scripts`) | Not verified |
+| Hindi language | Frontend EN/HI language toggle, Devanagari chart labels, Hindi BPHS JSON overlays, Shadbala/Workbench Hindi translations | Working | `test_hi_localization.py` (2 tests); `NotoSansDevanagari` font bundled in `ui/dist/` build | Verified |
+| Classical reference data (BPHS) | Structured BPHS reference JSON for 12 Bhavas, 9 Grahas, Sthira Karakas, and active Dasha house insights; local book texts gitignored | Working | `test_bphs_reference.py` (8 tests across JSON schema & API endpoints); `test_comprehensive_qa.py` | Verified |
+| RAG chat | Vector retrieval / chat over classical Jyotisha texts (`lancedb`, `sentence-transformers`, `pypdf` listed in `pyproject.toml`) | Planned | Dependencies declared in `pyproject.toml` only; zero RAG, embedding, vector-store, or chat modules/routes/UI exist | Not verified |
+
+---
+
+## 4. API Summary
+
+Inspecting the live FastAPI `/openapi.json` schema returns **`84` unique URL paths** and **`93` HTTP operations** across **`22` tagged groups** plus the root `/` route (`Untagged`):
+
+| Tag Group | Operations | Representative Scope |
+| --- | ---: | --- |
+| `kundalis` | 21 | Kundali CRUD, default profile, duplicate, folders, tags, DB backup/restore, JSON export/import, DST ambiguity check |
+| `compare` | 8 | Two-chart comparison (`GET`/`POST`), comparison Markdown and PDF exports (both `/compare` and `/kundalis/compare` aliases) |
+| `Trade Journal` | 7 | Trade CSV preview/import, journal CRUD, statistical analysis, rule testing |
+| `BPHS Reference` | 6 | BPHS Bhava/Graha reference endpoints and active dasha insights (with `/api` and `/api/v1` aliases) |
+| `Panchang & Muhurta` | 6 | Day/month Panchang, CSV/Markdown export, Avakhada, Muhurta finder, Marriage Muhurta & Ashtakoota matching |
+| `Prediction Workbench` | 6 | Single-glance life-area scoring and Full Audit Markdown generation (with `/api` and `/api/v1` aliases) |
+| `Chakra Engines (S6)` | 5 | Sarvatobhadra grid template, single/bulk vedha calculation, name-to-nakshatra lookup, Kota Chakra |
+| `Dashas & Chalit` | 5 | Sripati Bhava Chalit, Vimshottari/Yogini/Chara/Ashtottari trees, bulk dashas, drill-down children, schedule export |
+| `Export` | 4 | Print-ready HTML (`POST /html`), standalone render (`GET /render/{id}`), Markdown (`POST /markdown`), A4 PDF (`POST /pdf`) |
+| `S5 Transits & Panchanga` | 4 | Kundali birth panchanga, Sade Sati timeline, Gochar transits, bulk transits |
+| `Mundane Astrology (S6)` | 3 | Sun ingresses (Sankranti), lunar/solar eclipses, lunations |
+| `varshaphal` | 3 | Annual Tajika Varshaphal chart, custom calculation, calculation methods |
+| `yogas-doshas` | 3 | Single-chart yogas, doshas, and bulk yogas-doshas check |
+| `places` | 2 | Offline Indian/global places gazetteer search and timezone lookup |
+| `vargas` | 2 | Shodashavarga (`D1`–`D60`) for a chart and bulk calculation |
+| `Ashtakavarga` | 1 | SAV, BAV, Prastara, and Shodhya Pindas |
+| `Chart` | 1 | Stateless chart calculation (`POST /api/v1/chart`) |
+| `Daily Features` | 1 | Daily astrological market features endpoint |
+| `Events` | 1 | Astronomical events range endpoint |
+| `Health` | 1 | Engine, Swiss Ephemeris mode/file presence, and DuckDB/Parquet readiness (`GET /api/v1/health`) |
+| `Reference Charts` | 1 | Public historical reference chart catalog (`config/reference_charts.yaml`) |
+| `strength` | 1 | Shadbala, Bhava Bala, and Nodal 4-pillar strength |
+| `Untagged` | 1 | Root health/welcome endpoint (`GET /`) |
+| **Total** | **93** | Across `84` unique paths |
+
+---
+
+## 5. User Interface
+
+The React frontend (`ui/src/`, `42` `.ts`/`.tsx` files; Vite production build succeeds in `1.38s` across `1,963` transformed modules) organizes the workspace into four top-level navigation pages, nine primary Kundali workbench tabs (plus Export modal/print view), and sub-views:
+
+| Level | Page / Tab | Purpose |
+| --- | --- | --- |
+| Top Navigation | `Astrology` (`App.tsx`) | Primary Kundali sidebar + 9 workbench tabs + Export view |
+| Top Navigation | `Panchang` (`PanchangPage.tsx`) | Subtabs: `Day View`, `Month Calendar`, `Muhurta Finder`, `Marriage Matching` |
+| Top Navigation | `Mundane` (`MundaneTab.tsx`) | Sun ingresses, eclipses, and lunations |
+| Top Navigation | `Market` (`MarketPage.tsx`) | Subtabs: `Trade Journal (Local)` (active) and `Market Research` (planned placeholder cards) |
+| Dedicated Route | `/print/:kundaliId` (`PrintPageView.tsx`) | Browser print-to-PDF formatted report route |
+| Astrology Subtab | `Overview` (`AnalysisWorkbenchTab.tsx`) | Single-glance workbench, D1/D9/D10/Varga charts, 13 life-area pills, Step-6 timing, Sade Sati |
+| Astrology Subtab | `Dashas` (`DashaWorkbench.tsx`) | Vimshottari, Yogini, Ashtottari, Chara trees + copy/blob export |
+| Astrology Subtab | `Ashtakavarga` (`AshtakavargaWorkbench.tsx`) | SAV/BAV tables, 8x12 Prastara, Shodhya Pindas |
+| Astrology Subtab | `Strength` (`StrengthTab.tsx`) | 7-planet Shadbala, Bhava Bala, Chaya Graha 4-pillar nodal cards |
+| Astrology Subtab | `Yogas` (`YogasTab.tsx`) | Detected Yogas and Doshas |
+| Astrology Subtab | `Varshaphal` (`VarshaphalTab.tsx`) | Annual solar return chart & Mudda Dasha |
+| Astrology Subtab | `Chakras` (`SarvatobhadraChakra.tsx`, `KotaChakraView.tsx`) | Toggle between Sarvatobhadra (9x9) and Kota Chakra |
+| Astrology Subtab | `Compare` (`CompareTab.tsx`) | Two-chart descriptive comparison, Share mode, Markdown/PDF export |
+| Astrology Subtab | `Jyotisha Reference` (`BphsReferenceTab.tsx`) | Classical BPHS house/planet catalog and active dasha insights |
+| Action Trigger | `Export` (`ExportTab.tsx`) | Preset (`Basic`/`Custom`/`All`) HTML, Markdown, and PDF export panel |
+
+### Unused Code Inventory
+- **Frontend (`6` unreferenced components in `ui/src/components/`)**: `ChartForm.tsx`, `DashaTree.tsx`, `HomeDashboard.tsx`, `PanchangCard.tsx`, `TransitTimeline.tsx`, `VargaWorkbench.tsx`.
+- **Backend (`4` unimported modules in `src/`)**: `src.astro.jhora_adapter`, `src.market.ingest`, `src.market.sweeper` (fails import due to missing `scripts.run_stage_d_discovery`), `src.market.synthetic`. (`78` of `79` non-`__init__.py` Python modules under `src/` import cleanly.)
+
+---
+
+## 6. Data and Ephemeris
+
+- **Ephemeris configuration**: `GET /api/v1/health` reports `ephemeris_mode: "swiss_files"`, `swisseph_version: "2.10.03"`, `ephe_path: "data/ephe"`, and all three required ephemeris files present (`sepl_18.se1`, `semo_18.se1`, `seas_18.se1`, covering years 1800–2400).
+- **Startup guard**: `ALLOW_MOSHIER=false` is enforced across `.env`, `.env.example`, and `config/default_settings.yaml`; `src/api/dependencies.py` raises `EphemerisMissingError` on startup or route execution if `.se1` files are missing while Moshier fallback is disabled.
+- **Checksums & setup**: SHA-256 verification and offline/restricted-network setup steps for both Windows PowerShell and macOS Terminal are documented in [SETUP.md](../SETUP.md).
+
+### Measured Swiss Ephemeris vs Moshier Delta (`Test Native`)
+
+Measured directly using `AstroEngine` (`ephe_path='data/ephe'`, `allow_moshier=False` vs empty temporary directory, `allow_moshier=True`) on **`Test Native`** (`1992-07-15 10:30:00 Asia/Kolkata`, `26.9124, 75.7873`, `mean_node`):
+
+| Body | Swiss Ephemeris (`swieph`, deg) | Moshier (`moshier`, deg) | Difference (arc-seconds) |
+| --- | ---: | ---: | ---: |
+| Sun | 89.205021 | 89.205028 | 0.0252" |
+| Moon | 273.739965 | 273.740067 | 0.3672" |
+| Mars | 28.243029 | 28.243065 | 0.1296" |
+| Mercury | 112.793826 | 112.793825 | 0.0036" |
+| Jupiter | 138.297598 | 138.297569 | 0.1044" |
+| Venus | 97.880942 | 97.880954 | 0.0432" |
+| Saturn | 293.041887 | 293.041937 | 0.1800" |
+| Rahu (`mean_node`) | 245.664201 | 245.664201 | 0.0000" |
+| Ketu (`mean_node`) | 65.664201 | 65.664201 | 0.0000" |
+| Ascendant | 150.969169 | 150.969169 | 0.0000" |
+
+---
+
+## 7. Quality & Test Coverage
+
+Running `uv run pytest --collect-only -q` collects **`43` tests across `11` files**, and executing the full suite against a temporary `APP_DB_PATH` passes all **`43` tests** (`43 passed, 1 warning in 13.61s`, leaving `data/app.db` untouched):
+
+| Test File | Tests | Scope Covered |
+| --- | ---: | --- |
+| `tests/test_bphs_reference.py` | 8 | BPHS JSON schema, bidirectional Sthira Karakas, API endpoints, active dasha insights (L1–L4) |
+| `tests/test_comprehensive_qa.py` | 7 | 5 diverse charts (`Modules A–E` invariants), BPHS/Markdown/PDF exports, Yogini/Chara 2026 periods |
+| `tests/test_shadbala_and_exports.py` | 6 | BPHS/Raman Shadbala thresholds, Moolatrikona points, Chaya Graha 4-pillar weights, Yogakaraka proxy triggers |
+| `tests/test_ephemeris_health.py` | 5 | Missing-ephemeris startup failure (`ALLOW_MOSHIER=false`), Moshier health flag, `swiss_files` enforcement |
+| `tests/test_workbench_service.py` | 4 | Workbench weights/crux bounds, API roundtrip, Gochar/Varshaphal audit parity, full-audit Markdown |
+| `tests/test_compare_bugs.py` | 3 | Compare Chara Karakas/Arudhas/Sade Sati presence, Ketu varga parity, warning surfacing |
+| `tests/test_pdf_missing_chromium.py` | 3 | HTTP `503` + instruction when Chromium is absent; `/api/v1/health` and HTML export stay `200` |
+| `tests/test_compare_dasha_offset.py` | 2 | Portable UTC offset helper (`+05:30`, `-03:30`, `+00:00`) and warning-free `dasha_comparison` |
+| `tests/test_hi_localization.py` | 2 | Hindi BPHS overlays, Shadbala and Workbench Hindi localization |
+| `tests/test_panchang_export.py` | 2 | Panchang CSV and Markdown export in both `day` (with/without `kundali_id`) and `month` modes |
+| `tests/test_compare_route_naive_tz.py` | 1 | Legacy naive `datetime_utc` handling in `/api/v1/kundalis/compare` |
+| **Total** | **43** | **43 passed, 0 failed, 0 skipped** |
+
+### What Tests Check vs What They Do NOT Check
+- **Checked**: Internal mathematical self-consistency (Shadbala 6-component sum, Bhava Bala 3-component sum, SAV = `337`, Rashi+Graha Pinda = Shodhya Pinda, Sripati cusp ordering, Midnight Vedic Vara rollover), API status/schema contracts, bilingual overlays, ephemeris presence guards, and missing-Chromium fallback behavior.
+- **NOT checked**:
+  - **Independent external accuracy**: Output has **not** yet been systematically benchmarked against `PyJHora` (`src/astro/jhora_adapter.py` is unused) or classical software like Jagannatha Hora across reference charts. Most assertions check structural bounds (`0`–`100%`, component sums) rather than externally validated coordinates.
+  - **Uncovered endpoints**: `Yogas/Doshas`, `Muhurta`, `Ashtakoota Matchmaking`, `Trade Journal`, `Mundane`, and `GET /api/v1/compare/pdf` have no automated pytest tests.
+  - **End-to-end browser tests**: Automated Playwright browser tests for the React UI are not part of the `43`-test suite (only Vite `tsc -b && vite build` was run).
+
+---
+
+## 8. Known Issues and Limits
+
+| Issue | Impact | Planned Action |
+| --- | --- | --- |
+| Unexplained earlier single PDF test failure / hang | Earlier unfiltered baseline runs exhibited a single PDF export test issue before Playwright/Edge fallback and timeout isolation, even though all 4 PDF-related tests pass in the current 43-test suite | Monitor CI runs with explicit per-file timeouts and capture Playwright launch logs if PDF tests ever fail or hang again |
+| Remaining silent error handlers (`24` `except Exception: pass` blocks in `src/`) | Errors in 10 backend modules (`events/generator.py` 7, `export/markdown.py` 4, `storage/app_db.py` 3, `export/pdf_service.py` 2, `market/journal.py` 2, `time_utils.py` 2, `bphs_reference.py` 1, `jhora_adapter.py` 1, `dashas.py` 1, `panchang.py` 1) can fail without logging or surfaced warnings | Replace bare `pass` blocks with structured `logger.warning(...)` and response warnings similar to `compare.py` |
+| Unused code & broken import (`6` UI components, `4` backend modules) | Dead UI files (`ChartForm`, `DashaTree`, `HomeDashboard`, `PanchangCard`, `TransitTimeline`, `VargaWorkbench`) and dead backend modules (`jhora_adapter`, `ingest`, `synthetic`, plus `src.market.sweeper` failing import on missing `scripts`) add maintenance noise | Archive or remove unused components and repair or delete `src/market/sweeper.py` |
+| macOS setup not verified | `docs/SETUP.md` clone-to-health verification was executed on Windows PowerShell only; macOS Terminal commands and Apple Silicon wheel behavior remain unrun | Run the `docs/SETUP.md` walkthrough end-to-end on a clean macOS machine |
+| Server-side PDF requires Chromium | Machines without Playwright Chromium (or system Edge/Chrome fallback) cannot download backend-rendered A4 PDFs and receive HTTP `503` | Use `POST /api/v1/export/html` or `/print/:kundaliId` browser print-to-PDF, or copy Chromium cache via `PLAYWRIGHT_BROWSERS_PATH` |
+| Frontend lint errors (`26` errors, `77` warnings via `oxlint`) | `npm run lint` exits non-zero (`LINT_EXIT=1`) across `43` files (mostly React purity and `set-state-in-effect` / `exhaustive-deps` rules), though `tsc -b && vite build` succeeds | Resolve all `26` `oxlint` errors (starting with `VarshaphalTab.tsx`, `BhavaChalitSection.tsx`, `AnalysisWorkbenchTab.tsx`) |
+
+---
+
+## 9. Risks
+
+- **Open-source & commercial licensing**: `pyswisseph==2.10.3.2` and `pyjhora==4.8.7` carry **GNU Affero GPL v3 (`AGPLv3`)**, and `pymupdf==2.0` is **Dual Licensed (`AGPLv3` or Artifex Commercial License)**. Distributing a proprietary SaaS/hosted web server using `pyswisseph` or `pymupdf` under AGPL triggers source-disclosure obligations unless commercial licenses (e.g., Astrodienst Swiss Ephemeris Professional License and Artifex Commercial License) are obtained and AGPL dependencies like `pyjhora` are removed or isolated.
+- **Birth-data privacy (DPDP Act)**: Kundali profiles contain personally identifiable information paired with exact birth datetime and geolocation. Under India's Digital Personal Data Protection (DPDP) Act, hosted multi-user deployment requires explicit consent workflows, encryption at rest/in transit, data deletion controls, and access isolation — none of which exist in the current local single-user SQLite file (`data/app.db`).
+- **Market predictions & SEBI compliance**: Astrological market overlays or trading hypotheses could be misconstrued as investment advice if exposed publicly. The Market Research tab shows `0` validated rules under FDR control (`Explore Mode`); any quantitative outputs must stay strictly labeled for internal research/backtesting use only and never as buy/sell recommendations under SEBI regulations.
+- **Multi-user hosting readiness**: Moving from local desktop use to a shared server requires authentication/login, replacing local `SQLite`/`DuckDB` file paths with `PostgreSQL` + row-level isolation, `HTTPS`/TLS, request rate limiting, and worker isolation for heavy Playwright PDF generation.
+
+---
+
+## 10. Roadmap
+
+1. **External accuracy benchmarking**: Wire a reproducible `JHora` / Jagannatha Hora reference-chart comparison suite to independently validate longitudes, Vargas, Dashas, Shadbala, and Ashtakavarga.
+2. **Code hygiene & missing test coverage**: Add pytest coverage for `Yogas/Doshas`, `Muhurta`, `Ashtakoota Matchmaking`, and `Trade Journal`; fix the `26` frontend `oxlint` errors; replace the remaining `24` silent `except Exception: pass` handlers; clean up unused UI/backend modules.
+3. **Cross-platform verification**: Execute and verify `docs/SETUP.md` cleanly on macOS.
+4. **Market Research & RAG implementation**: Build and statistically test market feature pipelines under preregistered Benjamini-Hochberg FDR control (removing broken `src.market.sweeper` import), and implement `LanceDB` / `sentence-transformers` classical text indexing if RAG chat stays in scope.
+5. **Licensing & hosting hardening (only if moving beyond local-first)**: Audit/purchase commercial licenses for Swiss Ephemeris and PyMuPDF (or swap `PyMuPDF`), and add authentication, `PostgreSQL`, and `HTTPS` prior to any external multi-user deployment.
