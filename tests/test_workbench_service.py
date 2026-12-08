@@ -13,15 +13,15 @@ from src.storage.app_db import AppDatabase
 def test_build_prediction_workbench_weights_and_crux():
     """Verify Layer A (25/25/20/15/15) & Layer B (45/15/25/15) scoring plus Graha/Bhava Crux."""
     engine = AstroEngine(ephe_path="data/ephe", allow_moshier=True)
-    birth_dt = datetime(1995, 2, 13, 10, 37, tzinfo=timezone.utc)
+    birth_dt = datetime(1992, 7, 15, 5, 0, tzinfo=timezone.utc)
     target_dt = datetime(2026, 6, 15, 12, 0, tzinfo=timezone.utc)
 
-    state = engine.get_state(birth_dt, lat=23.80, lon=86.43)
+    state = engine.get_state(birth_dt, lat=26.9124, lon=75.7873)
     payload = build_prediction_workbench(
         chart_state=state,
         dt_utc=birth_dt,
-        lat=23.80,
-        lon=86.43,
+        lat=26.9124,
+        lon=75.7873,
         target_dt_utc=target_dt,
         active_tz="Asia/Kolkata",
         engine=engine,
@@ -82,12 +82,12 @@ def test_workbench_api_endpoint_roundtrip(tmp_path):
     temp_db = AppDatabase(str(db_path))
     kundali = temp_db.create_kundali(
         name="Workbench Test Chart",
-        local_datetime="1995-02-13T16:07:00",
+        local_datetime="1992-07-15T10:30:00",
         timezone="Asia/Kolkata",
-        lat=23.80,
-        lon=86.43,
-        place_name="Dhanbad",
-        datetime_utc="1995-02-13T10:37:00+00:00",
+        lat=26.9124,
+        lon=75.7873,
+        place_name="Jaipur",
+        datetime_utc="1992-07-15T05:00:00+00:00",
         ayanamsa_id="lahiri_chitra_paksha",
         node_calc="mean_node",
     )
@@ -135,15 +135,15 @@ def test_workbench_api_endpoint_roundtrip(tmp_path):
 def test_gochar_and_varshaphal_audit_matches_chart_b():
     """Verify Gochar & Varshaphal audit_items sum to displayed points and match Chart B's exact transit BAV & rashis."""
     engine = AstroEngine(ephe_path="data/ephe", allow_moshier=True)
-    birth_dt = datetime(1995, 2, 13, 10, 37, tzinfo=timezone.utc)
+    birth_dt = datetime(1992, 7, 15, 5, 0, tzinfo=timezone.utc)
     target_dt = datetime(2026, 12, 4, 7, 0, tzinfo=timezone.utc)
 
-    state = engine.get_state(birth_dt, lat=23.80, lon=86.43)
+    state = engine.get_state(birth_dt, lat=26.9124, lon=75.7873)
     payload = build_prediction_workbench(
         chart_state=state,
         dt_utc=birth_dt,
-        lat=23.80,
-        lon=86.43,
+        lat=26.9124,
+        lon=75.7873,
         target_dt_utc=target_dt,
         active_tz="Asia/Kolkata",
         engine=engine,
@@ -176,13 +176,13 @@ def test_full_audit_markdown_endpoint(tmp_path):
     db_path = tmp_path / "audit_md_test.sqlite"
     temp_db = AppDatabase(str(db_path))
     kundali = temp_db.create_kundali(
-        name="Anubhaw Audit",
-        local_datetime="1995-02-13T16:07:00",
+        name="Test Native Audit",
+        local_datetime="1992-07-15T10:30:00",
         timezone="Asia/Kolkata",
-        lat=23.80,
-        lon=86.43,
-        place_name="Dhanbad",
-        datetime_utc="1995-02-13T10:37:00+00:00",
+        lat=26.9124,
+        lon=75.7873,
+        place_name="Jaipur",
+        datetime_utc="1992-07-15T05:00:00+00:00",
         ayanamsa_id="lahiri_chitra_paksha",
         node_calc="mean_node",
     )
@@ -211,10 +211,10 @@ def test_full_audit_markdown_endpoint(tmp_path):
         r_llm = client.post(
             "/api/v1/export/markdown",
             json={
-                "name": "Anubhaw Audit",
-                "datetime_str": "1995-02-13 16:07:00",
-                "latitude": 23.80,
-                "longitude": 86.43,
+                "name": "Test Native Audit",
+                "datetime_str": "1992-07-15 10:30:00",
+                "latitude": 26.9124,
+                "longitude": 75.7873,
                 "timezone": "Asia/Kolkata",
                 "preset": "llm_context",
                 "lang": "en",

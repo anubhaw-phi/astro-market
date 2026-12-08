@@ -26,13 +26,13 @@ from src.storage.app_db import AppDatabase
 
 TEST_CHARTS = [
     {
-        "id": "chart_1_anubhaw",
-        "name": "Anubhaw (Standard Indian)",
-        "local_dt": "1995-02-13T16:07:00",
+        "id": "chart_1_synthetic",
+        "name": "Test Native",
+        "local_dt": "1992-07-15T10:30:00",
         "tz": "Asia/Kolkata",
-        "lat": 23.80,
-        "lon": 86.43,
-        "place": "Dhanbad, India",
+        "lat": 26.9124,
+        "lon": 75.7873,
+        "place": "Jaipur, India",
     },
     {
         "id": "chart_2_pre1970",

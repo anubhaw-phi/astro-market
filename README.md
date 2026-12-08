@@ -13,7 +13,7 @@ A local-first Vedic Astrology Workbench & Quantitative Market Research Engine po
 
 ### One-Time Setup
 ```bash
-git clone https://github.com/anubhaw-phi/astro-market.git
+git clone https://github.com/<your-username>/astro-market.git
 cd astro-market
 
 # 1. Optional environment file (set ALLOW_MOSHIER=true if not copying .se1 ephemeris files)
