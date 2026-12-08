@@ -1255,7 +1255,7 @@ const formatDdMmmYyyy = (iso: string) => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <strong style={{ fontSize: '13px' }}>
                 <span className="desktop-only">{lang === 'hi' ? 'चार्ट A: ' : 'Chart A: '}</span>
-                {lang === 'hi' ? 'D1 राशि' : 'D1 Rashi'}{' '}
+                {lang === 'hi' ? 'लग्न कुण्डली (D1)' : 'Lagna Chart (D1)'}{' '}
                 {showGocharOverlay ? (lang === 'hi' ? '+ गोचर' : '+ Gochar') : showChalitOverlay ? (lang === 'hi' ? '(चलित परिवर्तन*)' : '(Chalit Shifts*)') : ''}
               </strong>
             </div>
@@ -1270,7 +1270,11 @@ const formatDdMmmYyyy = (iso: string) => {
                   setShowGocharOverlay(next);
                   if (next) setShowChalitOverlay(false);
                 }}
-                title="Overlay live Gochar transits & Nadi ±3° proximity highlights onto Natal D1"
+                title={
+                  lang === 'hi'
+                    ? 'लग्न कुण्डली पर गोचर दिखाएं (एक समय में केवल गोचर या भाव चलित ही सक्रिय रहेगा)'
+                    : 'Show Gochar transits (mutually exclusive with Bhava Chalit — automatically switches it off)'
+                }
                 style={{
                   cursor: 'pointer',
                   fontSize: '11px',
@@ -1285,16 +1289,18 @@ const formatDdMmmYyyy = (iso: string) => {
                 type="button"
                 data-testid="toggle-chalit-overlay"
                 className="badge"
-                disabled={showGocharOverlay}
-                title={showGocharOverlay ? 'Disabled while Gochar overlay is active' : 'Toggle Sripati Bhava Chalit cusps'}
+                title={
+                  lang === 'hi'
+                    ? 'भाव चलित दिखाएं (एक समय में केवल गोचर या भाव चलित ही सक्रिय रहेगा)'
+                    : 'Toggle Sripati Bhava Chalit (mutually exclusive with Gochar — automatically switches it off)'
+                }
                 onClick={() => {
                   const next = !showChalitOverlay;
                   setShowChalitOverlay(next);
                   if (next) setShowGocharOverlay(false);
                 }}
                 style={{
-                  cursor: showGocharOverlay ? 'not-allowed' : 'pointer',
-                  opacity: showGocharOverlay ? 0.5 : 1,
+                  cursor: 'pointer',
                   fontSize: '11px',
                   background: showChalitOverlay ? 'var(--accent)' : 'var(--surface-2)',
                   color: showChalitOverlay ? '#fff' : 'var(--text)',
@@ -1422,10 +1428,23 @@ const formatDdMmmYyyy = (iso: string) => {
               data-testid="chart-a-gochar-legend"
               style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '11px', color: 'var(--text-muted)', flexWrap: 'wrap' }}
             >
-              <span style={{ color: 'var(--info)', fontWeight: 700 }}>T· Cyan Pill = Gochar Planet</span>
-              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>Glow Ring = Nadi ±3° (Conj / 5th / 9th Trine)</span>
+              <span style={{ color: 'var(--info)', fontWeight: 700 }}>
+                {lang === 'hi' ? 'गो· नीला संकेत = गोचर ग्रह' : 'T· Cyan Pill = Gochar Planet'}
+              </span>
+              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>
+                {lang === 'hi' ? 'चमक रिंग = नाड़ी ±3° (युति / 5वीं / 9वीं दृष्टि)' : 'Glow Ring = Nadi ±3° (Conj / 5th / 9th Trine)'}
+              </span>
             </div>
           )}
+
+          <div
+            data-testid="chart-a-symbols-legend"
+            style={{ display: 'flex', justifyContent: 'center', gap: '8px', fontSize: '10.5px', color: 'var(--text-muted)', flexWrap: 'wrap' }}
+          >
+            {lang === 'hi'
+              ? '↑ उच्च · ↓ नीच · (व) वक्री · (अ) अस्त · (V) वर्गोत्तम'
+              : '↑ Exalt · ↓ Debil · (R) Retro · (C) Combust · (V) Vargottama'}
+          </div>
         </div>
 
         {/* Chart B Card (D1–D60 Divisional Charts Only) */}
@@ -1501,6 +1520,15 @@ const formatDdMmmYyyy = (iso: string) => {
                 highlightedPlanets={focusHighlights.planets.size > 0 ? focusHighlights.planets : undefined}
               />
             )}
+          </div>
+
+          <div
+            data-testid="chart-b-symbols-legend"
+            style={{ display: 'flex', justifyContent: 'center', gap: '8px', fontSize: '10.5px', color: 'var(--text-muted)', flexWrap: 'wrap' }}
+          >
+            {lang === 'hi'
+              ? '↑ उच्च · ↓ नीच · (व) वक्री · (अ) अस्त · (V) वर्गोत्तम'
+              : '↑ Exalt · ↓ Debil · (R) Retro · (C) Combust · (V) Vargottama'}
           </div>
         </div>
       </section>
@@ -2234,6 +2262,15 @@ const formatDdMmmYyyy = (iso: string) => {
               </div>
             )}
           </div>
+
+          <div
+            data-testid="chart-b-symbols-legend"
+            style={{ display: 'flex', justifyContent: 'center', gap: '8px', fontSize: '10.5px', color: 'var(--text-muted)', flexWrap: 'wrap' }}
+          >
+            {lang === 'hi'
+              ? '↑ उच्च · ↓ नीच · (व) वक्री · (अ) अस्त · (V) वर्गोत्तम'
+              : '↑ Exalt · ↓ Debil · (R) Retro · (C) Combust · (V) Vargottama'}
+          </div>
         </div>
       </section>
 
@@ -2652,6 +2689,15 @@ const formatDdMmmYyyy = (iso: string) => {
                 })}
               </tbody>
             </table>
+          </div>
+
+          <div
+            data-testid="chart-b-symbols-legend"
+            style={{ display: 'flex', justifyContent: 'center', gap: '8px', fontSize: '10.5px', color: 'var(--text-muted)', flexWrap: 'wrap' }}
+          >
+            {lang === 'hi'
+              ? '↑ उच्च · ↓ नीच · (व) वक्री · (अ) अस्त · (V) वर्गोत्तम'
+              : '↑ Exalt · ↓ Debil · (R) Retro · (C) Combust · (V) Vargottama'}
           </div>
         </div>
       </section>
