@@ -252,3 +252,136 @@ def test_kundali_rules_api_en_hi_and_not_found(tmp_path: Path):
         assert r_422.status_code == 422
     finally:
         app.dependency_overrides.clear()
+
+
+def test_parashari_drishti_and_yuti_primitives():
+    """Verify Parashari special aspects (Mars/Jupiter/Saturn) and yuti conjunctions + rejection."""
+    from src.astro.rule_engine import _has_graha_drishti, _has_yuti
+
+    chart = {
+        "ascendant_rashi": 1,
+        "grahas": {
+            "mars": {"rashi": 1, "house": 1},
+            "jupiter": {"rashi": 1, "house": 1},
+            "saturn": {"rashi": 4, "house": 4},
+        },
+    }
+    assert _has_yuti(chart, "mars", "jupiter") is True
+    assert _has_yuti(chart, "mars", "saturn") is False
+
+    # Mars in H1 aspects H4, H7, H8
+    assert _has_graha_drishti(chart, "mars", "saturn") is True  # H4
+    assert _has_graha_drishti(chart, "mars", 8) is True
+    assert _has_graha_drishti(chart, "mars", 5) is False
+
+    # Jupiter in H1 aspects H5, H7, H9
+    assert _has_graha_drishti(chart, "jupiter", 5) is True
+    assert _has_graha_drishti(chart, "jupiter", 9) is True
+    assert _has_graha_drishti(chart, "jupiter", 4) is False
+
+    # Saturn in H4 aspects 3rd (H6), 7th (H10), 10th (H1)
+    assert _has_graha_drishti(chart, "saturn", "lagna") is True
+    assert _has_graha_drishti(chart, "saturn", 6) is True
+    assert _has_graha_drishti(chart, "saturn", 10) is True
+
+
+def test_anchor_relative_yogas_sunapha_vesi_and_rejection():
+    """Verify Sunapha (2nd from Moon) and Vesi (2nd from Sun) match when present and reject when absent."""
+    corpus = {
+        "rules": [
+            {
+                "id": "SYN_SUNAPHA",
+                "source": {"book": "BPHS", "ch": 37, "v": "1"},
+                "chapter_title": "Chandr Yogas",
+                "subject": "Sunapha Yoga",
+                "statement_type": "effect",
+                "condition_text": "A Grah other than Sūrya is in the 2nd from Candr.",
+                "effect_text": "Self-earned wealth and intelligence.",
+                "effect_text_hi": "स्वयं के प्रयास से धन और बुद्धि मिलती है।",
+                "houses": [],
+                "planets": ["moon"],
+                "signs": [],
+                "groups": [],
+                "domains": ["finance"],
+                "confidence": "high",
+                "note": "Sunapha",
+            },
+            {
+                "id": "SYN_VESI",
+                "source": {"book": "BPHS", "ch": 38, "v": "1"},
+                "chapter_title": "Sūrya Yogas",
+                "subject": "Vesi Yoga",
+                "statement_type": "effect",
+                "condition_text": "A Grah other than Candr is in the 2nd from Sūrya.",
+                "effect_text": "Truthful and balanced.",
+                "effect_text_hi": "सत्यवादी और संतुलित स्वभाव।",
+                "houses": [],
+                "planets": ["sun"],
+                "signs": [],
+                "groups": [],
+                "domains": ["career"],
+                "confidence": "high",
+                "note": "Vesi",
+            },
+        ],
+        "reference_profiles": {"bhavas": [], "grahas": []},
+        "sources_loaded": ["synthetic.json"],
+        "definition_effects": {},
+    }
+
+    # Moon in H4, Jupiter in H5 (2nd from Moon) -> Sunapha matches; Sun in H1, nothing in H2 -> Vesi rejected
+    chart = {
+        "ascendant_rashi": 1,
+        "grahas": {
+            "sun": {"rashi": 1, "house": 1},
+            "moon": {"rashi": 4, "house": 4},
+            "jupiter": {"rashi": 5, "house": 5},
+        },
+    }
+    res = match_rules(chart, question="finance and career", corpus=corpus)
+    ids = {r["id"] for r in res["matched_rules"]}
+    assert "SYN_SUNAPHA" in ids
+    assert "SYN_VESI" not in ids
+
+
+def test_dignity_and_missing_optional_fields_not_hallucinated():
+    """Verify dignity matching and unverified_missing_chart_fields when Navamsha/AtmaKaraka absent."""
+    from src.astro.rule_engine import _planet_dignity_matches
+
+    chart = {
+        "ascendant_rashi": 5,
+        "grahas": {
+            "sun": {"rashi": 5, "house": 1, "combust": False},
+            "jupiter": {"rashi": 4, "house": 12},
+        },
+    }
+    assert _planet_dignity_matches(chart, "sun", {"own"}) is True
+    assert _planet_dignity_matches(chart, "jupiter", {"exalted"}) is True
+    assert _planet_dignity_matches(chart, "jupiter", {"debilitated"}) is False
+
+    corpus = {
+        "rules": [
+            {
+                "id": "SYN_NAV_ONLY",
+                "source": {"book": "BPHS", "ch": 39, "v": "6"},
+                "chapter_title": "Karaka",
+                "subject": "Navamsha rule",
+                "statement_type": "rule",
+                "condition_text": "Atma Karak is in own Navāńś.",
+                "effect_text": "High status.",
+                "effect_text_hi": None,
+                "houses": [1],
+                "planets": ["sun"],
+                "signs": [],
+                "groups": [],
+                "domains": ["career"],
+                "confidence": "medium",
+                "note": "Needs Navamsha",
+            }
+        ],
+        "reference_profiles": {"bhavas": [], "grahas": []},
+        "sources_loaded": ["synthetic.json"],
+        "definition_effects": {},
+    }
+    res = match_rules(chart, question="career", corpus=corpus)
+    assert res["matched_rules"][0]["condition_status"] == "unverified_missing_chart_fields"
