@@ -144,8 +144,26 @@ def _match_kundali_classical_rules(
         ayanamsa_id=k.get("ayanamsa_id") or "lahiri_chitra_paksha",
         node_calc=k.get("node_calc") or "mean_node",
     )
+    state_dump = state.model_dump()
+    try:
+        from src.astro.charakarakas import compute_charakarakas
+
+        ck_input = {
+            p: (g.rashi, g.degree_in_rashi)
+            for p, g in state.grahas.items()
+            if p not in ("rahu", "ketu")
+        }
+        ck_res = compute_charakarakas(ck_input)
+        state_dump["chara_karakas"] = {
+            a.karaka_name.replace(" ", ""): a.planet for a in ck_res.assignments
+        }
+        if ck_res.assignments:
+            state_dump["atma_karaka"] = ck_res.assignments[0].planet
+    except Exception:
+        pass
+
     res = match_rules(
-        chart_data={"state": state.model_dump()},
+        chart_data={"state": state_dump},
         question=question,
         is_prashna=is_prashna,
         lang=lang,
