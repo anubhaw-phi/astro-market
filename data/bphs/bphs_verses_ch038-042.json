@@ -1,0 +1,5208 @@
+{
+  "meta": {
+    "book": "BPHS",
+    "schema_version": "2.0",
+    "part": "3 of 3",
+    "chapters": [
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "source_pdf": "brihat_parashara_hora_shastra_english_v.pdf",
+    "verse_numbering": "Paragraph (verse-group) numbers as printed in the PDF.",
+    "statement_types": [
+      "effect",
+      "rule",
+      "definition",
+      "list",
+      "narrative"
+    ],
+    "groups_note": "'groups' holds house/sign category terms named in the verse (kendra, kon, panaphara, apoklima, upachaya, movable, fixed, dual); 'houses' holds only houses named explicitly.",
+    "sanskrit_terms_note": "Terms as printed in the verse group the entry belongs to.",
+    "domain_vocabulary": [
+      "career",
+      "business",
+      "finance",
+      "education",
+      "marriage",
+      "relationships",
+      "family",
+      "children",
+      "health",
+      "property",
+      "travel",
+      "foreign",
+      "legal",
+      "spirituality",
+      "government",
+      "obstacles"
+    ]
+  },
+  "entries": [
+    {
+      "id": "BPHS_V_038_001_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 38,
+        "v": "1"
+      },
+      "chapter_title": "Sūrya's Yogas",
+      "subject": "Vesi Yog",
+      "statement_type": "definition",
+      "condition_text": "A Grah other than Candr is in the 2nd from Sūrya.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        2
+      ],
+      "planets": [
+        "sun"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Vesi",
+        "Vosi",
+        "Abhayachari",
+        "Yog",
+        "Candr",
+        "Grah",
+        "Mangal",
+        "Sūrya",
+        "Ubhayachari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "The verse heading prints 'Abhayachari' and the text prints 'Ubhayachari'."
+    },
+    {
+      "id": "BPHS_V_038_001_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 38,
+        "v": "1"
+      },
+      "chapter_title": "Sūrya's Yogas",
+      "subject": "Vosi Yog",
+      "statement_type": "definition",
+      "condition_text": "A Grah other than Candr is in the 12th from Sūrya.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        12
+      ],
+      "planets": [
+        "sun"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Vesi",
+        "Vosi",
+        "Abhayachari",
+        "Yog",
+        "Candr",
+        "Grah",
+        "Mangal",
+        "Sūrya",
+        "Ubhayachari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_038_001_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 38,
+        "v": "1"
+      },
+      "chapter_title": "Sūrya's Yogas",
+      "subject": "Ubhayachari Yog",
+      "statement_type": "definition",
+      "condition_text": "A Grah other than Candr is in both the 2nd and the 12th from Sūrya.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        2,
+        12
+      ],
+      "planets": [
+        "sun"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Vesi",
+        "Vosi",
+        "Abhayachari",
+        "Yog",
+        "Candr",
+        "Grah",
+        "Mangal",
+        "Sūrya",
+        "Ubhayachari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "The verse heading prints 'Abhayachari' and the text prints 'Ubhayachari'."
+    },
+    {
+      "id": "BPHS_V_038_002_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 38,
+        "v": "2-3"
+      },
+      "chapter_title": "Sūrya's Yogas",
+      "subject": "Vesi Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Vesi Yog.",
+      "effect_text": "Even-sighted, truthful, long-bodied, indolent, happy, with negligible wealth.",
+      "effect_text_hi": "समदर्शी, सच्चा, लंबा शरीर, आलसी, सुखी, पर धन नगण्य।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Vesi",
+        "Vosi",
+        "Ubhayachari",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_038_002_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 38,
+        "v": "2-3"
+      },
+      "chapter_title": "Sūrya's Yogas",
+      "subject": "Vosi Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Vosi Yog.",
+      "effect_text": "Skilful, charitable; fame, learning and strength.",
+      "effect_text_hi": "कुशल, दानी; यश, विद्या और बल।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education"
+      ],
+      "sanskrit_terms": [
+        "Vesi",
+        "Vosi",
+        "Ubhayachari",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_038_002_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 38,
+        "v": "2-3"
+      },
+      "chapter_title": "Sūrya's Yogas",
+      "subject": "Ubhayachari Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Ubhayachari Yog.",
+      "effect_text": "A king or equal to a king, and happy.",
+      "effect_text_hi": "राजा या राजा के समान और सुखी।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Vesi",
+        "Vosi",
+        "Ubhayachari",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_038_004",
+      "source": {
+        "book": "BPHS",
+        "ch": 38,
+        "v": "4"
+      },
+      "chapter_title": "Sūrya's Yogas",
+      "subject": "Benefic and malefic formation of Vesi, Vosi, Ubhayachari",
+      "statement_type": "rule",
+      "condition_text": "The Yog is formed by benefics, or by malefics.",
+      "effect_text": "Benefics forming Vesi, Vosi or Ubhayachari give the effects stated above; malefics produce contrary effects.",
+      "effect_text_hi": "शुभ ग्रहों से बने वेशि, वाशि, उभयचरी योग ऊपर बताए फल देते हैं; पाप ग्रहों से बने हों तो उलटे फल।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Vesi",
+        "Vosi",
+        "Ubhayachari",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_001",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "1-2"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Introduction to Raj Yogas",
+      "statement_type": "narrative",
+      "condition_text": null,
+      "effect_text": "The Raj Yogas, which make one entitled to royal honour, are narrated; they were once told to Parvati by Lord Shiva.",
+      "effect_text_hi": "राजयोग बताए जाते हैं जो राजकीय सम्मान दिलाते हैं; ये कभी शिवजी ने पार्वती को बताए थे।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Raj Yog",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_003_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "3-5"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Raj Yog sources",
+      "statement_type": "rule",
+      "condition_text": "Raj Yogas are judged from the Karakāńś Lagn and the natal Lagn: the pair Atma Karak and Putr Karak, and the pair natal Lagn's lord and Putr's lord.",
+      "effect_text": "Raj Yogas arise from the Atma Karak–Putr Karak pair (from Karakāńś Lagn) and the Lagn lord–Putr lord pair (from natal Lagn).",
+      "effect_text_hi": "राजयोग कारकांश लग्न और जन्म लग्न से देखे जाते हैं: आत्मकारक-पुत्रकारक की जोड़ी और लग्नेश-पंचमेश की जोड़ी।",
+      "houses": [
+        1,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Raj Yog",
+        "Yog",
+        "Karakāńś",
+        "Lagn",
+        "Atma Karak",
+        "Putr",
+        "Putr Karak"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_003_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "3-5"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Strength of Raj Yog results",
+      "statement_type": "rule",
+      "condition_text": "Raj Yog from such association.",
+      "effect_text": "The effects are full, half or a quarter according to the strength of the Grahas.",
+      "effect_text_hi": "ऐसे संबंध के फल ग्रहों की ताकत के अनुसार पूरे, आधे या चौथाई मिलते हैं।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Raj Yog",
+        "Yog",
+        "Karakāńś",
+        "Lagn",
+        "Atma Karak",
+        "Putr",
+        "Putr Karak"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_006_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "6-7"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Maha Raj Yog by exchange",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord and Putr's lord exchange Rāśis.",
+      "effect_text": "Maha Raj Yog is produced; the native is famous and happy.",
+      "effect_text_hi": "महाराजयोग बनता है; जातक प्रसिद्ध और सुखी होता है।",
+      "houses": [
+        1,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Maha Raj Yog",
+        "Raj Yog",
+        "Yog",
+        "Lagn",
+        "Putr",
+        "Rāśi",
+        "Atma Karak",
+        "Putr Karak",
+        "Navāńś",
+        "Drishti"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_006_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "6-7"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Maha Raj Yog by Atma Karak and Putr Karak",
+      "statement_type": "effect",
+      "condition_text": "Atma Karak and Putr Karak (Char) are in Lagn, Putr Bhava, an exaltation Rāśi, own Rāśi or own Navāńś, receiving Drishti from a benefic.",
+      "effect_text": "Maha Raj Yog is produced; the native is famous and happy.",
+      "effect_text_hi": "महाराजयोग बनता है; जातक प्रसिद्ध और सुखी होता है।",
+      "houses": [
+        1,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Maha Raj Yog",
+        "Raj Yog",
+        "Yog",
+        "Lagn",
+        "Putr",
+        "Rāśi",
+        "Atma Karak",
+        "Putr Karak",
+        "Navāńś",
+        "Drishti"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_008",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "8"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Raj Yog by Lagn lord and Atma Karak",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord and Atma Karak are in Tanu, Putr or Yuvati Bhava, yuti with or aspected by a benefic.",
+      "effect_text": "A Raj Yog is formed.",
+      "effect_text_hi": "राजयोग बनता है।",
+      "houses": [
+        1,
+        5,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Atma Karak",
+        "Tanu",
+        "Putr",
+        "Yuvati",
+        "Drishti",
+        "Raj Yog",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_009_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "9-10"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Benefics from Lagn lord or Atma Karak",
+      "statement_type": "effect",
+      "condition_text": "Benefics are in the 2nd, 4th and 5th counted from Lagn's lord or from the Atma Karak Rāśi.",
+      "effect_text": "One becomes a king.",
+      "effect_text_hi": "राजा बनता है।",
+      "houses": [
+        2,
+        4,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Atma Karak",
+        "Rāśi"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_009_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "9-10"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Malefics from Lagn lord or Atma Karak",
+      "statement_type": "effect",
+      "condition_text": "Malefics are in the 3rd and 6th from Lagn's lord or from the Atma Karak Rāśi.",
+      "effect_text": "One becomes a king.",
+      "effect_text_hi": "राजा बनता है।",
+      "houses": [
+        3,
+        6
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Atma Karak",
+        "Rāśi"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_011",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "11"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Royal circles through Śukr",
+      "statement_type": "effect",
+      "condition_text": "Śukr is the Karakāńś, or in the 5th from it, or in Lagn, or in Arudh Lagn, with Drishti from or yuti with Guru or Candr.",
+      "effect_text": "One is related to royal circles.",
+      "effect_text_hi": "राजदरबार/शासन से जुड़ाव।",
+      "houses": [
+        1,
+        5
+      ],
+      "planets": [
+        "venus",
+        "jupiter",
+        "moon"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Śukr",
+        "Karakāńś",
+        "Lagn",
+        "Arudh Lagn",
+        "Drishti",
+        "Guru",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_012",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "12"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Single Grah aspecting a Lagn",
+      "statement_type": "effect",
+      "condition_text": "A single Grah gives Drishti to the natal Lagn, Hora Lagn or Ghatik Lagn.",
+      "effect_text": "The native becomes a king.",
+      "effect_text_hi": "जातक राजा बनता है।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Drishti",
+        "Lagn",
+        "Hora",
+        "Hora Lagn",
+        "Ghatik Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_013_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "13-14"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Shad Vargas of Lagn",
+      "statement_type": "effect",
+      "condition_text": "The Shad Vargas of Lagn are occupied by, or receive Drishti from, one and the same Grah.",
+      "effect_text": "A Raj Yog is doubtlessly formed.",
+      "effect_text_hi": "लग्न के षड्वर्ग एक ही ग्रह से अधिष्ठित या दृष्ट हों तो निश्चित राजयोग बनता है।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Shad Vargas",
+        "Lagn",
+        "Drishti",
+        "Grah",
+        "Raj Yog",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_013_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "13-14"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Strength of Drishti in the Shad Varga Yog",
+      "statement_type": "rule",
+      "condition_text": "The Drishti is full, half or one-fourth.",
+      "effect_text": "Results are full, medium and negligible respectively.",
+      "effect_text_hi": "दृष्टि पूर्ण, आधी या चौथाई हो तो फल क्रमशः पूरा, मध्यम और नगण्य।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Shad Vargas",
+        "Lagn",
+        "Drishti",
+        "Grah",
+        "Raj Yog",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_015_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "15"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Three Lagnas with exalted Grahas",
+      "statement_type": "effect",
+      "condition_text": "The 3 Lagnas (natal, Hora and Ghatik) are occupied by Grahas in exaltation or own Rāśi.",
+      "effect_text": "Raj Yog is formed.",
+      "effect_text_hi": "जन्म, होरा और घटी लग्न उच्च या स्वराशि के ग्रहों से अधिष्ठित हों तो राजयोग।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Hora",
+        "Grah",
+        "Rāśi",
+        "Dreshkan",
+        "Navāńś",
+        "Raj Yog",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_015_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "15"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Natal, Dreshkan and Navāńś Lagn with exalted Grahas",
+      "statement_type": "effect",
+      "condition_text": "The natal Lagn, the Dreshkan Lagn and the Navāńś Lagn have exalted Grahas.",
+      "effect_text": "Raj Yog is formed.",
+      "effect_text_hi": "जन्म, द्रेष्काण और नवांश लग्न में उच्च ग्रह हों तो राजयोग।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Hora",
+        "Grah",
+        "Rāśi",
+        "Dreshkan",
+        "Navāńś",
+        "Raj Yog",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_016",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "16"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Candr and benefic in Arudh Lagn with Guru in 2nd",
+      "statement_type": "effect",
+      "condition_text": "Candr and a benefic are in the Arudh Lagn, Guru is in the 2nd from the natal Lagn, and both places receive Drishti from exalted or own-Rāśi Grahas.",
+      "effect_text": "There will be a Raj Yog.",
+      "effect_text_hi": "राजयोग बनता है।",
+      "houses": [
+        2
+      ],
+      "planets": [
+        "moon",
+        "jupiter"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Candr",
+        "Guru",
+        "Lagn",
+        "Drishti",
+        "Grah",
+        "Rāśi",
+        "Raj Yog",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "The verse prints 'Arudh Lang' for Arudh Lagn."
+    },
+    {
+      "id": "BPHS_V_039_017",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "17"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Benefics in Lagn, Dhan, Bandhu; malefic in Sahaj",
+      "statement_type": "effect",
+      "condition_text": "Lagn, Dhan and Bandhu Bhava are occupied by benefics while a malefic is in Sahaj Bhava.",
+      "effect_text": "One becomes a king or equal to a king.",
+      "effect_text_hi": "राजा या राजा के समान बनता है।",
+      "houses": [
+        1,
+        2,
+        4,
+        3
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Dhan",
+        "Bandhu",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_018",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "18"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Exalted Candr, Guru, Śukr or Budh in Dhan",
+      "statement_type": "effect",
+      "condition_text": "One of Candr, Guru, Śukr and Budh is exalted in Dhan Bhava.",
+      "effect_text": "The native will be wealthy.",
+      "effect_text_hi": "जातक धनी होता है।",
+      "houses": [
+        2
+      ],
+      "planets": [
+        "moon",
+        "jupiter",
+        "venus",
+        "mercury"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Candr",
+        "Guru",
+        "Śukr",
+        "Budh",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_019",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "19"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Debilitated Grahas in Ari, Randhr, Sahaj with strong Lagn lord",
+      "statement_type": "effect",
+      "condition_text": "Ari, Randhr and Sahaj Bhava are occupied by debilitated Grahas while Lagn's lord is exalted or in own Bhava and aspects Lagn.",
+      "effect_text": "There is a Raj Yog.",
+      "effect_text_hi": "राजयोग बनता है।",
+      "houses": [
+        6,
+        8,
+        3,
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Ari",
+        "Randhr",
+        "Sahaj",
+        "Grah",
+        "Lagn",
+        "Drishti",
+        "Raj Yog",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_020",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "20"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Weak lords of Ari, Randhr, Vyaya with strong Lagn lord",
+      "statement_type": "effect",
+      "condition_text": "The lords of Ari, Randhr and Vyaya are in fall, inimical Rāśis or combustion, while Lagn's lord in own or exaltation Rāśi aspects Lagn.",
+      "effect_text": "A Raj Yog is formed.",
+      "effect_text_hi": "राजयोग बनता है।",
+      "houses": [
+        6,
+        8,
+        12,
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Raj Yog",
+        "Yog",
+        "Ari",
+        "Randhr",
+        "Vyaya",
+        "Rāśi",
+        "Lagn",
+        "Drishti"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_021_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "21"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Karm lord aspecting Lagn",
+      "statement_type": "effect",
+      "condition_text": "Karm's lord, placed in own Bhava or exaltation Rāśi, gives Drishti to Lagn.",
+      "effect_text": "A Raj Yog is formed.",
+      "effect_text_hi": "राजयोग बनता है।",
+      "houses": [
+        10,
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Rāśi",
+        "Drishti",
+        "Lagn",
+        "Raj Yog",
+        "Yog",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_021_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "21"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Benefics in Kendras",
+      "statement_type": "effect",
+      "condition_text": "Benefics are in Kendras.",
+      "effect_text": "A Raj Yog is formed (similar to the previous case).",
+      "effect_text_hi": "राजयोग बनता है (पिछले मामले जैसा)।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Rāśi",
+        "Drishti",
+        "Lagn",
+        "Raj Yog",
+        "Yog",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_022_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "22"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Atma Karak in a benefic's Rāśi or Navāńś",
+      "statement_type": "effect",
+      "condition_text": "The Atma Karak Grah is in a benefic's Rāśi or Navāńś.",
+      "effect_text": "The native will be wealthy.",
+      "effect_text_hi": "जातक धनी होता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Atma Karak",
+        "Grah",
+        "Rāśi",
+        "Navāńś",
+        "Kendr",
+        "Karakāńś",
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_022_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "22"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Benefics in Kendras from Karakāńś Lagn",
+      "statement_type": "effect",
+      "condition_text": "Benefics are in Kendras from Karakāńś Lagn.",
+      "effect_text": "One becomes a king.",
+      "effect_text_hi": "राजा बनता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Atma Karak",
+        "Grah",
+        "Rāśi",
+        "Navāńś",
+        "Kendr",
+        "Karakāńś",
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_023",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "23"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Arudh Lagn and Dar Pad relation",
+      "statement_type": "effect",
+      "condition_text": "Arudh Lagn and Dar Pad are in mutual Kendras, or mutual Sahaj/Labh Bhavas, or mutual Konas.",
+      "effect_text": "The native doubtlessly becomes a king.",
+      "effect_text_hi": "निश्चित रूप से राजा बनता है।",
+      "houses": [
+        3,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Arudh Lagn",
+        "Lagn",
+        "Dar Pad",
+        "Kendr",
+        "Sahaj",
+        "Labh",
+        "Kon"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_024",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "24"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Lagns aspected by exalted Grahas",
+      "statement_type": "effect",
+      "condition_text": "Two or all of the Bhava, Hora and Ghatik Lagnas receive Drishti from exalted Grahas.",
+      "effect_text": "A Raj Yog is formed.",
+      "effect_text_hi": "राजयोग बनता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Hora",
+        "Ghatik Lagn",
+        "Lagn",
+        "Drishti",
+        "Grah",
+        "Raj Yog",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_025",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "25"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Lagns with Dreshkanas and Navāńśas aspected",
+      "statement_type": "effect",
+      "condition_text": "The Bhava, Hora and Ghatik Lagnas with their Dreshkanas and Navāńśas, or with their Navāńśas only, or with their Dreshkanas only, receive Drishti from a Grah.",
+      "effect_text": "A Raj Yog is formed.",
+      "effect_text_hi": "राजयोग बनता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Hora",
+        "Ghatik Lagn",
+        "Lagn",
+        "Dreshkan",
+        "Navāńś",
+        "Drishti",
+        "Grah",
+        "Raj Yog",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_026_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "26-27"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Arudh Pad with exalted Grah",
+      "statement_type": "effect",
+      "condition_text": "Arudh Pad is occupied by an exalted Grah (particularly exalted Candr), or by Guru and/or Śukr (exalted or not), and no malefic Argala acts on it.",
+      "effect_text": "The native becomes a king.",
+      "effect_text_hi": "जातक राजा बनता है।",
+      "houses": [],
+      "planets": [
+        "moon",
+        "jupiter",
+        "venus"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Arudh Pad",
+        "Grah",
+        "Candr",
+        "Guru",
+        "Śukr",
+        "Argala",
+        "Rāśi",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_026_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "26-27"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Arudh Pad in benefic Rāśi with Candr",
+      "statement_type": "effect",
+      "condition_text": "Arudh Pad is a benefic Rāśi containing Candr while Guru is in Dhan Bhava.",
+      "effect_text": "The same effect (becoming a king) prevails.",
+      "effect_text_hi": "वही फल (राजा बनना) मिलता है।",
+      "houses": [
+        2
+      ],
+      "planets": [
+        "moon",
+        "jupiter"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Arudh Pad",
+        "Grah",
+        "Candr",
+        "Guru",
+        "Śukr",
+        "Argala",
+        "Rāśi",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_028",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "28"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Debilitated lord of Ari, Randhr or Vyaya aspecting Lagn",
+      "statement_type": "effect",
+      "condition_text": "One of the lords of Ari, Randhr and Vyaya is debilitated and gives Drishti to Lagn.",
+      "effect_text": "There will be a Raj Yog.",
+      "effect_text_hi": "राजयोग बनता है।",
+      "houses": [
+        6,
+        8,
+        12,
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Ari",
+        "Randhr",
+        "Vyaya",
+        "Drishti",
+        "Lagn",
+        "Raj Yog",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_029_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "29-31"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Lord of Bandhu, Karm, Dhan or Labh aspecting Lagn",
+      "statement_type": "effect",
+      "condition_text": "A Grah ruling Bandhu, Karm, Dhan or Labh gives Drishti to Lagn, Śukr gives Drishti to the 11th from Arudh Lagn, and Arudh Lagn is occupied by a benefic.",
+      "effect_text": "The native becomes a king.",
+      "effect_text_hi": "जातक राजा बनता है।",
+      "houses": [
+        4,
+        10,
+        2,
+        11,
+        1
+      ],
+      "planets": [
+        "venus"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Bandhu",
+        "Karm",
+        "Dhan",
+        "Labh",
+        "Drishti",
+        "Lagn",
+        "Śukr",
+        "Arudh Lagn",
+        "Ari",
+        "Randhr",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_029_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "29-31"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Debilitated Grah in Ari or Randhr aspecting Lagn",
+      "statement_type": "effect",
+      "condition_text": "A debilitated Grah placed in Ari or Randhr Bhava gives Drishti to Lagn.",
+      "effect_text": "The same effect (becoming a king) is obtained.",
+      "effect_text_hi": "वही फल (राजा बनना) मिलता है।",
+      "houses": [
+        6,
+        8,
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Bandhu",
+        "Karm",
+        "Dhan",
+        "Labh",
+        "Drishti",
+        "Lagn",
+        "Śukr",
+        "Arudh Lagn",
+        "Ari",
+        "Randhr",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_029_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "29-31"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Debilitated Grah in Sahaj or Labh aspecting Lagn",
+      "statement_type": "effect",
+      "condition_text": "A debilitated Grah placed in Sahaj or Labh Bhava gives Drishti to Lagn.",
+      "effect_text": "A similar result prevails.",
+      "effect_text_hi": "वैसा ही फल मिलता है।",
+      "houses": [
+        3,
+        11,
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Bandhu",
+        "Karm",
+        "Dhan",
+        "Labh",
+        "Drishti",
+        "Lagn",
+        "Śukr",
+        "Arudh Lagn",
+        "Ari",
+        "Randhr",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_032",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "32"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Introduction to dignity-based Raj Yogas",
+      "statement_type": "narrative",
+      "condition_text": null,
+      "effect_text": "Raj Yogas based on Grahas with different dignities, and on their Drishtis and Yutis, are told next.",
+      "effect_text_hi": "अब ग्रहों की अलग-अलग गरिमा, दृष्टि और युति पर आधारित राजयोग बताए जाते हैं।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Raj Yog",
+        "Yog",
+        "Grah",
+        "Drishti",
+        "Yuti"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_033_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "33-34"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Dharm lord and Putr lord with mutual Drishti",
+      "statement_type": "effect",
+      "condition_text": "Dharm's lord (akin to a minister) and Putr's lord (more especially) give Drishti to each other.",
+      "effect_text": "The native obtains a kingdom.",
+      "effect_text_hi": "दोनों एक-दूसरे को देखें तो जातक को राज्य मिलता है।",
+      "houses": [
+        9,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Putr",
+        "Grah",
+        "Drishti"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_033_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "33-34"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Dharm lord and Putr lord yuti or mutually 7th",
+      "statement_type": "effect",
+      "condition_text": "Dharm's lord and Putr's lord are yuti in any Bhava, or placed in mutually 7th places.",
+      "effect_text": "One born of a royal scion becomes a king.",
+      "effect_text_hi": "राजवंश में जन्मा व्यक्ति राजा बनता है।",
+      "houses": [
+        9,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Putr",
+        "Grah",
+        "Drishti"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_035",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "35"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Exchange of Bandhu and Karm lords",
+      "statement_type": "effect",
+      "condition_text": "Bandhu's lord is in Karm Bhava, Karm's lord is in Bandhu Bhava, and both give Drishti to Putr's and Dharm's lords.",
+      "effect_text": "The native attains a kingdom.",
+      "effect_text_hi": "जातक को राज्य मिलता है।",
+      "houses": [
+        4,
+        10,
+        5,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Bandhu",
+        "Karm",
+        "Grah",
+        "Drishti",
+        "Putr",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_036",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "36"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Lords of Putr, Karm, Bandhu, Lagn in Dharm",
+      "statement_type": "effect",
+      "condition_text": "The lords of Putr, Karm, Bandhu and Lagn are yuti in Dharm Bhava.",
+      "effect_text": "One becomes a ruler whose fame spreads in the four directions.",
+      "effect_text_hi": "चारों दिशाओं में यश वाला शासक बनता है।",
+      "houses": [
+        5,
+        10,
+        4,
+        1,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Karm",
+        "Bandhu",
+        "Lagn",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_037",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "37"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Bandhu or Karm lord joins Putr or Dharm lord",
+      "statement_type": "effect",
+      "condition_text": "The lord of Bandhu or of Karm Bhava joins Putr's lord or Dharm's lord.",
+      "effect_text": "The native obtains a kingdom.",
+      "effect_text_hi": "जातक को राज्य मिलता है।",
+      "houses": [
+        4,
+        10,
+        5,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Bandhu",
+        "Karm",
+        "Putr",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_038",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "38"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Putr lord in Lagn, Bandhu or Karm",
+      "statement_type": "effect",
+      "condition_text": "Putr's lord is in Lagn, Bandhu or Karm Bhava, yuti with Dharm's lord or Lagn's lord.",
+      "effect_text": "The native becomes a king.",
+      "effect_text_hi": "जातक राजा बनता है।",
+      "houses": [
+        5,
+        1,
+        4,
+        10,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Lagn",
+        "Bandhu",
+        "Karm",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_039",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "39"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Guru in own Rāśi as Dharm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Guru is in his own Rāśi which is also Dharm Bhava, yuti with Śukr or Putr's lord.",
+      "effect_text": "The native obtains royal status.",
+      "effect_text_hi": "जातक को राजकीय पद मिलता है।",
+      "houses": [
+        9,
+        5
+      ],
+      "planets": [
+        "jupiter",
+        "venus"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Guru",
+        "Rāśi",
+        "Dharm",
+        "Śukr",
+        "Putr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_040",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "40"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Birth in the auspicious time near mid-day or mid-night",
+      "statement_type": "effect",
+      "condition_text": "Birth falls within two and a half Ghatis from mid-day or from mid-night.",
+      "effect_text": "The native becomes a king or equal to one.",
+      "effect_text_hi": "जातक राजा या उसके समान बनता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Ghati"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Two and a half Ghatis is as printed; the verse does not say before or after mid-day or mid-night."
+    },
+    {
+      "id": "BPHS_V_039_041",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "41"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Candr and Śukr in Sahaj and Labh",
+      "statement_type": "effect",
+      "condition_text": "Candr and Śukr are mutually in Sahaj and Labh Bhava and aspect each other, 'while they are placed elsewhere' (as printed).",
+      "effect_text": "A Raj Yog is obtained.",
+      "effect_text_hi": "राजयोग बनता है।",
+      "houses": [
+        3,
+        11
+      ],
+      "planets": [
+        "moon",
+        "venus"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Candr",
+        "Śukr",
+        "Sahaj",
+        "Labh",
+        "Drishti",
+        "Raj Yog",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "unclear",
+      "note": "The phrase 'while they are placed elsewhere' contradicts the placement in Sahaj and Labh; kept as printed and not reconciled."
+    },
+    {
+      "id": "BPHS_V_039_042",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "42"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Strong Vargottāńś Candr aspected by four or more Grahas",
+      "statement_type": "effect",
+      "condition_text": "Candr, endowed with strength, is Vargottāńś and receives Drishti from four or more Grahas.",
+      "effect_text": "The native becomes a king.",
+      "effect_text_hi": "जातक राजा बनता है।",
+      "houses": [],
+      "planets": [
+        "moon"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Candr",
+        "Drishti",
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_043",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "43"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Uttamāńś Lagn aspected by four or more Grahas",
+      "statement_type": "effect",
+      "condition_text": "Lagn is in Uttamāńś and receives Drishti from four or more Grahas, Candr not being one of them.",
+      "effect_text": "The native becomes a king.",
+      "effect_text_hi": "जातक राजा बनता है।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Uttamāńś",
+        "Drishti",
+        "Grah",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_044",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "44"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "One, two or three exalted Grahas",
+      "statement_type": "effect",
+      "condition_text": "One, two or three Grahas are in exaltation.",
+      "effect_text": "One of a royal scion becomes a king; another becomes equal to a king or wealthy.",
+      "effect_text_hi": "राजवंशी जातक राजा बनता है; दूसरा राजा के समान या धनी बनता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_045",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "45"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Four or five Grahas exalted or in Mooltrikon",
+      "statement_type": "effect",
+      "condition_text": "Four or five Grahas occupy their exaltation or Mooltrikon Rāśis.",
+      "effect_text": "Even a person of base birth becomes a king.",
+      "effect_text_hi": "निम्न कुल में जन्मा व्यक्ति भी राजा बनता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Rāśi",
+        "Mooltrikon"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_046",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "46"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Six exalted Grahas",
+      "statement_type": "effect",
+      "condition_text": "Six Grahas are exalted.",
+      "effect_text": "The native becomes an emperor and enjoys various kinds of royal paraphernalia.",
+      "effect_text_hi": "जातक सम्राट बनता है और राजसी साज-सामान भोगता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_047",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "47"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Exalted Guru, Śukr or Budh with a benefic in Kendr",
+      "statement_type": "effect",
+      "condition_text": "One of Guru, Śukr and Budh is exalted while a benefic is in a Kendr.",
+      "effect_text": "The native becomes a king or equal to one.",
+      "effect_text_hi": "जातक राजा या उसके समान बनता है।",
+      "houses": [],
+      "planets": [
+        "jupiter",
+        "venus",
+        "mercury"
+      ],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Guru",
+        "Śukr",
+        "Budh",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_039_048",
+      "source": {
+        "book": "BPHS",
+        "ch": 39,
+        "v": "48"
+      },
+      "chapter_title": "Raj Yog",
+      "subject": "Benefics in Kendras, malefics in Sahaj, Ari, Labh",
+      "statement_type": "effect",
+      "condition_text": "All benefics are in Kendras while malefics are in Sahaj, Ari and Labh Bhava.",
+      "effect_text": "Though of mean descent, the native ascends the throne.",
+      "effect_text_hi": "नीच कुल का होकर भी सिंहासन पाता है।",
+      "houses": [
+        3,
+        6,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Sahaj",
+        "Ari",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_040_001",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "1"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Karm lord with Amatya Karak or its dispositor",
+      "statement_type": "effect",
+      "condition_text": "Karm's lord is yuti with, or aspected by, the dispositor of Amatya Karak, or by Amatya Karak himself.",
+      "effect_text": "The native will be a chief in the king's court.",
+      "effect_text_hi": "जातक राजदरबार में प्रमुख बनता है।",
+      "houses": [
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Drishti",
+        "Amatya Karak"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_040_002",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "2"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Karm and Labh free of malefics",
+      "statement_type": "effect",
+      "condition_text": "Karm and Labh Bhava have no malefic occupation or malefic Drishti, and Labh Bhava receives Drishti from its own lord.",
+      "effect_text": "The native will be a chief in the king's court.",
+      "effect_text_hi": "जातक राजदरबार में प्रमुख बनता है।",
+      "houses": [
+        10,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Labh",
+        "Drishti"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_040_003",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "3"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Amatya Karak with dispositor of Atma Karak",
+      "statement_type": "effect",
+      "condition_text": "Amatya Karak and the dispositor of Atma Karak are together.",
+      "effect_text": "Great intelligence; the native will be a king's minister.",
+      "effect_text_hi": "बहुत बुद्धिमान; राजा का मंत्री बनता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Amatya Karak",
+        "Atma Karak"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "The verse adds that 'Karakendr' means the dispositor of Atma Karak and 'Amatyesa' means the dispositor of Amatya Karak."
+    },
+    {
+      "id": "BPHS_V_040_004",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "4"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Strong Atma Karak or well-placed Amatya Karak",
+      "statement_type": "effect",
+      "condition_text": "Atma Karak is strong and with a benefic, or Amatya Karak is in own Bhava or exaltation.",
+      "effect_text": "One surely becomes a king's minister.",
+      "effect_text_hi": "निश्चित ही राजा का मंत्री बनता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Atma Karak",
+        "Amatya Karak"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_040_005",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "5"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Atma Karak in Tanu, Putr or Dharm",
+      "statement_type": "effect",
+      "condition_text": "Atma Karak is in Tanu, Putr or Dharm Bhava.",
+      "effect_text": "Without doubt one becomes a king's minister and famous.",
+      "effect_text_hi": "निस्संदेह राजा का मंत्री और प्रसिद्ध बनता है।",
+      "houses": [
+        1,
+        5,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Atma Karak",
+        "Tanu",
+        "Putr",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_040_006",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "6"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Atma Karak or Amatya Karak in Kendr or Kon",
+      "statement_type": "effect",
+      "condition_text": "Atma Karak or Amatya Karak is placed in a Kendr or a Kon.",
+      "effect_text": "The native gets royal mercy, royal patronage and happiness from it.",
+      "effect_text_hi": "राजा की कृपा, संरक्षण और उससे सुख मिलता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Atma Karak",
+        "Amatya Karak",
+        "Kendr",
+        "Kon"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_040_007",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "7"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Malefics from Atma Karak or Arudh Lagn",
+      "statement_type": "effect",
+      "condition_text": "Malefics are in the 3rd and 6th from Atma Karak or from Arudh Lagn, or in Sahaj and Ari Bhava.",
+      "effect_text": "One becomes an Army chief.",
+      "effect_text_hi": "सेनापति बनता है।",
+      "houses": [
+        3,
+        6
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Atma Karak",
+        "Arudh Lagn",
+        "Lagn",
+        "Sahaj",
+        "Ari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_040_008",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "8"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Atma Karak aspecting Dharm lord",
+      "statement_type": "effect",
+      "condition_text": "Atma Karak is in a Kendr, a Kon, exaltation or own Bhava and gives Drishti to Dharm's lord.",
+      "effect_text": "The native will be a king's minister.",
+      "effect_text_hi": "जातक राजा का मंत्री बनता है।",
+      "houses": [
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Atma Karak",
+        "Kendr",
+        "Kon",
+        "Drishti",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_040_009",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "9"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Candr's Rāśi lord as Atma Karak in Tanu",
+      "statement_type": "effect",
+      "condition_text": "The lord of the Rāśi where Candr is placed is the Atma Karak and is in Tanu Bhava with a benefic.",
+      "effect_text": "The native becomes a king's minister at an advanced age.",
+      "effect_text_hi": "जातक वृद्ध अवस्था में राजा का मंत्री बनता है।",
+      "houses": [
+        1
+      ],
+      "planets": [
+        "moon"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Rāśi",
+        "Candr",
+        "Atma Karak",
+        "Tanu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_040_010",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "10"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Atma Karak with a benefic in Putr, Yuvati, Karm or Dharm",
+      "statement_type": "effect",
+      "condition_text": "Atma Karak is in Putr, Yuvati, Karm or Dharm Bhava with a benefic.",
+      "effect_text": "One earns wealth through royal patronage.",
+      "effect_text_hi": "राजकीय संरक्षण से धन कमाता है।",
+      "houses": [
+        5,
+        7,
+        10,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Atma Karak",
+        "Putr",
+        "Yuvati",
+        "Karm",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_040_011",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "11"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Arudh of Dharm Bhava as Janm Lagn, or Atma Karak in Dharm",
+      "statement_type": "effect",
+      "condition_text": "The Arudh of Dharm Bhava is itself the Janm Lagn, or Atma Karak is placed in Dharm Bhava.",
+      "effect_text": "The native will be associated with royal circles.",
+      "effect_text_hi": "जातक का राजदरबार/शासन से जुड़ाव रहता है।",
+      "houses": [
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Janm Lagn",
+        "Lagn",
+        "Atma Karak"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_040_012",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "12"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Labh lord in Labh with Atma Karak and a benefic",
+      "statement_type": "effect",
+      "condition_text": "Labh Bhava is occupied by its own lord without malefic Drishti, and Atma Karak is yuti with a benefic.",
+      "effect_text": "One gains through royal association.",
+      "effect_text_hi": "राजकीय संबंध से लाभ होता है।",
+      "houses": [
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Labh",
+        "Drishti",
+        "Atma Karak"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_040_013",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "13"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Exchange of Karm and Lagn lords",
+      "statement_type": "effect",
+      "condition_text": "Karm's lord and Lagn's lord exchange Rāśis.",
+      "effect_text": "The native is associated with the king in a great manner.",
+      "effect_text_hi": "जातक राजा के साथ बड़े स्तर पर जुड़ा रहता है।",
+      "houses": [
+        10,
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Rāśi",
+        "Karm",
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_040_014",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "14"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Śukr and Candr in 4th from Karakāńś Lagn",
+      "statement_type": "effect",
+      "condition_text": "Śukr and Candr are in the 4th from Karakāńś Lagn.",
+      "effect_text": "The native will have royal insignia.",
+      "effect_text_hi": "जातक के पास राजकीय चिह्न/वैभव होता है।",
+      "houses": [
+        4
+      ],
+      "planets": [
+        "venus",
+        "moon"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Śukr",
+        "Candr",
+        "Karakāńś",
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_040_015",
+      "source": {
+        "book": "BPHS",
+        "ch": 40,
+        "v": "15"
+      },
+      "chapter_title": "Yogas For Royal Association",
+      "subject": "Lagn lord or Atma Karak with Putr lord",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord or Atma Karak is yuti with Putr's lord and is in a Kendr or a Kon.",
+      "effect_text": "The native will be a king or minister.",
+      "effect_text_hi": "जातक राजा या मंत्री बनता है।",
+      "houses": [
+        1,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Atma Karak",
+        "Putr",
+        "Kendr",
+        "Kon"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_001",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "1"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Introduction to wealth combinations",
+      "statement_type": "narrative",
+      "condition_text": null,
+      "effect_text": "Special combinations giving wealth are told; one born in these Yogas surely becomes wealthy.",
+      "effect_text_hi": "अब धन देने वाले विशेष योग बताए जाते हैं; इनमें जन्मा व्यक्ति निश्चित धनी होता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_002",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "2"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Great affluence: Śukr in own Putr",
+      "statement_type": "effect",
+      "condition_text": "A Rāśi of Śukr is Putr Bhava and Śukr occupies it, while Mangal is in Labh Bhava.",
+      "effect_text": "The native obtains great riches.",
+      "effect_text_hi": "जातक को बहुत धन मिलता है।",
+      "houses": [
+        5,
+        11
+      ],
+      "planets": [
+        "venus",
+        "mars"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Yog",
+        "Rāśi",
+        "Śukr",
+        "Putr",
+        "Mangal",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_003",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "3"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Great affluence: Budh in own Putr",
+      "statement_type": "effect",
+      "condition_text": "A Rāśi of Budh is Putr Bhava and Budh occupies it, while Labh Bhava is occupied by Candr, Mangal and Guru.",
+      "effect_text": "The native is very affluent.",
+      "effect_text_hi": "जातक बहुत समृद्ध होता है।",
+      "houses": [
+        5,
+        11
+      ],
+      "planets": [
+        "mercury",
+        "moon",
+        "mars",
+        "jupiter"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Rāśi",
+        "Budh",
+        "Putr",
+        "Labh",
+        "Candr",
+        "Mangal",
+        "Guru"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_004",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "4"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Great affluence: Sūrya in Simh as Putr",
+      "statement_type": "effect",
+      "condition_text": "Simh is Putr Bhava and Sūrya occupies it, while Śani, Candr and Guru are in Labh Bhava.",
+      "effect_text": "The native is very affluent.",
+      "effect_text_hi": "जातक बहुत समृद्ध होता है।",
+      "houses": [
+        5,
+        11
+      ],
+      "planets": [
+        "sun",
+        "saturn",
+        "moon",
+        "jupiter"
+      ],
+      "signs": [
+        "leo"
+      ],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Simh",
+        "Putr",
+        "Sūrya",
+        "Śani",
+        "Candr",
+        "Guru",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_005",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "5"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Great affluence: Śani in own Putr with Sūrya and Candr in Labh",
+      "statement_type": "effect",
+      "condition_text": "Sūrya and Candr are in Labh Bhava while Śani is in Putr Bhava identical with his own Bhava.",
+      "effect_text": "The native is very affluent.",
+      "effect_text_hi": "जातक बहुत समृद्ध होता है।",
+      "houses": [
+        11,
+        5
+      ],
+      "planets": [
+        "sun",
+        "moon",
+        "saturn"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Sūrya",
+        "Candr",
+        "Labh",
+        "Śani",
+        "Putr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_006",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "6"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Great affluence: Guru in own Putr with Budh in Labh",
+      "statement_type": "effect",
+      "condition_text": "Guru is in Putr Bhava identical with his own Rāśi while Budh is in Labh Bhava.",
+      "effect_text": "The native is very affluent.",
+      "effect_text_hi": "जातक बहुत समृद्ध होता है।",
+      "houses": [
+        5,
+        11
+      ],
+      "planets": [
+        "jupiter",
+        "mercury"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Guru",
+        "Putr",
+        "Rāśi",
+        "Budh",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_007",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "7"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Great affluence: Mangal in own Putr with Śukr in Labh",
+      "statement_type": "effect",
+      "condition_text": "A Rāśi of Mangal is Putr Bhava with Mangal therein, while Śukr is in Labh Bhava.",
+      "effect_text": "The native is very affluent.",
+      "effect_text_hi": "जातक बहुत समृद्ध होता है।",
+      "houses": [
+        5,
+        11
+      ],
+      "planets": [
+        "mars",
+        "venus"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Rāśi",
+        "Mangal",
+        "Putr",
+        "Śukr",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_008",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "8"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Great affluence: Candr in Kark as Putr with Śani in Labh",
+      "statement_type": "effect",
+      "condition_text": "Kark is Putr Bhava containing Candr, while Śani is in Labh Bhava.",
+      "effect_text": "The native is very affluent.",
+      "effect_text_hi": "जातक बहुत समृद्ध होता है।",
+      "houses": [
+        5,
+        11
+      ],
+      "planets": [
+        "moon",
+        "saturn"
+      ],
+      "signs": [
+        "cancer"
+      ],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Kark",
+        "Putr",
+        "Candr",
+        "Śani",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_009",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "9"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Wealth: Sūrya in Simh Lagn",
+      "statement_type": "effect",
+      "condition_text": "Sūrya is in Simh identical with Lagn and is yuti with or aspected by Mangal and Guru.",
+      "effect_text": "One will be wealthy.",
+      "effect_text_hi": "जातक धनी होता है।",
+      "houses": [
+        1
+      ],
+      "planets": [
+        "sun",
+        "mars",
+        "jupiter"
+      ],
+      "signs": [
+        "leo"
+      ],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Yog",
+        "Sūrya",
+        "Simh",
+        "Lagn",
+        "Drishti",
+        "Mangal",
+        "Guru"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_010",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "10"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Wealth: Candr in Kark Lagn",
+      "statement_type": "effect",
+      "condition_text": "Candr is in Kark identical with Lagn and is yuti with or aspected by Budh and Guru.",
+      "effect_text": "One will be wealthy.",
+      "effect_text_hi": "जातक धनी होता है।",
+      "houses": [
+        1
+      ],
+      "planets": [
+        "moon",
+        "mercury",
+        "jupiter"
+      ],
+      "signs": [
+        "cancer"
+      ],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Candr",
+        "Kark",
+        "Lagn",
+        "Drishti",
+        "Budh",
+        "Guru"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_011",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "11"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Wealth: Mangal in own Lagn",
+      "statement_type": "effect",
+      "condition_text": "Mangal is in Lagn identical with his own Rāśi and is yuti with or aspected by Budh, Śukr and Śani.",
+      "effect_text": "The native will be rich.",
+      "effect_text_hi": "जातक धनी होता है।",
+      "houses": [
+        1
+      ],
+      "planets": [
+        "mars",
+        "mercury",
+        "venus",
+        "saturn"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Mangal",
+        "Lagn",
+        "Rāśi",
+        "Drishti",
+        "Budh",
+        "Śukr",
+        "Śani"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_012",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "12"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Wealth: Budh in own Lagn",
+      "statement_type": "effect",
+      "condition_text": "Budh's Rāśi is Lagn with Budh therein, and Budh is yuti with or aspected by Śani and Guru.",
+      "effect_text": "The native will be rich.",
+      "effect_text_hi": "जातक धनी होता है।",
+      "houses": [
+        1
+      ],
+      "planets": [
+        "mercury",
+        "saturn",
+        "jupiter"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Budh",
+        "Rāśi",
+        "Lagn",
+        "Drishti",
+        "Śani",
+        "Guru"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_013",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "13"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Wealth: Guru in own Lagn",
+      "statement_type": "effect",
+      "condition_text": "Guru is in Lagn identical with his own Rāśi and is yuti with or aspected by Budh and Mangal.",
+      "effect_text": "The native will be rich.",
+      "effect_text_hi": "जातक धनी होता है।",
+      "houses": [
+        1
+      ],
+      "planets": [
+        "jupiter",
+        "mercury",
+        "mars"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Guru",
+        "Lagn",
+        "Rāśi",
+        "Drishti",
+        "Budh",
+        "Mangal"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_014",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "14"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Wealth: Śukr in own Lagn",
+      "statement_type": "effect",
+      "condition_text": "Śukr is in Lagn identical with his own Rāśi and is yuti with or aspected by Śani and Budh.",
+      "effect_text": "One will be wealthy.",
+      "effect_text_hi": "जातक धनी होता है।",
+      "houses": [
+        1
+      ],
+      "planets": [
+        "venus",
+        "saturn",
+        "mercury"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Śukr",
+        "Lagn",
+        "Rāśi",
+        "Drishti",
+        "Śani",
+        "Budh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_015",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "15"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Wealth: Śani in own Lagn",
+      "statement_type": "effect",
+      "condition_text": "Śani is in his own Rāśi identical with Lagn and is aspected by or yuti with Mangal and Guru.",
+      "effect_text": "The native will be wealthy.",
+      "effect_text_hi": "जातक धनी होता है।",
+      "houses": [
+        1
+      ],
+      "planets": [
+        "saturn",
+        "mars",
+        "jupiter"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Śani",
+        "Rāśi",
+        "Lagn",
+        "Drishti",
+        "Mangal",
+        "Guru"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_016",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "16"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Other qualified Grahas",
+      "statement_type": "rule",
+      "condition_text": "Dharm's lord, Putr's lord, and Grahas yuti with either of them.",
+      "effect_text": "These Grahas are capable of bestowing wealth, and will give it during their Dasha periods.",
+      "effect_text_hi": "ये ग्रह धन देने में सक्षम हैं और अपनी दशा में धन देते हैं।",
+      "houses": [
+        9,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Dharm",
+        "Putr",
+        "Dasha"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_017",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "17"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Reading the above Yogas",
+      "statement_type": "rule",
+      "condition_text": "The Yogas up to Sloka 16 are being delineated.",
+      "effect_text": "They should be delineated only after knowing the favourable or unfavourable dispositions, strength and weakness of the participant Grahas.",
+      "effect_text_hi": "ऊपर के योगों का फल भाग लेने वाले ग्रहों की अनुकूल-प्रतिकूल स्थिति और बल-निर्बलता देखकर ही कहना चाहिए।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Yog",
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_018_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "18-19"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lord of a Kendr in Parijatāńś",
+      "statement_type": "effect",
+      "condition_text": "Lord of a Kendr is in Parijatāńś.",
+      "effect_text": "The native will be liberal.",
+      "effect_text_hi": "उदार होता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Kendr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_018_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "18-19"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lord of a Kendr in Uttamāńś",
+      "statement_type": "effect",
+      "condition_text": "Lord of a Kendr is in Uttamāńś.",
+      "effect_text": "Highly liberal.",
+      "effect_text_hi": "बहुत उदार।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Kendr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_018_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "18-19"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lord of a Kendr in Gopurāńś",
+      "statement_type": "effect",
+      "condition_text": "Lord of a Kendr is in Gopurāńś.",
+      "effect_text": "Endowed with prowess.",
+      "effect_text_hi": "पराक्रमी।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Kendr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_018_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "18-19"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lord of a Kendr in Simhasanāńś",
+      "statement_type": "effect",
+      "condition_text": "Lord of a Kendr is in Simhasanāńś.",
+      "effect_text": "Honourable.",
+      "effect_text_hi": "सम्मानित।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Kendr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_018_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "18-19"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lord of a Kendr in Paravatāńś",
+      "statement_type": "effect",
+      "condition_text": "Lord of a Kendr is in Paravatāńś.",
+      "effect_text": "Valorous.",
+      "effect_text_hi": "साहसी।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Kendr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_018_06",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "18-19"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lord of a Kendr in Devalokāńś",
+      "statement_type": "effect",
+      "condition_text": "Lord of a Kendr is in Devalokāńś.",
+      "effect_text": "Head of an assembly.",
+      "effect_text_hi": "सभा का प्रमुख।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Kendr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_018_07",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "18-19"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lord of a Kendr in Brahmalokāńś",
+      "statement_type": "effect",
+      "condition_text": "Lord of a Kendr is in Brahmalokāńś.",
+      "effect_text": "A sage.",
+      "effect_text_hi": "ऋषि/मुनि स्वभाव।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Kendr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_018_08",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "18-19"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lord of a Kendr in Iravatāńś",
+      "statement_type": "effect",
+      "condition_text": "Lord of a Kendr is in Iravatāńś.",
+      "effect_text": "Delighted and celebrated in all quarters.",
+      "effect_text_hi": "प्रसन्न और चारों ओर प्रसिद्ध।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Kendr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_020_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "20-22"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Putr's lord in Parijatāńś",
+      "statement_type": "effect",
+      "condition_text": "Putr's lord is in Parijatāńś.",
+      "effect_text": "Takes to the branch of learning befitting his race.",
+      "effect_text_hi": "अपने वंश के अनुकूल विद्या अपनाता है।",
+      "houses": [
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Karm",
+        "Karm Yogi",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_020_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "20-22"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Putr's lord in Uttamāńś",
+      "statement_type": "effect",
+      "condition_text": "Putr's lord is in Uttamāńś.",
+      "effect_text": "Excellent learning.",
+      "effect_text_hi": "उत्तम विद्या।",
+      "houses": [
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Karm",
+        "Karm Yogi",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_020_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "20-22"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Putr's lord in Gopurāńś",
+      "statement_type": "effect",
+      "condition_text": "Putr's lord is in Gopurāńś.",
+      "effect_text": "World-wide honours.",
+      "effect_text_hi": "दुनिया भर में सम्मान।",
+      "houses": [
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Karm",
+        "Karm Yogi",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_020_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "20-22"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Putr's lord in Simhasanāńś",
+      "statement_type": "effect",
+      "condition_text": "Putr's lord is in Simhasanāńś.",
+      "effect_text": "Becomes a minister.",
+      "effect_text_hi": "मंत्री बनता है।",
+      "houses": [
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Karm",
+        "Karm Yogi",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_020_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "20-22"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Putr's lord in Paravatāńś",
+      "statement_type": "effect",
+      "condition_text": "Putr's lord is in Paravatāńś.",
+      "effect_text": "Endowed with Vedic knowledge.",
+      "effect_text_hi": "वेदों का ज्ञान।",
+      "houses": [
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Karm",
+        "Karm Yogi",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_020_06",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "20-22"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Putr's lord in Devalokāńś",
+      "statement_type": "effect",
+      "condition_text": "Putr's lord is in Devalokāńś.",
+      "effect_text": "A Karm Yogi (performer of worldly and religious acts).",
+      "effect_text_hi": "कर्मयोगी (सांसारिक और धार्मिक कर्म करने वाला)।",
+      "houses": [
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Karm",
+        "Karm Yogi",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_020_07",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "20-22"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Putr's lord in Brahmalokāńś",
+      "statement_type": "effect",
+      "condition_text": "Putr's lord is in Brahmalokāńś.",
+      "effect_text": "Devoted to the Lord.",
+      "effect_text_hi": "ईश्वर भक्त।",
+      "houses": [
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Karm",
+        "Karm Yogi",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_020_08",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "20-22"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Putr's lord in Iravatāńś",
+      "statement_type": "effect",
+      "condition_text": "Putr's lord is in Iravatāńś.",
+      "effect_text": "Pious.",
+      "effect_text_hi": "धर्मात्मा।",
+      "houses": [
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Karm",
+        "Karm Yogi",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_023_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "23-27"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Dharm's lord in Parijatāńś",
+      "statement_type": "effect",
+      "condition_text": "Dharm's lord is in Parijatāńś.",
+      "effect_text": "Visits holy places.",
+      "effect_text_hi": "पवित्र स्थानों की यात्रा करता है।",
+      "houses": [
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "spirituality",
+        "travel"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Brahman",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Lagudi",
+        "Tridandin",
+        "Brahmalokāńś",
+        "Aswamedh Yagya",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_023_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "23-27"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Dharm's lord in Uttamāńś",
+      "statement_type": "effect",
+      "condition_text": "Dharm's lord is in Uttamāńś.",
+      "effect_text": "Visited holy places in past births and does the same in this life.",
+      "effect_text_hi": "पिछले जन्मों में तीर्थ किए और इस जन्म में भी करता है।",
+      "houses": [
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "spirituality",
+        "travel"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Brahman",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Lagudi",
+        "Tridandin",
+        "Brahmalokāńś",
+        "Aswamedh Yagya",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_023_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "23-27"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Dharm's lord in Gopurāńś",
+      "statement_type": "effect",
+      "condition_text": "Dharm's lord is in Gopurāńś.",
+      "effect_text": "Performs sacrificial rites.",
+      "effect_text_hi": "यज्ञ-कर्म करता है।",
+      "houses": [
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "spirituality",
+        "travel"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Brahman",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Lagudi",
+        "Tridandin",
+        "Brahmalokāńś",
+        "Aswamedh Yagya",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_023_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "23-27"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Dharm's lord in Simhasanāńś",
+      "statement_type": "effect",
+      "condition_text": "Dharm's lord is in Simhasanāńś.",
+      "effect_text": "Mighty and truthful, conquers his senses and concentrates only on the Brahman, giving up all religions.",
+      "effect_text_hi": "बलवान और सच्चा, इंद्रियों पर विजय, सब धर्म छोड़कर केवल ब्रह्म पर ध्यान।",
+      "houses": [
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "spirituality",
+        "travel"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Brahman",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Lagudi",
+        "Tridandin",
+        "Brahmalokāńś",
+        "Aswamedh Yagya",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_023_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "23-27"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Dharm's lord in Paravatāńś",
+      "statement_type": "effect",
+      "condition_text": "Dharm's lord is in Paravatāńś.",
+      "effect_text": "The greatest of ascetics.",
+      "effect_text_hi": "सबसे बड़ा तपस्वी।",
+      "houses": [
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "spirituality",
+        "travel"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Brahman",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Lagudi",
+        "Tridandin",
+        "Brahmalokāńś",
+        "Aswamedh Yagya",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_023_06",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "23-27"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Dharm's lord in Devalokāńś",
+      "statement_type": "effect",
+      "condition_text": "Dharm's lord is in Devalokāńś.",
+      "effect_text": "An ascetic holding a cudgel (Lagudi), or a Tridandin religious mendicant who has renounced all mundane attachments.",
+      "effect_text_hi": "दंडधारी तपस्वी, या सांसारिक मोह त्यागा हुआ त्रिदंडी संन्यासी।",
+      "houses": [
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "spirituality",
+        "travel"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Brahman",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Lagudi",
+        "Tridandin",
+        "Brahmalokāńś",
+        "Aswamedh Yagya",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_023_07",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "23-27"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Dharm's lord in Brahmalokāńś",
+      "statement_type": "effect",
+      "condition_text": "Dharm's lord is in Brahmalokāńś.",
+      "effect_text": "Performs the Aswamedh Yagya (Horse Sacrifice) and attains the state of Lord Indra.",
+      "effect_text_hi": "अश्वमेध यज्ञ करता है और इंद्र के पद को पाता है।",
+      "houses": [
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "spirituality",
+        "travel"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Brahman",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Lagudi",
+        "Tridandin",
+        "Brahmalokāńś",
+        "Aswamedh Yagya",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_023_08",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "23-27"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Dharm's lord in Iravatāńś",
+      "statement_type": "effect",
+      "condition_text": "Dharm's lord is in Iravatāńś.",
+      "effect_text": "A synonym of Dharma and virtues, like Lord Ram and Yudhishtira.",
+      "effect_text_hi": "धर्म और सद्गुणों का पर्याय, राम और युधिष्ठिर जैसा।",
+      "houses": [
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "spirituality",
+        "travel"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Brahman",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Lagudi",
+        "Tridandin",
+        "Brahmalokāńś",
+        "Aswamedh Yagya",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_028_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "28"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Kendr lord related to Kon lord",
+      "statement_type": "effect",
+      "condition_text": "The lord of a Kendr establishes a relationship with the lord of a Kon.",
+      "effect_text": "A Raj Yog is obtained. Kendras are known as Vishnu Sthanas and Konas as Lakshmi Sthanas.",
+      "effect_text_hi": "केंद्र और कोण के स्वामियों में संबंध हो तो राजयोग मिलता है। केंद्र विष्णु स्थान और कोण लक्ष्मी स्थान कहे गए हैं।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Vishnu Sthanas",
+        "Lakshmi Sthanas",
+        "Raj Yog",
+        "Yog",
+        "Navāńś",
+        "Makar",
+        "Mangal",
+        "Śukr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_028_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "28"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Translator's note on a sixth relationship",
+      "statement_type": "effect",
+      "condition_text": "Kendr lord and Kon lord in each other's Navāńś (example given for a Makar native: Mangal and Śukr).",
+      "effect_text": "The note says such a Navāńś relationship also confers a superior Raj Yog, though there is no specific classical sanction for it.",
+      "effect_text_hi": "अनुवादक की टिप्पणी: केंद्र-कोण स्वामी एक-दूसरे के नवांश में हों तो भी श्रेष्ठ राजयोग देते हैं, पर इसका कोई स्पष्ट शास्त्रीय आधार नहीं है।",
+      "houses": [],
+      "planets": [
+        "mars",
+        "venus"
+      ],
+      "signs": [
+        "capricorn"
+      ],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Vishnu Sthanas",
+        "Lakshmi Sthanas",
+        "Raj Yog",
+        "Yog",
+        "Navāńś",
+        "Makar",
+        "Mangal",
+        "Śukr"
+      ],
+      "software_use": null,
+      "confidence": "unclear",
+      "note": "Translator's parenthetical, not a BPHS verse; it refers to 'the first 3 relationships' of an earlier paragraph that is not in this edition's text."
+    },
+    {
+      "id": "BPHS_V_041_029_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "29-34"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lords of a related Kendr and Kon in Parijatāńś",
+      "statement_type": "effect",
+      "condition_text": "Lords of a related Kendr and Kon is in Parijatāńś.",
+      "effect_text": "The native will be a king and protect men.",
+      "effect_text_hi": "जातक राजा बनता है और लोगों की रक्षा करता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Raj Yog",
+        "Yog",
+        "Grah",
+        "Candr",
+        "Dharm",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Related Kendr and Kon lords as defined in Ch. 41 Sloka 28."
+    },
+    {
+      "id": "BPHS_V_041_029_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "29-34"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lords of a related Kendr and Kon in Uttamāńś",
+      "statement_type": "effect",
+      "condition_text": "Lords of a related Kendr and Kon is in Uttamāńś.",
+      "effect_text": "An excellent king with elephants, horses, chariots etc.",
+      "effect_text_hi": "उत्तम राजा; हाथी, घोड़े, रथ आदि।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Raj Yog",
+        "Yog",
+        "Grah",
+        "Candr",
+        "Dharm",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_029_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "29-34"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lords of a related Kendr and Kon in Gopurāńś",
+      "statement_type": "effect",
+      "condition_text": "Lords of a related Kendr and Kon is in Gopurāńś.",
+      "effect_text": "A tiger of kings, honoured by other kings.",
+      "effect_text_hi": "राजाओं में शेर, दूसरे राजाओं से सम्मानित।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Raj Yog",
+        "Yog",
+        "Grah",
+        "Candr",
+        "Dharm",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_029_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "29-34"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lords of a related Kendr and Kon in Simhasanāńś",
+      "statement_type": "effect",
+      "condition_text": "Lords of a related Kendr and Kon is in Simhasanāńś.",
+      "effect_text": "An emperor ruling the entire earth (the text names Harish Candr, Manu, Bali, Agni Deva, Yudhishtira and Salivahana as born with this Yog).",
+      "effect_text_hi": "पूरी पृथ्वी का सम्राट (पाठ में हरिश्चंद्र, मनु, बलि, अग्नि देव, युधिष्ठिर और शालिवाहन के उदाहरण दिए हैं)।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Raj Yog",
+        "Yog",
+        "Grah",
+        "Candr",
+        "Dharm",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_029_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "29-34"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lords of a related Kendr and Kon in Paravatāńś",
+      "statement_type": "effect",
+      "condition_text": "Lords of a related Kendr and Kon is in Paravatāńś.",
+      "effect_text": "Such a birth is associated with Manu etc.",
+      "effect_text_hi": "ऐसे योग में मनु आदि का जन्म बताया गया है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Raj Yog",
+        "Yog",
+        "Grah",
+        "Candr",
+        "Dharm",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_029_06",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "29-34"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lords of a related Kendr and Kon in Devalokāńś",
+      "statement_type": "effect",
+      "condition_text": "Lords of a related Kendr and Kon is in Devalokāńś.",
+      "effect_text": "Such a birth is associated with the Incarnations of Lord Vishnu.",
+      "effect_text_hi": "ऐसे योग में भगवान विष्णु के अवतार बताए गए हैं।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Raj Yog",
+        "Yog",
+        "Grah",
+        "Candr",
+        "Dharm",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_029_07",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "29-34"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lords of a related Kendr and Kon in Brahmalokāńś",
+      "statement_type": "effect",
+      "condition_text": "Lords of a related Kendr and Kon is in Brahmalokāńś.",
+      "effect_text": "Such a birth is associated with Lord Brahma.",
+      "effect_text_hi": "ऐसे योग में ब्रह्मा का जन्म बताया गया है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Raj Yog",
+        "Yog",
+        "Grah",
+        "Candr",
+        "Dharm",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_041_029_08",
+      "source": {
+        "book": "BPHS",
+        "ch": 41,
+        "v": "29-34"
+      },
+      "chapter_title": "Combinations for Wealth",
+      "subject": "Lords of a related Kendr and Kon in Iravatāńś",
+      "statement_type": "effect",
+      "condition_text": "Lords of a related Kendr and Kon is in Iravatāńś.",
+      "effect_text": "Such a birth is associated with Swayambhu Manu.",
+      "effect_text_hi": "ऐसे योग में स्वायंभुव मनु का जन्म बताया गया है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Parijatāńś",
+        "Uttamāńś",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Raj Yog",
+        "Yog",
+        "Grah",
+        "Candr",
+        "Dharm",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Brahmalokāńś",
+        "Iravatāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_001",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "1"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Request for Yogas causing poverty",
+      "statement_type": "narrative",
+      "condition_text": null,
+      "effect_text": "Having heard the Yogas for acquiring wealth, the sage is asked to tell the Yogas causing utter poverty.",
+      "effect_text_hi": "धन पाने के योग सुनने के बाद अब अत्यंत गरीबी देने वाले योग पूछे गए हैं।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_002",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "2"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Lagn lord in Vyaya, Vyaya lord in Lagn",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord is in Vyaya Bhava while Vyaya's lord is in Lagn with the lord of a Marak, or aspected by such a Grah.",
+      "effect_text": "The native will be penniless.",
+      "effect_text_hi": "जातक कंगाल होता है।",
+      "houses": [
+        1,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Vyaya",
+        "Marak",
+        "Drishti",
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_003",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "3"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Lagn lord in Ari, Ari lord in Lagn",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord is in Ari Bhava while Ari's lord is in Lagn, yuti with or aspected by a Marak lord.",
+      "effect_text": "The native will be penniless.",
+      "effect_text_hi": "जातक कंगाल होता है।",
+      "houses": [
+        1,
+        6
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Ari",
+        "Drishti",
+        "Marak"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_004",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "4"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Lagn or Candr with Ketu, Lagn lord in Randhr",
+      "statement_type": "effect",
+      "condition_text": "Lagn or Candr is with Ketu while Lagn's lord is in Randhr Bhava.",
+      "effect_text": "The person will be penniless.",
+      "effect_text_hi": "जातक कंगाल होता है।",
+      "houses": [
+        1,
+        8
+      ],
+      "planets": [
+        "moon",
+        "ketu"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Candr",
+        "Ketu",
+        "Randhr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_005",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "5"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Lagn lord with a malefic in a dusthana, Dhan lord weak",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord along with a malefic is in Ari, Randhr or Vyaya Bhava, while Dhan's lord is in an enemy's Rāśi or in debilitation.",
+      "effect_text": "Even a native of royal scion becomes penniless.",
+      "effect_text_hi": "राजवंशी जातक भी कंगाल हो जाता है।",
+      "houses": [
+        6,
+        8,
+        12,
+        2,
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Ari",
+        "Randhr",
+        "Vyaya",
+        "Dhan",
+        "Rāśi"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_006",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "6"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Lagn lord with dusthana lord or Śani, no benefic Drishti",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord is yuti with the lord of Ari, Randhr or Vyaya, or with Śani, and has no Drishti from a benefic.",
+      "effect_text": "The native will be penniless.",
+      "effect_text_hi": "जातक कंगाल होता है।",
+      "houses": [
+        1,
+        6,
+        8,
+        12
+      ],
+      "planets": [
+        "saturn"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Ari",
+        "Randhr",
+        "Vyaya",
+        "Śani",
+        "Drishti"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_007",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "7"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Putr lord in Ari and Dharm lord in Vyaya",
+      "statement_type": "effect",
+      "condition_text": "Putr's and Dharm's lords are in Ari and Vyaya Bhava respectively and receive Drishti from Marak Grahas.",
+      "effect_text": "The native will be penniless.",
+      "effect_text_hi": "जातक कंगाल होता है।",
+      "houses": [
+        5,
+        9,
+        6,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Dharm",
+        "Ari",
+        "Vyaya",
+        "Drishti",
+        "Marak",
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_008",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "8"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Malefics in Lagn with Marak Grahas",
+      "statement_type": "effect",
+      "condition_text": "Malefics, other than the lords of Karm and Dharm Bhava, are in Lagn, associated with or aspected by Marak Grahas.",
+      "effect_text": "One becomes penniless.",
+      "effect_text_hi": "जातक कंगाल हो जाता है।",
+      "houses": [
+        1,
+        10,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Dharm",
+        "Lagn",
+        "Drishti",
+        "Marak",
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_009",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "9"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Dispositors of dusthana lords in evil Bhavas",
+      "statement_type": "effect",
+      "condition_text": "The Grahas ruling the Rāśis occupied by the lords of Ari, Randhr and Vyaya are in evil Bhavas in turn and are associated with or aspected by malefics.",
+      "effect_text": "The native will be miserable and indigent.",
+      "effect_text_hi": "जातक दुखी और कंगाल रहता है।",
+      "houses": [
+        6,
+        8,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Rāśi",
+        "Ari",
+        "Randhr",
+        "Vyaya",
+        "Drishti"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_010",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "10"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Lord of Candr's Navāńś with a Marak",
+      "statement_type": "effect",
+      "condition_text": "The lord of the Navāńś occupied by Candr joins a Marak Grah or occupies a Marak Bhava.",
+      "effect_text": "The native is made penniless.",
+      "effect_text_hi": "जातक कंगाल हो जाता है।",
+      "houses": [],
+      "planets": [
+        "moon"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Navāńś",
+        "Candr",
+        "Marak",
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_011",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "11"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Lagn lord and Navāńś Lagn lord with Marak Grahas",
+      "statement_type": "effect",
+      "condition_text": "The lords of the natal Lagn and of the Navāńś Lagn are yuti with or aspected by Marak Grahas.",
+      "effect_text": "One will be penniless.",
+      "effect_text_hi": "जातक कंगाल होता है।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Navāńś",
+        "Drishti",
+        "Marak",
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_012",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "12"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Benefics in inauspicious Bhavas, malefics in auspicious Bhavas",
+      "statement_type": "effect",
+      "condition_text": "Inauspicious Bhavas are occupied by benefics while auspicious Bhavas are occupied by malefics.",
+      "effect_text": "The native is indigent and distressed even in the matter of food.",
+      "effect_text_hi": "जातक कंगाल और खाने तक के लिए परेशान रहता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_013",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "13"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Grah with a dusthana lord, no Kon lord Drishti",
+      "statement_type": "effect",
+      "condition_text": "A Grah is associated with one of the lords of Ari, Randhr and Vyaya and has no Drishti from the lord of a Kon.",
+      "effect_text": "In its Dasha periods it harms the native's financial affairs.",
+      "effect_text_hi": "अपनी दशा में यह ग्रह जातक की आर्थिक स्थिति को नुकसान पहुँचाता है।",
+      "houses": [
+        6,
+        8,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kon"
+      ],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Ari",
+        "Randhr",
+        "Vyaya",
+        "Drishti",
+        "Kon",
+        "Dasha"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_014",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "14"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "8th/12th from Atma Karak aspected",
+      "statement_type": "effect",
+      "condition_text": "The 8th or 12th from Atma Karak, or Randhr or Vyaya Bhava, receives Drishti from the Atma Karak's Navāńś lord and the lord of Janma Lagn.",
+      "effect_text": "The native will be bereft of wealth.",
+      "effect_text_hi": "जातक धनहीन हो जाता है।",
+      "houses": [
+        8,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Atma Karak",
+        "Randhr",
+        "Vyaya",
+        "Drishti",
+        "Navāńś",
+        "Janma Lagn",
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_015_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "15"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "12th from Atma Karak aspected by its dispositor",
+      "statement_type": "effect",
+      "condition_text": "The 12th from Atma Karak receives Drishti from the dispositor of Atma Karak.",
+      "effect_text": "The native will be a spendthrift.",
+      "effect_text_hi": "जातक फिज़ूलखर्च होता है।",
+      "houses": [
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Atma Karak",
+        "Drishti",
+        "Vyaya",
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_015_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "15"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Vyaya aspected by Lagn lord",
+      "statement_type": "effect",
+      "condition_text": "Vyaya Bhava receives Drishti from the lord of Lagn.",
+      "effect_text": "The native will be a spendthrift.",
+      "effect_text_hi": "जातक फिज़ूलखर्च होता है।",
+      "houses": [
+        12,
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Atma Karak",
+        "Drishti",
+        "Vyaya",
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_016_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "16-18"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Mangal and Śani together in Dhan",
+      "statement_type": "effect",
+      "condition_text": "Mangal and Śani are together in Dhan Bhava.",
+      "effect_text": "The native's wealth will be destroyed.",
+      "effect_text_hi": "जातक का धन नष्ट होता है।",
+      "houses": [
+        2
+      ],
+      "planets": [
+        "mars",
+        "saturn"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Yog",
+        "Mangal",
+        "Śani",
+        "Dhan",
+        "Budh",
+        "Drishti",
+        "Sūrya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_016_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "16-18"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Budh aspecting Mangal and Śani in Dhan",
+      "statement_type": "effect",
+      "condition_text": "Budh gives Drishti to Mangal and Śani in Dhan Bhava.",
+      "effect_text": "There will be great wealth (nullifies the previous Yog).",
+      "effect_text_hi": "बहुत धन मिलता है (पिछले योग का निवारण)।",
+      "houses": [
+        2
+      ],
+      "planets": [
+        "mercury",
+        "mars",
+        "saturn"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Yog",
+        "Mangal",
+        "Śani",
+        "Dhan",
+        "Budh",
+        "Drishti",
+        "Sūrya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_016_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "16-18"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Sūrya in Dhan aspected by Śani",
+      "statement_type": "effect",
+      "condition_text": "Sūrya is in Dhan Bhava and receives Drishti from Śani.",
+      "effect_text": "It causes penury.",
+      "effect_text_hi": "गरीबी आती है।",
+      "houses": [
+        2
+      ],
+      "planets": [
+        "sun",
+        "saturn"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Yog",
+        "Mangal",
+        "Śani",
+        "Dhan",
+        "Budh",
+        "Drishti",
+        "Sūrya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_016_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "16-18"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Sūrya in Dhan not aspected by Śani",
+      "statement_type": "effect",
+      "condition_text": "Sūrya is in Dhan Bhava and does not receive Drishti from Śani.",
+      "effect_text": "Riches and fame will be obtained.",
+      "effect_text_hi": "धन और यश मिलता है।",
+      "houses": [
+        2
+      ],
+      "planets": [
+        "sun",
+        "saturn"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Yog",
+        "Mangal",
+        "Śani",
+        "Dhan",
+        "Budh",
+        "Drishti",
+        "Sūrya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_042_016_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 42,
+        "v": "16-18"
+      },
+      "chapter_title": "Combinations for Penury",
+      "subject": "Śani in Dhan aspected by Sūrya",
+      "statement_type": "effect",
+      "condition_text": "Śani is in Dhan Bhava and receives Drishti from Sūrya.",
+      "effect_text": "The same effect (poverty) is declared.",
+      "effect_text_hi": "वही फल (गरीबी) बताया गया है।",
+      "houses": [
+        2
+      ],
+      "planets": [
+        "saturn",
+        "sun"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Yog",
+        "Mangal",
+        "Śani",
+        "Dhan",
+        "Budh",
+        "Drishti",
+        "Sūrya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    }
+  ]
+}

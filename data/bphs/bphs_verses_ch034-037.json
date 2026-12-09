@@ -1,0 +1,7428 @@
+{
+  "meta": {
+    "book": "BPHS",
+    "schema_version": "2.0",
+    "part": "2 of 3",
+    "chapters": [
+      34,
+      35,
+      36,
+      37
+    ],
+    "source_pdf": "brihat_parashara_hora_shastra_english_v.pdf",
+    "verse_numbering": "Paragraph (verse-group) numbers as printed in the PDF.",
+    "statement_types": [
+      "effect",
+      "rule",
+      "definition",
+      "list",
+      "narrative"
+    ],
+    "groups_note": "'groups' holds house/sign category terms named in the verse (kendra, kon, panaphara, apoklima, upachaya, movable, fixed, dual); 'houses' holds only houses named explicitly.",
+    "sanskrit_terms_note": "Terms as printed in the verse group the entry belongs to.",
+    "domain_vocabulary": [
+      "career",
+      "business",
+      "finance",
+      "education",
+      "marriage",
+      "relationships",
+      "family",
+      "children",
+      "health",
+      "property",
+      "travel",
+      "foreign",
+      "legal",
+      "spirituality",
+      "government",
+      "obstacles"
+    ]
+  },
+  "entries": [
+    {
+      "id": "BPHS_V_034_001",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "1"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Introduction to lordship-based effects",
+      "statement_type": "narrative",
+      "condition_text": null,
+      "effect_text": "Effects derivable through Karakas have been told; now the effects arising from the lordships of Grahas over Bhavas follow.",
+      "effect_text_hi": "कारकों से मिलने वाले फल बताए जा चुके; अब भावों के स्वामित्व से बनने वाले फल बताए जाते हैं।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_002_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "2-7"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kendr lordship of benefics and malefics",
+      "statement_type": "rule",
+      "condition_text": "A benefic or a malefic owns a Kendr.",
+      "effect_text": "Benefics owning Kendras do not give benefic effects; malefics owning Kendras do not remain inauspicious.",
+      "effect_text_hi": "केंद्र के स्वामी शुभ ग्रह शुभ फल नहीं देते; केंद्र के स्वामी पाप ग्रह अशुभ नहीं रहते।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kendr",
+        "Kon",
+        "Lagn",
+        "Putr",
+        "Dharm",
+        "Yuvati",
+        "Karm",
+        "Sahaj",
+        "Ari",
+        "Labh",
+        "Vyaya",
+        "Randhr",
+        "Sūrya",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_002_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "2-7"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kon lord",
+      "statement_type": "rule",
+      "condition_text": "A Grah owns a Kon.",
+      "effect_text": "The lord of a Kon gives auspicious results.",
+      "effect_text_hi": "कोण (त्रिकोण) भाव का स्वामी शुभ फल देता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kon"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kendr",
+        "Kon",
+        "Lagn",
+        "Putr",
+        "Dharm",
+        "Yuvati",
+        "Karm",
+        "Sahaj",
+        "Ari",
+        "Labh",
+        "Vyaya",
+        "Randhr",
+        "Sūrya",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_002_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "2-7"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Lagn lord",
+      "statement_type": "rule",
+      "condition_text": "The Grah is the lord of Lagn.",
+      "effect_text": "The lord of Lagn is specially auspicious, as Lagn is both a Kendr and a Kon.",
+      "effect_text_hi": "लग्न का स्वामी विशेष शुभ होता है, क्योंकि लग्न केंद्र भी है और कोण भी।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kendr",
+        "Kon",
+        "Lagn",
+        "Putr",
+        "Dharm",
+        "Yuvati",
+        "Karm",
+        "Sahaj",
+        "Ari",
+        "Labh",
+        "Vyaya",
+        "Randhr",
+        "Sūrya",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_002_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "2-7"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Significance of Putr, Dharm, Yuvati and Karm Bhava",
+      "statement_type": "rule",
+      "condition_text": "Bhava significance for Putr, Dharm, Yuvati and Karm.",
+      "effect_text": "Putr and Dharm Bhava are specially for wealth; Yuvati and Karm Bhava are specially for happiness.",
+      "effect_text_hi": "पंचम और नवम भाव विशेष रूप से धन के लिए हैं; सप्तम और दशम भाव विशेष रूप से सुख के लिए।",
+      "houses": [
+        5,
+        9,
+        7,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Kendr",
+        "Kon",
+        "Lagn",
+        "Putr",
+        "Dharm",
+        "Yuvati",
+        "Karm",
+        "Sahaj",
+        "Ari",
+        "Labh",
+        "Vyaya",
+        "Randhr",
+        "Sūrya",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_002_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "2-7"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Lords of Sahaj, Ari and Labh",
+      "statement_type": "rule",
+      "condition_text": "A Grah owns Sahaj, Ari or Labh Bhava.",
+      "effect_text": "Any Grah owning Sahaj, Ari or Labh Bhava gives evil effects.",
+      "effect_text_hi": "तीसरे, छठे या ग्यारहवें भाव का स्वामी ग्रह बुरे फल देता है।",
+      "houses": [
+        3,
+        6,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kendr",
+        "Kon",
+        "Lagn",
+        "Putr",
+        "Dharm",
+        "Yuvati",
+        "Karm",
+        "Sahaj",
+        "Ari",
+        "Labh",
+        "Vyaya",
+        "Randhr",
+        "Sūrya",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_002_06",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "2-7"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Lords of Vyaya and Randhr",
+      "statement_type": "rule",
+      "condition_text": "A Grah owns Vyaya or Randhr Bhava.",
+      "effect_text": "The effects due to the lords of Vyaya and Randhr Bhava depend on their association.",
+      "effect_text_hi": "बारहवें और आठवें भाव के स्वामियों के फल उनकी संगति पर निर्भर करते हैं।",
+      "houses": [
+        12,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kendr",
+        "Kon",
+        "Lagn",
+        "Putr",
+        "Dharm",
+        "Yuvati",
+        "Karm",
+        "Sahaj",
+        "Ari",
+        "Labh",
+        "Vyaya",
+        "Randhr",
+        "Sūrya",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_002_07",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "2-7"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Ascending order within groups",
+      "statement_type": "rule",
+      "condition_text": "Not specified in the text.",
+      "effect_text": "The text says that in each group the significance is in ascending order, without saying which groups or which order is meant.",
+      "effect_text_hi": "पाठ कहता है कि हर समूह में महत्व बढ़ते क्रम में होता है, पर यह नहीं बताता कि कौन-से समूह या कौन-सा क्रम।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kendr",
+        "Kon",
+        "Lagn",
+        "Putr",
+        "Dharm",
+        "Yuvati",
+        "Karm",
+        "Sahaj",
+        "Ari",
+        "Labh",
+        "Vyaya",
+        "Randhr",
+        "Sūrya",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "unclear",
+      "note": "Sentence 'In each group the significance will be in the ascending order' does not state which groups or which order; kept as printed."
+    },
+    {
+      "id": "BPHS_V_034_002_08",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "2-7"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Randhr lord",
+      "statement_type": "rule",
+      "condition_text": "A Grah is the lord of Randhr Bhava.",
+      "effect_text": "Randhr's lord is not auspicious, as he owns the 12th from Dharm Bhava.",
+      "effect_text_hi": "अष्टम भाव का स्वामी शुभ नहीं, क्योंकि वह नवम से बारहवें भाव का स्वामी है।",
+      "houses": [
+        8,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kendr",
+        "Kon",
+        "Lagn",
+        "Putr",
+        "Dharm",
+        "Yuvati",
+        "Karm",
+        "Sahaj",
+        "Ari",
+        "Labh",
+        "Vyaya",
+        "Randhr",
+        "Sūrya",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_002_09",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "2-7"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Randhr lord with other lordships",
+      "statement_type": "rule",
+      "condition_text": "Randhr's lord also owns Sahaj, Yuvati or Labh Bhava, or also owns a Kon.",
+      "effect_text": "If Randhr's lord also owns Sahaj, Yuvati or Labh Bhava he proves specifically harmful; if he also owns a Kon he gives auspicious effects.",
+      "effect_text_hi": "अष्टमेश साथ में 3, 7 या 11 का स्वामी हो तो खास तौर पर हानिकारक; साथ में कोण का स्वामी हो तो शुभ फल।",
+      "houses": [
+        8,
+        3,
+        7,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kon"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kendr",
+        "Kon",
+        "Lagn",
+        "Putr",
+        "Dharm",
+        "Yuvati",
+        "Karm",
+        "Sahaj",
+        "Ari",
+        "Labh",
+        "Vyaya",
+        "Randhr",
+        "Sūrya",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_002_10",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "2-7"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Predominant Bhava lordship",
+      "statement_type": "rule",
+      "condition_text": "A Grah owns a predominant Bhava and another, less significant Bhava.",
+      "effect_text": "The Grah owning a predominant Bhava stalls the effects due to another owning a less significant Bhava and gives his own results.",
+      "effect_text_hi": "प्रमुख भाव का स्वामी ग्रह कम महत्व के भाव के स्वामित्व वाले फलों को रोकता है और अपना फल देता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kendr",
+        "Kon",
+        "Lagn",
+        "Putr",
+        "Dharm",
+        "Yuvati",
+        "Karm",
+        "Sahaj",
+        "Ari",
+        "Labh",
+        "Vyaya",
+        "Randhr",
+        "Sūrya",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "unclear",
+      "note": "Sentence is ambiguous about whether 'another' means another lordship of the same planet or another planet; paraphrase follows the printed wording."
+    },
+    {
+      "id": "BPHS_V_034_002_11",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "2-7"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Randhr lordship of Sūrya and Candr",
+      "statement_type": "rule",
+      "condition_text": "Sūrya or Candr is lord of Randhr Bhava.",
+      "effect_text": "Randhr's lordship of Sūrya and Candr is not evil.",
+      "effect_text_hi": "सूर्य और चंद्र का अष्टम भाव का स्वामित्व बुरा नहीं होता।",
+      "houses": [
+        8
+      ],
+      "planets": [
+        "sun",
+        "moon"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kendr",
+        "Kon",
+        "Lagn",
+        "Putr",
+        "Dharm",
+        "Yuvati",
+        "Karm",
+        "Sahaj",
+        "Ari",
+        "Labh",
+        "Vyaya",
+        "Randhr",
+        "Sūrya",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_008_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "8-10"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Natural benefics",
+      "statement_type": "rule",
+      "condition_text": "Natural nature of Guru, Śukr, Candr, Budh.",
+      "effect_text": "Guru and Śukr are benefics; Candr is mediocre in benefic nature; Budh is neutral (benefic with a benefic, malefic when related to a malefic).",
+      "effect_text_hi": "गुरु और शुक्र शुभ ग्रह हैं; चंद्र मध्यम शुभ; बुध तटस्थ है (शुभ के साथ शुभ, पाप से संबंध हो तो पाप)।",
+      "houses": [],
+      "planets": [
+        "jupiter",
+        "venus",
+        "moon",
+        "mercury"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Guru",
+        "Śukr",
+        "Candr",
+        "Budh",
+        "Sūrya",
+        "Śani",
+        "Mangal",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_008_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "8-10"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Natural malefics",
+      "statement_type": "rule",
+      "condition_text": "Natural nature of Sūrya, Śani, Mangal.",
+      "effect_text": "Sūrya, Śani and Mangal are malefics.",
+      "effect_text_hi": "सूर्य, शनि और मंगल पाप ग्रह हैं।",
+      "houses": [],
+      "planets": [
+        "sun",
+        "saturn",
+        "mars"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Guru",
+        "Śukr",
+        "Candr",
+        "Budh",
+        "Sūrya",
+        "Śani",
+        "Mangal",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_008_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "8-10"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Strength ordering of benefic and malefic nature",
+      "statement_type": "rule",
+      "condition_text": "Full or weak Candr with Budh, Guru, Śukr; Sūrya, Śani, Mangal.",
+      "effect_text": "Full Candr, Budh, Guru and Śukr are stronger as benefics in that ascending order; weak Candr, Sūrya, Śani and Mangal are stronger as malefics in that ascending order.",
+      "effect_text_hi": "पूर्ण चंद्र, बुध, गुरु, शुक्र शुभता में इसी बढ़ते क्रम में बली; कमज़ोर चंद्र, सूर्य, शनि, मंगल पाप स्वभाव में इसी बढ़ते क्रम में बली।",
+      "houses": [],
+      "planets": [
+        "moon",
+        "mercury",
+        "jupiter",
+        "venus",
+        "sun",
+        "saturn",
+        "mars"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Guru",
+        "Śukr",
+        "Candr",
+        "Budh",
+        "Sūrya",
+        "Śani",
+        "Mangal",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_008_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "8-10"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Maleficence due to Kendr rulership",
+      "statement_type": "rule",
+      "condition_text": "A planet owns a Kendr.",
+      "effect_text": "In revealing maleficence due to rulership of Kendras, Candr, Budh, Guru and Śukr are significant in that ascending order.",
+      "effect_text_hi": "केंद्र के स्वामित्व से आने वाली अशुभता में चंद्र, बुध, गुरु, शुक्र इसी बढ़ते क्रम में प्रभावी हैं।",
+      "houses": [],
+      "planets": [
+        "moon",
+        "mercury",
+        "jupiter",
+        "venus"
+      ],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Guru",
+        "Śukr",
+        "Candr",
+        "Budh",
+        "Sūrya",
+        "Śani",
+        "Mangal",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_011_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "11-12"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Yog from Kendr and Kon lords",
+      "statement_type": "effect",
+      "condition_text": "A Kendr lord and a Kon lord exchange Rāśis.",
+      "effect_text": "Causes a Yog; one born in it becomes a king and is famous.",
+      "effect_text_hi": "योग बनता है; ऐसे योग में जन्मा व्यक्ति राजा बनता है और प्रसिद्ध होता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Drishti",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Sub-entry 1 of 4 split from one printed paragraph giving four alternative relations."
+    },
+    {
+      "id": "BPHS_V_034_011_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "11-12"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Yog from Kendr and Kon lords",
+      "statement_type": "effect",
+      "condition_text": "A Kendr lord is yuti with a Kon lord in a Kendr or in a Kon.",
+      "effect_text": "Causes a Yog; one born in it becomes a king and is famous.",
+      "effect_text_hi": "योग बनता है; ऐसे योग में जन्मा व्यक्ति राजा बनता है और प्रसिद्ध होता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Drishti",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Sub-entry 2 of 4 split from one printed paragraph giving four alternative relations."
+    },
+    {
+      "id": "BPHS_V_034_011_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "11-12"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Yog from Kendr and Kon lords",
+      "statement_type": "effect",
+      "condition_text": "A Kon lord is in a Kendr, or a Kendr lord is in a Kon.",
+      "effect_text": "Causes a Yog; one born in it becomes a king and is famous.",
+      "effect_text_hi": "योग बनता है; ऐसे योग में जन्मा व्यक्ति राजा बनता है और प्रसिद्ध होता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Drishti",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Sub-entry 3 of 4 split from one printed paragraph giving four alternative relations."
+    },
+    {
+      "id": "BPHS_V_034_011_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "11-12"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Yog from Kendr and Kon lords",
+      "statement_type": "effect",
+      "condition_text": "There is a full Drishti between a Kendr lord and a Kon lord.",
+      "effect_text": "Causes a Yog; one born in it becomes a king and is famous.",
+      "effect_text_hi": "योग बनता है; ऐसे योग में जन्मा व्यक्ति राजा बनता है और प्रसिद्ध होता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Drishti",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Sub-entry 4 of 4 split from one printed paragraph giving four alternative relations."
+    },
+    {
+      "id": "BPHS_V_034_013_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "13"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Yog Karak by dual lordship",
+      "statement_type": "effect",
+      "condition_text": "One and the same Grah owns both a Kon and a Kendr.",
+      "effect_text": "It proves specially a Yog Karak.",
+      "effect_text_hi": "ऐसा ग्रह विशेष रूप से योगकारक होता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Kon",
+        "Kendr",
+        "Yog",
+        "Yog Karak"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Sub-entry 1 of 2 split from one printed sloka giving two conditions."
+    },
+    {
+      "id": "BPHS_V_034_013_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "13"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Yog Karak by placement",
+      "statement_type": "effect",
+      "condition_text": "A Grah is in a Kendr or in a Kon (as printed).",
+      "effect_text": "It proves specially a Yog Karak.",
+      "effect_text_hi": "ऐसा ग्रह विशेष रूप से योगकारक होता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Kon",
+        "Kendr",
+        "Yog",
+        "Yog Karak"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Sub-entry 2 of 2; printed wording is 'if a Grah is in a Kendr, or in a Kon' and is kept as printed."
+    },
+    {
+      "id": "BPHS_V_034_014",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "14"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Malefic owning a Kendr",
+      "statement_type": "rule",
+      "condition_text": "A malefic owns a Kendr.",
+      "effect_text": "A malefic owning a Kendr becomes auspicious only if it also lords over a Kon, not by merely owning a Kendr.",
+      "effect_text_hi": "केंद्र का स्वामी पाप ग्रह तभी शुभ बनता है जब वह साथ में कोण का भी स्वामी हो, केवल केंद्र का स्वामी होने से नहीं।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_015",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "15"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kendr and Kon lords owning an evil Bhava",
+      "statement_type": "rule",
+      "condition_text": "The lords of a Kendr or Kon also own an evil Bhava.",
+      "effect_text": "They do not cause a Raj Yog by merely the relations stipulated in Ch. 34 Slokas 11 and 12.",
+      "effect_text_hi": "केंद्र/कोण के स्वामी साथ में किसी अशुभ भाव के भी स्वामी हों तो केवल श्लोक 11-12 के संबंध से राजयोग नहीं बनता।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Kendr",
+        "Kon",
+        "Raj Yog",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_016",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "16"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Rahu and Ketu results",
+      "statement_type": "rule",
+      "condition_text": "Rahu or Ketu is yuti with a Bhava lord or occupies a Bhava.",
+      "effect_text": "Rahu and Ketu give mainly the effects due to their yuti with a Bhava lord, or due to the Bhava they occupy.",
+      "effect_text_hi": "राहु-केतु मुख्य रूप से उस भाव-स्वामी के फल देते हैं जिसके साथ युति हो, या उस भाव का फल जिसमें बैठे हों।",
+      "houses": [],
+      "planets": [
+        "rahu",
+        "ketu"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Rahu",
+        "Ketu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_017",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "17"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Rahu and Ketu as Yog Karak",
+      "statement_type": "effect",
+      "condition_text": "Rahu and/or Ketu in a Kendr, receiving Drishti from or associated with the lord of a Kon or a Kendr.",
+      "effect_text": "They become Yog Karak.",
+      "effect_text_hi": "राहु/केतु केंद्र में हों और कोण या केंद्र के स्वामी से दृष्टि या संबंध हो तो योगकारक बनते हैं।",
+      "houses": [],
+      "planets": [
+        "rahu",
+        "ketu"
+      ],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Rahu",
+        "Ketu",
+        "Kendr",
+        "Drishti",
+        "Kon",
+        "Yog",
+        "Yog Karak"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_018",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "18"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Request to name Yog Karaks by rising Rāśi",
+      "statement_type": "narrative",
+      "condition_text": null,
+      "effect_text": "The sage is asked to say, for each rising Rāśi, which Grah is a Yog Karak and which is inauspicious.",
+      "effect_text_hi": "ऋषि से पूछा गया है कि हर लग्न राशि के लिए कौन-सा ग्रह योगकारक और कौन-सा अशुभ है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Rāśi",
+        "Grah",
+        "Yog",
+        "Yog Karak"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_019_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "19-22"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Mesh Lagn: Mangal",
+      "statement_type": "rule",
+      "condition_text": "Mesh Lagn; Mangal is lord of Randhr Bhava.",
+      "effect_text": "Though lord of Randhr Bhava, Mangal is helpful to auspicious Grahas.",
+      "effect_text_hi": "अष्टम भाव का स्वामी होकर भी मंगल शुभ ग्रहों के लिए सहायक है।",
+      "houses": [],
+      "planets": [
+        "mars"
+      ],
+      "signs": [
+        "aries"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Mesh",
+        "Lagn",
+        "Mangal",
+        "Randhr",
+        "Śani",
+        "Budh",
+        "Śukr",
+        "Guru",
+        "Sūrya",
+        "Yuti",
+        "Kon",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_019_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "19-22"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Mesh Lagn: malefics",
+      "statement_type": "rule",
+      "condition_text": "Mesh Lagn.",
+      "effect_text": "Śani, Budh and Śukr are malefics.",
+      "effect_text_hi": "शनि, बुध और शुक्र पाप ग्रह हैं।",
+      "houses": [],
+      "planets": [
+        "saturn",
+        "mercury",
+        "venus"
+      ],
+      "signs": [
+        "aries"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Mesh",
+        "Lagn",
+        "Mangal",
+        "Randhr",
+        "Śani",
+        "Budh",
+        "Śukr",
+        "Guru",
+        "Sūrya",
+        "Yuti",
+        "Kon",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_019_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "19-22"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Mesh Lagn: auspicious Grahas",
+      "statement_type": "rule",
+      "condition_text": "Mesh Lagn.",
+      "effect_text": "Guru and Sūrya are auspicious.",
+      "effect_text_hi": "गुरु और सूर्य शुभ हैं।",
+      "houses": [],
+      "planets": [
+        "jupiter",
+        "sun"
+      ],
+      "signs": [
+        "aries"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Mesh",
+        "Lagn",
+        "Mangal",
+        "Randhr",
+        "Śani",
+        "Budh",
+        "Śukr",
+        "Guru",
+        "Sūrya",
+        "Yuti",
+        "Kon",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_019_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "19-22"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Mesh Lagn: Śani-Guru yuti",
+      "statement_type": "rule",
+      "condition_text": "Śani yuti Guru.",
+      "effect_text": "Their mere yuti does not produce auspicious effects, although they own a Kon and a Kendr.",
+      "effect_text_hi": "शनि-गुरु की सिर्फ़ युति शुभ फल नहीं देती, भले ही वे कोण और केंद्र के स्वामी हों।",
+      "houses": [],
+      "planets": [
+        "saturn",
+        "jupiter"
+      ],
+      "signs": [
+        "aries"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Mesh",
+        "Lagn",
+        "Mangal",
+        "Randhr",
+        "Śani",
+        "Budh",
+        "Śukr",
+        "Guru",
+        "Sūrya",
+        "Yuti",
+        "Kon",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_019_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "19-22"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Mesh Lagn: Guru under a malefic",
+      "statement_type": "rule",
+      "condition_text": "Guru is at the disposal of a malefic.",
+      "effect_text": "Guru surely gives inauspicious results.",
+      "effect_text_hi": "गुरु पाप ग्रह के अधीन हो तो निश्चित अशुभ फल देता है।",
+      "houses": [],
+      "planets": [
+        "jupiter"
+      ],
+      "signs": [
+        "aries"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Mesh",
+        "Lagn",
+        "Mangal",
+        "Randhr",
+        "Śani",
+        "Budh",
+        "Śukr",
+        "Guru",
+        "Sūrya",
+        "Yuti",
+        "Kon",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_019_06",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "19-22"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Mesh Lagn: killers",
+      "statement_type": "rule",
+      "condition_text": "Mesh Lagn.",
+      "effect_text": "Śukr is a direct (independent) killer; Śani etc. also inflict death if associated with an adverse Grah (Śukr).",
+      "effect_text_hi": "शुक्र सीधा मारक है; शनि आदि भी प्रतिकूल ग्रह (शुक्र) के साथ हों तो मृत्यु-कारक बनते हैं।",
+      "houses": [],
+      "planets": [
+        "venus",
+        "saturn"
+      ],
+      "signs": [
+        "aries"
+      ],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Mesh",
+        "Lagn",
+        "Mangal",
+        "Randhr",
+        "Śani",
+        "Budh",
+        "Śukr",
+        "Guru",
+        "Sūrya",
+        "Yuti",
+        "Kon",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_023_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "23-24"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Vrishabh Lagn: malefics",
+      "statement_type": "rule",
+      "condition_text": "Vrishabh Lagn.",
+      "effect_text": "Guru, Śukr and Candr are malefics.",
+      "effect_text_hi": "गुरु, शुक्र और चंद्र पाप ग्रह हैं।",
+      "houses": [],
+      "planets": [
+        "jupiter",
+        "venus",
+        "moon"
+      ],
+      "signs": [
+        "taurus"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Vrishabh",
+        "Lagn",
+        "Guru",
+        "Śukr",
+        "Candr",
+        "Śani",
+        "Sūrya",
+        "Raj Yog",
+        "Yog",
+        "Budh",
+        "Mangal"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_023_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "23-24"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Vrishabh Lagn: auspicious Grahas",
+      "statement_type": "rule",
+      "condition_text": "Vrishabh Lagn.",
+      "effect_text": "Śani and Sūrya are auspicious.",
+      "effect_text_hi": "शनि और सूर्य शुभ हैं।",
+      "houses": [],
+      "planets": [
+        "saturn",
+        "sun"
+      ],
+      "signs": [
+        "taurus"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Vrishabh",
+        "Lagn",
+        "Guru",
+        "Śukr",
+        "Candr",
+        "Śani",
+        "Sūrya",
+        "Raj Yog",
+        "Yog",
+        "Budh",
+        "Mangal"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_023_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "23-24"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Vrishabh Lagn: Raj Yog",
+      "statement_type": "rule",
+      "condition_text": "Vrishabh Lagn.",
+      "effect_text": "Śani will cause Raj Yog.",
+      "effect_text_hi": "शनि राजयोग बनाता है।",
+      "houses": [],
+      "planets": [
+        "saturn"
+      ],
+      "signs": [
+        "taurus"
+      ],
+      "groups": [],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Vrishabh",
+        "Lagn",
+        "Guru",
+        "Śukr",
+        "Candr",
+        "Śani",
+        "Sūrya",
+        "Raj Yog",
+        "Yog",
+        "Budh",
+        "Mangal"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_023_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "23-24"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Vrishabh Lagn: Budh",
+      "statement_type": "rule",
+      "condition_text": "Vrishabh Lagn.",
+      "effect_text": "Budh is somewhat inauspicious.",
+      "effect_text_hi": "बुध कुछ-कुछ अशुभ है।",
+      "houses": [],
+      "planets": [
+        "mercury"
+      ],
+      "signs": [
+        "taurus"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Vrishabh",
+        "Lagn",
+        "Guru",
+        "Śukr",
+        "Candr",
+        "Śani",
+        "Sūrya",
+        "Raj Yog",
+        "Yog",
+        "Budh",
+        "Mangal"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_023_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "23-24"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Vrishabh Lagn: killers",
+      "statement_type": "rule",
+      "condition_text": "Vrishabh Lagn.",
+      "effect_text": "The Guru group (Guru, Candr and Śukr) and Mangal inflict death.",
+      "effect_text_hi": "गुरु वर्ग (गुरु, चंद्र, शुक्र) और मंगल मृत्यु-कारक हैं।",
+      "houses": [],
+      "planets": [
+        "jupiter",
+        "moon",
+        "venus",
+        "mars"
+      ],
+      "signs": [
+        "taurus"
+      ],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Vrishabh",
+        "Lagn",
+        "Guru",
+        "Śukr",
+        "Candr",
+        "Śani",
+        "Sūrya",
+        "Raj Yog",
+        "Yog",
+        "Budh",
+        "Mangal"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_025_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "25-26"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Mithun Lagn: malefics",
+      "statement_type": "rule",
+      "condition_text": "Mithun Lagn.",
+      "effect_text": "Mangal, Guru and Sūrya are malefics.",
+      "effect_text_hi": "मंगल, गुरु और सूर्य पाप ग्रह हैं।",
+      "houses": [],
+      "planets": [
+        "mars",
+        "jupiter",
+        "sun"
+      ],
+      "signs": [
+        "gemini"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Mithun",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Sūrya",
+        "Śukr",
+        "Yuti",
+        "Śani",
+        "Mesh",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_025_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "25-26"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Mithun Lagn: auspicious Grah",
+      "statement_type": "rule",
+      "condition_text": "Mithun Lagn.",
+      "effect_text": "Śukr is the only auspicious Grah.",
+      "effect_text_hi": "केवल शुक्र शुभ ग्रह है।",
+      "houses": [],
+      "planets": [
+        "venus"
+      ],
+      "signs": [
+        "gemini"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Mithun",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Sūrya",
+        "Śukr",
+        "Yuti",
+        "Śani",
+        "Mesh",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_025_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "25-26"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Mithun Lagn: Guru-Śani yuti",
+      "statement_type": "rule",
+      "condition_text": "Guru yuti Śani.",
+      "effect_text": "The yuti of Guru with Śani is similar to that for Mesh Lagn.",
+      "effect_text_hi": "गुरु-शनि की युति का फल मेष लग्न जैसा ही है।",
+      "houses": [],
+      "planets": [
+        "jupiter",
+        "saturn"
+      ],
+      "signs": [
+        "gemini"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Mithun",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Sūrya",
+        "Śukr",
+        "Yuti",
+        "Śani",
+        "Mesh",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_025_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "25-26"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Mithun Lagn: Candr as killer",
+      "statement_type": "rule",
+      "condition_text": "Mithun Lagn.",
+      "effect_text": "Candr is the prime killer, but this depends on her association.",
+      "effect_text_hi": "चंद्र मुख्य मारक है, पर यह उसकी संगति पर निर्भर है।",
+      "houses": [],
+      "planets": [
+        "moon"
+      ],
+      "signs": [
+        "gemini"
+      ],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Mithun",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Sūrya",
+        "Śukr",
+        "Yuti",
+        "Śani",
+        "Mesh",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_027_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "27-28"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kark Lagn: malefics",
+      "statement_type": "rule",
+      "condition_text": "Kark Lagn.",
+      "effect_text": "Śukr and Budh are malefics.",
+      "effect_text_hi": "शुक्र और बुध पाप ग्रह हैं।",
+      "houses": [],
+      "planets": [
+        "venus",
+        "mercury"
+      ],
+      "signs": [
+        "cancer"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kark",
+        "Lagn",
+        "Śukr",
+        "Budh",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Yog",
+        "Śani",
+        "Sūrya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_027_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "27-28"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kark Lagn: auspicious Grahas",
+      "statement_type": "rule",
+      "condition_text": "Kark Lagn.",
+      "effect_text": "Mangal, Guru and Candr are auspicious.",
+      "effect_text_hi": "मंगल, गुरु और चंद्र शुभ हैं।",
+      "houses": [],
+      "planets": [
+        "mars",
+        "jupiter",
+        "moon"
+      ],
+      "signs": [
+        "cancer"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kark",
+        "Lagn",
+        "Śukr",
+        "Budh",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Yog",
+        "Śani",
+        "Sūrya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_027_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "27-28"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kark Lagn: Mangal Yog",
+      "statement_type": "rule",
+      "condition_text": "Kark Lagn.",
+      "effect_text": "Mangal can confer a full-fledged Yog and give auspicious effects.",
+      "effect_text_hi": "मंगल पूर्ण योग देकर शुभ फल दे सकता है।",
+      "houses": [],
+      "planets": [
+        "mars"
+      ],
+      "signs": [
+        "cancer"
+      ],
+      "groups": [],
+      "domains": [
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Kark",
+        "Lagn",
+        "Śukr",
+        "Budh",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Yog",
+        "Śani",
+        "Sūrya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_027_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "27-28"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kark Lagn: killers",
+      "statement_type": "rule",
+      "condition_text": "Kark Lagn.",
+      "effect_text": "Śani and Sūrya are killers and give effects according to their associations.",
+      "effect_text_hi": "शनि और सूर्य मारक हैं और अपनी संगति के अनुसार फल देते हैं।",
+      "houses": [],
+      "planets": [
+        "saturn",
+        "sun"
+      ],
+      "signs": [
+        "cancer"
+      ],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Kark",
+        "Lagn",
+        "Śukr",
+        "Budh",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Yog",
+        "Śani",
+        "Sūrya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_029_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "29-30"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Simh Lagn: malefics",
+      "statement_type": "rule",
+      "condition_text": "Simh Lagn.",
+      "effect_text": "Budh, Śukr and Śani are malefics.",
+      "effect_text_hi": "बुध, शुक्र और शनि पाप ग्रह हैं।",
+      "houses": [],
+      "planets": [
+        "mercury",
+        "venus",
+        "saturn"
+      ],
+      "signs": [
+        "leo"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Simh",
+        "Lagn",
+        "Budh",
+        "Śukr",
+        "Śani",
+        "Mangal",
+        "Guru",
+        "Sūrya",
+        "Yuti",
+        "Kon",
+        "Kendr",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_029_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "29-30"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Simh Lagn: auspicious Grahas",
+      "statement_type": "rule",
+      "condition_text": "Simh Lagn.",
+      "effect_text": "Mangal, Guru and Sūrya give auspicious effects.",
+      "effect_text_hi": "मंगल, गुरु और सूर्य शुभ फल देते हैं।",
+      "houses": [],
+      "planets": [
+        "mars",
+        "jupiter",
+        "sun"
+      ],
+      "signs": [
+        "leo"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Simh",
+        "Lagn",
+        "Budh",
+        "Śukr",
+        "Śani",
+        "Mangal",
+        "Guru",
+        "Sūrya",
+        "Yuti",
+        "Kon",
+        "Kendr",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_029_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "29-30"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Simh Lagn: Guru-Śukr yuti",
+      "statement_type": "rule",
+      "condition_text": "Guru yuti Śukr.",
+      "effect_text": "Guru's yuti with Śukr (respectively Kon and Kendr lords) does not produce auspicious results.",
+      "effect_text_hi": "गुरु-शुक्र की युति (क्रमशः कोण और केंद्र के स्वामी) शुभ फल नहीं देती।",
+      "houses": [],
+      "planets": [
+        "jupiter",
+        "venus"
+      ],
+      "signs": [
+        "leo"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Simh",
+        "Lagn",
+        "Budh",
+        "Śukr",
+        "Śani",
+        "Mangal",
+        "Guru",
+        "Sūrya",
+        "Yuti",
+        "Kon",
+        "Kendr",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_029_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "29-30"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Simh Lagn: killers",
+      "statement_type": "rule",
+      "condition_text": "Simh Lagn.",
+      "effect_text": "Śani and Candr are killers and give effects according to their associations.",
+      "effect_text_hi": "शनि और चंद्र मारक हैं और अपनी संगति के अनुसार फल देते हैं।",
+      "houses": [],
+      "planets": [
+        "saturn",
+        "moon"
+      ],
+      "signs": [
+        "leo"
+      ],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Simh",
+        "Lagn",
+        "Budh",
+        "Śukr",
+        "Śani",
+        "Mangal",
+        "Guru",
+        "Sūrya",
+        "Yuti",
+        "Kon",
+        "Kendr",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_031_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "31-32"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kanya Lagn: malefics",
+      "statement_type": "rule",
+      "condition_text": "Kanya Lagn.",
+      "effect_text": "Mangal, Guru and Candr are malefics.",
+      "effect_text_hi": "मंगल, गुरु और चंद्र पाप ग्रह हैं।",
+      "houses": [],
+      "planets": [
+        "mars",
+        "jupiter",
+        "moon"
+      ],
+      "signs": [
+        "virgo"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kanya",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Budh",
+        "Śukr",
+        "Yuti",
+        "Yog",
+        "Sūrya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_031_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "31-32"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kanya Lagn: auspicious Grahas",
+      "statement_type": "rule",
+      "condition_text": "Kanya Lagn.",
+      "effect_text": "Budh and Śukr are auspicious.",
+      "effect_text_hi": "बुध और शुक्र शुभ हैं।",
+      "houses": [],
+      "planets": [
+        "mercury",
+        "venus"
+      ],
+      "signs": [
+        "virgo"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kanya",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Budh",
+        "Śukr",
+        "Yuti",
+        "Yog",
+        "Sūrya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_031_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "31-32"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kanya Lagn: Śukr-Budh yuti",
+      "statement_type": "rule",
+      "condition_text": "Śukr yuti Budh.",
+      "effect_text": "Śukr's yuti with Budh produces Yog.",
+      "effect_text_hi": "शुक्र-बुध की युति योग बनाती है।",
+      "houses": [],
+      "planets": [
+        "venus",
+        "mercury"
+      ],
+      "signs": [
+        "virgo"
+      ],
+      "groups": [],
+      "domains": [
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Kanya",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Budh",
+        "Śukr",
+        "Yuti",
+        "Yog",
+        "Sūrya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_031_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "31-32"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kanya Lagn: Śukr as killer",
+      "statement_type": "rule",
+      "condition_text": "Kanya Lagn.",
+      "effect_text": "Śukr is a killer as well.",
+      "effect_text_hi": "शुक्र मारक भी है।",
+      "houses": [],
+      "planets": [
+        "venus"
+      ],
+      "signs": [
+        "virgo"
+      ],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Kanya",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Budh",
+        "Śukr",
+        "Yuti",
+        "Yog",
+        "Sūrya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_031_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "31-32"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kanya Lagn: Sūrya",
+      "statement_type": "rule",
+      "condition_text": "Kanya Lagn.",
+      "effect_text": "Sūrya's role depends on his association.",
+      "effect_text_hi": "सूर्य की भूमिका उसकी संगति पर निर्भर है।",
+      "houses": [],
+      "planets": [
+        "sun"
+      ],
+      "signs": [
+        "virgo"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kanya",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Budh",
+        "Śukr",
+        "Yuti",
+        "Yog",
+        "Sūrya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_033_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "33-34"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Tula Lagn: malefics",
+      "statement_type": "rule",
+      "condition_text": "Tula Lagn.",
+      "effect_text": "Guru, Sūrya and Mangal are malefics.",
+      "effect_text_hi": "गुरु, सूर्य और मंगल पाप ग्रह हैं।",
+      "houses": [],
+      "planets": [
+        "jupiter",
+        "sun",
+        "mars"
+      ],
+      "signs": [
+        "libra"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Tula",
+        "Lagn",
+        "Guru",
+        "Sūrya",
+        "Mangal",
+        "Śani",
+        "Budh",
+        "Candr",
+        "Raj Yog",
+        "Yog",
+        "Śukr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_033_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "33-34"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Tula Lagn: auspicious Grahas",
+      "statement_type": "rule",
+      "condition_text": "Tula Lagn.",
+      "effect_text": "Śani and Budh are auspicious.",
+      "effect_text_hi": "शनि और बुध शुभ हैं।",
+      "houses": [],
+      "planets": [
+        "saturn",
+        "mercury"
+      ],
+      "signs": [
+        "libra"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Tula",
+        "Lagn",
+        "Guru",
+        "Sūrya",
+        "Mangal",
+        "Śani",
+        "Budh",
+        "Candr",
+        "Raj Yog",
+        "Yog",
+        "Śukr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_033_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "33-34"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Tula Lagn: Raj Yog",
+      "statement_type": "rule",
+      "condition_text": "Candr and Budh together.",
+      "effect_text": "Candr and Budh will cause Raj Yog.",
+      "effect_text_hi": "चंद्र और बुध राजयोग बनाते हैं।",
+      "houses": [],
+      "planets": [
+        "moon",
+        "mercury"
+      ],
+      "signs": [
+        "libra"
+      ],
+      "groups": [],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Tula",
+        "Lagn",
+        "Guru",
+        "Sūrya",
+        "Mangal",
+        "Śani",
+        "Budh",
+        "Candr",
+        "Raj Yog",
+        "Yog",
+        "Śukr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_033_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "33-34"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Tula Lagn: killers",
+      "statement_type": "rule",
+      "condition_text": "Tula Lagn.",
+      "effect_text": "Mangal is a killer; Guru and other malefics also acquire a disposition to inflict death.",
+      "effect_text_hi": "मंगल मारक है; गुरु और अन्य पाप ग्रह भी मृत्यु देने की प्रवृत्ति पाते हैं।",
+      "houses": [],
+      "planets": [
+        "mars",
+        "jupiter"
+      ],
+      "signs": [
+        "libra"
+      ],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Tula",
+        "Lagn",
+        "Guru",
+        "Sūrya",
+        "Mangal",
+        "Śani",
+        "Budh",
+        "Candr",
+        "Raj Yog",
+        "Yog",
+        "Śukr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_033_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "33-34"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Tula Lagn: Śukr",
+      "statement_type": "rule",
+      "condition_text": "Tula Lagn.",
+      "effect_text": "Śukr is neutral.",
+      "effect_text_hi": "शुक्र तटस्थ है।",
+      "houses": [],
+      "planets": [
+        "venus"
+      ],
+      "signs": [
+        "libra"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Tula",
+        "Lagn",
+        "Guru",
+        "Sūrya",
+        "Mangal",
+        "Śani",
+        "Budh",
+        "Candr",
+        "Raj Yog",
+        "Yog",
+        "Śukr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_035_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "35-36"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Vrischik Lagn: malefics",
+      "statement_type": "rule",
+      "condition_text": "Vrischik Lagn.",
+      "effect_text": "Śukr, Budh and Śani are malefics.",
+      "effect_text_hi": "शुक्र, बुध और शनि पाप ग्रह हैं।",
+      "houses": [],
+      "planets": [
+        "venus",
+        "mercury",
+        "saturn"
+      ],
+      "signs": [
+        "scorpio"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Vrischik",
+        "Lagn",
+        "Śukr",
+        "Budh",
+        "Śani",
+        "Guru",
+        "Candr",
+        "Sūrya",
+        "Yog",
+        "Yog Karak",
+        "Mangal"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_035_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "35-36"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Vrischik Lagn: auspicious Grahas",
+      "statement_type": "rule",
+      "condition_text": "Vrischik Lagn.",
+      "effect_text": "Guru and Candr are auspicious.",
+      "effect_text_hi": "गुरु और चंद्र शुभ हैं।",
+      "houses": [],
+      "planets": [
+        "jupiter",
+        "moon"
+      ],
+      "signs": [
+        "scorpio"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Vrischik",
+        "Lagn",
+        "Śukr",
+        "Budh",
+        "Śani",
+        "Guru",
+        "Candr",
+        "Sūrya",
+        "Yog",
+        "Yog Karak",
+        "Mangal"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_035_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "35-36"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Vrischik Lagn: Yog Karakas",
+      "statement_type": "rule",
+      "condition_text": "Vrischik Lagn.",
+      "effect_text": "Sūrya and Candr are Yog Karakas.",
+      "effect_text_hi": "सूर्य और चंद्र योगकारक हैं।",
+      "houses": [],
+      "planets": [
+        "sun",
+        "moon"
+      ],
+      "signs": [
+        "scorpio"
+      ],
+      "groups": [],
+      "domains": [
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Vrischik",
+        "Lagn",
+        "Śukr",
+        "Budh",
+        "Śani",
+        "Guru",
+        "Candr",
+        "Sūrya",
+        "Yog",
+        "Yog Karak",
+        "Mangal"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_035_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "35-36"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Vrischik Lagn: Mangal",
+      "statement_type": "rule",
+      "condition_text": "Vrischik Lagn.",
+      "effect_text": "Mangal is neutral.",
+      "effect_text_hi": "मंगल तटस्थ है।",
+      "houses": [],
+      "planets": [
+        "mars"
+      ],
+      "signs": [
+        "scorpio"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Vrischik",
+        "Lagn",
+        "Śukr",
+        "Budh",
+        "Śani",
+        "Guru",
+        "Candr",
+        "Sūrya",
+        "Yog",
+        "Yog Karak",
+        "Mangal"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_035_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "35-36"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Vrischik Lagn: killers",
+      "statement_type": "rule",
+      "condition_text": "Vrischik Lagn.",
+      "effect_text": "Śukr and other malefics acquire the quality of causing death.",
+      "effect_text_hi": "शुक्र और अन्य पाप ग्रह मृत्यु देने का गुण पाते हैं।",
+      "houses": [],
+      "planets": [
+        "venus"
+      ],
+      "signs": [
+        "scorpio"
+      ],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Vrischik",
+        "Lagn",
+        "Śukr",
+        "Budh",
+        "Śani",
+        "Guru",
+        "Candr",
+        "Sūrya",
+        "Yog",
+        "Yog Karak",
+        "Mangal"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_037_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "37-38"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Dhanu Lagn: inauspicious Grah",
+      "statement_type": "rule",
+      "condition_text": "Dhanu Lagn.",
+      "effect_text": "Only Śukr is inauspicious.",
+      "effect_text_hi": "केवल शुक्र अशुभ है।",
+      "houses": [],
+      "planets": [
+        "venus"
+      ],
+      "signs": [
+        "sagittarius"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Dhanu",
+        "Lagn",
+        "Śukr",
+        "Mangal",
+        "Sūrya",
+        "Budh",
+        "Yog",
+        "Śani",
+        "Guru"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_037_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "37-38"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Dhanu Lagn: auspicious Grahas",
+      "statement_type": "rule",
+      "condition_text": "Dhanu Lagn.",
+      "effect_text": "Mangal and Sūrya are auspicious.",
+      "effect_text_hi": "मंगल और सूर्य शुभ हैं।",
+      "houses": [],
+      "planets": [
+        "mars",
+        "sun"
+      ],
+      "signs": [
+        "sagittarius"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Dhanu",
+        "Lagn",
+        "Śukr",
+        "Mangal",
+        "Sūrya",
+        "Budh",
+        "Yog",
+        "Śani",
+        "Guru"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_037_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "37-38"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Dhanu Lagn: Yog",
+      "statement_type": "rule",
+      "condition_text": "Dhanu Lagn.",
+      "effect_text": "Sūrya and Budh are capable of conferring a Yog.",
+      "effect_text_hi": "सूर्य और बुध योग देने में सक्षम हैं।",
+      "houses": [],
+      "planets": [
+        "sun",
+        "mercury"
+      ],
+      "signs": [
+        "sagittarius"
+      ],
+      "groups": [],
+      "domains": [
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Dhanu",
+        "Lagn",
+        "Śukr",
+        "Mangal",
+        "Sūrya",
+        "Budh",
+        "Yog",
+        "Śani",
+        "Guru"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_037_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "37-38"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Dhanu Lagn: Śani as killer",
+      "statement_type": "rule",
+      "condition_text": "Dhanu Lagn.",
+      "effect_text": "Śani is a killer.",
+      "effect_text_hi": "शनि मारक है।",
+      "houses": [],
+      "planets": [
+        "saturn"
+      ],
+      "signs": [
+        "sagittarius"
+      ],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Dhanu",
+        "Lagn",
+        "Śukr",
+        "Mangal",
+        "Sūrya",
+        "Budh",
+        "Yog",
+        "Śani",
+        "Guru"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_037_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "37-38"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Dhanu Lagn: Guru",
+      "statement_type": "rule",
+      "condition_text": "Dhanu Lagn.",
+      "effect_text": "Guru is neutral.",
+      "effect_text_hi": "गुरु तटस्थ है।",
+      "houses": [],
+      "planets": [
+        "jupiter"
+      ],
+      "signs": [
+        "sagittarius"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Dhanu",
+        "Lagn",
+        "Śukr",
+        "Mangal",
+        "Sūrya",
+        "Budh",
+        "Yog",
+        "Śani",
+        "Guru"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_037_06",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "37-38"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Dhanu Lagn: Śukr as killer",
+      "statement_type": "rule",
+      "condition_text": "Dhanu Lagn.",
+      "effect_text": "Śukr acquires killing powers.",
+      "effect_text_hi": "शुक्र मारक शक्ति पाता है।",
+      "houses": [],
+      "planets": [
+        "venus"
+      ],
+      "signs": [
+        "sagittarius"
+      ],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Dhanu",
+        "Lagn",
+        "Śukr",
+        "Mangal",
+        "Sūrya",
+        "Budh",
+        "Yog",
+        "Śani",
+        "Guru"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_039_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "39-40"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Makar Lagn: malefics",
+      "statement_type": "rule",
+      "condition_text": "Makar Lagn.",
+      "effect_text": "Mangal, Guru and Candr are malefics.",
+      "effect_text_hi": "मंगल, गुरु और चंद्र पाप ग्रह हैं।",
+      "houses": [],
+      "planets": [
+        "mars",
+        "jupiter",
+        "moon"
+      ],
+      "signs": [
+        "capricorn"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Makar",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Śukr",
+        "Budh",
+        "Śani",
+        "Sūrya",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_039_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "39-40"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Makar Lagn: auspicious Grahas",
+      "statement_type": "rule",
+      "condition_text": "Makar Lagn.",
+      "effect_text": "Śukr and Budh are auspicious.",
+      "effect_text_hi": "शुक्र और बुध शुभ हैं।",
+      "houses": [],
+      "planets": [
+        "venus",
+        "mercury"
+      ],
+      "signs": [
+        "capricorn"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Makar",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Śukr",
+        "Budh",
+        "Śani",
+        "Sūrya",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_039_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "39-40"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Makar Lagn: Śani",
+      "statement_type": "rule",
+      "condition_text": "Makar Lagn.",
+      "effect_text": "Śani will not be a killer on his own.",
+      "effect_text_hi": "शनि अकेले मारक नहीं होगा।",
+      "houses": [],
+      "planets": [
+        "saturn"
+      ],
+      "signs": [
+        "capricorn"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Makar",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Śukr",
+        "Budh",
+        "Śani",
+        "Sūrya",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_039_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "39-40"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Makar Lagn: killers",
+      "statement_type": "rule",
+      "condition_text": "Makar Lagn.",
+      "effect_text": "Mangal and other malefics will inflict death.",
+      "effect_text_hi": "मंगल और अन्य पाप ग्रह मृत्यु-कारक होंगे।",
+      "houses": [],
+      "planets": [
+        "mars"
+      ],
+      "signs": [
+        "capricorn"
+      ],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Makar",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Śukr",
+        "Budh",
+        "Śani",
+        "Sūrya",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_039_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "39-40"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Makar Lagn: Sūrya",
+      "statement_type": "rule",
+      "condition_text": "Makar Lagn.",
+      "effect_text": "Sūrya is neutral.",
+      "effect_text_hi": "सूर्य तटस्थ है।",
+      "houses": [],
+      "planets": [
+        "sun"
+      ],
+      "signs": [
+        "capricorn"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Makar",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Śukr",
+        "Budh",
+        "Śani",
+        "Sūrya",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_039_06",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "39-40"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Makar Lagn: superior Yog",
+      "statement_type": "rule",
+      "condition_text": "Makar Lagn.",
+      "effect_text": "Only Śukr is capable of causing a superior Yog.",
+      "effect_text_hi": "केवल शुक्र श्रेष्ठ योग बनाने में सक्षम है।",
+      "houses": [],
+      "planets": [
+        "venus"
+      ],
+      "signs": [
+        "capricorn"
+      ],
+      "groups": [],
+      "domains": [
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Makar",
+        "Lagn",
+        "Mangal",
+        "Guru",
+        "Candr",
+        "Śukr",
+        "Budh",
+        "Śani",
+        "Sūrya",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_041_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "41-42"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kumbh Lagn: malefics",
+      "statement_type": "rule",
+      "condition_text": "Kumbh Lagn.",
+      "effect_text": "Guru, Candr and Mangal are malefics.",
+      "effect_text_hi": "गुरु, चंद्र और मंगल पाप ग्रह हैं।",
+      "houses": [],
+      "planets": [
+        "jupiter",
+        "moon",
+        "mars"
+      ],
+      "signs": [
+        "aquarius"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kumbh",
+        "Lagn",
+        "Guru",
+        "Candr",
+        "Mangal",
+        "Śukr",
+        "Śani",
+        "Raj Yog",
+        "Yog",
+        "Sūrya",
+        "Budh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_041_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "41-42"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kumbh Lagn: auspicious Grahas",
+      "statement_type": "rule",
+      "condition_text": "Kumbh Lagn.",
+      "effect_text": "Śukr and Śani are auspicious.",
+      "effect_text_hi": "शुक्र और शनि शुभ हैं।",
+      "houses": [],
+      "planets": [
+        "venus",
+        "saturn"
+      ],
+      "signs": [
+        "aquarius"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kumbh",
+        "Lagn",
+        "Guru",
+        "Candr",
+        "Mangal",
+        "Śukr",
+        "Śani",
+        "Raj Yog",
+        "Yog",
+        "Sūrya",
+        "Budh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_041_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "41-42"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kumbh Lagn: Raj Yog",
+      "statement_type": "rule",
+      "condition_text": "Kumbh Lagn.",
+      "effect_text": "Śukr is the only Grah that causes Raj Yog.",
+      "effect_text_hi": "राजयोग देने वाला केवल शुक्र है।",
+      "houses": [],
+      "planets": [
+        "venus"
+      ],
+      "signs": [
+        "aquarius"
+      ],
+      "groups": [],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Kumbh",
+        "Lagn",
+        "Guru",
+        "Candr",
+        "Mangal",
+        "Śukr",
+        "Śani",
+        "Raj Yog",
+        "Yog",
+        "Sūrya",
+        "Budh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_041_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "41-42"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kumbh Lagn: killers",
+      "statement_type": "rule",
+      "condition_text": "Kumbh Lagn.",
+      "effect_text": "Guru, Sūrya and Mangal are killers.",
+      "effect_text_hi": "गुरु, सूर्य और मंगल मारक हैं।",
+      "houses": [],
+      "planets": [
+        "jupiter",
+        "sun",
+        "mars"
+      ],
+      "signs": [
+        "aquarius"
+      ],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Kumbh",
+        "Lagn",
+        "Guru",
+        "Candr",
+        "Mangal",
+        "Śukr",
+        "Śani",
+        "Raj Yog",
+        "Yog",
+        "Sūrya",
+        "Budh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_041_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "41-42"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Kumbh Lagn: Budh",
+      "statement_type": "rule",
+      "condition_text": "Kumbh Lagn.",
+      "effect_text": "Budh gives meddling effects.",
+      "effect_text_hi": "बुध दखलअंदाज़ी वाले फल देता है।",
+      "houses": [],
+      "planets": [
+        "mercury"
+      ],
+      "signs": [
+        "aquarius"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Kumbh",
+        "Lagn",
+        "Guru",
+        "Candr",
+        "Mangal",
+        "Śukr",
+        "Śani",
+        "Raj Yog",
+        "Yog",
+        "Sūrya",
+        "Budh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_043_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "43-44"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Meen Lagn (printed 'Meen Bhava'): malefics",
+      "statement_type": "rule",
+      "condition_text": "Meen Lagn.",
+      "effect_text": "Śani, Śukr, Sūrya and Budh are malefics.",
+      "effect_text_hi": "शनि, शुक्र, सूर्य और बुध पाप ग्रह हैं।",
+      "houses": [],
+      "planets": [
+        "saturn",
+        "venus",
+        "sun",
+        "mercury"
+      ],
+      "signs": [
+        "pisces"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Meen",
+        "Śani",
+        "Śukr",
+        "Sūrya",
+        "Budh",
+        "Mangal",
+        "Candr",
+        "Guru",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "The verse heading prints 'Meen Bhava'; read as Meen Lagn from context."
+    },
+    {
+      "id": "BPHS_V_034_043_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "43-44"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Meen Lagn (printed 'Meen Bhava'): auspicious Grahas",
+      "statement_type": "rule",
+      "condition_text": "Meen Lagn.",
+      "effect_text": "Mangal and Candr are auspicious.",
+      "effect_text_hi": "मंगल और चंद्र शुभ हैं।",
+      "houses": [],
+      "planets": [
+        "mars",
+        "moon"
+      ],
+      "signs": [
+        "pisces"
+      ],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Meen",
+        "Śani",
+        "Śukr",
+        "Sūrya",
+        "Budh",
+        "Mangal",
+        "Candr",
+        "Guru",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_043_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "43-44"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Meen Lagn (printed 'Meen Bhava'): Yog",
+      "statement_type": "rule",
+      "condition_text": "Meen Lagn.",
+      "effect_text": "Mangal and Guru will cause a Yog.",
+      "effect_text_hi": "मंगल और गुरु योग बनाएँगे।",
+      "houses": [],
+      "planets": [
+        "mars",
+        "jupiter"
+      ],
+      "signs": [
+        "pisces"
+      ],
+      "groups": [],
+      "domains": [
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Meen",
+        "Śani",
+        "Śukr",
+        "Sūrya",
+        "Budh",
+        "Mangal",
+        "Candr",
+        "Guru",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_043_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "43-44"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Meen Lagn (printed 'Meen Bhava'): Mangal as killer",
+      "statement_type": "rule",
+      "condition_text": "Meen Lagn.",
+      "effect_text": "Though Mangal is a killer, he will not kill the native independently.",
+      "effect_text_hi": "मंगल मारक है, पर अकेले जातक को नहीं मारेगा।",
+      "houses": [],
+      "planets": [
+        "mars"
+      ],
+      "signs": [
+        "pisces"
+      ],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Meen",
+        "Śani",
+        "Śukr",
+        "Sūrya",
+        "Budh",
+        "Mangal",
+        "Candr",
+        "Guru",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_043_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "43-44"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Meen Lagn (printed 'Meen Bhava'): killers",
+      "statement_type": "rule",
+      "condition_text": "Meen Lagn.",
+      "effect_text": "Śani and Budh are killers.",
+      "effect_text_hi": "शनि और बुध मारक हैं।",
+      "houses": [],
+      "planets": [
+        "saturn",
+        "mercury"
+      ],
+      "signs": [
+        "pisces"
+      ],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Grah",
+        "Meen",
+        "Śani",
+        "Śukr",
+        "Sūrya",
+        "Budh",
+        "Mangal",
+        "Candr",
+        "Guru",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_034_045",
+      "source": {
+        "book": "BPHS",
+        "ch": 34,
+        "v": "45-46"
+      },
+      "chapter_title": "Yoga Karakas",
+      "subject": "Closing note on lordship-based effects",
+      "statement_type": "narrative",
+      "condition_text": null,
+      "effect_text": "Auspicious and inauspicious effects of Grahas due to lordship are to be estimated according to the rising Rāśi; the effects of Nabhash Yogas etc. are narrated next.",
+      "effect_text_hi": "लग्न राशि के अनुसार ग्रहों के स्वामित्व से शुभ-अशुभ फल का अनुमान लगाना चाहिए; इसके बाद नाभस योग आदि के फल बताए जाते हैं।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah",
+        "Rāśi",
+        "Nabhash",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_001",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "1-2"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Overview of Nabhash Yogas",
+      "statement_type": "narrative",
+      "condition_text": null,
+      "effect_text": "There are 32 Nabhash Yogas with 1800 varieties in total: 3 Asraya, 2 Dala, 20 Akriti and 7 Sankhya Yogas.",
+      "effect_text_hi": "कुल 32 नाभस योग हैं जिनके 1800 भेद हैं: 3 आश्रय, 2 दल, 20 आकृति और 7 संख्या योग।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Nabhash",
+        "Yog",
+        "Asraya",
+        "Dala",
+        "Akriti",
+        "Sankhya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_003",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "3-6"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Names of Nabhash Yogas",
+      "statement_type": "list",
+      "condition_text": null,
+      "effect_text": "Asraya: Rajju, Musala, Nala. Dala: Maal, Sarpa. Akriti (20): Gada, Sakat, Shringatak, Vihag, Hal, Vajr, Kamal, Vapi, Yup, Shar, Shakti, Danda, Nisk, Koot, Chatr, Dhanushi (Chap), Ardh, Candr, Chakr, Samudr. Sankhya: Vallaki, Daam, Paash, Kedara, Sool, Yuga, Gola.",
+      "effect_text_hi": "आश्रय: रज्जु, मुसल, नल। दल: माल, सर्प। आकृति (20): गदा, शकट, शृंगाटक, विहग, हल, वज्र, कमल, वापी, यूप, शर, शक्ति, दंड, निष्क, कूट, छत्र, धनुष (चाप), अर्ध, चंद्र, चक्र, समुद्र। संख्या: वल्लकी, दाम, पाश, केदार, शूल, युग, गोल।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Nabhash",
+        "Yog",
+        "Asraya",
+        "Dala",
+        "Akriti",
+        "Candr",
+        "Sankhya"
+      ],
+      "software_use": null,
+      "confidence": "unclear",
+      "note": "Printed list differs from names used later: Nisk vs Nauka, Vallaki vs Veena, Daam vs Daamini; 'Ardh' and 'Candr' are listed separately; Yav is defined later but not listed."
+    },
+    {
+      "id": "BPHS_V_035_007_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "7"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Rajju Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in Movable Rāśis.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "movable"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Rajju",
+        "Yog",
+        "Grah",
+        "Rāśi"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_007_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "7"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Musala Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in Fixed Rāśis.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "fixed"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Musala",
+        "Yog",
+        "Grah",
+        "Rāśi"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_007_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "7"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Nala Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in Dual Rāśis.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "dual"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Nala",
+        "Yog",
+        "Grah",
+        "Rāśi"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_008_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "8"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Maal Yog",
+      "statement_type": "definition",
+      "condition_text": "Benefics occupy 3 Kendras (as printed).",
+      "effect_text": "Produces benefic results.",
+      "effect_text_hi": "शुभ फल देता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Maal",
+        "Yog",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_008_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "8"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Sarpa Yog",
+      "statement_type": "definition",
+      "condition_text": "Malefics occupy 3 Kendras (as printed); also called Bhujang Yog.",
+      "effect_text": "Produces malefic results.",
+      "effect_text_hi": "अशुभ फल देता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Sarpa",
+        "Yog",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_009_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "9-11"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Gada Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas occupy two successive Kendras.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Gada",
+        "Yog",
+        "Grah",
+        "Kendr",
+        "Lagn",
+        "Yuvati",
+        "Bandhu",
+        "Karm",
+        "Putr",
+        "Dharm",
+        "Dhan",
+        "Ari",
+        "Sahaj",
+        "Labh",
+        "Randhr",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_009_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "9-11"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Sakat Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in Lagn and Yuvati Bhava.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        1,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Sakat",
+        "Yog",
+        "Grah",
+        "Kendr",
+        "Lagn",
+        "Yuvati",
+        "Bandhu",
+        "Karm",
+        "Putr",
+        "Dharm",
+        "Dhan",
+        "Ari",
+        "Sahaj",
+        "Labh",
+        "Randhr",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_009_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "9-11"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Vihag Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are confined to Bandhu and Karm Bhava.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        4,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Vihag",
+        "Yog",
+        "Grah",
+        "Kendr",
+        "Lagn",
+        "Yuvati",
+        "Bandhu",
+        "Karm",
+        "Putr",
+        "Dharm",
+        "Dhan",
+        "Ari",
+        "Sahaj",
+        "Labh",
+        "Randhr",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_009_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "9-11"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Shringatak Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in Lagn, Putr and Dharm Bhava.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        1,
+        5,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Shringatak",
+        "Yog",
+        "Grah",
+        "Kendr",
+        "Lagn",
+        "Yuvati",
+        "Bandhu",
+        "Karm",
+        "Putr",
+        "Dharm",
+        "Dhan",
+        "Ari",
+        "Sahaj",
+        "Labh",
+        "Randhr",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_009_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "9-11"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Hal Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in Dhan, Ari and Karm Bhava; or in Sahaj, Yuvati and Labh Bhava; or in Bandhu, Randhr and Vyaya Bhava.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        2,
+        6,
+        10,
+        3,
+        7,
+        11,
+        4,
+        8,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Hal",
+        "Yog",
+        "Grah",
+        "Kendr",
+        "Lagn",
+        "Yuvati",
+        "Bandhu",
+        "Karm",
+        "Putr",
+        "Dharm",
+        "Dhan",
+        "Ari",
+        "Sahaj",
+        "Labh",
+        "Randhr",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Three alternative house sets are given in condition_text; houses lists their union."
+    },
+    {
+      "id": "BPHS_V_035_009_06",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "9-11"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Vajr Yog",
+      "statement_type": "definition",
+      "condition_text": "All benefics are in Lagn and Yuvati Bhava, or all malefics are in Bandhu and Karm Bhava.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        1,
+        7,
+        4,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Vajr",
+        "Yog",
+        "Grah",
+        "Kendr",
+        "Lagn",
+        "Yuvati",
+        "Bandhu",
+        "Karm",
+        "Putr",
+        "Dharm",
+        "Dhan",
+        "Ari",
+        "Sahaj",
+        "Labh",
+        "Randhr",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_009_07",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "9-11"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Yav Yog",
+      "statement_type": "definition",
+      "condition_text": "All benefics are in Bandhu and Karm Bhava, or all malefics are in Lagn and Yuvati Bhava (the contrary of Vajr Yog).",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        4,
+        10,
+        1,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Yav",
+        "Yog",
+        "Grah",
+        "Kendr",
+        "Lagn",
+        "Yuvati",
+        "Bandhu",
+        "Karm",
+        "Putr",
+        "Dharm",
+        "Dhan",
+        "Ari",
+        "Sahaj",
+        "Labh",
+        "Randhr",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Yav Yog appears in the verse heading but not in the list of 32 names at Ch. 35 vv. 3-6."
+    },
+    {
+      "id": "BPHS_V_035_012_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "12"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Kamal Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in the 4 Kendras.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Kamal",
+        "Yog",
+        "Grah",
+        "Kendr",
+        "Apoklima",
+        "Panaphara"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_012_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "12"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Vapi Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in all the Apoklimas, or in all the Panapharas.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "apoklima",
+        "panaphara"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Vapi",
+        "Yog",
+        "Grah",
+        "Kendr",
+        "Apoklima",
+        "Panaphara"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_013_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "13"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Yup Yog",
+      "statement_type": "definition",
+      "condition_text": "All 7 Grahas are in the 4 Bhavas commencing from Lagn.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Yup",
+        "Yog",
+        "Grah",
+        "Lagn",
+        "Bandhu",
+        "Yuvati",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_013_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "13"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Shar Yog",
+      "statement_type": "definition",
+      "condition_text": "All 7 Grahas are in the 4 Bhavas commencing from Bandhu.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        4
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Shar",
+        "Yog",
+        "Grah",
+        "Lagn",
+        "Bandhu",
+        "Yuvati",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_013_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "13"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Shakti Yog",
+      "statement_type": "definition",
+      "condition_text": "All 7 Grahas are in the 4 Bhavas commencing from Yuvati.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Shakti",
+        "Yog",
+        "Grah",
+        "Lagn",
+        "Bandhu",
+        "Yuvati",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_013_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "13"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Danda Yog",
+      "statement_type": "definition",
+      "condition_text": "All 7 Grahas are in the 4 Bhavas commencing from Karm.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Danda",
+        "Yog",
+        "Grah",
+        "Lagn",
+        "Bandhu",
+        "Yuvati",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_014_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "14"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Nauka Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas occupy the 7 continuous Bhavas from Lagn.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Nauka",
+        "Yog",
+        "Grah",
+        "Lagn",
+        "Bandhu",
+        "Yuvati",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "unclear",
+      "note": "Printed name here is Nauka; the list at vv. 3-6 says Nisk."
+    },
+    {
+      "id": "BPHS_V_035_014_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "14"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Koot Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas occupy the 7 continuous Bhavas from Bandhu.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        4
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Koot",
+        "Yog",
+        "Grah",
+        "Lagn",
+        "Bandhu",
+        "Yuvati",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_014_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "14"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Chatr Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas occupy the 7 continuous Bhavas from Yuvati.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Chatr",
+        "Yog",
+        "Grah",
+        "Lagn",
+        "Bandhu",
+        "Yuvati",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_014_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "14"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Chap Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas occupy the 7 continuous Bhavas from Karm.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Chap",
+        "Yog",
+        "Grah",
+        "Lagn",
+        "Bandhu",
+        "Yuvati",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_014_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "14"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Ardh Candr Yog",
+      "statement_type": "definition",
+      "condition_text": "The seven Grahas occupy 7 continuous Bhavas commencing from a Bhava that is not angular to Lagna.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Yog",
+        "Grah",
+        "Lagn",
+        "Bandhu",
+        "Yuvati",
+        "Karm",
+        "Ardh Candra"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Printed as a quotation from Saravali inside this chapter; not a BPHS verse."
+    },
+    {
+      "id": "BPHS_V_035_015_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "15"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Chakr Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas occupy six alternate Rāśis commencing from Lagn.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Chakr",
+        "Yog",
+        "Grah",
+        "Rāśi",
+        "Lagn",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_015_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "15"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Samudr Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas occupy six alternate Rāśis commencing from Dhan Bhava.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [
+        2
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Samudr",
+        "Yog",
+        "Grah",
+        "Rāśi",
+        "Lagn",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_016_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "16-17"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Gola Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in one Rāśi.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Sankhya",
+        "Yog",
+        "Grah",
+        "Rāśi",
+        "Gola",
+        "Nabhash"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_016_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "16-17"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Yuga Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in 2 Rāśis.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Sankhya",
+        "Yog",
+        "Grah",
+        "Rāśi",
+        "Yuga",
+        "Nabhash"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_016_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "16-17"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Sool Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in 3 Rāśis.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Sankhya",
+        "Yog",
+        "Grah",
+        "Rāśi",
+        "Sool",
+        "Nabhash"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_016_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "16-17"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Kedara Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in 4 Rāśis.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Sankhya",
+        "Yog",
+        "Grah",
+        "Rāśi",
+        "Kedara",
+        "Nabhash"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_016_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "16-17"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Paash Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in 5 Rāśis.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Sankhya",
+        "Yog",
+        "Grah",
+        "Rāśi",
+        "Paash",
+        "Nabhash"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_016_06",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "16-17"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Daam Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in 6 Rāśis.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Sankhya",
+        "Yog",
+        "Grah",
+        "Rāśi",
+        "Daam",
+        "Nabhash"
+      ],
+      "software_use": null,
+      "confidence": "unclear",
+      "note": "Printed as Daam here; the effect verse at v. 44 says Daamini."
+    },
+    {
+      "id": "BPHS_V_035_016_07",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "16-17"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Veena Yog",
+      "statement_type": "definition",
+      "condition_text": "All Grahas are in 7 Rāśis.",
+      "effect_text": null,
+      "effect_text_hi": null,
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Sankhya",
+        "Yog",
+        "Grah",
+        "Rāśi",
+        "Veena",
+        "Nabhash"
+      ],
+      "software_use": null,
+      "confidence": "unclear",
+      "note": "The list at vv. 3-6 names Vallaki, not Veena."
+    },
+    {
+      "id": "BPHS_V_035_016_08",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "16-17"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Sankhya Yogas overridden",
+      "statement_type": "rule",
+      "condition_text": "Another Nabhash Yog is derivable.",
+      "effect_text": "None of the seven Sankhya Yogas operates if another Nabhash Yog is derivable.",
+      "effect_text_hi": "यदि कोई दूसरा नाभस योग बनता हो तो सातों संख्या योगों में से कोई भी काम नहीं करता।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Sankhya",
+        "Yog",
+        "Grah",
+        "Rāśi",
+        "Nabhash"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_018",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "18"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Rajju Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Rajju Yog.",
+      "effect_text": "Fond of wandering, charming, earns in foreign countries; cruel and mischievous.",
+      "effect_text_hi": "घूमने का शौकीन, आकर्षक, विदेश में कमाता है; क्रूर और शरारती।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "foreign",
+        "travel"
+      ],
+      "sanskrit_terms": [
+        "Nabhash",
+        "Yog",
+        "Rajju"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_019",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "19"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Musala Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Musala Yog.",
+      "effect_text": "Honour, wisdom and wealth; dear to the king, famous, many sons, firm in disposition.",
+      "effect_text_hi": "सम्मान, बुद्धि और धन; राजा का प्रिय, प्रसिद्ध, कई पुत्र, दृढ़ स्वभाव।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "government",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Musala",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_020",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "20"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Nala Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Nala Yog.",
+      "effect_text": "Uneven physique, interested in accumulating money, very skilful, helpful to relatives and charming.",
+      "effect_text_hi": "बेमेल शरीर, धन जोड़ने में रुचि, बहुत कुशल, रिश्तेदारों का मददगार और आकर्षक।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Nala",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_021",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "21"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Maal Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Maal Yog.",
+      "effect_text": "Ever happy, with conveyances, robes, food and pleasures; splendid, with many women.",
+      "effect_text_hi": "सदा सुखी; वाहन, वस्त्र, भोजन और सुख; तेजस्वी और कई स्त्रियाँ।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "property",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Maal",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_022",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "22"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Sarpa Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Sarpa Yog.",
+      "effect_text": "Crooked, cruel, poor and miserable; depends on others for food and drink.",
+      "effect_text_hi": "कुटिल, क्रूर, गरीब और दुखी; खाने-पीने के लिए दूसरों पर निर्भर।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Sarpa",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_023",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "23"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Gada Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Gada Yog.",
+      "effect_text": "Always strives to earn wealth, performs sacrificial rites, skilful in Shastras and songs; has wealth, gold and gems.",
+      "effect_text_hi": "हमेशा धन कमाने की कोशिश, यज्ञ-कर्म, शास्त्र और गायन में कुशल; धन, सोना और रत्न।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "spirituality",
+        "education"
+      ],
+      "sanskrit_terms": [
+        "Gada",
+        "Yog",
+        "Shastras"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_024",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "24"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Sakat Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Sakat Yog.",
+      "effect_text": "Afflicted by diseases, diseased or ugly nails, foolish, lives by pulling carts, poor, without friends and relatives.",
+      "effect_text_hi": "रोगी, नाखून खराब या बदसूरत, मूर्ख, गाड़ी खींचकर गुज़ारा, गरीब, मित्र-रिश्तेदार नहीं।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "health",
+        "finance",
+        "career",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Sakat",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_025",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "25"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Vihag Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Vihag Yog.",
+      "effect_text": "Fond of roaming, a messenger, lives by sexual dealings, shameless and fond of quarrels.",
+      "effect_text_hi": "घूमने का शौकीन, संदेशवाहक, अनैतिक संबंधों से कमाई, बेशर्म और झगड़ालू।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "travel",
+        "career",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Vihag",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_026",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "26"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Shringatak Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Shringatak Yog.",
+      "effect_text": "Fond of quarrels and battles, happy, dear to the king, with an auspicious wife, rich; hates women.",
+      "effect_text_hi": "झगड़ों और युद्ध का शौकीन, सुखी, राजा का प्रिय, शुभ पत्नी, धनी; स्त्रियों से द्वेष।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "marriage",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Shringatak",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_027",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "27"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Hal Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Hal Yog.",
+      "effect_text": "Eats a lot, very poor, miserable and agitated, abandoned by friends and relatives; a servant.",
+      "effect_text_hi": "बहुत खाने वाला, बहुत गरीब, दुखी और बेचैन, मित्र-रिश्तेदारों से त्यागा हुआ; नौकर।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "relationships",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Hal",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_028",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "28"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Vajr Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Vajr Yog.",
+      "effect_text": "Happy at the beginning and end of life, valorous, charming; devoid of desires and fortunes, and inimical.",
+      "effect_text_hi": "जीवन के आरंभ और अंत में सुखी, साहसी, आकर्षक; इच्छाओं और भाग्य से रहित और बैरभाव वाला।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Vajr",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_029",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "29"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Yav Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Yav Yog.",
+      "effect_text": "Observes fasts and religious rules, does auspicious acts, gets happiness, wealth and sons in mid-life; charitable and firm.",
+      "effect_text_hi": "व्रत और धार्मिक नियम मानता है, शुभ कर्म करता है, मध्य आयु में सुख, धन और पुत्र पाता है; दानी और दृढ़।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "spirituality",
+        "finance",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Yav",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_030",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "30"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Kamal Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Kamal Yog.",
+      "effect_text": "Rich and virtuous, long-lived, very famous and pure; performs hundreds of auspicious acts and becomes a king.",
+      "effect_text_hi": "धनी और गुणी, दीर्घायु, बहुत प्रसिद्ध और पवित्र; सैकड़ों शुभ कर्म करता है और राजा बनता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "health",
+        "government",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Kamal",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_031",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "31"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Vapi Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Vapi Yog.",
+      "effect_text": "Capable of accumulating wealth, with lasting wealth, happiness and sons; free from eye afflictions and becomes a king.",
+      "effect_text_hi": "धन जोड़ने में सक्षम, स्थायी धन, सुख और पुत्र; आँखों के रोगों से मुक्त और राजा बनता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "children",
+        "health",
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Vapi",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_032",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "32"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Yup Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Yup Yog.",
+      "effect_text": "Spiritual knowledge and interest in sacrificial rites; has a wife, strong, interested in fasts and religious observances; distinguished.",
+      "effect_text_hi": "आध्यात्मिक ज्ञान और यज्ञ में रुचि; पत्नी वाला, बलवान, व्रत-नियमों में रुचि; विशिष्ट।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "spirituality",
+        "marriage"
+      ],
+      "sanskrit_terms": [
+        "Yup",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_033",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "33"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Shar Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Shar Yog.",
+      "effect_text": "Makes arrows, heads a prison, earns through animals, eats meat, indulges in torture and mean handiwork.",
+      "effect_text_hi": "तीर बनाता है, जेल का प्रमुख, पशुओं से कमाई, माँसाहारी, यातना और नीच काम में लिप्त।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Shar",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_034",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "34"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Shakti Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Shakti Yog.",
+      "effect_text": "Bereft of wealth, unsuccessful, miserable, mean and lazy; long-lived, interested and skilful in war, firm and auspicious.",
+      "effect_text_hi": "धनहीन, असफल, दुखी, नीच और आलसी; दीर्घायु, युद्ध में रुचि और कुशलता, दृढ़ और शुभ।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Shakti",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_035",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "35"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Danda Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Danda Yog.",
+      "effect_text": "Loses sons and wife, indigent and unkind, stays away from his people and serves mean people.",
+      "effect_text_hi": "पुत्र और पत्नी की हानि, कंगाल और निर्दयी, अपने लोगों से दूर और नीच लोगों की सेवा।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "children",
+        "marriage",
+        "finance",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Danda",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_036",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "36"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Nauka Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Nauka Yog.",
+      "effect_text": "Livelihood through water; wealthy and famous but wicked, wretched, dirty and miserly.",
+      "effect_text_hi": "आजीविका पानी से; धनी और प्रसिद्ध पर दुष्ट, दीन, गंदा और कंजूस।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "career",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Nauka",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "unclear",
+      "note": "Printed name here is Nauka; the list at vv. 3-6 says Nisk."
+    },
+    {
+      "id": "BPHS_V_035_037",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "37"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Koot Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Koot Yog.",
+      "effect_text": "A liar who heads a jail; poor, crafty and cruel; lives in hills and fortresses.",
+      "effect_text_hi": "झूठा, जेल का प्रमुख; गरीब, चालाक और क्रूर; पहाड़ों और किलों में रहता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Koot",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_038",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "38"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Chatr Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Chatr Yog.",
+      "effect_text": "Helps his own men, kind, dear to many kings, very intelligent, happy at the beginning and end of life, long-lived.",
+      "effect_text_hi": "अपने लोगों की मदद, दयालु, कई राजाओं का प्रिय, बहुत बुद्धिमान, जीवन के आरंभ और अंत में सुखी, दीर्घायु।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "health",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Chatr",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_039",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "39"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Chap Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Chap Yog.",
+      "effect_text": "A liar who guards secrets, a thief, fond of wandering and forests, unlucky, happy in the middle of life.",
+      "effect_text_hi": "झूठा, राज़ छिपाने वाला, चोर, घूमने और जंगलों का शौकीन, भाग्यहीन, जीवन के मध्य में सुखी।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "travel"
+      ],
+      "sanskrit_terms": [
+        "Chap",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_040",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "40"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Ardh Candr Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Ardh Candr Yog.",
+      "effect_text": "Leads an army, splendid body, dear to the king, strong, with gems, gold and ornaments.",
+      "effect_text_hi": "सेना का नेतृत्व, तेजस्वी शरीर, राजा का प्रिय, बलवान; रत्न, सोना और गहने।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "career",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Ardh Candr",
+        "Candr",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "unclear",
+      "note": "Printed here as Ardh Candr; the list at vv. 3-6 shows 'Ardh' and 'Candr' separately."
+    },
+    {
+      "id": "BPHS_V_035_041",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "41"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Chakr Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Chakr Yog.",
+      "effect_text": "Becomes an emperor, with kings prostrating at his feet.",
+      "effect_text_hi": "सम्राट बनता है, राजा उसके चरणों में झुकते हैं।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Chakr",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_042",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "42"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Samudr Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Samudr Yog.",
+      "effect_text": "Many precious stones and abundant wealth, pleasures, dear to people, firm wealth and well disposed.",
+      "effect_text_hi": "बहुत रत्न और भरपूर धन, सुख-भोग, लोगों का प्रिय, स्थिर धन और अच्छे स्वभाव का।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Samudr",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_043",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "43"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Veena Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Veena Yog.",
+      "effect_text": "Fond of songs, dance and musical instruments; skilful, happy, wealthy and a leader of men.",
+      "effect_text_hi": "गीत, नृत्य और वाद्य का शौकीन; कुशल, सुखी, धनी और लोगों का नेता।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Veena",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "unclear",
+      "note": "The list at vv. 3-6 names Vallaki, not Veena."
+    },
+    {
+      "id": "BPHS_V_035_044",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "44"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Daamini Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Daamini Yog.",
+      "effect_text": "Helpful to others, righteously earned wealth, very affluent and famous, many sons and gems; courageous and red-lettered.",
+      "effect_text_hi": "दूसरों की मदद, धर्म से कमाया धन, बहुत समृद्ध और प्रसिद्ध, कई पुत्र और रत्न; साहसी और भाग्यशाली।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Daamini",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "unclear",
+      "note": "Printed as Daamini here; the definition at v. 16-17 and the list say Daam."
+    },
+    {
+      "id": "BPHS_V_035_045",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "45"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Paash Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Paash Yog.",
+      "effect_text": "Liable to imprisonment, skilful in work, deceiving, talkative, bereft of good qualities, with many servants.",
+      "effect_text_hi": "कैद होने की संभावना, काम में कुशल, धोखेबाज़, बहुत बोलने वाला, अच्छे गुणों से रहित, कई नौकर।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "legal",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Paash",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_046",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "46"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Kedara Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Kedara Yog.",
+      "effect_text": "Useful to many, an agriculturist, truthful, happy, fickle-minded and wealthy.",
+      "effect_text_hi": "कई लोगों के काम आने वाला, किसान, सच्चा, सुखी, चंचल मन और धनी।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "career",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Kedara",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_047",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "47"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Sool Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Sool Yog.",
+      "effect_text": "Sharp, indolent, bereft of wealth, tortuous, prohibited, valiant and famous through war.",
+      "effect_text_hi": "तीखा, आलसी, धनहीन, कुटिल, प्रतिबंधित, वीर और युद्ध से प्रसिद्ध।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Sool",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_048",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "48"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Yuga Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Yuga Yog.",
+      "effect_text": "A heretic, devoid of wealth, discarded by others, devoid of sons, mother and virtues.",
+      "effect_text_hi": "नास्तिक, धनहीन, दूसरों द्वारा त्यागा हुआ; पुत्र, माता और गुणों से रहित।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "spirituality",
+        "finance",
+        "children",
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Yuga",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_049",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "49"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Gola Yog",
+      "statement_type": "effect",
+      "condition_text": "Born in Gola Yog.",
+      "effect_text": "Strong but devoid of wealth, learning and intelligence; dirty, sorrowful and miserable.",
+      "effect_text_hi": "बलवान पर धन, विद्या और बुद्धि से रहित; गंदा, दुखी और परेशान।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "education"
+      ],
+      "sanskrit_terms": [
+        "Gola",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_035_050",
+      "source": {
+        "book": "BPHS",
+        "ch": 35,
+        "v": "50"
+      },
+      "chapter_title": "Nabhash Yogas",
+      "subject": "Operation of Nabhash Yogas through Dashas",
+      "statement_type": "rule",
+      "condition_text": "A Nabhash Yog is present.",
+      "effect_text": "According to the ancestors, the results of the Nabhash Yogas are felt throughout in all the Dasha periods.",
+      "effect_text_hi": "पूर्वजों के अनुसार नाभस योगों के फल सभी दशाओं में लगातार मिलते रहते हैं।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Nabhash",
+        "Yog",
+        "Dasha"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_001_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "1-2"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Subh Yog",
+      "statement_type": "effect",
+      "condition_text": "A benefic is in Lagn, or benefics are in both Vyaya and Dhan Bhava.",
+      "effect_text": "Eloquent, charming and virtuous.",
+      "effect_text_hi": "वाक्पटु, आकर्षक और गुणी।",
+      "houses": [
+        1,
+        12,
+        2
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Yog",
+        "Lagn",
+        "Subh",
+        "Vyaya",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_001_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "1-2"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Asubh Yog",
+      "statement_type": "effect",
+      "condition_text": "A malefic is in Lagn, or malefics are in both Vyaya and Dhan Bhava.",
+      "effect_text": "Sensuous, does sinful acts and enjoys (swallows) others' wealth.",
+      "effect_text_hi": "भोगी, पाप कर्म करने वाला और दूसरों का धन हड़पने वाला।",
+      "houses": [
+        1,
+        12,
+        2
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Yog",
+        "Lagn",
+        "Asubh",
+        "Vyaya",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_003",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "3-4"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Gaj Kesari Yog",
+      "statement_type": "effect",
+      "condition_text": "Guru is in a Kendr from Lagn or from Candr, yuti with or aspected by a benefic, and not debilitated, combust or in an inimical Rāśi.",
+      "effect_text": "Splendid, wealthy, intelligent, many laudable virtues; pleases the king.",
+      "effect_text_hi": "तेजस्वी, धनी, बुद्धिमान, अनेक प्रशंसनीय गुण; राजा को प्रसन्न करने वाला।",
+      "houses": [
+        1
+      ],
+      "planets": [
+        "jupiter",
+        "moon"
+      ],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [
+        "finance",
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Gaj Kesari",
+        "Yog",
+        "Guru",
+        "Kendr",
+        "Lagn",
+        "Candr",
+        "Drishti",
+        "Rāśi"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_005",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "5-6"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Amal Yog",
+      "statement_type": "effect",
+      "condition_text": "There is exclusively a benefic in the 10th from Lagn or from Candr.",
+      "effect_text": "Lasting fame; honoured by the king, abundant pleasures, charitable, fond of relatives, helpful to others, pious and virtuous.",
+      "effect_text_hi": "स्थायी यश; राजा से सम्मान, भरपूर सुख, दानी, रिश्तेदारों से प्रेम, मददगार, धार्मिक और गुणी।",
+      "houses": [
+        10,
+        1
+      ],
+      "planets": [
+        "moon"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "family",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Amal",
+        "Yog",
+        "Lagn",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_007",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "7-8"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Parvat Yog",
+      "statement_type": "effect",
+      "condition_text": "Benefics are in Kendras while Yuvati and Randhr Bhava are vacant or occupied only by benefics.",
+      "effect_text": "Wealthy, eloquent, charitable, learned in Shastras, fond of mirth, famous, splendid, leader of a city.",
+      "effect_text_hi": "धनी, वाक्पटु, दानी, शास्त्रों का ज्ञाता, हँसमुख, प्रसिद्ध, तेजस्वी और नगर का नेता।",
+      "houses": [
+        7,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [
+        "finance",
+        "education",
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Parvat",
+        "Yog",
+        "Kendr",
+        "Yuvati",
+        "Randhr",
+        "Shastras"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_009",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "9-10"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Kahal Yog",
+      "statement_type": "effect",
+      "condition_text": "Bandhu's lord and Guru are in mutual Kendras with a strong Lagn lord; alternatively Bandhu's lord, in own or exaltation Rāśi, is yuti with Karm's lord.",
+      "effect_text": "Energetic, adventurous, charming; has a complete army of chariots, elephants, horses and infantry and lords over a few villages.",
+      "effect_text_hi": "ऊर्जावान, साहसी, आकर्षक; रथ, हाथी, घोड़े और पैदल सेना वाली पूरी सेना और कुछ गाँवों का स्वामी।",
+      "houses": [
+        4,
+        1,
+        10
+      ],
+      "planets": [
+        "jupiter"
+      ],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Kahal",
+        "Yog",
+        "Bandhu",
+        "Guru",
+        "Kendr",
+        "Lagn",
+        "Rāśi",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_011",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "11-12"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Chamar Yog",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord is exalted in a Kendr and receives Drishti from Guru; or two benefics are in Lagn, Dharm, Karm or Yuvati Bhava.",
+      "effect_text": "A king or honoured by the king; long-lived, scholarly, eloquent and versed in all arts.",
+      "effect_text_hi": "राजा या राजा से सम्मानित; दीर्घायु, विद्वान, वाक्पटु और सभी कलाओं में निपुण।",
+      "houses": [
+        1,
+        9,
+        10,
+        7
+      ],
+      "planets": [
+        "jupiter"
+      ],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [
+        "government",
+        "health",
+        "education"
+      ],
+      "sanskrit_terms": [
+        "Chamar",
+        "Yog",
+        "Lagn",
+        "Kendr",
+        "Drishti",
+        "Guru",
+        "Dharm",
+        "Karm",
+        "Yuvati"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_013",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "13-14"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Shankh Yog",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord is strong and the lords of Putr and Ari Bhava are in mutual Kendras; alternatively Lagn's lord with Karm's lord is in a Movable Rāśi while Dharm's lord is strong.",
+      "effect_text": "Wealth, spouse and sons; kindly, propitious, intelligent, meritorious and long-lived.",
+      "effect_text_hi": "धन, जीवनसाथी और पुत्र; दयालु, शुभ, बुद्धिमान, पुण्यवान और दीर्घायु।",
+      "houses": [
+        1,
+        5,
+        6,
+        10,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "movable"
+      ],
+      "domains": [
+        "finance",
+        "marriage",
+        "children",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Shankh",
+        "Yog",
+        "Lagn",
+        "Putr",
+        "Ari",
+        "Kendr",
+        "Karm",
+        "Rāśi",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_015",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "15-16"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Bhairi Yog",
+      "statement_type": "effect",
+      "condition_text": "Vyaya, Tanu, Dhan and Yuvati Bhava are occupied while Dharm's lord is strong; or Śukr, Guru and Lagn's lord are in a Kendr while Dharm's lord is strong.",
+      "effect_text": "Wealth, wife and sons; a king, famous, virtuous, with good behaviour, happiness and pleasures.",
+      "effect_text_hi": "धन, पत्नी और पुत्र; राजा, प्रसिद्ध, गुणी, अच्छा आचरण, सुख और भोग।",
+      "houses": [
+        12,
+        1,
+        2,
+        7,
+        9
+      ],
+      "planets": [
+        "venus",
+        "jupiter"
+      ],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [
+        "finance",
+        "marriage",
+        "children",
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Bhairi",
+        "Yog",
+        "Vyaya",
+        "Tanu",
+        "Dhan",
+        "Yuvati",
+        "Dharm",
+        "Śukr",
+        "Guru",
+        "Lagn",
+        "Kendr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_017",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "17"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Mridang Yog",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord is strong and others occupy Kendras, Konas, own Bhavas or exaltation Rāśis.",
+      "effect_text": "A king or equal to a king; happy.",
+      "effect_text_hi": "राजा या राजा के समान; सुखी।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Mridang",
+        "Yog",
+        "Lagn",
+        "Kendr",
+        "Kon",
+        "Rāśi"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_018",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "18"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Shrinath Yog",
+      "statement_type": "effect",
+      "condition_text": "Yuvati's lord is in Karm Bhava, while Karm's lord is exalted and yuti with Dharm's lord.",
+      "effect_text": "Equal to Lord Devendra (god of gods).",
+      "effect_text_hi": "देवराज इंद्र के समान।",
+      "houses": [
+        7,
+        10,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Shrinath",
+        "Yog",
+        "Yuvati",
+        "Karm",
+        "Dharm",
+        "Devendra"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_019",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "19-20"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Sharad Yog",
+      "statement_type": "effect",
+      "condition_text": "Karm's lord is in Putr Bhava, Budh is in a Kendr and a strong Sūrya is in Simh; or Guru or Budh is in a Kon to Candr while Mangal is in Labh Bhava.",
+      "effect_text": "Wealth, spouse and sons; happy, scholarly, dear to the king, pious and virtuous.",
+      "effect_text_hi": "धन, जीवनसाथी और पुत्र; सुखी, विद्वान, राजा का प्रिय, धार्मिक और गुणी।",
+      "houses": [
+        10,
+        5,
+        11
+      ],
+      "planets": [
+        "mercury",
+        "sun",
+        "jupiter",
+        "mars",
+        "moon"
+      ],
+      "signs": [
+        "leo"
+      ],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "finance",
+        "marriage",
+        "children",
+        "education",
+        "government",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Sharad",
+        "Yog",
+        "Karm",
+        "Putr",
+        "Budh",
+        "Kendr",
+        "Sūrya",
+        "Simh",
+        "Guru",
+        "Kon",
+        "Candr",
+        "Mangal",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_021",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "21-22"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Matsya Yog",
+      "statement_type": "effect",
+      "condition_text": "Benefics are in Dharm and Tanu Bhava, mixed Grahas in Putr Bhava and malefics in Bandhu and Randhr Bhava.",
+      "effect_text": "A Jyotishi, kind, virtuous, strong, beautiful, famous, learned and pious.",
+      "effect_text_hi": "ज्योतिषी, दयालु, गुणी, बलवान, सुंदर, प्रसिद्ध, विद्वान और धार्मिक।",
+      "houses": [
+        9,
+        1,
+        5,
+        4,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Matsya",
+        "Yog",
+        "Dharm",
+        "Tanu",
+        "Grah",
+        "Putr",
+        "Bandhu",
+        "Randhr",
+        "Jyotishi"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_023",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "23-24"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Kurm Yog",
+      "statement_type": "effect",
+      "condition_text": "Benefics in Putr, Ari and Yuvati Bhava are in own Bhava, exaltation or a friendly Rāśi, while malefics in Sahaj, Labh and Tanu Bhava are in own Bhava or exaltation.",
+      "effect_text": "A king; courageous, virtuous, famous, helpful and happy; a leader of men.",
+      "effect_text_hi": "राजा; साहसी, गुणी, प्रसिद्ध, मददगार और सुखी; लोगों का नेता।",
+      "houses": [
+        5,
+        6,
+        7,
+        3,
+        11,
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Kurm",
+        "Yog",
+        "Putr",
+        "Ari",
+        "Yuvati",
+        "Grah",
+        "Rāśi",
+        "Sahaj",
+        "Labh",
+        "Tanu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_025",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "25-26"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Khadg Yog",
+      "statement_type": "effect",
+      "condition_text": "Lords of Dhan and Dharm Bhava exchange Rāśis while Lagn's lord is in a Kendr or a Kon.",
+      "effect_text": "Wealth, fortune and happiness; learned in Shastras, intelligent, mighty, grateful and skilful.",
+      "effect_text_hi": "धन, भाग्य और सुख; शास्त्रों का ज्ञाता, बुद्धिमान, शक्तिशाली, कृतज्ञ और कुशल।",
+      "houses": [
+        2,
+        9,
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "finance",
+        "education"
+      ],
+      "sanskrit_terms": [
+        "Khadg",
+        "Yog",
+        "Rāśi",
+        "Dhan",
+        "Dharm",
+        "Lagn",
+        "Kendr",
+        "Kon",
+        "Shastras"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_027",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "27-28"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Lakshmi Yog",
+      "statement_type": "effect",
+      "condition_text": "Dharm's lord is in a Kendr in his Mooltrikon, own or exaltation Rāśi while Lagn's lord is strong.",
+      "effect_text": "Charming, virtuous, kingly status, many sons and abundant wealth; famous and of high moral merit.",
+      "effect_text_hi": "आकर्षक, गुणी, राजा जैसा पद, कई पुत्र और भरपूर धन; प्रसिद्ध और उच्च चरित्र।",
+      "houses": [
+        9,
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [
+        "government",
+        "children",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Lakshmi",
+        "Yog",
+        "Dharm",
+        "Kendr",
+        "Mooltrikon",
+        "Rāśi",
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_029",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "29-30"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Kusum Yog",
+      "statement_type": "effect",
+      "condition_text": "Śukr is in a Kendr, Candr in a Kon with a benefic and Śani in Karm Bhava, for one born with a Fixed Rāśi rising.",
+      "effect_text": "A king or equal to him; charitable, enjoys pleasures, happy, prime among his race, virtuous and red-lettered.",
+      "effect_text_hi": "राजा या उसके समान; दानी, भोगी, सुखी, अपने वंश में प्रमुख, गुणी और भाग्यशाली।",
+      "houses": [
+        10
+      ],
+      "planets": [
+        "venus",
+        "moon",
+        "saturn"
+      ],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon",
+        "fixed"
+      ],
+      "domains": [
+        "government",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Kusum",
+        "Yog",
+        "Śukr",
+        "Kendr",
+        "Candr",
+        "Kon",
+        "Śani",
+        "Karm",
+        "Grah",
+        "Rāśi"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_031",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "31-32"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Kalanidhi Yog",
+      "statement_type": "effect",
+      "condition_text": "Guru is in Dhan or Putr Bhava and receives Drishti from Budh and Śukr.",
+      "effect_text": "Virtuous, honoured by kings, free from diseases, happy, wealthy and learned.",
+      "effect_text_hi": "गुणी, राजाओं से सम्मानित, रोगमुक्त, सुखी, धनी और विद्वान।",
+      "houses": [
+        2,
+        5
+      ],
+      "planets": [
+        "jupiter",
+        "mercury",
+        "venus"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "health",
+        "finance",
+        "education"
+      ],
+      "sanskrit_terms": [
+        "Kalanidhi",
+        "Yog",
+        "Guru",
+        "Dhan",
+        "Putr",
+        "Drishti",
+        "Budh",
+        "Śukr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_033",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "33-34"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Kalpa Drum Yog",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord, its dispositor (a), the dispositor of (a) (b) and the Navāńś dispositor of (b) are all in Kendras and Konas from Lagn, or exalted.",
+      "effect_text": "All kinds of wealth; a king, pious, strong, fond of war and merciful.",
+      "effect_text_hi": "हर तरह का धन; राजा, धार्मिक, बलवान, युद्ध-प्रिय और दयालु।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [
+        "kendra",
+        "kon"
+      ],
+      "domains": [
+        "finance",
+        "government",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Kalpa Drum",
+        "Yog",
+        "Grah",
+        "Lagn",
+        "Navāńś",
+        "Kendr",
+        "Kon"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_035_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "35-36"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Hari Yog",
+      "statement_type": "effect",
+      "condition_text": "Counted from Dhan's lord, benefics occupy the 2nd, 12th and 8th.",
+      "effect_text": "Happy, learned and endowed with wealth and sons.",
+      "effect_text_hi": "सुखी, विद्वान, धन और पुत्रों से युक्त।",
+      "houses": [
+        2
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education",
+        "finance",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Yog",
+        "Dhan",
+        "Hari",
+        "Rāśi",
+        "Yuvati",
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "One shared effect is printed for Hari, Hara and Brahma Yogas; it is repeated in each entry."
+    },
+    {
+      "id": "BPHS_V_036_035_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "35-36"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Hara Yog",
+      "statement_type": "effect",
+      "condition_text": "Counted from the Rāśi of Yuvati's lord, benefics occupy the 4th, 9th and 8th.",
+      "effect_text": "Happy, learned and endowed with wealth and sons.",
+      "effect_text_hi": "सुखी, विद्वान, धन और पुत्रों से युक्त।",
+      "houses": [
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education",
+        "finance",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Yog",
+        "Dhan",
+        "Rāśi",
+        "Yuvati",
+        "Hara",
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "One shared effect is printed for Hari, Hara and Brahma Yogas; it is repeated in each entry."
+    },
+    {
+      "id": "BPHS_V_036_035_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "35-36"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Brahma Yog",
+      "statement_type": "effect",
+      "condition_text": "Counted from Lagn's lord, benefics are in the 4th, 10th and 11th Rāśis.",
+      "effect_text": "Happy, learned and endowed with wealth and sons.",
+      "effect_text_hi": "सुखी, विद्वान, धन और पुत्रों से युक्त।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education",
+        "finance",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Yog",
+        "Dhan",
+        "Rāśi",
+        "Yuvati",
+        "Brahma",
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "One shared effect is printed for Hari, Hara and Brahma Yogas; it is repeated in each entry."
+    },
+    {
+      "id": "BPHS_V_036_037",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "37"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Lagn Adhi Yog",
+      "statement_type": "effect",
+      "condition_text": "Benefics are in Yuvati and Randhr Bhava counted from Lagn, without yuti or Drishti of malefics.",
+      "effect_text": "A great person, learned in Shastras and happy.",
+      "effect_text_hi": "महान व्यक्ति, शास्त्रों का ज्ञाता और सुखी।",
+      "houses": [
+        7,
+        8,
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Lagn Adhi",
+        "Yog",
+        "Yuvati",
+        "Randhr",
+        "Yuti",
+        "Drishti",
+        "Shastras"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_038_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "38-39"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Lagn's lord in Parijatāńś",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord is in Parijatāńś.",
+      "effect_text": "Happy.",
+      "effect_text_hi": "सुखी।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [],
+      "sanskrit_terms": [
+        "Lagn",
+        "Parijatāńś",
+        "Vargottama",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Iravatāńś",
+        "Grah",
+        "Rāśi",
+        "Navāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_038_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "38-39"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Lagn's lord in Vargottama",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord is in Vargottama.",
+      "effect_text": "Immunity to diseases.",
+      "effect_text_hi": "रोगों से बचाव।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Parijatāńś",
+        "Vargottama",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Iravatāńś",
+        "Grah",
+        "Rāśi",
+        "Navāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Per the verse, Vargottama means a Grah in the same Rāśi and the same Navāńś."
+    },
+    {
+      "id": "BPHS_V_036_038_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "38-39"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Lagn's lord in Gopurāńś",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord is in Gopurāńś.",
+      "effect_text": "Rich with wealth and grains.",
+      "effect_text_hi": "धन और अनाज से संपन्न।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Parijatāńś",
+        "Vargottama",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Iravatāńś",
+        "Grah",
+        "Rāśi",
+        "Navāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_038_04",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "38-39"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Lagn's lord in Simhasanāńś",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord is in Simhasanāńś.",
+      "effect_text": "A king.",
+      "effect_text_hi": "राजा।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Parijatāńś",
+        "Vargottama",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Iravatāńś",
+        "Grah",
+        "Rāśi",
+        "Navāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_038_05",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "38-39"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Lagn's lord in Paravatāńś",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord is in Paravatāńś.",
+      "effect_text": "A scholar.",
+      "effect_text_hi": "विद्वान।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "education"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Parijatāńś",
+        "Vargottama",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Iravatāńś",
+        "Grah",
+        "Rāśi",
+        "Navāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_038_06",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "38-39"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Lagn's lord in Devalokāńś",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord is in Devalokāńś.",
+      "effect_text": "Opulent, with conveyances.",
+      "effect_text_hi": "समृद्ध, वाहनों से युक्त।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "property",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Parijatāńś",
+        "Vargottama",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Iravatāńś",
+        "Grah",
+        "Rāśi",
+        "Navāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_036_038_07",
+      "source": {
+        "book": "BPHS",
+        "ch": 36,
+        "v": "38-39"
+      },
+      "chapter_title": "Many Other Yogas",
+      "subject": "Lagn's lord in Iravatāńś",
+      "statement_type": "effect",
+      "condition_text": "Lagn's lord is in Iravatāńś.",
+      "effect_text": "Famous and honoured by kings.",
+      "effect_text_hi": "प्रसिद्ध और राजाओं से सम्मानित।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Parijatāńś",
+        "Vargottama",
+        "Gopurāńś",
+        "Simhasanāńś",
+        "Paravatāńś",
+        "Devalokāńś",
+        "Iravatāńś",
+        "Grah",
+        "Rāśi",
+        "Navāńś"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_037_001_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 37,
+        "v": "1"
+      },
+      "chapter_title": "Candr's Yogas",
+      "subject": "Candr in Kendr from Sūrya",
+      "statement_type": "effect",
+      "condition_text": "Candr is in a Kendr from Sūrya.",
+      "effect_text": "One's wealth, intelligence and skill will be little.",
+      "effect_text_hi": "धन, बुद्धि और कुशलता कम होगी।",
+      "houses": [],
+      "planets": [
+        "moon",
+        "sun"
+      ],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Candr",
+        "Sūrya",
+        "Kendr",
+        "Panaphara",
+        "Apoklima"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_037_001_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 37,
+        "v": "1"
+      },
+      "chapter_title": "Candr's Yogas",
+      "subject": "Candr in Panaphara from Sūrya",
+      "statement_type": "effect",
+      "condition_text": "Candr is in a Panaphara from Sūrya.",
+      "effect_text": "One will be meddling.",
+      "effect_text_hi": "दखलअंदाज़ी करने वाला होगा।",
+      "houses": [],
+      "planets": [
+        "moon",
+        "sun"
+      ],
+      "signs": [],
+      "groups": [
+        "panaphara"
+      ],
+      "domains": [],
+      "sanskrit_terms": [
+        "Candr",
+        "Sūrya",
+        "Kendr",
+        "Panaphara",
+        "Apoklima"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_037_001_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 37,
+        "v": "1"
+      },
+      "chapter_title": "Candr's Yogas",
+      "subject": "Candr in Apoklima from Sūrya",
+      "statement_type": "effect",
+      "condition_text": "Candr is in an Apoklima from Sūrya.",
+      "effect_text": "One's wealth, intelligence and skill will be excellent.",
+      "effect_text_hi": "धन, बुद्धि और कुशलता उत्तम होगी।",
+      "houses": [],
+      "planets": [
+        "moon",
+        "sun"
+      ],
+      "signs": [],
+      "groups": [
+        "apoklima"
+      ],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Candr",
+        "Sūrya",
+        "Kendr",
+        "Panaphara",
+        "Apoklima"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "The object of 'excellent' is implied from the first clause of the verse."
+    },
+    {
+      "id": "BPHS_V_037_002_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 37,
+        "v": "2-4"
+      },
+      "chapter_title": "Candr's Yogas",
+      "subject": "Candr in own or friendly Navāńś, day birth",
+      "statement_type": "effect",
+      "condition_text": "Day birth; Candr is in its own or a friendly Navāńś and receives Drishti from Guru.",
+      "effect_text": "Wealth and happiness.",
+      "effect_text_hi": "धन और सुख।",
+      "houses": [],
+      "planets": [
+        "moon",
+        "jupiter"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Candr",
+        "Navāńś",
+        "Drishti",
+        "Guru",
+        "Śukr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_037_002_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 37,
+        "v": "2-4"
+      },
+      "chapter_title": "Candr's Yogas",
+      "subject": "Candr in own or friendly Navāńś, night birth",
+      "statement_type": "effect",
+      "condition_text": "Night birth; Candr is in its own or a friendly Navāńś and receives Drishti from Śukr.",
+      "effect_text": "Similar effects (wealth and happiness).",
+      "effect_text_hi": "वैसे ही फल (धन और सुख)।",
+      "houses": [],
+      "planets": [
+        "moon",
+        "venus"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Candr",
+        "Navāńś",
+        "Drishti",
+        "Guru",
+        "Śukr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_037_002_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 37,
+        "v": "2-4"
+      },
+      "chapter_title": "Candr's Yogas",
+      "subject": "Contrary situation for Candr's Navāńś and Drishti",
+      "statement_type": "effect",
+      "condition_text": "A contrary situation; Candr receives Drishti from Guru or from Śukr.",
+      "effect_text": "One goes with little wealth, or even without wealth.",
+      "effect_text_hi": "धन बहुत कम, या बिल्कुल नहीं रहता।",
+      "houses": [],
+      "planets": [
+        "moon",
+        "jupiter",
+        "venus"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Candr",
+        "Navāńś",
+        "Drishti",
+        "Guru",
+        "Śukr"
+      ],
+      "software_use": null,
+      "confidence": "unclear",
+      "note": "The verse does not define 'contrary situation' precisely; kept as printed."
+    },
+    {
+      "id": "BPHS_V_037_005",
+      "source": {
+        "book": "BPHS",
+        "ch": 37,
+        "v": "5"
+      },
+      "chapter_title": "Candr's Yogas",
+      "subject": "Adhi Yog from Candr",
+      "statement_type": "effect",
+      "condition_text": "Benefics occupy the 8th, 6th and 7th counted from Candr.",
+      "effect_text": "According to the strength of the Grahas, one becomes a king, a minister or an army chief.",
+      "effect_text_hi": "ग्रहों के बल के अनुसार राजा, मंत्री या सेनापति बनता है।",
+      "houses": [
+        6,
+        7,
+        8
+      ],
+      "planets": [
+        "moon"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Yog",
+        "Candr",
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_037_006_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 37,
+        "v": "6"
+      },
+      "chapter_title": "Candr's Yogas",
+      "subject": "Dhan Yog from Candr: three benefics",
+      "statement_type": "effect",
+      "condition_text": "All three benefics are in Upachaya counted from Candr.",
+      "effect_text": "One will be very affluent.",
+      "effect_text_hi": "बहुत धनवान होगा।",
+      "houses": [],
+      "planets": [
+        "moon"
+      ],
+      "signs": [],
+      "groups": [
+        "upachaya"
+      ],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Dhan",
+        "Yog",
+        "Upachaya",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_037_006_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 37,
+        "v": "6"
+      },
+      "chapter_title": "Candr's Yogas",
+      "subject": "Dhan Yog from Candr: two benefics",
+      "statement_type": "effect",
+      "condition_text": "Two benefics are in the 3rd, 6th, 10th and 11th from Candr.",
+      "effect_text": "Medium effects in regard to wealth.",
+      "effect_text_hi": "धन के मामले में मध्यम फल।",
+      "houses": [
+        3,
+        6,
+        10,
+        11
+      ],
+      "planets": [
+        "moon"
+      ],
+      "signs": [],
+      "groups": [
+        "upachaya"
+      ],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Dhan",
+        "Yog",
+        "Upachaya",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_037_006_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 37,
+        "v": "6"
+      },
+      "chapter_title": "Candr's Yogas",
+      "subject": "Dhan Yog from Candr: one benefic",
+      "statement_type": "effect",
+      "condition_text": "A single benefic is in the said houses.",
+      "effect_text": "Wealth will be negligible.",
+      "effect_text_hi": "धन नगण्य रहेगा।",
+      "houses": [],
+      "planets": [
+        "moon"
+      ],
+      "signs": [],
+      "groups": [
+        "upachaya"
+      ],
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Dhan",
+        "Yog",
+        "Upachaya",
+        "Candr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_037_007_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 37,
+        "v": "7-10"
+      },
+      "chapter_title": "Candr's Yogas",
+      "subject": "Sunaph Yog",
+      "statement_type": "effect",
+      "condition_text": "A Grah other than Sūrya is in the 2nd from Candr.",
+      "effect_text": "A king or equal to a king; intelligence, wealth, fame and self-earned wealth.",
+      "effect_text_hi": "राजा या राजा के समान; बुद्धि, धन, यश और अपनी कमाई का धन।",
+      "houses": [
+        2
+      ],
+      "planets": [
+        "moon",
+        "sun"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Sunaph",
+        "Grah",
+        "Sūrya",
+        "Candr",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_037_007_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 37,
+        "v": "7-10"
+      },
+      "chapter_title": "Candr's Yogas",
+      "subject": "Anaph Yog",
+      "statement_type": "effect",
+      "condition_text": "A Grah other than Sūrya is in the 12th from Candr.",
+      "effect_text": "A king; free from diseases, virtuous, famous, charming and happy.",
+      "effect_text_hi": "राजा; रोगमुक्त, गुणी, प्रसिद्ध, आकर्षक और सुखी।",
+      "houses": [
+        12
+      ],
+      "planets": [
+        "moon",
+        "sun"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "government",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Anaph",
+        "Grah",
+        "Sūrya",
+        "Candr",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_037_007_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 37,
+        "v": "7-10"
+      },
+      "chapter_title": "Candr's Yogas",
+      "subject": "Duradhar Yog",
+      "statement_type": "effect",
+      "condition_text": "A Grah other than Sūrya is in both the 2nd and 12th from Candr.",
+      "effect_text": "Enjoys pleasures, charitable; wealth, conveyances and an excellent serving force.",
+      "effect_text_hi": "सुख-भोग, दानी; धन, वाहन और उत्तम सेवक-बल।",
+      "houses": [
+        2,
+        12
+      ],
+      "planets": [
+        "moon",
+        "sun"
+      ],
+      "signs": [],
+      "groups": [],
+      "domains": [
+        "finance",
+        "property"
+      ],
+      "sanskrit_terms": [
+        "Duradhar",
+        "Grah",
+        "Sūrya",
+        "Candr",
+        "Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_037_011",
+      "source": {
+        "book": "BPHS",
+        "ch": 37,
+        "v": "11-13"
+      },
+      "chapter_title": "Candr's Yogas",
+      "subject": "Kema Drum Yog",
+      "statement_type": "effect",
+      "condition_text": "Excluding Sūrya, there is no Grah with Candr, or in the 2nd and/or 12th from Candr, or in a Kendr from Lagn (as printed).",
+      "effect_text": "Much reproached, bereft of intelligence and learning, reduced to penury and perils.",
+      "effect_text_hi": "बहुत निंदा, बुद्धि और विद्या का अभाव, गरीबी और संकट।",
+      "houses": [
+        2,
+        12,
+        1
+      ],
+      "planets": [
+        "moon",
+        "sun"
+      ],
+      "signs": [],
+      "groups": [
+        "kendra"
+      ],
+      "domains": [
+        "finance",
+        "education",
+        "obstacles"
+      ],
+      "sanskrit_terms": [
+        "Kema Drum",
+        "Yog",
+        "Sūrya",
+        "Grah",
+        "Candr",
+        "Kendr",
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "unclear",
+      "note": "The printed condition mixes Candr, the 2nd/12th from Candr and Kendras from Lagn; kept as printed and not reconciled."
+    }
+  ]
+}

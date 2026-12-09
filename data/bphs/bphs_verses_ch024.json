@@ -1,0 +1,5206 @@
+{
+  "meta": {
+    "book": "BPHS",
+    "schema_version": "2.0",
+    "part": "1 of 3",
+    "chapters": [
+      24
+    ],
+    "source_pdf": "brihat_parashara_hora_shastra_english_v.pdf",
+    "verse_numbering": "Paragraph numbers as printed in the PDF.",
+    "domain_vocabulary": [
+      "career",
+      "business",
+      "finance",
+      "education",
+      "marriage",
+      "relationships",
+      "family",
+      "children",
+      "health",
+      "property",
+      "travel",
+      "foreign",
+      "legal",
+      "spirituality",
+      "government",
+      "obstacles"
+    ]
+  },
+  "entries": [
+    {
+      "id": "BPHS_V_024_001",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "1"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Lagn lord in Tanu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 1st house (Lagn) is placed in the 1st house (Tanu).",
+      "effect_text": "Physical well-being and strength; intelligent but fickle-minded; two wives; unites with other women.",
+      "effect_text_hi": "शरीर सुख और बल मिलता है; समझदार पर चंचल मन; दो पत्नियाँ; दूसरी स्त्रियों से भी संबंध बनते हैं।",
+      "houses": [
+        1
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 1,
+        "placed_in_house": 1
+      },
+      "domains": [
+        "health",
+        "marriage",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_002",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "2"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Lagn lord in Dhan Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 1st house (Lagn) is placed in the 2nd house (Dhan).",
+      "effect_text": "Gainful, scholarly, happy, good qualities, religious, honourable; many wives.",
+      "effect_text_hi": "लाभ कमाने वाला, विद्वान, सुखी, अच्छे गुणों वाला, धार्मिक और सम्मानित; कई पत्नियाँ।",
+      "houses": [
+        1,
+        2
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 1,
+        "placed_in_house": 2
+      },
+      "domains": [
+        "finance",
+        "education",
+        "spirituality",
+        "marriage"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_003",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "3"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Lagn lord in Sahaj Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 1st house (Lagn) is placed in the 3rd house (Sahaj).",
+      "effect_text": "Lion-like valour; all kinds of wealth; honourable; two wives; intelligent and happy.",
+      "effect_text_hi": "शेर जैसा साहस; हर तरह का धन; सम्मानित; दो पत्नियाँ; बुद्धिमान और सुखी।",
+      "houses": [
+        1,
+        3
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 1,
+        "placed_in_house": 3
+      },
+      "domains": [
+        "finance",
+        "marriage"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_004",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "4"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Lagn lord in Bandhu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 1st house (Lagn) is placed in the 4th house (Bandhu).",
+      "effect_text": "Happiness from father and mother; many brothers; lustful, virtuous and charming.",
+      "effect_text_hi": "माता-पिता का सुख; कई भाई; कामुक, गुणवान और आकर्षक।",
+      "houses": [
+        1,
+        4
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 1,
+        "placed_in_house": 4
+      },
+      "domains": [
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Bandhu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_005",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "5"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Lagn lord in Putr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 1st house (Lagn) is placed in the 5th house (Putr).",
+      "effect_text": "Only mediocre happiness from children; loses the first child; honourable, prone to anger, dear to the king.",
+      "effect_text_hi": "संतान सुख साधारण; पहली संतान की हानि; सम्मानित, गुस्सैल और राजा का प्रिय।",
+      "houses": [
+        1,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 1,
+        "placed_in_house": 5
+      },
+      "domains": [
+        "children",
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Putr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_006",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "6"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Lagn lord in Ari Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 1st house (Lagn) is placed in the 6th house (Ari). Applies when the lord is related to a malefic and has no benefic Drishti.",
+      "effect_text": "Devoid of physical happiness and troubled by enemies.",
+      "effect_text_hi": "शरीर का सुख नहीं मिलता और शत्रुओं से परेशानी रहती है।",
+      "houses": [
+        1,
+        6
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 1,
+        "placed_in_house": 6
+      },
+      "domains": [
+        "health",
+        "obstacles"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Ari",
+        "Drishti"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_007",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "7"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Lagn lord in Yuvati Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 1st house (Lagn) is placed in the 7th house (Yuvati). Result depends on whether the lord is a malefic or a benefic, and on its strength.",
+      "effect_text": "If the lord is a malefic, the wife will not live long. If it is a benefic, the native wanders aimlessly, faces penury and dejection; he can become a king if the planet is strong.",
+      "effect_text_hi": "पापी ग्रह हो तो पत्नी लंबी उम्र नहीं पाती। शुभ ग्रह हो तो भटकाव, गरीबी और निराशा; ग्रह बलवान हो तो राजा भी बन सकता है।",
+      "houses": [
+        1,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 1,
+        "placed_in_house": 7
+      },
+      "domains": [
+        "marriage",
+        "finance",
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Yuvati",
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_008",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "8"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Lagn lord in Randhr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 1st house (Lagn) is placed in the 8th house (Randhr).",
+      "effect_text": "Accomplished scholar; sickly, thievish, very angry, a gambler; joins others' wives.",
+      "effect_text_hi": "पारंगत विद्वान; बीमार रहने वाला, चोरी की आदत, बहुत गुस्सैल, जुआरी; पराई स्त्रियों से संबंध।",
+      "houses": [
+        1,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 1,
+        "placed_in_house": 8
+      },
+      "domains": [
+        "education",
+        "health",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Randhr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_009",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "9"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Lagn lord in Dharm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 1st house (Lagn) is placed in the 9th house (Dharm).",
+      "effect_text": "Fortunate, dear to people, devotee of Vishnu, skilful and eloquent; has wife, sons and wealth.",
+      "effect_text_hi": "भाग्यशाली, लोगों का प्रिय, विष्णु का भक्त, कुशल और अच्छा वक्ता; पत्नी, पुत्र और धन मिलता है।",
+      "houses": [
+        1,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 1,
+        "placed_in_house": 9
+      },
+      "domains": [
+        "spirituality",
+        "relationships",
+        "marriage",
+        "children",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Dharm",
+        "Vishnu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_010",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "10"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Lagn lord in Karm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 1st house (Lagn) is placed in the 10th house (Karm).",
+      "effect_text": "Happiness from father, royal honour, fame among men, and self-earned wealth without doubt.",
+      "effect_text_hi": "पिता का सुख, राजकीय सम्मान, लोगों में प्रसिद्धि और अपनी मेहनत से कमाया धन।",
+      "houses": [
+        1,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 1,
+        "placed_in_house": 10
+      },
+      "domains": [
+        "family",
+        "government",
+        "career",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_011",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "11"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Lagn lord in Labh Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 1st house (Lagn) is placed in the 11th house (Labh).",
+      "effect_text": "Always gains; good qualities, fame and many wives.",
+      "effect_text_hi": "हमेशा लाभ; अच्छे गुण, प्रसिद्धि और कई पत्नियाँ।",
+      "houses": [
+        1,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 1,
+        "placed_in_house": 11
+      },
+      "domains": [
+        "finance",
+        "marriage"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_012",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "12"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Lagn lord in Vyaya Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 1st house (Lagn) is placed in the 12th house (Vyaya). Applies when the lord has no benefic Drishti and/or Yuti.",
+      "effect_text": "Bereft of physical happiness, spends fruitlessly and is given to much anger.",
+      "effect_text_hi": "शरीर का सुख नहीं, खर्च बेकार जाता है और बहुत गुस्सा आता है।",
+      "houses": [
+        1,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 1,
+        "placed_in_house": 12
+      },
+      "domains": [
+        "health",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Lagn",
+        "Vyaya",
+        "Drishti",
+        "Yuti"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Verse number is printed in parentheses in the PDF."
+    },
+    {
+      "id": "BPHS_V_024_013",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "13"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dhan lord in Tanu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 2nd house (Dhan) is placed in the 1st house (Tanu).",
+      "effect_text": "Has sons and wealth; inimical to his family, lustful, hard-hearted; does others' jobs.",
+      "effect_text_hi": "पुत्र और धन मिलता है; परिवार से बैर, कामुक, कठोर दिल; दूसरों का काम करता है।",
+      "houses": [
+        1,
+        2
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 2,
+        "placed_in_house": 1
+      },
+      "domains": [
+        "children",
+        "finance",
+        "family",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Dhan",
+        "Tanu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_014",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "14"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dhan lord in Dhan Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 2nd house (Dhan) is placed in the 2nd house (Dhan).",
+      "effect_text": "Wealthy and proud; two or more wives; bereft of progeny.",
+      "effect_text_hi": "धनी और घमंडी; दो या अधिक पत्नियाँ; संतान का अभाव।",
+      "houses": [
+        2
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 2,
+        "placed_in_house": 2
+      },
+      "domains": [
+        "finance",
+        "marriage",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_015",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "15"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dhan lord in Sahaj Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 2nd house (Dhan) is placed in the 3rd house (Sahaj). Qualities apply when related to a benefic; related to a malefic the native is a heterodox.",
+      "effect_text": "Valorous, wise, virtuous, lustful and miserly when related to a benefic; a heterodox when related to a malefic.",
+      "effect_text_hi": "शुभ ग्रह से संबंध हो तो साहसी, समझदार, गुणी, कामुक और कंजूस; पाप ग्रह से संबंध हो तो नास्तिक/धर्मविरोधी।",
+      "houses": [
+        2,
+        3
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 2,
+        "placed_in_house": 3
+      },
+      "domains": [
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Dhan",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_016",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "16"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dhan lord in Bandhu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 2nd house (Dhan) is placed in the 4th house (Bandhu). Additional result when the lord is exalted and yuti Guru.",
+      "effect_text": "Acquires all kinds of wealth; if exalted and yuti Guru, equal to a king.",
+      "effect_text_hi": "हर तरह का धन मिलता है; उच्च का होकर गुरु के साथ हो तो राजा के समान।",
+      "houses": [
+        2,
+        4
+      ],
+      "planets": [
+        "jupiter"
+      ],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 2,
+        "placed_in_house": 4
+      },
+      "domains": [
+        "finance",
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Dhan",
+        "Bandhu",
+        "Guru"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_017",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "17"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dhan lord in Putr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 2nd house (Dhan) is placed in the 5th house (Putr).",
+      "effect_text": "Wealthy; both he and his sons are intent on earning wealth.",
+      "effect_text_hi": "धनी; वह और उसके पुत्र दोनों धन कमाने में लगे रहते हैं।",
+      "houses": [
+        2,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 2,
+        "placed_in_house": 5
+      },
+      "domains": [
+        "finance",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Dhan",
+        "Putr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_018",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "18"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dhan lord in Ari Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 2nd house (Dhan) is placed in the 6th house (Ari). Result depends on whether the lord is with a benefic or yuti a malefic.",
+      "effect_text": "With a benefic, wealth comes through enemies. Yuti a malefic, loss through enemies and mutilation of the shanks.",
+      "effect_text_hi": "शुभ ग्रह के साथ हो तो शत्रुओं से धन लाभ; पाप ग्रह के साथ हो तो शत्रुओं से हानि और पिंडलियों में चोट/अंग-भंग।",
+      "houses": [
+        2,
+        6
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 2,
+        "placed_in_house": 6
+      },
+      "domains": [
+        "finance",
+        "obstacles",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Dhan",
+        "Ari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_019",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "19"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dhan lord in Yuvati Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 2nd house (Dhan) is placed in the 7th house (Yuvati). Additional result when a malefic is related by yuti with the lord or by Drishti.",
+      "effect_text": "Addicted to others' wives and becomes a doctor. If a malefic is related by yuti or Drishti, his wife is of questionable character.",
+      "effect_text_hi": "पराई स्त्रियों की ओर झुकाव और डॉक्टर बनता है। पाप ग्रह की युति या दृष्टि हो तो पत्नी का चरित्र संदिग्ध।",
+      "houses": [
+        2,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 2,
+        "placed_in_house": 7
+      },
+      "domains": [
+        "marriage",
+        "relationships",
+        "career",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Dhan",
+        "Yuvati",
+        "Drishti"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_020",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "20"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dhan lord in Randhr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 2nd house (Dhan) is placed in the 8th house (Randhr).",
+      "effect_text": "Abundant land and wealth; limited marital happiness; no happiness from elder brother.",
+      "effect_text_hi": "भरपूर ज़मीन और धन; वैवाहिक सुख सीमित; बड़े भाई से सुख नहीं।",
+      "houses": [
+        2,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 2,
+        "placed_in_house": 8
+      },
+      "domains": [
+        "property",
+        "finance",
+        "marriage",
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Dhan",
+        "Randhr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_021",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "21"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dhan lord in Dharm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 2nd house (Dhan) is placed in the 9th house (Dharm).",
+      "effect_text": "Wealthy, diligent, skilful; sick in childhood, later happy; visits shrines and observes religious code.",
+      "effect_text_hi": "धनी, मेहनती, कुशल; बचपन में बीमार, बाद में सुखी; तीर्थ यात्रा और धार्मिक नियमों का पालन।",
+      "houses": [
+        2,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 2,
+        "placed_in_house": 9
+      },
+      "domains": [
+        "finance",
+        "health",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Dhan",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_022",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "22"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dhan lord in Karm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 2nd house (Dhan) is placed in the 10th house (Karm).",
+      "effect_text": "Libidinous, honourable and learned; many wives and much wealth; no happiness from children.",
+      "effect_text_hi": "कामुक, सम्मानित और विद्वान; कई पत्नियाँ और बहुत धन; संतान से सुख नहीं।",
+      "houses": [
+        2,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 2,
+        "placed_in_house": 10
+      },
+      "domains": [
+        "marriage",
+        "education",
+        "finance",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Dhan",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_023",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "23"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dhan lord in Labh Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 2nd house (Dhan) is placed in the 11th house (Labh).",
+      "effect_text": "All kinds of wealth; ever diligent, honourable and famous.",
+      "effect_text_hi": "हर तरह का धन; सदा मेहनती, सम्मानित और प्रसिद्ध।",
+      "houses": [
+        2,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 2,
+        "placed_in_house": 11
+      },
+      "domains": [
+        "finance",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Dhan",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_024",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "24"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dhan lord in Vyaya Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 2nd house (Dhan) is placed in the 12th house (Vyaya).",
+      "effect_text": "Adventurous but devoid of wealth; interested in others' wealth; eldest child does not keep him happy.",
+      "effect_text_hi": "साहसी पर धनहीन; दूसरों के धन पर नज़र; सबसे बड़ी संतान से सुख नहीं।",
+      "houses": [
+        2,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 2,
+        "placed_in_house": 12
+      },
+      "domains": [
+        "finance",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Dhan",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_025",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "25"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Sahaj lord in Tanu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 3rd house (Sahaj) is placed in the 1st house (Tanu).",
+      "effect_text": "Self-made wealth; disposed to worship; valorous and intelligent though devoid of learning.",
+      "effect_text_hi": "अपनी मेहनत का धन; पूजा-पाठ में रुचि; साहसी और बुद्धिमान पर पढ़ाई-लिखाई कम।",
+      "houses": [
+        1,
+        3
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 3,
+        "placed_in_house": 1
+      },
+      "domains": [
+        "finance",
+        "spirituality",
+        "education"
+      ],
+      "sanskrit_terms": [
+        "Sahaj",
+        "Tanu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_026",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "26"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Sahaj lord in Dhan Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 3rd house (Sahaj) is placed in the 2nd house (Dhan).",
+      "effect_text": "Corpulent, devoid of valour, makes little effort and is not happy; eyes others' wives and wealth.",
+      "effect_text_hi": "मोटा शरीर, साहस की कमी, कम मेहनत, सुखी नहीं; पराई स्त्री और पराए धन पर नज़र।",
+      "houses": [
+        2,
+        3
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 3,
+        "placed_in_house": 2
+      },
+      "domains": [
+        "finance",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Sahaj",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_027",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "27"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Sahaj lord in Sahaj Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 3rd house (Sahaj) is placed in the 3rd house (Sahaj).",
+      "effect_text": "Happiness through brothers and sisters; wealth and sons; cheerful and extremely happy.",
+      "effect_text_hi": "भाई-बहनों से सुख; धन और पुत्र; प्रसन्न और बहुत सुखी।",
+      "houses": [
+        3
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 3,
+        "placed_in_house": 3
+      },
+      "domains": [
+        "family",
+        "finance",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_028",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "28"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Sahaj lord in Bandhu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 3rd house (Sahaj) is placed in the 4th house (Bandhu).",
+      "effect_text": "Happy, wealthy and intelligent, but gets a wicked spouse.",
+      "effect_text_hi": "सुखी, धनी और बुद्धिमान, पर जीवनसाथी बुरे स्वभाव का मिलता है।",
+      "houses": [
+        3,
+        4
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 3,
+        "placed_in_house": 4
+      },
+      "domains": [
+        "finance",
+        "marriage"
+      ],
+      "sanskrit_terms": [
+        "Sahaj",
+        "Bandhu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_029",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "29"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Sahaj lord in Putr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 3rd house (Sahaj) is placed in the 5th house (Putr). Additional result when the lord is yuti with, or receives Drishti from, a malefic.",
+      "effect_text": "Has sons and is virtuous; if yuti with or aspected by a malefic, he gets a formidable wife.",
+      "effect_text_hi": "पुत्र होते हैं और गुणी; पाप ग्रह की युति या दृष्टि हो तो पत्नी कठोर स्वभाव की।",
+      "houses": [
+        3,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 3,
+        "placed_in_house": 5
+      },
+      "domains": [
+        "children",
+        "marriage"
+      ],
+      "sanskrit_terms": [
+        "Sahaj",
+        "Putr",
+        "Drishti"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_030",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "30"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Sahaj lord in Ari Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 3rd house (Sahaj) is placed in the 6th house (Ari).",
+      "effect_text": "Inimical to his brothers and sisters; affluent; not well disposed to maternal uncle, dear to maternal aunt.",
+      "effect_text_hi": "भाई-बहनों से बैर; धनवान; मामा से अनबन, मौसी का प्रिय।",
+      "houses": [
+        3,
+        6
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 3,
+        "placed_in_house": 6
+      },
+      "domains": [
+        "family",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Sahaj",
+        "Ari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_031",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "31"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Sahaj lord in Yuvati Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 3rd house (Sahaj) is placed in the 7th house (Yuvati).",
+      "effect_text": "Interested in serving the king; unhappy in boyhood but happy at the end of life.",
+      "effect_text_hi": "राजा की सेवा में रुचि; बचपन में दुखी पर अंत में सुखी।",
+      "houses": [
+        3,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 3,
+        "placed_in_house": 7
+      },
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Sahaj",
+        "Yuvati"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_032",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "32"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Sahaj lord in Randhr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 3rd house (Sahaj) is placed in the 8th house (Randhr).",
+      "effect_text": "A thief who lives by serving others and dies at the gate of the royal palace.",
+      "effect_text_hi": "चोरी की प्रवृत्ति, दूसरों की सेवा से गुज़ारा और मृत्यु राजमहल के द्वार पर।",
+      "houses": [
+        3,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 3,
+        "placed_in_house": 8
+      },
+      "domains": [
+        "career",
+        "government"
+      ],
+      "sanskrit_terms": [
+        "Sahaj",
+        "Randhr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_033",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "33"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Sahaj lord in Dharm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 3rd house (Sahaj) is placed in the 9th house (Dharm).",
+      "effect_text": "Lacks paternal bliss; makes fortunes through wife; enjoys children and other pleasures.",
+      "effect_text_hi": "पिता का सुख नहीं; पत्नी के ज़रिए भाग्य बनता है; संतान आदि के सुख मिलते हैं।",
+      "houses": [
+        3,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 3,
+        "placed_in_house": 9
+      },
+      "domains": [
+        "family",
+        "finance",
+        "marriage",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Sahaj",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_034",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "34"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Sahaj lord in Karm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 3rd house (Sahaj) is placed in the 10th house (Karm).",
+      "effect_text": "All kinds of happiness and self-made wealth; inclined to nurture wicked women.",
+      "effect_text_hi": "हर तरह का सुख और अपने बल पर कमाया धन; बुरी स्त्रियों को पालने-पोसने में रुचि।",
+      "houses": [
+        3,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 3,
+        "placed_in_house": 10
+      },
+      "domains": [
+        "finance",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Sahaj",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_035",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "35"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Sahaj lord in Labh Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 3rd house (Sahaj) is placed in the 11th house (Labh).",
+      "effect_text": "Always gains in trading; intelligent though not literate; adventurous; serves others.",
+      "effect_text_hi": "व्यापार में हमेशा लाभ; बुद्धिमान पर कम पढ़ा-लिखा; साहसी; दूसरों की सेवा करता है।",
+      "houses": [
+        3,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 3,
+        "placed_in_house": 11
+      },
+      "domains": [
+        "business",
+        "finance",
+        "education",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Sahaj",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_036",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "36"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Sahaj lord in Vyaya Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 3rd house (Sahaj) is placed in the 12th house (Vyaya).",
+      "effect_text": "Spends on evil deeds; has a wicked father; fortunate through a woman.",
+      "effect_text_hi": "बुरे कामों में खर्च; पिता बुरे स्वभाव का; स्त्री के ज़रिए भाग्यशाली।",
+      "houses": [
+        3,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 3,
+        "placed_in_house": 12
+      },
+      "domains": [
+        "finance",
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Sahaj",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_037",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "37"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Bandhu lord in Tanu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 4th house (Bandhu) is placed in the 1st house (Tanu).",
+      "effect_text": "Learning, virtues, ornaments, lands, conveyances and maternal happiness.",
+      "effect_text_hi": "विद्या, गुण, गहने, ज़मीन, वाहन और माता का सुख।",
+      "houses": [
+        1,
+        4
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 4,
+        "placed_in_house": 1
+      },
+      "domains": [
+        "education",
+        "property",
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Bandhu",
+        "Tanu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_038",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "38"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Bandhu lord in Dhan Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 4th house (Bandhu) is placed in the 2nd house (Dhan).",
+      "effect_text": "Enjoys pleasures, all kinds of wealth, family life and honour; adventurous but cunning.",
+      "effect_text_hi": "सुख-भोग, हर तरह का धन, पारिवारिक जीवन और सम्मान; साहसी पर चालाक।",
+      "houses": [
+        2,
+        4
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 4,
+        "placed_in_house": 2
+      },
+      "domains": [
+        "finance",
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Bandhu",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_039",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "39"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Bandhu lord in Sahaj Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 4th house (Bandhu) is placed in the 3rd house (Sahaj).",
+      "effect_text": "Valorous with servants; liberal, virtuous, charitable; self-earned wealth; free from diseases.",
+      "effect_text_hi": "साहसी, नौकर-चाकर वाला; उदार, गुणी, दानी; अपनी कमाई का धन; रोगों से मुक्त।",
+      "houses": [
+        3,
+        4
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 4,
+        "placed_in_house": 3
+      },
+      "domains": [
+        "finance",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Bandhu",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_040",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "40"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Bandhu lord in Bandhu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 4th house (Bandhu) is placed in the 4th house (Bandhu).",
+      "effect_text": "Becomes a minister with all kinds of wealth; skilful, virtuous, honourable, learned, happy; well disposed to spouse.",
+      "effect_text_hi": "मंत्री पद और हर तरह का धन; कुशल, गुणी, सम्मानित, विद्वान, सुखी; जीवनसाथी से अच्छा संबंध।",
+      "houses": [
+        4
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 4,
+        "placed_in_house": 4
+      },
+      "domains": [
+        "government",
+        "finance",
+        "education",
+        "marriage"
+      ],
+      "sanskrit_terms": [
+        "Bandhu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_041",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "41"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Bandhu lord in Putr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 4th house (Bandhu) is placed in the 5th house (Putr).",
+      "effect_text": "Happy and liked by all; devoted to Vishnu; virtuous, honourable; self-earned wealth.",
+      "effect_text_hi": "सुखी और सबका प्रिय; विष्णु भक्त; गुणी, सम्मानित; अपनी कमाई का धन।",
+      "houses": [
+        4,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 4,
+        "placed_in_house": 5
+      },
+      "domains": [
+        "relationships",
+        "spirituality",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Bandhu",
+        "Putr",
+        "Vishnu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_042",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "42"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Bandhu lord in Ari Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 4th house (Bandhu) is placed in the 6th house (Ari).",
+      "effect_text": "Devoid of maternal happiness; angry, a thief and a conjurer; independent in action; indisposed.",
+      "effect_text_hi": "माता का सुख नहीं; गुस्सैल, चोर और जादूगर प्रवृत्ति; मनमौजी; अस्वस्थ।",
+      "houses": [
+        4,
+        6
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 4,
+        "placed_in_house": 6
+      },
+      "domains": [
+        "family",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Bandhu",
+        "Ari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_043",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "43"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Bandhu lord in Yuvati Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 4th house (Bandhu) is placed in the 7th house (Yuvati).",
+      "effect_text": "Highly educated; sacrifices his patrimony; like a dumb person in an assembly.",
+      "effect_text_hi": "ऊँची शिक्षा; पैतृक संपत्ति गँवाता है; सभा में गूँगे जैसा चुप।",
+      "houses": [
+        4,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 4,
+        "placed_in_house": 7
+      },
+      "domains": [
+        "education",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Bandhu",
+        "Yuvati"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_044",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "44"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Bandhu lord in Randhr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 4th house (Bandhu) is placed in the 8th house (Randhr).",
+      "effect_text": "Devoid of domestic and other comforts; little parental happiness; equal to a neuter.",
+      "effect_text_hi": "घर-गृहस्थी के सुख नहीं; माता-पिता का सुख कम; नपुंसक के समान।",
+      "houses": [
+        4,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 4,
+        "placed_in_house": 8
+      },
+      "domains": [
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Bandhu",
+        "Randhr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_045",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "45"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Bandhu lord in Dharm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 4th house (Bandhu) is placed in the 9th house (Dharm).",
+      "effect_text": "Dear to everyone, devoted to God, virtuous and honourable; every kind of happiness.",
+      "effect_text_hi": "सबका प्रिय, ईश्वर भक्त, गुणी और सम्मानित; हर तरह का सुख।",
+      "houses": [
+        4,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 4,
+        "placed_in_house": 9
+      },
+      "domains": [
+        "spirituality",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Bandhu",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_046",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "46"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Bandhu lord in Karm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 4th house (Bandhu) is placed in the 10th house (Karm).",
+      "effect_text": "Royal honours; an alchemist; extremely pleased, enjoys pleasures and conquers his five senses.",
+      "effect_text_hi": "राजकीय सम्मान; रसायन/कीमियागर; बहुत प्रसन्न, भोग-सुख और इंद्रियों पर विजय।",
+      "houses": [
+        4,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 4,
+        "placed_in_house": 10
+      },
+      "domains": [
+        "government",
+        "career",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Bandhu",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_047",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "47"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Bandhu lord in Labh Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 4th house (Bandhu) is placed in the 11th house (Labh).",
+      "effect_text": "Fear of a secret disease; liberal, virtuous, charitable and helpful to others.",
+      "effect_text_hi": "गुप्त रोग का भय; उदार, गुणी, दानी और दूसरों की मदद करने वाला।",
+      "houses": [
+        4,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 4,
+        "placed_in_house": 11
+      },
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Bandhu",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_048",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "48"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Bandhu lord in Vyaya Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 4th house (Bandhu) is placed in the 12th house (Vyaya).",
+      "effect_text": "Devoid of domestic and other comforts; has vices; foolish and indolent.",
+      "effect_text_hi": "घर के सुख नहीं; बुरी आदतें; मूर्ख और आलसी।",
+      "houses": [
+        4,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 4,
+        "placed_in_house": 12
+      },
+      "domains": [
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Bandhu",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_049",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "49"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Putr lord in Tanu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 5th house (Putr) is placed in the 1st house (Tanu).",
+      "effect_text": "Scholarly with progenic happiness; a miser, crooked, steals others' wealth.",
+      "effect_text_hi": "विद्वान और संतान सुख; कंजूस, कुटिल, दूसरों का धन चुराता है।",
+      "houses": [
+        1,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 5,
+        "placed_in_house": 1
+      },
+      "domains": [
+        "education",
+        "children",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_050",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "50"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Putr lord in Dhan Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 5th house (Putr) is placed in the 2nd house (Dhan).",
+      "effect_text": "Many sons and wealth; head of the family, honourable, attached to spouse and famous.",
+      "effect_text_hi": "कई पुत्र और धन; परिवार का मुखिया, सम्मानित, पत्नी से लगाव और प्रसिद्ध।",
+      "houses": [
+        2,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 5,
+        "placed_in_house": 2
+      },
+      "domains": [
+        "children",
+        "finance",
+        "family",
+        "marriage",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_051",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "51"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Putr lord in Sahaj Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 5th house (Putr) is placed in the 3rd house (Sahaj).",
+      "effect_text": "Attached to brothers and sisters; a tale bearer and miser; always interested in his own work.",
+      "effect_text_hi": "भाई-बहनों से लगाव; चुगलखोर और कंजूस; हमेशा अपने काम में लगा रहता है।",
+      "houses": [
+        3,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 5,
+        "placed_in_house": 3
+      },
+      "domains": [
+        "family",
+        "finance",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_052",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "52"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Putr lord in Bandhu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 5th house (Putr) is placed in the 4th house (Bandhu).",
+      "effect_text": "Happy, with maternal happiness, wealth and intelligence; becomes a king, minister or preceptor.",
+      "effect_text_hi": "सुखी; माता का सुख, धन और बुद्धि; राजा, मंत्री या गुरु बनता है।",
+      "houses": [
+        4,
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 5,
+        "placed_in_house": 4
+      },
+      "domains": [
+        "family",
+        "finance",
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Bandhu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_053",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "53"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Putr lord in Putr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 5th house (Putr) is placed in the 5th house (Putr). Result depends on whether the lord is related to a benefic or to a malefic.",
+      "effect_text": "Has progeny if related to a benefic; no issue if a malefic is related. In any case he is virtuous and dear to friends.",
+      "effect_text_hi": "शुभ ग्रह से संबंध हो तो संतान; पाप ग्रह से संबंध हो तो संतान नहीं। हर हाल में गुणी और मित्रों का प्रिय।",
+      "houses": [
+        5
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 5,
+        "placed_in_house": 5
+      },
+      "domains": [
+        "children",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Putr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_054",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "54"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Putr lord in Ari Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 5th house (Putr) is placed in the 6th house (Ari).",
+      "effect_text": "Gets sons who are like enemies, or loses them, or acquires an adopted or purchased son.",
+      "effect_text_hi": "ऐसे पुत्र जो शत्रु जैसे हों, या पुत्रों की हानि, या गोद लिया/खरीदा हुआ पुत्र।",
+      "houses": [
+        5,
+        6
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 5,
+        "placed_in_house": 6
+      },
+      "domains": [
+        "children",
+        "obstacles"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Ari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_055",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "55"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Putr lord in Yuvati Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 5th house (Putr) is placed in the 7th house (Yuvati).",
+      "effect_text": "Honourable, very religious, has progenic happiness and is helpful to others.",
+      "effect_text_hi": "सम्मानित, बहुत धार्मिक, संतान सुख और दूसरों की मदद करने वाला।",
+      "houses": [
+        5,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 5,
+        "placed_in_house": 7
+      },
+      "domains": [
+        "children",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Yuvati"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_056",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "56"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Putr lord in Randhr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 5th house (Putr) is placed in the 8th house (Randhr).",
+      "effect_text": "Little progenic happiness; troubled by cough and pulmonary disorders; angry and unhappy.",
+      "effect_text_hi": "संतान सुख कम; खाँसी और फेफड़ों के रोग; गुस्सैल और दुखी।",
+      "houses": [
+        5,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 5,
+        "placed_in_house": 8
+      },
+      "domains": [
+        "children",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Randhr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_057",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "57"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Putr lord in Dharm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 5th house (Putr) is placed in the 9th house (Dharm).",
+      "effect_text": "A prince or equal to one; authors treatises; famous and shines in his race.",
+      "effect_text_hi": "राजकुमार या उसके समान; ग्रंथ लिखता है; प्रसिद्ध और अपने वंश में चमकता है।",
+      "houses": [
+        5,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 5,
+        "placed_in_house": 9
+      },
+      "domains": [
+        "government",
+        "education",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_058",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "58"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Putr lord in Karm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 5th house (Putr) is placed in the 10th house (Karm).",
+      "effect_text": "Enjoys a Raj Yog and various pleasures; very famous.",
+      "effect_text_hi": "राजयोग और कई सुख; बहुत प्रसिद्ध।",
+      "houses": [
+        5,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 5,
+        "placed_in_house": 10
+      },
+      "domains": [
+        "government",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Karm",
+        "Raj Yog"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_059",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "59"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Putr lord in Labh Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 5th house (Putr) is placed in the 11th house (Labh).",
+      "effect_text": "Learned, dear to people, an author, very skilful; many sons and wealth.",
+      "effect_text_hi": "विद्वान, लोगों का प्रिय, लेखक, बहुत कुशल; कई पुत्र और धन।",
+      "houses": [
+        5,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 5,
+        "placed_in_house": 11
+      },
+      "domains": [
+        "education",
+        "relationships",
+        "children",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_060",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "60"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Putr lord in Vyaya Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 5th house (Putr) is placed in the 12th house (Vyaya).",
+      "effect_text": "Bereft of happiness from his own sons; has an adopted or purchased son.",
+      "effect_text_hi": "अपने पुत्रों से सुख नहीं; गोद लिया या खरीदा हुआ पुत्र।",
+      "houses": [
+        5,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 5,
+        "placed_in_house": 12
+      },
+      "domains": [
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Putr",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_061",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "61"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Ari lord in Tanu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 6th house (Ari) is placed in the 1st house (Tanu).",
+      "effect_text": "Sickly yet famous; inimical to his own men; rich, honourable, adventurous, virtuous.",
+      "effect_text_hi": "बीमार पर प्रसिद्ध; अपने लोगों से बैर; धनी, सम्मानित, साहसी, गुणी।",
+      "houses": [
+        1,
+        6
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 6,
+        "placed_in_house": 1
+      },
+      "domains": [
+        "health",
+        "finance",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Ari",
+        "Tanu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_062",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "62"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Ari lord in Dhan Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 6th house (Ari) is placed in the 2nd house (Dhan).",
+      "effect_text": "Adventurous and famous among his people; lives in alien countries; happy, a skilful speaker; interested in his own work.",
+      "effect_text_hi": "साहसी और अपने लोगों में प्रसिद्ध; विदेश में रहता है; सुखी, कुशल वक्ता; अपने काम में रुचि।",
+      "houses": [
+        2,
+        6
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 6,
+        "placed_in_house": 2
+      },
+      "domains": [
+        "foreign",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Ari",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_063",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "63"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Ari lord in Sahaj Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 6th house (Ari) is placed in the 3rd house (Sahaj).",
+      "effect_text": "Given to anger and lacks courage; inimical to all brothers and sisters; servants disobey.",
+      "effect_text_hi": "गुस्सैल और साहस की कमी; सभी भाई-बहनों से बैर; नौकर आज्ञा नहीं मानते।",
+      "houses": [
+        3,
+        6
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 6,
+        "placed_in_house": 3
+      },
+      "domains": [
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Ari",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_064",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "64"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Ari lord in Bandhu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 6th house (Ari) is placed in the 4th house (Bandhu).",
+      "effect_text": "Devoid of maternal happiness; intelligent but a tale bearer, jealous, evil-minded; very rich.",
+      "effect_text_hi": "माता का सुख नहीं; बुद्धिमान पर चुगलखोर, ईर्ष्यालु, बुरी सोच; बहुत धनी।",
+      "houses": [
+        4,
+        6
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 6,
+        "placed_in_house": 4
+      },
+      "domains": [
+        "family",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Ari",
+        "Bandhu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_065",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "65"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Ari lord in Putr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 6th house (Ari) is placed in the 5th house (Putr).",
+      "effect_text": "Fluctuating finances; enmity with sons and friends; happy, selfish and kind.",
+      "effect_text_hi": "पैसों में उतार-चढ़ाव; पुत्रों और मित्रों से बैर; सुखी, स्वार्थी और दयालु।",
+      "houses": [
+        5,
+        6
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 6,
+        "placed_in_house": 5
+      },
+      "domains": [
+        "finance",
+        "children",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Ari",
+        "Putr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_066",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "66"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Ari lord in Ari Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 6th house (Ari) is placed in the 6th house (Ari).",
+      "effect_text": "Enmity with his group of kinsmen but friendly to others; mediocre happiness in matters like wealth.",
+      "effect_text_hi": "रिश्तेदारों के समूह से बैर पर दूसरों से मित्रता; धन आदि में साधारण सुख।",
+      "houses": [
+        6
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 6,
+        "placed_in_house": 6
+      },
+      "domains": [
+        "family",
+        "relationships",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Ari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_067",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "67"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Ari lord in Yuvati Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 6th house (Ari) is placed in the 7th house (Yuvati).",
+      "effect_text": "Deprived of happiness through wedlock; famous, virtuous, honourable, adventurous and wealthy.",
+      "effect_text_hi": "विवाह से सुख नहीं; प्रसिद्ध, गुणी, सम्मानित, साहसी और धनी।",
+      "houses": [
+        6,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 6,
+        "placed_in_house": 7
+      },
+      "domains": [
+        "marriage",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Ari",
+        "Yuvati"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_068",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "68"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Ari lord in Randhr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 6th house (Ari) is placed in the 8th house (Randhr).",
+      "effect_text": "Sickly and inimical; desires others' wealth and others' wives; impure.",
+      "effect_text_hi": "बीमार और बैरभाव वाला; पराया धन और पराई स्त्री चाहता है; अशुद्ध आचरण।",
+      "houses": [
+        6,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 6,
+        "placed_in_house": 8
+      },
+      "domains": [
+        "health",
+        "finance",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Ari",
+        "Randhr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_069",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "69"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Ari lord in Dharm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 6th house (Ari) is placed in the 9th house (Dharm).",
+      "effect_text": "Trades in wood and stones (the text notes 'Pashan' also means poison); fluctuating professional fortunes.",
+      "effect_text_hi": "लकड़ी और पत्थर का व्यापार (पाठ के अनुसार 'पाषाण' का अर्थ विष भी हो सकता है); पेशे में उतार-चढ़ाव।",
+      "houses": [
+        6,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 6,
+        "placed_in_house": 9
+      },
+      "domains": [
+        "business",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Ari",
+        "Dharm",
+        "Pashan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_070",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "70"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Ari lord in Karm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 6th house (Ari) is placed in the 10th house (Karm).",
+      "effect_text": "Well known among his men; not respectful to father; happy in foreign countries; a gifted speaker.",
+      "effect_text_hi": "अपने लोगों में प्रसिद्ध; पिता का आदर नहीं करता; विदेश में सुखी; अच्छा वक्ता।",
+      "houses": [
+        6,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 6,
+        "placed_in_house": 10
+      },
+      "domains": [
+        "family",
+        "foreign",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Ari",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_071",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "71"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Ari lord in Labh Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 6th house (Ari) is placed in the 11th house (Labh).",
+      "effect_text": "Gains wealth through enemies; virtuous and adventurous; somewhat lacking progenic happiness.",
+      "effect_text_hi": "शत्रुओं के ज़रिए धन लाभ; गुणी और साहसी; संतान सुख कुछ कम।",
+      "houses": [
+        6,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 6,
+        "placed_in_house": 11
+      },
+      "domains": [
+        "finance",
+        "obstacles",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Ari",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_072",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "72"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Ari lord in Vyaya Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 6th house (Ari) is placed in the 12th house (Vyaya).",
+      "effect_text": "Always spends on vices; hostile to learned people; tortures living beings.",
+      "effect_text_hi": "बुरी आदतों पर हमेशा खर्च; विद्वानों से बैर; जीवों को कष्ट देता है।",
+      "houses": [
+        6,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 6,
+        "placed_in_house": 12
+      },
+      "domains": [
+        "finance",
+        "education"
+      ],
+      "sanskrit_terms": [
+        "Ari",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_073",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "73"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Yuvati lord in Tanu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 7th house (Yuvati) is placed in the 1st house (Tanu).",
+      "effect_text": "Goes to others' wives; wicked, skilful, lacks courage; afflicted by windy diseases.",
+      "effect_text_hi": "पराई स्त्रियों के पास जाता है; दुष्ट, कुशल, साहस की कमी; वात रोग।",
+      "houses": [
+        1,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 7,
+        "placed_in_house": 1
+      },
+      "domains": [
+        "relationships",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Yuvati",
+        "Tanu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_074",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "74"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Yuvati lord in Dhan Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 7th house (Yuvati) is placed in the 2nd house (Dhan).",
+      "effect_text": "Many wives; gains wealth through his wife; procrastinating in nature.",
+      "effect_text_hi": "कई पत्नियाँ; पत्नी के ज़रिए धन लाभ; काम टालने की आदत।",
+      "houses": [
+        2,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 7,
+        "placed_in_house": 2
+      },
+      "domains": [
+        "marriage",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Yuvati",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_075",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "75"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Yuvati lord in Sahaj Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 7th house (Yuvati) is placed in the 3rd house (Sahaj).",
+      "effect_text": "Loss of children; sometimes, with great difficulty, a living son survives; a daughter may be born.",
+      "effect_text_hi": "संतान की हानि; कभी बड़ी कठिनाई से एक जीवित पुत्र; पुत्री का जन्म संभव।",
+      "houses": [
+        3,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 7,
+        "placed_in_house": 3
+      },
+      "domains": [
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Yuvati",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_076",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "76"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Yuvati lord in Bandhu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 7th house (Yuvati) is placed in the 4th house (Bandhu).",
+      "effect_text": "Wife not under his control; fond of truth, intelligent and religious; suffers dental diseases.",
+      "effect_text_hi": "पत्नी वश में नहीं रहती; सत्यप्रिय, बुद्धिमान और धार्मिक; दाँतों के रोग।",
+      "houses": [
+        4,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 7,
+        "placed_in_house": 4
+      },
+      "domains": [
+        "marriage",
+        "spirituality",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Yuvati",
+        "Bandhu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_077",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "77"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Yuvati lord in Putr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 7th house (Yuvati) is placed in the 5th house (Putr).",
+      "effect_text": "Honourable, endowed with all (seven principal) virtues, always delighted, with all kinds of wealth.",
+      "effect_text_hi": "सम्मानित, सातों मुख्य गुणों वाला, सदा प्रसन्न और हर तरह के धन से युक्त।",
+      "houses": [
+        5,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 7,
+        "placed_in_house": 5
+      },
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Yuvati",
+        "Putr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_078",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "78"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Yuvati lord in Ari Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 7th house (Yuvati) is placed in the 6th house (Ari).",
+      "effect_text": "Gets a sickly wife and is inimical to her; angry and devoid of happiness.",
+      "effect_text_hi": "बीमार पत्नी मिलती है और उससे बैर रहता है; गुस्सैल और दुखी।",
+      "houses": [
+        6,
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 7,
+        "placed_in_house": 6
+      },
+      "domains": [
+        "marriage",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Yuvati",
+        "Ari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_079",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "79"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Yuvati lord in Yuvati Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 7th house (Yuvati) is placed in the 7th house (Yuvati).",
+      "effect_text": "Happiness through wife; courageous, skilful, intelligent; only afflicted by windy diseases.",
+      "effect_text_hi": "पत्नी से सुख; साहसी, कुशल, बुद्धिमान; केवल वात रोग की परेशानी।",
+      "houses": [
+        7
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 7,
+        "placed_in_house": 7
+      },
+      "domains": [
+        "marriage",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Yuvati"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_080",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "80"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Yuvati lord in Randhr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 7th house (Yuvati) is placed in the 8th house (Randhr).",
+      "effect_text": "Deprived of marital happiness; wife is diseased, ill-disposed and disobedient.",
+      "effect_text_hi": "वैवाहिक सुख नहीं; पत्नी रोगी, बुरे स्वभाव की और आज्ञा न मानने वाली।",
+      "houses": [
+        7,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 7,
+        "placed_in_house": 8
+      },
+      "domains": [
+        "marriage",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Yuvati",
+        "Randhr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_081",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "81"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Yuvati lord in Dharm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 7th house (Yuvati) is placed in the 9th house (Dharm).",
+      "effect_text": "Union with many women yet well disposed to his own wife; has many undertakings.",
+      "effect_text_hi": "कई स्त्रियों से संबंध पर अपनी पत्नी से अच्छा व्यवहार; कई काम हाथ में।",
+      "houses": [
+        7,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 7,
+        "placed_in_house": 9
+      },
+      "domains": [
+        "marriage",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Yuvati",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_082",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "82"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Yuvati lord in Karm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 7th house (Yuvati) is placed in the 10th house (Karm).",
+      "effect_text": "Gets a disobedient wife; religious, with wealth, sons and so on.",
+      "effect_text_hi": "पत्नी आज्ञा नहीं मानती; धार्मिक; धन, पुत्र आदि मिलते हैं।",
+      "houses": [
+        7,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 7,
+        "placed_in_house": 10
+      },
+      "domains": [
+        "marriage",
+        "spirituality",
+        "finance",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Yuvati",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_083",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "83"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Yuvati lord in Labh Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 7th house (Yuvati) is placed in the 11th house (Labh).",
+      "effect_text": "Gains wealth through his wife; less happiness from sons; has daughters.",
+      "effect_text_hi": "पत्नी के ज़रिए धन लाभ; पुत्रों से कम सुख; पुत्रियाँ होती हैं।",
+      "houses": [
+        7,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 7,
+        "placed_in_house": 11
+      },
+      "domains": [
+        "finance",
+        "children",
+        "marriage"
+      ],
+      "sanskrit_terms": [
+        "Yuvati",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_084",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "84"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Yuvati lord in Vyaya Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 7th house (Yuvati) is placed in the 12th house (Vyaya).",
+      "effect_text": "Incurs penury and is a miser; livelihood related to clothes; wife is a spendthrift.",
+      "effect_text_hi": "गरीबी और कंजूसी; आजीविका कपड़ों से जुड़ी; पत्नी फिज़ूलखर्च।",
+      "houses": [
+        7,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 7,
+        "placed_in_house": 12
+      },
+      "domains": [
+        "finance",
+        "career",
+        "marriage"
+      ],
+      "sanskrit_terms": [
+        "Yuvati",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_085",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "85"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Randhr lord in Tanu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 8th house (Randhr) is placed in the 1st house (Tanu).",
+      "effect_text": "Devoid of physical felicity and suffers wounds; hostile to gods and Brahmins.",
+      "effect_text_hi": "शरीर का सुख नहीं, चोटें लगती हैं; देवताओं और ब्राह्मणों से बैर।",
+      "houses": [
+        1,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 8,
+        "placed_in_house": 1
+      },
+      "domains": [
+        "health",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Randhr",
+        "Tanu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_086",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "86"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Randhr lord in Dhan Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 8th house (Randhr) is placed in the 2nd house (Dhan).",
+      "effect_text": "Devoid of bodily vigour; little wealth; does not regain lost wealth.",
+      "effect_text_hi": "शारीरिक बल की कमी; धन थोड़ा; खोया हुआ धन वापस नहीं मिलता।",
+      "houses": [
+        2,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 8,
+        "placed_in_house": 2
+      },
+      "domains": [
+        "health",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Randhr",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_087",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "87"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Randhr lord in Sahaj Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 8th house (Randhr) is placed in the 3rd house (Sahaj).",
+      "effect_text": "Devoid of happiness from brothers and sisters; indolent, with no servants or strength.",
+      "effect_text_hi": "भाई-बहनों से सुख नहीं; आलसी; नौकर और बल का अभाव।",
+      "houses": [
+        3,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 8,
+        "placed_in_house": 3
+      },
+      "domains": [
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Randhr",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_088",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "88"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Randhr lord in Bandhu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 8th house (Randhr) is placed in the 4th house (Bandhu).",
+      "effect_text": "Child is deprived of its mother; no house, lands or happiness; certainly betrays friends.",
+      "effect_text_hi": "बचपन में माता का वियोग; घर, ज़मीन और सुख नहीं; मित्रों से धोखा करता है।",
+      "houses": [
+        4,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 8,
+        "placed_in_house": 4
+      },
+      "domains": [
+        "family",
+        "property",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Randhr",
+        "Bandhu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_089",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "89"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Randhr lord in Putr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 8th house (Randhr) is placed in the 5th house (Putr).",
+      "effect_text": "Dull-witted with limited children; long-lived and wealthy.",
+      "effect_text_hi": "मंदबुद्धि, कम संतान; दीर्घायु और धनी।",
+      "houses": [
+        5,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 8,
+        "placed_in_house": 5
+      },
+      "domains": [
+        "children",
+        "health",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Randhr",
+        "Putr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_090",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "90"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Randhr lord in Ari Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 8th house (Randhr) is placed in the 6th house (Ari).",
+      "effect_text": "Wins over enemies but is afflicted by diseases; in childhood faces danger from snakes and water.",
+      "effect_text_hi": "शत्रुओं पर विजय पर रोग से पीड़ित; बचपन में साँप और पानी से खतरा।",
+      "houses": [
+        6,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 8,
+        "placed_in_house": 6
+      },
+      "domains": [
+        "obstacles",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Randhr",
+        "Ari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_091",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "91"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Randhr lord in Yuvati Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 8th house (Randhr) is placed in the 7th house (Yuvati). Additional result when the lord is yuti with a malefic.",
+      "effect_text": "Has two wives; if yuti with a malefic, there is surely a downfall in his business.",
+      "effect_text_hi": "दो पत्नियाँ; पाप ग्रह के साथ हो तो व्यापार में निश्चित गिरावट।",
+      "houses": [
+        7,
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 8,
+        "placed_in_house": 7
+      },
+      "domains": [
+        "marriage",
+        "business"
+      ],
+      "sanskrit_terms": [
+        "Randhr",
+        "Yuvati"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_092",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "92"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Randhr lord in Randhr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 8th house (Randhr) is placed in the 8th house (Randhr). Result depends on whether the lord is strong or weak.",
+      "effect_text": "Long-lived; if the planet is weak the longevity is medium, and he is a thief, blameworthy and blames others.",
+      "effect_text_hi": "दीर्घायु; ग्रह कमज़ोर हो तो आयु मध्यम, चोर प्रवृत्ति, निंदनीय और दूसरों की निंदा करने वाला।",
+      "houses": [
+        8
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 8,
+        "placed_in_house": 8
+      },
+      "domains": [
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Randhr",
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_093",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "93"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Randhr lord in Dharm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 8th house (Randhr) is placed in the 9th house (Dharm).",
+      "effect_text": "Betrays his religion and is a heterodox; gets a wicked wife; steals others' wealth.",
+      "effect_text_hi": "अपने धर्म से विश्वासघात, नास्तिक; दुष्ट पत्नी; दूसरों का धन चुराता है।",
+      "houses": [
+        8,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 8,
+        "placed_in_house": 9
+      },
+      "domains": [
+        "spirituality",
+        "marriage",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Randhr",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_094",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "94"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Randhr lord in Karm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 8th house (Randhr) is placed in the 10th house (Karm). Result is reduced when a benefic gives Drishti.",
+      "effect_text": "Devoid of paternal bliss, a talebearer, bereft of livelihood; these evils do not mature if there is Drishti from a benefic.",
+      "effect_text_hi": "पिता का सुख नहीं, चुगलखोर, आजीविका का अभाव; शुभ ग्रह की दृष्टि हो तो ये बुरे फल नहीं पकते।",
+      "houses": [
+        8,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 8,
+        "placed_in_house": 10
+      },
+      "domains": [
+        "family",
+        "career"
+      ],
+      "sanskrit_terms": [
+        "Randhr",
+        "Karm",
+        "Drishti"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_095",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "95"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Randhr lord in Labh Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 8th house (Randhr) is placed in the 11th house (Labh). Two cases: lord along with a malefic, or yuti with a benefic.",
+      "effect_text": "With a malefic: devoid of wealth, miserable in boyhood but happy later. Yuti with a benefic: long-lived.",
+      "effect_text_hi": "पाप ग्रह के साथ: धनहीन, बचपन में दुखी पर बाद में सुखी। शुभ ग्रह के साथ: दीर्घायु।",
+      "houses": [
+        8,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 8,
+        "placed_in_house": 11
+      },
+      "domains": [
+        "finance",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Randhr",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_096",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "96"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Randhr lord in Vyaya Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 8th house (Randhr) is placed in the 12th house (Vyaya). Result is stronger if a malefic is also in that house.",
+      "effect_text": "Spends on evil deeds and has a short life; more so if a malefic is also in the same house.",
+      "effect_text_hi": "बुरे कामों में खर्च और अल्प आयु; उसी भाव में पाप ग्रह भी हो तो और अधिक।",
+      "houses": [
+        8,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 8,
+        "placed_in_house": 12
+      },
+      "domains": [
+        "finance",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Randhr",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_097",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "97"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dharm lord in Tanu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 9th house (Dharm) is placed in the 1st house (Tanu).",
+      "effect_text": "Fortunate, honoured by the king, virtuous, charming, learned and honoured by the public.",
+      "effect_text_hi": "भाग्यशाली, राजा से सम्मानित, गुणी, आकर्षक, विद्वान और जनता में आदरणीय।",
+      "houses": [
+        1,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 9,
+        "placed_in_house": 1
+      },
+      "domains": [
+        "government",
+        "education",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Lagn"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_098",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "98"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dharm lord in Dhan Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 9th house (Dharm) is placed in the 2nd house (Dhan).",
+      "effect_text": "Scholar, dear to all, wealthy and sensuous; happiness from wife, sons and others.",
+      "effect_text_hi": "विद्वान, सबका प्रिय, धनी और भोगी; पत्नी, पुत्र आदि से सुख।",
+      "houses": [
+        2,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 9,
+        "placed_in_house": 2
+      },
+      "domains": [
+        "education",
+        "relationships",
+        "finance",
+        "marriage",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_099",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "99"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dharm lord in Sahaj Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 9th house (Dharm) is placed in the 3rd house (Sahaj).",
+      "effect_text": "Happiness from brothers and sisters; wealthy, virtuous and charming.",
+      "effect_text_hi": "भाई-बहनों का सुख; धनी, गुणी और आकर्षक।",
+      "houses": [
+        3,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 9,
+        "placed_in_house": 3
+      },
+      "domains": [
+        "family",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_100",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "100"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dharm lord in Bandhu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 9th house (Dharm) is placed in the 4th house (Bandhu).",
+      "effect_text": "Enjoys houses, conveyances and happiness; all kinds of wealth; devoted to his mother.",
+      "effect_text_hi": "घर, वाहन और सुख; हर तरह का धन; माता का भक्त।",
+      "houses": [
+        4,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 9,
+        "placed_in_house": 4
+      },
+      "domains": [
+        "property",
+        "finance",
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Bandhu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_101",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "101"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dharm lord in Putr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 9th house (Dharm) is placed in the 5th house (Putr).",
+      "effect_text": "Has sons and prosperity; devoted to elders, bold, charitable and learned.",
+      "effect_text_hi": "पुत्र और समृद्धि; बड़ों का आदर करने वाला, निडर, दानी और विद्वान।",
+      "houses": [
+        5,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 9,
+        "placed_in_house": 5
+      },
+      "domains": [
+        "children",
+        "finance",
+        "education",
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Putr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_102",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "102"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dharm lord in Ari Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 9th house (Dharm) is placed in the 6th house (Ari).",
+      "effect_text": "Meagre prosperity; no happiness from maternal relatives; always troubled by enemies.",
+      "effect_text_hi": "थोड़ी समृद्धि; ननिहाल से सुख नहीं; शत्रुओं से हमेशा परेशानी।",
+      "houses": [
+        6,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 9,
+        "placed_in_house": 6
+      },
+      "domains": [
+        "finance",
+        "family",
+        "obstacles"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Ari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_103",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "103"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dharm lord in Yuvati Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 9th house (Dharm) is placed in the 7th house (Yuvati).",
+      "effect_text": "Gets happiness after marriage; virtuous and famous.",
+      "effect_text_hi": "विवाह के बाद सुख मिलता है; गुणी और प्रसिद्ध।",
+      "houses": [
+        7,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 9,
+        "placed_in_house": 7
+      },
+      "domains": [
+        "marriage"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Yuvati"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_104",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "104"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dharm lord in Randhr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 9th house (Dharm) is placed in the 8th house (Randhr).",
+      "effect_text": "Not prosperous; no happiness from elder brother.",
+      "effect_text_hi": "समृद्धि नहीं; बड़े भाई से सुख नहीं।",
+      "houses": [
+        8,
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 9,
+        "placed_in_house": 8
+      },
+      "domains": [
+        "finance",
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Randhr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_105",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "105"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dharm lord in Dharm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 9th house (Dharm) is placed in the 9th house (Dharm).",
+      "effect_text": "Abundant fortune, virtues and beauty; much happiness from brothers and sisters.",
+      "effect_text_hi": "भरपूर भाग्य, गुण और सुंदरता; भाई-बहनों से बहुत सुख।",
+      "houses": [
+        9
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 9,
+        "placed_in_house": 9
+      },
+      "domains": [
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_106",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "106"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dharm lord in Karm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 9th house (Dharm) is placed in the 10th house (Karm).",
+      "effect_text": "A king or equal to one, or a minister, or an army chief; virtuous and dear to all.",
+      "effect_text_hi": "राजा या उसके समान, या मंत्री, या सेनापति; गुणी और सबका प्रिय।",
+      "houses": [
+        9,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 9,
+        "placed_in_house": 10
+      },
+      "domains": [
+        "government",
+        "career",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_107",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "107"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dharm lord in Labh Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 9th house (Dharm) is placed in the 11th house (Labh).",
+      "effect_text": "Financial gains day by day; devoted to elders, virtuous and meritorious in acts.",
+      "effect_text_hi": "दिन-ब-दिन धन लाभ; बड़ों का आदर करने वाला, गुणी और पुण्य कर्म करने वाला।",
+      "houses": [
+        9,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 9,
+        "placed_in_house": 11
+      },
+      "domains": [
+        "finance",
+        "family",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_108",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "108"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Dharm lord in Vyaya Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 9th house (Dharm) is placed in the 12th house (Vyaya).",
+      "effect_text": "Loss of fortune; always spends on auspicious acts; becomes poor by entertaining guests.",
+      "effect_text_hi": "भाग्य की हानि; शुभ कामों पर हमेशा खर्च; मेहमानों की आवभगत में गरीब हो जाता है।",
+      "houses": [
+        9,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 9,
+        "placed_in_house": 12
+      },
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Dharm",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_109",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "109"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Karm lord in Tanu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 10th house (Karm) is placed in the 1st house (Tanu).",
+      "effect_text": "Scholarly, famous, a poet; diseases in boyhood, happy later; wealth increases day by day.",
+      "effect_text_hi": "विद्वान, प्रसिद्ध, कवि; बचपन में रोग, बाद में सुख; धन दिन-ब-दिन बढ़ता है।",
+      "houses": [
+        1,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 10,
+        "placed_in_house": 1
+      },
+      "domains": [
+        "education",
+        "health",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Tanu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_110",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "110"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Karm lord in Dhan Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 10th house (Karm) is placed in the 2nd house (Dhan).",
+      "effect_text": "Wealthy, virtuous, honoured by the king, charitable; happiness from father and others.",
+      "effect_text_hi": "धनी, गुणी, राजा से सम्मानित, दानी; पिता आदि से सुख।",
+      "houses": [
+        2,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 10,
+        "placed_in_house": 2
+      },
+      "domains": [
+        "finance",
+        "government",
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Printed without a full stop after the number in the PDF."
+    },
+    {
+      "id": "BPHS_V_024_111",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "111"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Karm lord in Sahaj Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 10th house (Karm) is placed in the 3rd house (Sahaj).",
+      "effect_text": "Happiness from brothers and servants; valorous, virtuous, eloquent and truthful.",
+      "effect_text_hi": "भाई और नौकरों से सुख; साहसी, गुणी, वाक्पटु और सच्चा।",
+      "houses": [
+        3,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 10,
+        "placed_in_house": 3
+      },
+      "domains": [
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_112",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "112"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Karm lord in Bandhu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 10th house (Karm) is placed in the 4th house (Bandhu).",
+      "effect_text": "Happy, always interested in his mother's welfare; lord over conveyances, lands and houses; virtuous and wealthy.",
+      "effect_text_hi": "सुखी, माता की भलाई में रुचि; वाहन, ज़मीन और मकान का स्वामी; गुणी और धनी।",
+      "houses": [
+        4,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 10,
+        "placed_in_house": 4
+      },
+      "domains": [
+        "family",
+        "property",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Bandhu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_113",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "113"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Karm lord in Putr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 10th house (Karm) is placed in the 5th house (Putr).",
+      "effect_text": "All kinds of learning, always delighted; wealthy and has sons.",
+      "effect_text_hi": "हर तरह की विद्या, सदा प्रसन्न; धनी और पुत्रवान।",
+      "houses": [
+        5,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 10,
+        "placed_in_house": 5
+      },
+      "domains": [
+        "education",
+        "finance",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Putr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_114",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "114"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Karm lord in Ari Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 10th house (Karm) is placed in the 6th house (Ari).",
+      "effect_text": "Bereft of paternal bliss; skilful but without wealth and troubled by enemies.",
+      "effect_text_hi": "पिता का सुख नहीं; कुशल पर धनहीन और शत्रुओं से परेशान।",
+      "houses": [
+        6,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 10,
+        "placed_in_house": 6
+      },
+      "domains": [
+        "family",
+        "finance",
+        "obstacles"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Ari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_115",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "115"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Karm lord in Yuvati Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 10th house (Karm) is placed in the 7th house (Yuvati).",
+      "effect_text": "Happiness through wife; intelligent, virtuous, eloquent, truthful and religious.",
+      "effect_text_hi": "पत्नी से सुख; बुद्धिमान, गुणी, वाक्पटु, सच्चा और धार्मिक।",
+      "houses": [
+        7,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 10,
+        "placed_in_house": 7
+      },
+      "domains": [
+        "marriage",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Yuvati"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_116",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "116"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Karm lord in Randhr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 10th house (Karm) is placed in the 8th house (Randhr).",
+      "effect_text": "Devoid of acts (actions); long-lived and intent on blaming others.",
+      "effect_text_hi": "कर्म/काम से रहित; दीर्घायु और दूसरों की निंदा में लगा रहता है।",
+      "houses": [
+        8,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 10,
+        "placed_in_house": 8
+      },
+      "domains": [
+        "career",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Randhr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_117",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "117"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Karm lord in Dharm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 10th house (Karm) is placed in the 9th house (Dharm).",
+      "effect_text": "One born of a royal scion becomes a king, an ordinary native becomes equal to a king; confers wealth and progenic happiness.",
+      "effect_text_hi": "राजवंश में जन्मा व्यक्ति राजा बनता है, साधारण व्यक्ति राजा के समान; धन और संतान सुख मिलता है।",
+      "houses": [
+        9,
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 10,
+        "placed_in_house": 9
+      },
+      "domains": [
+        "government",
+        "finance",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_118",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "118"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Karm lord in Karm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 10th house (Karm) is placed in the 10th house (Karm).",
+      "effect_text": "Skilful in all jobs, valorous, truthful and devoted to elders.",
+      "effect_text_hi": "हर काम में कुशल, साहसी, सच्चा और बड़ों का आदर करने वाला।",
+      "houses": [
+        10
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 10,
+        "placed_in_house": 10
+      },
+      "domains": [
+        "career",
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_119",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "119"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Karm lord in Labh Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 10th house (Karm) is placed in the 11th house (Labh).",
+      "effect_text": "Wealth, happiness and sons; virtuous, truthful and always delighted.",
+      "effect_text_hi": "धन, सुख और पुत्र; गुणी, सच्चा और सदा प्रसन्न।",
+      "houses": [
+        10,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 10,
+        "placed_in_house": 11
+      },
+      "domains": [
+        "finance",
+        "children"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_120",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "120"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Karm lord in Vyaya Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 10th house (Karm) is placed in the 12th house (Vyaya).",
+      "effect_text": "Spends through royal abodes; fear from enemies; worried despite being skilful.",
+      "effect_text_hi": "राजकीय स्थानों के कारण खर्च; शत्रुओं का भय; कुशल होकर भी चिंतित।",
+      "houses": [
+        10,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 10,
+        "placed_in_house": 12
+      },
+      "domains": [
+        "finance",
+        "government",
+        "obstacles"
+      ],
+      "sanskrit_terms": [
+        "Karm",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_121",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "121"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Labh lord in Tanu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 11th house (Labh) is placed in the 1st house (Tanu).",
+      "effect_text": "Genuine in disposition, rich, happy, even-sighted, a poet and eloquent; always gains.",
+      "effect_text_hi": "सच्चे स्वभाव का, धनी, सुखी, समदर्शी, कवि और वाक्पटु; हमेशा लाभ।",
+      "houses": [
+        1,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 11,
+        "placed_in_house": 1
+      },
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Labh",
+        "Tanu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_122",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "122"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Labh lord in Dhan Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 11th house (Labh) is placed in the 2nd house (Dhan).",
+      "effect_text": "All kinds of wealth and accomplishments; charitable, religious and always happy.",
+      "effect_text_hi": "हर तरह का धन और उपलब्धियाँ; दानी, धार्मिक और सदा सुखी।",
+      "houses": [
+        2,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 11,
+        "placed_in_house": 2
+      },
+      "domains": [
+        "finance",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Labh",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_123",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "123"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Labh lord in Sahaj Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 11th house (Labh) is placed in the 3rd house (Sahaj).",
+      "effect_text": "Skilful in all jobs and wealthy; happiness from brothers and sisters; may sometimes have gout pains.",
+      "effect_text_hi": "हर काम में कुशल और धनी; भाई-बहनों का सुख; कभी-कभी गठिया का दर्द।",
+      "houses": [
+        3,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 11,
+        "placed_in_house": 3
+      },
+      "domains": [
+        "career",
+        "finance",
+        "family",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Labh",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_124",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "124"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Labh lord in Bandhu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 11th house (Labh) is placed in the 4th house (Bandhu).",
+      "effect_text": "Gains from maternal relatives; visits shrines; happiness of house and lands.",
+      "effect_text_hi": "ननिहाल से लाभ; तीर्थ यात्राएँ; घर और ज़मीन का सुख।",
+      "houses": [
+        4,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 11,
+        "placed_in_house": 4
+      },
+      "domains": [
+        "finance",
+        "family",
+        "spirituality",
+        "property"
+      ],
+      "sanskrit_terms": [
+        "Labh",
+        "Bandhu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Printed as '12' in the PDF; number confirmed from sequence and from the OCR text of Santhanam Vol. I, which prints 124."
+    },
+    {
+      "id": "BPHS_V_024_125",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "125"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Labh lord in Putr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 11th house (Labh) is placed in the 5th house (Putr).",
+      "effect_text": "Happy, educated and virtuous; religious.",
+      "effect_text_hi": "सुखी, शिक्षित और गुणी; धार्मिक।",
+      "houses": [
+        5,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 11,
+        "placed_in_house": 5
+      },
+      "domains": [
+        "education",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Labh",
+        "Putr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_126",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "126"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Labh lord in Ari Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 11th house (Labh) is placed in the 6th house (Ari).",
+      "effect_text": "Afflicted by diseases; cruel; lives in foreign places and is troubled by enemies.",
+      "effect_text_hi": "रोगों से पीड़ित; क्रूर; विदेश में रहता है और शत्रुओं से परेशान।",
+      "houses": [
+        6,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 11,
+        "placed_in_house": 6
+      },
+      "domains": [
+        "health",
+        "foreign",
+        "obstacles"
+      ],
+      "sanskrit_terms": [
+        "Labh",
+        "Ari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_127",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "127"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Labh lord in Yuvati Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 11th house (Labh) is placed in the 7th house (Yuvati).",
+      "effect_text": "Always gains through his wife's relatives; liberal, virtuous, sensuous; stays at his spouse's command.",
+      "effect_text_hi": "पत्नी के रिश्तेदारों से हमेशा लाभ; उदार, गुणी, भोगी; जीवनसाथी के कहे में रहता है।",
+      "houses": [
+        7,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 11,
+        "placed_in_house": 7
+      },
+      "domains": [
+        "finance",
+        "marriage"
+      ],
+      "sanskrit_terms": [
+        "Labh",
+        "Yuvati"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_128",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "128"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Labh lord in Randhr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 11th house (Labh) is placed in the 8th house (Randhr).",
+      "effect_text": "Reversals in his undertakings; lives long, while his wife dies before him.",
+      "effect_text_hi": "कामों में उलटफेर; लंबी उम्र, पर पत्नी की मृत्यु पहले होती है।",
+      "houses": [
+        8,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 11,
+        "placed_in_house": 8
+      },
+      "domains": [
+        "obstacles",
+        "health",
+        "marriage"
+      ],
+      "sanskrit_terms": [
+        "Labh",
+        "Randhr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_129",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "129"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Labh lord in Dharm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 11th house (Labh) is placed in the 9th house (Dharm).",
+      "effect_text": "Fortunate, skilful, truthful, honoured by the king and affluent.",
+      "effect_text_hi": "भाग्यशाली, कुशल, सच्चा, राजा से सम्मानित और धनवान।",
+      "houses": [
+        9,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 11,
+        "placed_in_house": 9
+      },
+      "domains": [
+        "government",
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Labh",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_130",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "130"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Labh lord in Karm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 11th house (Labh) is placed in the 10th house (Karm).",
+      "effect_text": "Honoured by the king; virtuous, attached to his religion, intelligent, truthful; subdues his senses.",
+      "effect_text_hi": "राजा से सम्मानित; गुणी, अपने धर्म से जुड़ा, बुद्धिमान, सच्चा; इंद्रियों पर काबू।",
+      "houses": [
+        10,
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 11,
+        "placed_in_house": 10
+      },
+      "domains": [
+        "government",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Labh",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_131",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "131"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Labh lord in Labh Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 11th house (Labh) is placed in the 11th house (Labh).",
+      "effect_text": "Gains in all undertakings; learning and happiness increase day by day.",
+      "effect_text_hi": "हर काम में लाभ; विद्या और सुख दिन-ब-दिन बढ़ते हैं।",
+      "houses": [
+        11
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 11,
+        "placed_in_house": 11
+      },
+      "domains": [
+        "finance",
+        "education"
+      ],
+      "sanskrit_terms": [
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_132",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "132"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Labh lord in Vyaya Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 11th house (Labh) is placed in the 12th house (Vyaya).",
+      "effect_text": "Always depends on good deeds; sensuous, many wives; befriends barbarians.",
+      "effect_text_hi": "अच्छे कर्मों पर निर्भर; भोगी, कई पत्नियाँ; असभ्य लोगों से मित्रता।",
+      "houses": [
+        11,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 11,
+        "placed_in_house": 12
+      },
+      "domains": [
+        "spirituality",
+        "marriage",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Labh",
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_133",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "133"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Vyaya lord in Tanu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 12th house (Vyaya) is placed in the 1st house (Tanu).",
+      "effect_text": "A spendthrift, weak in constitution; phlegmatic disorders; devoid of wealth and learning.",
+      "effect_text_hi": "फिज़ूलखर्च, कमज़ोर शरीर; कफ के रोग; धन और विद्या का अभाव।",
+      "houses": [
+        1,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 12,
+        "placed_in_house": 1
+      },
+      "domains": [
+        "finance",
+        "health",
+        "education"
+      ],
+      "sanskrit_terms": [
+        "Vyaya",
+        "Tanu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_134",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "134"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Vyaya lord in Dhan Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 12th house (Vyaya) is placed in the 2nd house (Dhan).",
+      "effect_text": "Always spends on inauspicious deeds; religious, speaks sweetly; has virtues and happiness.",
+      "effect_text_hi": "अशुभ कामों पर हमेशा खर्च; धार्मिक, मीठा बोलने वाला; गुण और सुख।",
+      "houses": [
+        2,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 12,
+        "placed_in_house": 2
+      },
+      "domains": [
+        "finance",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Vyaya",
+        "Dhan"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_135",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "135"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Vyaya lord in Sahaj Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 12th house (Vyaya) is placed in the 3rd house (Sahaj).",
+      "effect_text": "Devoid of happiness from brothers and sisters; hates others and promotes self-nourishment.",
+      "effect_text_hi": "भाई-बहनों का सुख नहीं; दूसरों से द्वेष और केवल अपना पोषण करता है।",
+      "houses": [
+        3,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 12,
+        "placed_in_house": 3
+      },
+      "domains": [
+        "family",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Vyaya",
+        "Sahaj"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_136",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "136"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Vyaya lord in Bandhu Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 12th house (Vyaya) is placed in the 4th house (Bandhu).",
+      "effect_text": "Devoid of maternal happiness; day by day suffers losses in lands, conveyances and houses.",
+      "effect_text_hi": "माता का सुख नहीं; ज़मीन, वाहन और मकान में दिन-ब-दिन हानि।",
+      "houses": [
+        4,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 12,
+        "placed_in_house": 4
+      },
+      "domains": [
+        "family",
+        "property"
+      ],
+      "sanskrit_terms": [
+        "Vyaya",
+        "Bandhu"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_137",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "137"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Vyaya lord in Putr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 12th house (Vyaya) is placed in the 5th house (Putr).",
+      "effect_text": "Bereft of sons and learning; spends and visits shrines in order to beget a son.",
+      "effect_text_hi": "पुत्र और विद्या से वंचित; पुत्र पाने के लिए खर्च और तीर्थ यात्रा करता है।",
+      "houses": [
+        5,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 12,
+        "placed_in_house": 5
+      },
+      "domains": [
+        "children",
+        "education",
+        "finance",
+        "spirituality"
+      ],
+      "sanskrit_terms": [
+        "Vyaya",
+        "Putr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_138",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "138"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Vyaya lord in Ari Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 12th house (Vyaya) is placed in the 6th house (Ari).",
+      "effect_text": "Enmity with his own men; angry, sinful, miserable; goes to others' wives.",
+      "effect_text_hi": "अपने लोगों से बैर; गुस्सैल, पापी, दुखी; पराई स्त्रियों के पास जाता है।",
+      "houses": [
+        6,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 12,
+        "placed_in_house": 6
+      },
+      "domains": [
+        "relationships",
+        "obstacles"
+      ],
+      "sanskrit_terms": [
+        "Vyaya",
+        "Ari"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_139",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "139"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Vyaya lord in Yuvati Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 12th house (Vyaya) is placed in the 7th house (Yuvati).",
+      "effect_text": "Incurs expenditure on account of his wife; no conjugal bliss; bereft of learning and strength.",
+      "effect_text_hi": "पत्नी के कारण खर्च; दाम्पत्य सुख नहीं; विद्या और बल का अभाव।",
+      "houses": [
+        7,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 12,
+        "placed_in_house": 7
+      },
+      "domains": [
+        "marriage",
+        "finance",
+        "education"
+      ],
+      "sanskrit_terms": [
+        "Vyaya",
+        "Yuvati"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Verse number is printed in parentheses in the PDF."
+    },
+    {
+      "id": "BPHS_V_024_140",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "140"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Vyaya lord in Randhr Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 12th house (Vyaya) is placed in the 8th house (Randhr).",
+      "effect_text": "Always gains; speaks affably; medium span of life; all good qualities.",
+      "effect_text_hi": "हमेशा लाभ; मीठा बोलने वाला; मध्यम आयु; सारे अच्छे गुण।",
+      "houses": [
+        8,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 12,
+        "placed_in_house": 8
+      },
+      "domains": [
+        "finance",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Vyaya",
+        "Randhr"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_141",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "141"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Vyaya lord in Dharm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 12th house (Vyaya) is placed in the 9th house (Dharm).",
+      "effect_text": "Dishonours his elders; inimical even to his friends; always intent on achieving his own ends.",
+      "effect_text_hi": "बड़ों का अपमान; मित्रों से भी बैर; हमेशा अपना मतलब साधने में लगा रहता है।",
+      "houses": [
+        9,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 12,
+        "placed_in_house": 9
+      },
+      "domains": [
+        "family",
+        "relationships"
+      ],
+      "sanskrit_terms": [
+        "Vyaya",
+        "Dharm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_142",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "142"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Vyaya lord in Karm Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 12th house (Vyaya) is placed in the 10th house (Karm).",
+      "effect_text": "Expenditure through royal persons; only moderate paternal bliss.",
+      "effect_text_hi": "राजकीय लोगों के कारण खर्च; पिता का सुख सिर्फ़ मध्यम।",
+      "houses": [
+        10,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 12,
+        "placed_in_house": 10
+      },
+      "domains": [
+        "finance",
+        "government",
+        "family"
+      ],
+      "sanskrit_terms": [
+        "Vyaya",
+        "Karm"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_143",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "143"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Vyaya lord in Labh Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 12th house (Vyaya) is placed in the 11th house (Labh).",
+      "effect_text": "Incurs losses, is brought up by others, and sometimes gains through others.",
+      "effect_text_hi": "हानि; दूसरों के द्वारा पाला जाता है और कभी दूसरों से लाभ।",
+      "houses": [
+        11,
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 12,
+        "placed_in_house": 11
+      },
+      "domains": [
+        "finance"
+      ],
+      "sanskrit_terms": [
+        "Vyaya",
+        "Labh"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_144",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "144"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "Vyaya lord in Vyaya Bhava",
+      "statement_type": "effect",
+      "condition_text": "Lord of the 12th house (Vyaya) is placed in the 12th house (Vyaya).",
+      "effect_text": "Faces only heavy expenditure; no physical felicity; irritable and spiteful.",
+      "effect_text_hi": "केवल भारी खर्च; शरीर का सुख नहीं; चिड़चिड़ा और द्वेषी।",
+      "houses": [
+        12
+      ],
+      "planets": [],
+      "signs": [],
+      "lord_placement": {
+        "lord_of_house": 12,
+        "placed_in_house": 12
+      },
+      "domains": [
+        "finance",
+        "health"
+      ],
+      "sanskrit_terms": [
+        "Vyaya"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": null
+    },
+    {
+      "id": "BPHS_V_024_145_01",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "145-148"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "General rules for reading Bhava Lord results",
+      "statement_type": "rule",
+      "condition_text": null,
+      "effect_text": "Results are deduced by considering the strengths and weaknesses of the lords; a planet gives full, half or a quarter of the effects when its strength is full, medium or negligible.",
+      "effect_text_hi": "फल ग्रहों की ताकत-कमज़ोरी देखकर निकालने चाहिए; ग्रह पूर्ण, मध्यम या नगण्य बली हो तो क्रमशः पूरा, आधा या चौथाई फल देता है।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "lord_placement": null,
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Sub-entry 1 of 3 split from the single printed paragraph 145-148."
+    },
+    {
+      "id": "BPHS_V_024_145_02",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "145-148"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "General rules for reading Bhava Lord results",
+      "statement_type": "rule",
+      "condition_text": null,
+      "effect_text": "A planet owning two Bhavas gives results deduced from both its lordships.",
+      "effect_text_hi": "जो ग्रह दो भावों का स्वामी हो, उसके दोनों भावों के आधार पर फल निकाले जाते हैं।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "lord_placement": null,
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Sub-entry 2 of 3 split from the single printed paragraph 145-148."
+    },
+    {
+      "id": "BPHS_V_024_145_03",
+      "source": {
+        "book": "BPHS",
+        "ch": 24,
+        "v": "145-148"
+      },
+      "chapter_title": "Effects of the Bhava Lords",
+      "subject": "General rules for reading Bhava Lord results",
+      "statement_type": "rule",
+      "condition_text": null,
+      "effect_text": "If the two lordships indicate contrary results, they are nullified; results of varied nature come to pass.",
+      "effect_text_hi": "दोनों स्वामित्व उलटे फल दें तो वे आपस में कट जाते हैं; मिले-जुले अलग-अलग फल मिलते हैं।",
+      "houses": [],
+      "planets": [],
+      "signs": [],
+      "lord_placement": null,
+      "domains": [],
+      "sanskrit_terms": [
+        "Grah"
+      ],
+      "software_use": null,
+      "confidence": "clear",
+      "note": "Sub-entry 3 of 3 split from the single printed paragraph 145-148."
+    }
+  ]
+}
