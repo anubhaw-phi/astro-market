@@ -194,64 +194,48 @@ def test_missing_optional_rule_folders_handled_gracefully(tmp_path: Path):
     assert corpus["sources_loaded"] == ["bphs/bphs_verses_test.json"]
 
 
-def test_kundali_rules_api_en_hi_and_not_found(tmp_path: Path):
-    """Verify /api/v1/kundalis/{id}/rules and /api/kundalis/{id}/rules in en, hi, and 404/422 cases."""
+def test_post_rules_match_api_full_and_empty_chart_en_hi():
+    """Verify POST /api/v1/rules/match and /api/rules/match with full and empty chart_data in en/hi."""
     from fastapi.testclient import TestClient
 
     from src.api.main import app
-    from src.api.routes.bphs import get_app_db
-    from src.storage.app_db import AppDatabase
 
-    temp_db = AppDatabase(str(tmp_path / "rules_api.sqlite"))
-    kundali = temp_db.create_kundali(
-        name="Test Native",
-        local_datetime="1992-07-15T10:30:00",
-        timezone="Asia/Kolkata",
-        lat=26.9124,
-        lon=75.7873,
-        place_name="Jaipur, India",
-        datetime_utc="1992-07-15T05:00:00+00:00",
-        ayanamsa_id="lahiri_chitra_paksha",
-        node_calc="mean_node",
+    client = TestClient(app)
+    full_chart = {
+        "ascendant_rashi": 1,
+        "grahas": {
+            "mars": {"rashi": 1, "house": 1},
+            "venus": {"rashi": 4, "house": 4},
+        },
+    }
+
+    r_en = client.post(
+        "/api/v1/rules/match",
+        json={"chart_data": full_chart, "question": "career and marriage", "lang": "en", "limit": 10},
+    )
+    assert r_en.status_code == 200
+    body_en = r_en.json()
+    assert body_en["lang"] == "en"
+    assert body_en["detected_domains"] == ["career", "marriage"]
+    assert len(body_en["matched_rules"]) > 0
+    assert len(body_en["matched_rules"]) <= 10
+
+    r_hi = client.post(
+        "/api/rules/match",
+        json={"chart_data": {}, "question": "मेरी शादी और नौकरी", "lang": "hi", "limit": 5},
+    )
+    assert r_hi.status_code == 200
+    body_hi = r_hi.json()
+    assert body_hi["lang"] == "hi"
+    assert body_hi["detected_domains"] == ["career", "marriage"]
+    assert len(body_hi["matched_rules"]) > 0
+    assert any(
+        ord(c) >= 0x0900
+        for c in (body_hi["matched_rules"][0].get("localized_effect_text") or "")
     )
 
-    app.dependency_overrides[get_app_db] = lambda: temp_db
-    try:
-        client = TestClient(app)
-
-        r_en = client.get(
-            f"/api/v1/kundalis/{kundali['id']}/rules",
-            params={"question": "career and marriage", "lang": "en", "limit": 10},
-        )
-        assert r_en.status_code == 200
-        body_en = r_en.json()
-        assert body_en["kundali_id"] == kundali["id"]
-        assert body_en["lang"] == "en"
-        assert body_en["detected_domains"] == ["career", "marriage"]
-        assert len(body_en["matched_rules"]) > 0
-        assert len(body_en["matched_rules"]) <= 10
-
-        r_hi = client.get(
-            f"/api/kundalis/{kundali['id']}/rules",
-            params={"question": "मेरी शादी और नौकरी", "lang": "hi", "limit": 5},
-        )
-        assert r_hi.status_code == 200
-        body_hi = r_hi.json()
-        assert body_hi["lang"] == "hi"
-        assert body_hi["detected_domains"] == ["career", "marriage"]
-        assert len(body_hi["matched_rules"]) > 0
-        assert any(
-            ord(c) >= 0x0900
-            for c in (body_hi["matched_rules"][0].get("localized_effect_text") or "")
-        )
-
-        r_404 = client.get("/api/v1/kundalis/nonexistent-id/rules")
-        assert r_404.status_code == 404
-
-        r_422 = client.get(f"/api/v1/kundalis/{kundali['id']}/rules", params={"lang": "fr"})
-        assert r_422.status_code == 422
-    finally:
-        app.dependency_overrides.clear()
+    r_422 = client.post("/api/v1/rules/match", json={"lang": "fr"})
+    assert r_422.status_code == 422
 
 
 def test_parashari_drishti_and_yuti_primitives():
@@ -385,3 +369,99 @@ def test_dignity_and_missing_optional_fields_not_hallucinated():
     }
     res = match_rules(chart, question="career", corpus=corpus)
     assert res["matched_rules"][0]["condition_status"] == "unverified_missing_chart_fields"
+
+
+def test_contradicted_multi_clause_yogas_rejected_and_domain_ranking():
+    """Verify contradicted Kusum/Kalanidhi yogas are rejected and domain rules outrank generic rules."""
+    corpus = {
+        "rules": [
+            {
+                "id": "BPHS_V_036_029",
+                "source": {"book": "BPHS", "ch": 36, "v": "29"},
+                "chapter_title": "Yogas",
+                "subject": "Kusum Yog",
+                "statement_type": "rule",
+                "condition_text": "Fixed Lagn with Sukr in Kendr.",
+                "effect_text": "Kusum Yog.",
+                "effect_text_hi": None,
+                "houses": [1],
+                "planets": ["venus"],
+                "signs": [],
+                "groups": ["fixed", "kendra"],
+                "domains": ["career"],
+                "confidence": "high",
+                "note": "Kusum",
+            },
+            {
+                "id": "BPHS_V_036_031",
+                "source": {"book": "BPHS", "ch": 36, "v": "31"},
+                "chapter_title": "Yogas",
+                "subject": "Kalanidhi Yog",
+                "statement_type": "rule",
+                "condition_text": "Guru is in Dhan or Putr Bhava aspected by Budh and Sukr.",
+                "effect_text": "Kalanidhi Yog.",
+                "effect_text_hi": None,
+                "houses": [2, 5],
+                "planets": ["jupiter", "mercury", "venus"],
+                "signs": [],
+                "groups": [],
+                "domains": ["career"],
+                "confidence": "high",
+                "note": "Kalanidhi",
+            },
+            {
+                "id": "GENERIC_NO_DOMAIN",
+                "source": {"book": "BPHS", "ch": 34, "v": "1"},
+                "chapter_title": "General",
+                "subject": "Generic",
+                "statement_type": "rule",
+                "condition_text": "Planet in Kendra.",
+                "effect_text": "Generic Kendra.",
+                "effect_text_hi": None,
+                "houses": [1],
+                "planets": ["venus"],
+                "signs": [],
+                "groups": ["kendra"],
+                "domains": [],
+                "confidence": "medium",
+                "note": "Generic",
+            },
+            {
+                "id": "DOMAIN_MATCHED",
+                "source": {"book": "BPHS", "ch": 24, "v": "1"},
+                "chapter_title": "Career",
+                "subject": "Career rule",
+                "statement_type": "effect",
+                "condition_text": "H1 lord in H1.",
+                "effect_text": "Strong career.",
+                "effect_text_hi": None,
+                "houses": [1],
+                "planets": [],
+                "signs": [],
+                "groups": [],
+                "lord_placement": {"lord_of_house": 1, "placed_in_house": 1},
+                "domains": ["career"],
+                "confidence": "high",
+                "note": "Career",
+            },
+        ],
+        "reference_profiles": {"bhavas": [], "grahas": []},
+        "sources_loaded": ["synthetic.json"],
+        "definition_effects": {},
+    }
+
+    # Cancer Lagna (4, movable -> contradicts Kusum Fixed Lagna), Jupiter in H1 (contradicts Kalanidhi H2/H5)
+    cancer_chart = {
+        "ascendant_rashi": 4,
+        "grahas": {
+            "moon": {"rashi": 4, "house": 1},
+            "venus": {"rashi": 4, "house": 1},
+            "jupiter": {"rashi": 4, "house": 1},
+            "mercury": {"rashi": 10, "house": 7},
+        },
+    }
+    res = match_rules(cancer_chart, question="career", corpus=corpus)
+    ids = [r["id"] for r in res["matched_rules"]]
+    assert "BPHS_V_036_029" not in ids
+    assert "BPHS_V_036_031" not in ids
+    assert ids[0] == "DOMAIN_MATCHED"
