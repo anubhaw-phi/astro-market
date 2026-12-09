@@ -192,3 +192,63 @@ def test_missing_optional_rule_folders_handled_gracefully(tmp_path: Path):
     corpus = load_rule_corpus(tmp_path)
     assert len(corpus["rules"]) == 1
     assert corpus["sources_loaded"] == ["bphs/bphs_verses_test.json"]
+
+
+def test_kundali_rules_api_en_hi_and_not_found(tmp_path: Path):
+    """Verify /api/v1/kundalis/{id}/rules and /api/kundalis/{id}/rules in en, hi, and 404/422 cases."""
+    from fastapi.testclient import TestClient
+
+    from src.api.main import app
+    from src.api.routes.bphs import get_app_db
+    from src.storage.app_db import AppDatabase
+
+    temp_db = AppDatabase(str(tmp_path / "rules_api.sqlite"))
+    kundali = temp_db.create_kundali(
+        name="Test Native",
+        local_datetime="1992-07-15T10:30:00",
+        timezone="Asia/Kolkata",
+        lat=26.9124,
+        lon=75.7873,
+        place_name="Jaipur, India",
+        datetime_utc="1992-07-15T05:00:00+00:00",
+        ayanamsa_id="lahiri_chitra_paksha",
+        node_calc="mean_node",
+    )
+
+    app.dependency_overrides[get_app_db] = lambda: temp_db
+    try:
+        client = TestClient(app)
+
+        r_en = client.get(
+            f"/api/v1/kundalis/{kundali['id']}/rules",
+            params={"question": "career and marriage", "lang": "en", "limit": 10},
+        )
+        assert r_en.status_code == 200
+        body_en = r_en.json()
+        assert body_en["kundali_id"] == kundali["id"]
+        assert body_en["lang"] == "en"
+        assert body_en["detected_domains"] == ["career", "marriage"]
+        assert len(body_en["matched_rules"]) > 0
+        assert len(body_en["matched_rules"]) <= 10
+
+        r_hi = client.get(
+            f"/api/kundalis/{kundali['id']}/rules",
+            params={"question": "मेरी शादी और नौकरी", "lang": "hi", "limit": 5},
+        )
+        assert r_hi.status_code == 200
+        body_hi = r_hi.json()
+        assert body_hi["lang"] == "hi"
+        assert body_hi["detected_domains"] == ["career", "marriage"]
+        assert len(body_hi["matched_rules"]) > 0
+        assert any(
+            ord(c) >= 0x0900
+            for c in (body_hi["matched_rules"][0].get("localized_effect_text") or "")
+        )
+
+        r_404 = client.get("/api/v1/kundalis/nonexistent-id/rules")
+        assert r_404.status_code == 404
+
+        r_422 = client.get(f"/api/v1/kundalis/{kundali['id']}/rules", params={"lang": "fr"})
+        assert r_422.status_code == 422
+    finally:
+        app.dependency_overrides.clear()
