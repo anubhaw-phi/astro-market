@@ -289,7 +289,11 @@ def detect_domains(question: str) -> list[str]:
 def _extract_chart_facts(chart_data: dict[str, Any]) -> dict[str, Any]:
     """Extract normalized ascendant, house lords, placements, and groups from chart_data."""
     state = chart_data.get("state", chart_data) if isinstance(chart_data, dict) else {}
-    asc_rashi = int(state.get("ascendant_rashi") or 1)
+    has_chart = bool(
+        isinstance(state, dict)
+        and (state.get("ascendant_rashi") is not None or state.get("grahas"))
+    )
+    asc_rashi = int(state.get("ascendant_rashi") or 1) if isinstance(state, dict) else 1
     asc_rashi = ((asc_rashi - 1) % 12) + 1
     asc_sign = SIGN_NAMES[asc_rashi - 1]
 
@@ -353,6 +357,7 @@ def _extract_chart_facts(chart_data: dict[str, Any]) -> dict[str, Any]:
         active_groups.add("upachaya")
 
     return {
+        "has_chart": has_chart,
         "ascendant_rashi": asc_rashi,
         "ascendant_sign": asc_sign,
         "house_lords": house_lords,
@@ -536,6 +541,52 @@ def _evaluate_classical_conditions(
         bonus += 8
         matched_on.append("dignity:sun_own_leo_lagna")
 
+    # 5. Multi-clause Ch. 34-42 yogas & wealth/penury rules
+    rule_id = str(entry.get("id") or "")
+    if rule_id == "BPHS_V_036_029" or "fixed lagn" in cond:
+        if facts["ascendant_rashi"] not in FIXED_SIGNS:
+            return False, 0, [], "contradicted"
+        bonus += 8
+        matched_on.append("yoga:kusum_fixed_lagna")
+
+    if rule_id == "BPHS_V_036_031" or "guru is in dhan or putr" in cond:
+        jup_h = facts["graha_houses"].get("jupiter")
+        if jup_h not in (2, 5):
+            return False, 0, [], "contradicted"
+        merc_ok = _has_graha_drishti(facts, "mercury", "jupiter") or _has_yuti(facts, "mercury", "jupiter")
+        ven_ok = _has_graha_drishti(facts, "venus", "jupiter") or _has_yuti(facts, "venus", "jupiter")
+        if not (merc_ok and ven_ok):
+            return False, 0, [], "contradicted"
+        bonus += 10
+        matched_on.append("yoga:kalanidhi")
+
+    if rule_id == "BPHS_V_041_003":
+        merc_ok = facts["graha_houses"].get("mercury") == 5 and _planet_dignity_matches(facts, "mercury", {"own"})
+        eleventh_ok = any(facts["graha_houses"].get(p) == 11 for p in ("moon", "mars", "jupiter"))
+        if not (merc_ok and eleventh_ok):
+            return False, 0, [], "contradicted"
+        bonus += 10
+        matched_on.append("yoga:budh_h5_own_h11")
+
+    if rule_id == "BPHS_V_041_010":
+        moon_ok = facts["ascendant_rashi"] == 4 and facts["graha_houses"].get("moon") == 1
+        benefic_ok = (
+            _has_yuti(facts, "moon", "mercury")
+            or _has_yuti(facts, "moon", "jupiter")
+            or _has_graha_drishti(facts, "mercury", "moon")
+            or _has_graha_drishti(facts, "jupiter", "moon")
+        )
+        if not (moon_ok and benefic_ok):
+            return False, 0, [], "contradicted"
+        bonus += 10
+        matched_on.append("yoga:cancer_moon_benefic")
+
+    if rule_id == "BPHS_V_042_016_04":
+        if facts["graha_houses"].get("sun") != 2 or _has_graha_drishti(facts, "saturn", 2):
+            return False, 0, [], "contradicted"
+        bonus += 8
+        matched_on.append("yoga:sun_h2_no_saturn_drishti")
+
     return True, bonus, matched_on, "verified"
 
 
@@ -556,43 +607,50 @@ def _score_and_match_entry(
     target_domains: list[str],
     is_prashna: bool,
     include_narrative_or_list: bool = False,
-) -> tuple[int, list[str]]:
+) -> tuple[int, list[str], str]:
     """Deterministically score a single rule entry against chart facts and domains."""
     stmt_type = entry.get("statement_type")
     if not include_narrative_or_list and stmt_type in ("narrative", "list"):
-        return 0, []
+        return 0, [], "skipped"
 
     score = 0
     reasons: list[str] = []
+    cond_status = "verified"
+
+    entry_domains = [d.lower() for d in (entry.get("domains") or []) if isinstance(d, str)]
+    if target_domains and entry_domains:
+        matched_domains = [d for d in target_domains if d in entry_domains]
+        if matched_domains:
+            score += 12 * len(matched_domains)
+            reasons.append(f"domains: {', '.join(matched_domains)}")
+
+    if not facts["has_chart"]:
+        if score > 0:
+            if entry.get("condition_text") or entry.get("lord_placement"):
+                cond_status = "unverified_missing_chart_fields"
+            return score, reasons, cond_status
+        return 0, [], "no_chart_no_domain"
 
     lord_pl = entry.get("lord_placement")
     if isinstance(lord_pl, dict) and "lord_of_house" in lord_pl and "placed_in_house" in lord_pl:
         pair = (int(lord_pl["lord_of_house"]), int(lord_pl["placed_in_house"]))
         if pair not in facts["lord_placements"]:
-            return 0, []
+            return 0, [], "contradicted"
         score += 10
         reasons.append(f"lord_placement: H{pair[0]} lord in H{pair[1]}")
 
     entry_signs = [s.lower() for s in (entry.get("signs") or []) if isinstance(s, str)]
     if entry_signs:
         if facts["ascendant_sign"] not in entry_signs:
-            return 0, []
+            return 0, [], "contradicted"
         score += 6
         reasons.append(f"lagna_sign: {facts['ascendant_sign']}")
-
-    entry_planets = [p.lower() for p in (entry.get("planets") or []) if isinstance(p, str)]
-    if entry_planets:
-        matched_planets = [p for p in entry_planets if p in facts["graha_houses"]]
-        if not matched_planets:
-            return 0, []
-        score += 3 * len(matched_planets)
-        reasons.append(f"planets: {', '.join(matched_planets)}")
 
     entry_houses = [int(h) for h in (entry.get("houses") or []) if h is not None]
     if entry_houses and not lord_pl:
         matched_houses = [h for h in entry_houses if h in facts["occupied_houses"]]
         if matched_houses:
-            score += 3 * len(matched_houses)
+            score += 2 * len(matched_houses)
             reasons.append(f"houses: {', '.join(f'H{h}' for h in matched_houses)}")
 
     entry_groups = [g.lower() for g in (entry.get("groups") or []) if isinstance(g, str)]
@@ -602,13 +660,6 @@ def _score_and_match_entry(
             score += 2 * len(matched_groups)
             reasons.append(f"groups: {', '.join(matched_groups)}")
 
-    entry_domains = [d.lower() for d in (entry.get("domains") or []) if isinstance(d, str)]
-    if target_domains and entry_domains:
-        matched_domains = [d for d in target_domains if d in entry_domains]
-        if matched_domains:
-            score += 5 * len(matched_domains)
-            reasons.append(f"domains: {', '.join(matched_domains)}")
-
     if score > 0 and is_prashna:
         book_name = str((entry.get("source") or {}).get("book", "")).lower()
         if "prashna" in book_name:
@@ -616,13 +667,13 @@ def _score_and_match_entry(
             reasons.append("prashna_source")
 
     if score > 0:
-        cond_ok, cond_bonus, cond_reasons, _cond_status = _evaluate_classical_conditions(entry, facts)
+        cond_ok, cond_bonus, cond_reasons, cond_status = _evaluate_classical_conditions(entry, facts)
         if not cond_ok:
-            return 0, []
+            return 0, [], "contradicted"
         score += cond_bonus
         reasons.extend(cond_reasons)
 
-    return score, reasons
+    return score, reasons, cond_status
 
 
 def _format_matched_rule(
@@ -631,6 +682,7 @@ def _format_matched_rule(
     score: int,
     reasons: list[str],
     paired_effect: dict[str, Any] | None,
+    cond_status: str = "verified",
 ) -> dict[str, Any]:
     """Format a matched rule with conversational Hindi localization and fallback."""
     en_text = entry.get("effect_text")
@@ -641,13 +693,6 @@ def _format_matched_rule(
         hi_text = paired_effect.get("effect_text_hi") or hi_text
 
     localized_text = hi_text if (lang == "hi" and isinstance(hi_text, str) and hi_text.strip()) else en_text
-
-    cond_status = "verified"
-    if not any(r.startswith(("anchor:", "yuti:", "dignity:")) for r in reasons):
-        _, _, _, cond_status = _evaluate_classical_conditions(entry, _extract_chart_facts({})) if False else (True, 0, [], "verified")
-        cond_raw = (entry.get("condition_text") or "").lower()
-        if any(tok in cond_raw for tok in ("navāńś", "navamsh", "karakāńś", "horā lagn", "hora lagna", "ghaṭikā", "ghatika", "arudh", "arudha", "atma karak", "ātma kārak")):
-            cond_status = "unverified_missing_chart_fields"
 
     return {
         "id": entry.get("id"),
@@ -700,7 +745,7 @@ def match_rules(
 
     scored_matches: list[tuple[int, dict[str, Any]]] = []
     for entry in loaded_corpus.get("rules", []):
-        score, reasons = _score_and_match_entry(
+        score, reasons, cond_status = _score_and_match_entry(
             entry=entry,
             facts=facts,
             target_domains=target_domains,
@@ -709,12 +754,12 @@ def match_rules(
         )
         if score > 0:
             paired = _resolve_definition_effect(entry, definition_effects)
-            formatted = _format_matched_rule(entry, lang, score, reasons, paired)
+            formatted = _format_matched_rule(entry, lang, score, reasons, paired, cond_status)
             scored_matches.append((score, formatted))
 
     if not scored_matches:
         for entry in loaded_corpus.get("rules", []):
-            score, reasons = _score_and_match_entry(
+            score, reasons, cond_status = _score_and_match_entry(
                 entry=entry,
                 facts=facts,
                 target_domains=target_domains,
@@ -723,7 +768,7 @@ def match_rules(
             )
             if score > 0:
                 paired = _resolve_definition_effect(entry, definition_effects)
-                formatted = _format_matched_rule(entry, lang, score, reasons, paired)
+                formatted = _format_matched_rule(entry, lang, score, reasons, paired, cond_status)
                 scored_matches.append((score, formatted))
 
     scored_matches.sort(key=lambda item: (-item[0], str(item[1].get("id") or "")))
