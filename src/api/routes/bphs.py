@@ -17,6 +17,7 @@ from src.astro.bphs_reference import (
 from src.api.dependencies import get_engine
 from src.astro.core import AstroEngine
 from src.astro.dasha import get_running_dasha
+from src.astro.rule_engine import match_rules
 from src.astro.shadbala import calculate_shadbala
 from src.astro.time_utils import datetime_to_jd
 from src.storage.app_db import AppDatabase, get_default_app_db_path
@@ -115,6 +116,46 @@ def _compute_kundali_dasha_insights(
     return result
 
 
+def _match_kundali_classical_rules(
+    kundali_id: str,
+    question: str,
+    is_prashna: bool,
+    lang: str,
+    limit: int,
+    db: AppDatabase,
+    engine: AstroEngine,
+) -> dict:
+    """Compute chart state for a Kundali and run deterministic classical rule matching."""
+    k = db.get_kundali(kundali_id)
+    if not k:
+        raise HTTPException(status_code=404, detail="Kundali not found")
+
+    try:
+        dt_utc = dt_parser.parse(k["datetime_utc"])
+        if dt_utc.tzinfo is None:
+            dt_utc = dt_utc.replace(tzinfo=timezone.utc)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Invalid Kundali datetime_utc: {exc}")
+
+    state = engine.get_state(
+        dt_utc,
+        lat=k["lat"],
+        lon=k["lon"],
+        ayanamsa_id=k.get("ayanamsa_id") or "lahiri_chitra_paksha",
+        node_calc=k.get("node_calc") or "mean_node",
+    )
+    res = match_rules(
+        chart_data={"state": state.model_dump()},
+        question=question,
+        is_prashna=is_prashna,
+        lang=lang,
+        limit=limit,
+    )
+    res["kundali_id"] = kundali_id
+    res["kundali_name"] = k.get("name")
+    return res
+
+
 @router.get("/api/v1/bphs-reference")
 @router.get("/api/bphs-reference")
 def get_bphs_reference(lang: str = Query("en", description="Language code: 'en' or 'hi'")):
@@ -151,6 +192,29 @@ def get_bphs_dasha_insights(
     )
 
 
+@router.get("/api/v1/kundalis/{kundali_id}/rules")
+@router.get("/api/kundalis/{kundali_id}/rules")
+def get_kundali_classical_rules(
+    kundali_id: str,
+    question: str = Query("", description="Optional user question in English, Hindi, or Hinglish"),
+    is_prashna: bool = Query(False, description="Whether this is a Prashna (horary) query"),
+    lang: Literal["en", "hi"] = Query("en", description="Language code: 'en' or 'hi'"),
+    limit: int = Query(25, ge=1, le=100, description="Maximum number of matched rules"),
+    db: AppDatabase = Depends(get_app_db),
+    engine: AstroEngine = Depends(get_engine),
+):
+    """Deterministically matches classical BPHS/Prashna rules for a saved Kundali."""
+    return _match_kundali_classical_rules(
+        kundali_id=kundali_id,
+        question=question,
+        is_prashna=is_prashna,
+        lang=lang,
+        limit=limit,
+        db=db,
+        engine=engine,
+    )
+
+
 @router.get("/api/v1/kundalis/{kundali_id}/dasha-insights")
 @router.get("/api/kundalis/{kundali_id}/dasha-insights")
 def get_kundali_dasha_insights(
@@ -174,4 +238,27 @@ def get_kundali_dasha_insights(
         db=db,
         engine=engine,
         lang=lang,
+    )
+
+
+@router.get("/api/v1/kundalis/{kundali_id}/rules")
+@router.get("/api/kundalis/{kundali_id}/rules")
+def get_kundali_classical_rules(
+    kundali_id: str,
+    question: str = Query("", description="Optional user question in English, Hindi, or Hinglish"),
+    is_prashna: bool = Query(False, description="Whether this is a Prashna (horary) query"),
+    lang: Literal["en", "hi"] = Query("en", description="Language code: 'en' or 'hi'"),
+    limit: int = Query(25, ge=1, le=100, description="Maximum number of matched rules"),
+    db: AppDatabase = Depends(get_app_db),
+    engine: AstroEngine = Depends(get_engine),
+):
+    """Deterministically matches classical BPHS/Prashna rules for a saved Kundali."""
+    return _match_kundali_classical_rules(
+        kundali_id=kundali_id,
+        question=question,
+        is_prashna=is_prashna,
+        lang=lang,
+        limit=limit,
+        db=db,
+        engine=engine,
     )
