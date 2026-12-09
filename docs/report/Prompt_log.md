@@ -15,8 +15,8 @@
 
 ## TASK R-A3 Remove Real Personal Data from Tracked Files
 
-- Replaced real personal identifiers and chart coordinates in `README.md`, `tests/test_comprehensive_qa.py` (renamed `chart_1_anubhaw` to `chart_1_synthetic` with `"Test Native"` and a public city), and `tests/test_workbench_service.py` without modifying any test assertions or git history.
-- Renamed `docs/audit_report_anubhaw.md` to `docs/audit_report_synthetic.md` via `git mv` and regenerated its contents using `build_full_audit_markdown` on the synthetic chart.
+- Replaced real personal identifiers and chart coordinates in `README.md`, `tests/test_comprehensive_qa.py` (renamed the old personal test id to `chart_1_synthetic` with `"Test Native"` and a public city), and `tests/test_workbench_service.py` without modifying any test assertions or git history.
+- Renamed the old personal audit file to `docs/audit_report_synthetic.md` via `git mv` and regenerated its contents using `build_full_audit_markdown` on the synthetic chart.
 - Added `data/BhriguNandi_Nadi.txt` and `data/Phaldipika.txt` to `.gitignore` while keeping both files on disk.
 - Re-ran the full pytest suite against a temporary `APP_DB_PATH` (`27 passed, 1 warning in 37.34s`), verified `data/app.db` SHA-256 remained unchanged, and verified zero tracked files contain real personal tokens.
 
@@ -81,3 +81,10 @@
 - Re-ran verification commands cleanly: `uv run pytest --collect-only -q` (`43` tests across `11` files), full pytest suite with temporary `APP_DB_PATH` (`43 passed, 1 warning in 13.61s`), live `/openapi.json` (`84` paths, `93` HTTP operations across `22` tags + root), `/api/v1/health` (`swiss_files` active), `ui/` Vite build (`1,963` modules in `1.38s`) and `oxlint` (`26` errors, `77` warnings across `43` files), top-level folder file/LOC inventory, dependency license inspection (`AGPLv3` on `pyswisseph`/`pyjhora`, dual license on `pymupdf`), silent `except Exception: pass` scan (`24` blocks across `src/`), and Swiss vs Moshier arc-second delta on the synthetic chart only.
 - Authored `docs/report/CLIENT_REPORT.md` covering all 10 required sections with zero personal data, zero path usernames, and zero `[?]` markers.
 - Ran automated read-only PII/username/birth-data scan against `docs/report/CLIENT_REPORT.md` (`PASS`), left `data/app.db` untouched, and committed `docs/report/CLIENT_REPORT.md` (`"Add client report"`).
+
+## TASK R-B2 Client Report Evidence Audit and Corrections
+
+- Audited every `"Verified"` row in Section 3 against the actual assertions in all 11 files in `tests/`, fixed overbroad or inaccurate test citations (including Ashtottari returning applicability only and `MarketPage.tsx` `3,392 Tested | 0 Validated` being a hardcoded UI placeholder), downgraded unasserted engines (`Varshaphal`, `Sarvatobhadra and Kota`, `Muhurta`), and replaced Confidence labels with the three standardized levels (`Verified: internal consistency only`, `Verified: independent reference`, `Not verified`).
+- Verified 8 calculation engine limits directly in `src/` with `file:line` citations and added a `Known limits of the calculation engine` table to Section 8 alongside the rewritten intermittent `POST /api/v1/export/pdf` HTTP `500` note.
+- Updated Section 1 (noting macOS setup is unverified) and Section 9 (documenting unused `pyjhora` imports and `pymupdf` metadata licence); verified `NO MATCH` against `data/app.db` without modifying it.
+- Redacted legacy personal test/audit identifiers in R-A3 lines of `docs/report/Prompt_log.md` and rescanned all git-tracked files (`PASS`).
