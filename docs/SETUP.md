@@ -35,6 +35,8 @@ git clone <your-repo-url> astro-market
 cd astro-market
 uv sync
 ```
+`uv sync` also installs `google-adk` for the Kundali Advisor (`src/astro/adk_advisor.py`).
+
 *(Optional, for Playwright PDF export):*
 ```bash
 uv run playwright install chromium
@@ -73,6 +75,7 @@ cp .env.example .env
 ```
 
 Confirm `.env` has `ALLOW_MOSHIER=false` and `EPHE_PATH=data/ephe` (default in `.env.example`).
+*(Optional, for live Gemini calls in the Google ADK Kundali Advisor `src/astro/adk_advisor.py`):* set `GOOGLE_API_KEY=<your-gemini-api-key>` in `.env`. All deterministic calculations, exports, and `pytest` tests work offline without an API key.
 
 ---
 
