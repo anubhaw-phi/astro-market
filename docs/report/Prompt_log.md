@@ -88,3 +88,10 @@
 - Verified 8 calculation engine limits directly in `src/` with `file:line` citations and added a `Known limits of the calculation engine` table to Section 8 alongside the rewritten intermittent `POST /api/v1/export/pdf` HTTP `500` note.
 - Updated Section 1 (noting macOS setup is unverified) and Section 9 (documenting unused `pyjhora` imports and `pymupdf` metadata licence); verified `NO MATCH` against `data/app.db` without modifying it.
 - Redacted legacy personal test/audit identifiers in R-A3 lines of `docs/report/Prompt_log.md` and rescanned all git-tracked files (`PASS`).
+
+## TASK R-C Classical Rule Engine, Yoga Citation Audit, and Google ADK Advisor
+
+- Updated `docs/report/CLIENT_REPORT.md` to reflect the Deterministic Classical Rule Engine + Google ADK Conversational Advisor architecture and 4-phase roadmap.
+- Built `src/astro/rule_engine.py` (`load_rule_corpus`, `detect_domains`, `match_rules`, `RULE_EVALUATORS` registry, structured `filters`, `direct`/`chart_context`/`classical_only` buckets with caps and pair de-duplication, `query_classical_rules`, `GEMINI_RULES_INSTRUCTIONS`) and wired `POST /api/v1/rules/match` in `src/api/routes/bphs.py`, with unit/API tests in `tests/test_rule_engine.py`.
+- Audited `src/astro/yogas.py` citations (`source_status`, `source_quote = None` for unverified yogas/doshas, Neecha Bhanga `is_conjunct` vs `has_drishti`) and fixed `None` `source_quote` handling in `src/export/markdown.py` and `ui/src/components/YogasTab.tsx`, with tests in `tests/test_shadbala_and_exports.py`.
+- Created `src/astro/chart_facts.py` (`get_chart_facts`, `build_rule_chart`) with `tests/test_chart_facts.py` and `src/astro/adk_advisor.py` (Google ADK `Agent` wired to `docs/adk_kundali_analysis_playbook_v0.1.md`, `chart_provider`, and structured tool-call logging) with `tests/test_adk_advisor.py`; updated `docs/SETUP.md` for `google-adk` and optional `GOOGLE_API_KEY`.
