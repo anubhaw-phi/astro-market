@@ -289,3 +289,69 @@ def test_nodal_yogakaraka_proxy_trigger_distinction(sample_state):
     assert rep_conj.nodal_strengths["rahu"].functional_role == (
         "Yogakaraka Proxy (H1 Kendra + Conjunct Yogakaraka Mars L5/L10)"
     )
+
+
+def test_neecha_bhanga_conjunct_vs_drishti_and_citation_statuses(sample_state):
+    """Verify Neecha Bhanga Condition 3 uses true drishti only, and verify yoga/dosha source_status mappings."""
+    from src.astro.yogas import evaluate_chart_yogas_and_doshas
+
+    # (a) Mars debilitated in Cancer (4) in H1, Moon (dispositor) also in Cancer (4) in H1 -> cond1 + conjunct, NOT cond3
+    conj_state = sample_state.model_copy(deep=True)
+    conj_state.ascendant_rashi = 4
+    conj_state.grahas["mars"].rashi = 4
+    conj_state.grahas["mars"].house = 1
+    conj_state.grahas["moon"].rashi = 4
+    conj_state.grahas["moon"].house = 1
+    rep_a = evaluate_chart_yogas_and_doshas(conj_state)
+    nb_a = next(y for y in rep_a.active_yogas if y.id == "neecha_bhanga_mars")
+    assert "cond1_dispositor_kendra" in nb_a.conditions_met
+    assert "cond3_dispositor_drishti" not in nb_a.conditions_met
+    assert "conjunct" in nb_a.explanation
+    assert nb_a.chapter_verse == "source not verified"
+    assert nb_a.source_quote is None
+    assert nb_a.source_status == "unverified"
+
+    # (b) Mars in Cancer (4) in H2 (Gemini Lagna=3), Moon in Cancer (4) in H2 (only conjunct, NOT in Kendra) -> no Neecha Bhanga from cond3
+    no_kendra = sample_state.model_copy(deep=True)
+    no_kendra.ascendant_rashi = 3
+    no_kendra.grahas["mars"].rashi = 4
+    no_kendra.grahas["mars"].house = 2
+    no_kendra.grahas["moon"].rashi = 4
+    no_kendra.grahas["moon"].house = 2
+    # Move Jupiter/Saturn/Sun out of Kendras/exaltation so only Moon-Mars conjunction is tested
+    no_kendra.grahas["saturn"].rashi = 8
+    no_kendra.grahas["saturn"].house = 6
+    no_kendra.grahas["jupiter"].rashi = 8
+    no_kendra.grahas["jupiter"].house = 6
+    rep_b = evaluate_chart_yogas_and_doshas(no_kendra)
+    nb_b = [y for y in rep_b.active_yogas if y.id == "neecha_bhanga_mars"]
+    assert not nb_b or "cond3_dispositor_drishti" not in nb_b[0].conditions_met
+
+    # (c) Verify verified_bphs / verified_bphs_text_unclear / unverified mappings on all returned yogas & doshas
+    expected_verified = {
+        "Gaja Kesari": "BPHS Ch. 36 v. 3-4",
+        "Kendra-Trikona": "BPHS Ch. 34 v. 11-12",
+        "Amala": "BPHS Ch. 36 v. 5-6",
+        "Sunapha": "BPHS Ch. 37 v. 7-10",
+        "Anapha": "BPHS Ch. 37 v. 7-10",
+        "Durdhura": "BPHS Ch. 37 v. 7-10",
+        "Vesi": "BPHS Ch. 38 v. 1-3",
+        "Vasi": "BPHS Ch. 38 v. 1-3",
+        "Ubhayachari": "BPHS Ch. 38 v. 1-3",
+    }
+    for y in rep_a.active_yogas + rep_a.cancelled_yogas:
+        if "Kemadruma" in y.name:
+            assert y.chapter_verse == "BPHS Ch. 37 v. 11-13"
+            assert y.source_status == "verified_bphs_text_unclear"
+        elif any(k in y.name for k in expected_verified):
+            key = next(k for k in expected_verified if k in y.name)
+            assert y.chapter_verse == expected_verified[key]
+            assert y.source_status == "verified_bphs"
+        else:
+            assert y.chapter_verse == "source not verified"
+            assert y.source_quote is None
+            assert y.source_status == "unverified"
+    for d in rep_a.doshas.values():
+        assert d.chapter_verse == "source not verified"
+        assert d.source_quote is None
+        assert d.source_status == "unverified"

@@ -9,7 +9,8 @@ interface YogaResult {
   group: string;
   source_text: string;
   chapter_verse: string;
-  source_quote: string;
+  source_quote: string | null;
+  source_status?: string;
   confidence_label: string;
   claim_label: string;
   is_active: boolean;
@@ -27,7 +28,8 @@ interface DoshaResult {
   is_present: boolean;
   source_text: string;
   chapter_verse: string;
-  source_quote: string;
+  source_quote: string | null;
+  source_status?: string;
   confidence_label: string;
   claim_label: string;
   details: Record<string, any>;
@@ -561,6 +563,7 @@ export const YogasTab: React.FC<YogasTabProps> = ({ kundaliId, lang = 'en' }) =>
                     </div>
 
                     {/* Source Quote */}
+                    {y.source_quote && (
                     <div
                       style={{
                         fontSize: '11.5px',
@@ -574,6 +577,12 @@ export const YogasTab: React.FC<YogasTabProps> = ({ kundaliId, lang = 'en' }) =>
                     >
                       "{y.source_quote}"
                     </div>
+                    )}
+                    {y.source_status === 'unverified' && (
+                      <span className="badge" style={{ fontSize: '9.5px', alignSelf: 'flex-start', color: 'var(--text-muted)' }}>
+                        source not verified
+                      </span>
+                    )}
 
                     {/* Evidence & Occurrence in this Chart */}
                     <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', lineHeight: '1.4' }}>

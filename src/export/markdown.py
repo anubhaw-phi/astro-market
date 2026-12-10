@@ -1008,7 +1008,7 @@ def export_chart_to_markdown(
         "| :--- | :--- | :--- | :--- | :--- | :--- |",
     ])
     for y in yd_report.active_yogas:
-        quote_clean = y.source_quote.replace("|", "/")
+        quote_clean = (y.source_quote or "").replace("|", "/")
         expl_clean = y.explanation.replace("|", "/")
         lines.append(
             f"| {y.group:<18} | {y.name:<28} | {y.chapter_verse:<24} | {quote_clean:<35} | {expl_clean:<40} | {y.claim_label} |"

@@ -274,7 +274,7 @@ def test_anchor_relative_yogas_sunapha_vesi_and_rejection():
     corpus = {
         "rules": [
             {
-                "id": "SYN_SUNAPHA",
+                "id": "BPHS_V_037_007_01",
                 "source": {"book": "BPHS", "ch": 37, "v": "1"},
                 "chapter_title": "Chandr Yogas",
                 "subject": "Sunapha Yoga",
@@ -291,7 +291,7 @@ def test_anchor_relative_yogas_sunapha_vesi_and_rejection():
                 "note": "Sunapha",
             },
             {
-                "id": "SYN_VESI",
+                "id": "BPHS_V_038_001_01",
                 "source": {"book": "BPHS", "ch": 38, "v": "1"},
                 "chapter_title": "Sūrya Yogas",
                 "subject": "Vesi Yoga",
@@ -324,8 +324,8 @@ def test_anchor_relative_yogas_sunapha_vesi_and_rejection():
     }
     res = match_rules(chart, question="finance and career", corpus=corpus)
     ids = {r["id"] for r in res["matched_rules"]}
-    assert "SYN_SUNAPHA" in ids
-    assert "SYN_VESI" not in ids
+    assert "BPHS_V_037_007_01" in ids
+    assert "BPHS_V_038_001_01" not in ids
 
 
 def test_dignity_and_missing_optional_fields_not_hallucinated():
@@ -465,3 +465,332 @@ def test_contradicted_multi_clause_yogas_rejected_and_domain_ranking():
     assert "BPHS_V_036_029" not in ids
     assert "BPHS_V_036_031" not in ids
     assert ids[0] == "DOMAIN_MATCHED"
+
+
+def test_taurus_kusum_and_moon_12th_not_verified():
+    """Taurus-Lagna must not return BPHS_V_036_029 as verified; 12th-from-Moon must not return BPHS_V_037_007_03 as verified."""
+    corpus = load_rule_corpus("data")
+    taurus_chart = {"ascendant_rashi": 2, "grahas": {"venus": {"rashi": 2, "house": 1}}}
+    res_taurus = match_rules(taurus_chart, question="career", corpus=corpus, limit=200)
+    for r in res_taurus["matched_rules"]:
+        if r["id"] == "BPHS_V_036_029":
+            assert r["condition_status"] != "verified"
+
+    moon_12th_chart = {
+        "ascendant_rashi": 1,
+        "grahas": {"moon": {"rashi": 4, "house": 4}, "jupiter": {"rashi": 3, "house": 3}},
+    }
+    res_moon = match_rules(moon_12th_chart, question="property", corpus=corpus, limit=200)
+    for r in res_moon["matched_rules"]:
+        if r["id"] == "BPHS_V_037_007_03":
+            assert r["condition_status"] != "verified"
+
+
+def test_all_four_condition_statuses_with_real_ids_and_status_counts():
+    """Verify real IDs produce verified, partially_verified, not_evaluated, and unverified_missing_chart_fields."""
+    corpus = load_rule_corpus("data")
+
+    # 1. verified (Ch. 24 standard lord_placement)
+    chart_v = {"ascendant_rashi": 1, "grahas": {"mars": {"rashi": 1, "house": 1}}}
+    res_v = match_rules(chart_v, question="health", corpus=corpus, limit=50)
+    r_v = next(r for r in res_v["matched_rules"] if r["id"] == "BPHS_V_024_001")
+    assert r_v["condition_status"] == "verified"
+    assert res_v["status_counts"].get("verified", 0) >= 1
+
+    # 2. partially_verified (BPHS_V_036_029 Kusum with Moon+Mercury only)
+    chart_pv = {
+        "ascendant_rashi": 2,
+        "grahas": {
+            "venus": {"rashi": 2, "house": 1},
+            "moon": {"rashi": 6, "house": 5},
+            "mercury": {"rashi": 6, "house": 5},
+            "saturn": {"rashi": 11, "house": 10},
+        },
+    }
+    res_pv = match_rules(chart_pv, question="finance", corpus=corpus, limit=200)
+    r_pv = next(r for r in res_pv["matched_rules"] if r["id"] == "BPHS_V_036_029")
+    assert r_pv["condition_status"] == "partially_verified"
+
+    # 3. not_evaluated (domain-only match on empty chart)
+    res_ne = match_rules({}, question="wealth", corpus=corpus, limit=50)
+    r_ne = next(r for r in res_ne["matched_rules"] if r["id"] == "BPHS_V_024_002")
+    assert r_ne["condition_status"] == "not_evaluated"
+
+    # 4. unverified_missing_chart_fields (Navamsha/AtmaKaraka rule without those fields)
+    chart_um = {"ascendant_rashi": 1, "grahas": {"sun": {"rashi": 1, "house": 1}}}
+    res_um = match_rules(chart_um, question="career", corpus=corpus, limit=200, limit_classical=50)
+    r_um = next(r for r in res_um["matched_rules"] if r["id"] == "BPHS_V_040_003")
+    assert r_um["condition_status"] == "unverified_missing_chart_fields"
+
+
+def test_groups_and_houses_do_not_add_score():
+    """Verify groups and houses no longer add score or appear in match_reasons."""
+    corpus = {
+        "rules": [
+            {
+                "id": "ONLY_GROUPS_HOUSES",
+                "source": {"book": "BPHS", "ch": 34, "v": "1"},
+                "chapter_title": "Test",
+                "subject": "Test",
+                "statement_type": "rule",
+                "condition_text": "In Kendra.",
+                "effect_text": "Test.",
+                "effect_text_hi": None,
+                "houses": [1],
+                "planets": [],
+                "signs": [],
+                "groups": ["kendra"],
+                "domains": [],
+                "confidence": "high",
+                "note": "Test",
+            }
+        ],
+        "reference_profiles": {"bhavas": [], "grahas": []},
+        "sources_loaded": ["synthetic.json"],
+        "definition_effects": {},
+    }
+    chart = {"ascendant_rashi": 1, "grahas": {"mars": {"rashi": 1, "house": 1}}}
+    res = match_rules(chart, question="", corpus=corpus)
+    assert res["matched_rules"] == []
+
+
+def test_all_registry_evaluators_positive_and_negative():
+    """Verify every registry evaluator: all clauses true -> verified; one clause false -> rejected; Kema Drum -> not_evaluated."""
+    corpus = load_rule_corpus("data")
+
+    def _status(chart: dict, q: str, rid: str) -> str | None:
+        res = match_rules(chart, question=q, corpus=corpus, limit=250, limit_context=50, limit_classical=200)
+        for r in res["matched_rules"]:
+            if r["id"] == rid:
+                return r["condition_status"]
+        return None
+
+    # Moon anchors: Sunaph (007_01), Anaph (007_02), Duradhar (007_03)
+    assert _status({"ascendant_rashi": 1, "grahas": {"moon": {"rashi": 4, "house": 4}, "jupiter": {"rashi": 5, "house": 5}}}, "finance", "BPHS_V_037_007_01") == "verified"
+    assert _status({"ascendant_rashi": 1, "grahas": {"moon": {"rashi": 4, "house": 4}, "jupiter": {"rashi": 3, "house": 3}}}, "finance", "BPHS_V_037_007_01") is None
+    assert _status({"ascendant_rashi": 1, "grahas": {"moon": {"rashi": 4, "house": 4}, "jupiter": {"rashi": 3, "house": 3}}}, "health", "BPHS_V_037_007_02") == "verified"
+    assert _status({"ascendant_rashi": 1, "grahas": {"moon": {"rashi": 4, "house": 4}, "jupiter": {"rashi": 5, "house": 5}}}, "health", "BPHS_V_037_007_02") is None
+    assert _status({"ascendant_rashi": 1, "grahas": {"moon": {"rashi": 4, "house": 4}, "jupiter": {"rashi": 5, "house": 5}, "venus": {"rashi": 3, "house": 3}}}, "finance", "BPHS_V_037_007_03") == "verified"
+    assert _status({"ascendant_rashi": 1, "grahas": {"moon": {"rashi": 4, "house": 4}, "jupiter": {"rashi": 3, "house": 3}}}, "finance", "BPHS_V_037_007_03") is None
+
+    # Sun anchors: Vesi (001_01), Vosi (001_02), Ubhayachari (001_03)
+    assert _status({"ascendant_rashi": 1, "grahas": {"sun": {"rashi": 1, "house": 1}, "jupiter": {"rashi": 2, "house": 2}}}, "career", "BPHS_V_038_001_01") == "verified"
+    assert _status({"ascendant_rashi": 1, "grahas": {"sun": {"rashi": 1, "house": 1}, "jupiter": {"rashi": 12, "house": 12}}}, "career", "BPHS_V_038_001_01") is None
+    assert _status({"ascendant_rashi": 1, "grahas": {"sun": {"rashi": 1, "house": 1}, "jupiter": {"rashi": 12, "house": 12}}}, "career", "BPHS_V_038_001_02") == "verified"
+    assert _status({"ascendant_rashi": 1, "grahas": {"sun": {"rashi": 1, "house": 1}, "jupiter": {"rashi": 2, "house": 2}}}, "career", "BPHS_V_038_001_02") is None
+    assert _status({"ascendant_rashi": 1, "grahas": {"sun": {"rashi": 1, "house": 1}, "jupiter": {"rashi": 2, "house": 2}, "venus": {"rashi": 12, "house": 12}}}, "career", "BPHS_V_038_001_03") == "verified"
+    assert _status({"ascendant_rashi": 1, "grahas": {"sun": {"rashi": 1, "house": 1}, "jupiter": {"rashi": 2, "house": 2}}}, "career", "BPHS_V_038_001_03") is None
+
+    # Kusum (036_029)
+    assert _status({"ascendant_rashi": 2, "grahas": {"venus": {"rashi": 2, "house": 1}, "moon": {"rashi": 6, "house": 5}, "jupiter": {"rashi": 6, "house": 5}, "saturn": {"rashi": 11, "house": 10}}}, "finance", "BPHS_V_036_029") == "verified"
+    assert _status({"ascendant_rashi": 2, "grahas": {"venus": {"rashi": 2, "house": 1}, "moon": {"rashi": 6, "house": 5}, "jupiter": {"rashi": 6, "house": 5}, "saturn": {"rashi": 10, "house": 9}}}, "finance", "BPHS_V_036_029") is None
+
+    # Kalanidhi (036_031): Drishti only, yuti excluded
+    assert _status({"ascendant_rashi": 1, "grahas": {"jupiter": {"rashi": 2, "house": 2}, "mercury": {"rashi": 8, "house": 8}, "venus": {"rashi": 8, "house": 8}}}, "career", "BPHS_V_036_031") == "verified"
+    assert _status({"ascendant_rashi": 1, "grahas": {"jupiter": {"rashi": 2, "house": 2}, "mercury": {"rashi": 2, "house": 2}, "venus": {"rashi": 8, "house": 8}}}, "career", "BPHS_V_036_031") is None
+
+    # 041_003: Aquarius Lagna (11) -> H5 Gemini owned by Mercury, Mercury in H5, Moon+Mars+Jupiter in H11
+    assert _status({"ascendant_rashi": 11, "grahas": {"mercury": {"rashi": 3, "house": 5}, "moon": {"rashi": 9, "house": 11}, "mars": {"rashi": 9, "house": 11}, "jupiter": {"rashi": 9, "house": 11}}}, "finance", "BPHS_V_041_003") == "verified"
+    assert _status({"ascendant_rashi": 11, "grahas": {"mercury": {"rashi": 3, "house": 5}, "moon": {"rashi": 9, "house": 11}, "mars": {"rashi": 9, "house": 11}}}, "finance", "BPHS_V_041_003") is None
+
+    # 041_009: Leo Lagna, Sun in Leo, Mars & Jupiter yuti/aspect Sun
+    assert _status({"ascendant_rashi": 5, "grahas": {"sun": {"rashi": 5, "house": 1}, "mars": {"rashi": 5, "house": 1}, "jupiter": {"rashi": 5, "house": 1}}}, "finance", "BPHS_V_041_009") == "verified"
+    assert _status({"ascendant_rashi": 5, "grahas": {"sun": {"rashi": 5, "house": 1}, "jupiter": {"rashi": 5, "house": 1}}}, "finance", "BPHS_V_041_009") is None
+
+    # 041_010: Cancer Lagna, Moon in Cancer, Mercury & Jupiter yuti/aspect Moon
+    assert _status({"ascendant_rashi": 4, "grahas": {"moon": {"rashi": 4, "house": 1}, "mercury": {"rashi": 4, "house": 1}, "jupiter": {"rashi": 4, "house": 1}}}, "finance", "BPHS_V_041_010") == "verified"
+    assert _status({"ascendant_rashi": 4, "grahas": {"moon": {"rashi": 4, "house": 1}, "jupiter": {"rashi": 4, "house": 1}}}, "finance", "BPHS_V_041_010") is None
+
+    # 042_016_04: Sun in 2nd without Saturn drishti
+    assert _status({"ascendant_rashi": 1, "grahas": {"sun": {"rashi": 2, "house": 2}, "saturn": {"rashi": 1, "house": 1}}}, "finance", "BPHS_V_042_016_04") == "verified"
+    assert _status({"ascendant_rashi": 1, "grahas": {"sun": {"rashi": 2, "house": 2}, "saturn": {"rashi": 8, "house": 8}}}, "finance", "BPHS_V_042_016_04") is None
+
+    # Kema Drum (037_011): no evaluator -> not_evaluated even with no planets in 2nd/12th from Moon
+    assert _status({"ascendant_rashi": 1, "grahas": {"moon": {"rashi": 4, "house": 4}}}, "finance", "BPHS_V_037_011") == "not_evaluated"
+
+
+def test_structured_filters_and_house_keyword_removal():
+    """Verify structured filters (a-d), filters=None parity (e), and 'house' keyword removal (f)."""
+    corpus = load_rule_corpus("data")
+    aries_chart = {
+        "ascendant_rashi": 1,
+        "grahas": {
+            "sun": {"rashi": 10, "house": 10},
+            "moon": {"rashi": 4, "house": 4},
+            "mars": {"rashi": 1, "house": 1},
+            "mercury": {"rashi": 10, "house": 10},
+            "jupiter": {"rashi": 5, "house": 5},
+            "venus": {"rashi": 4, "house": 4},
+            "saturn": {"rashi": 10, "house": 10},
+        },
+    }
+
+    # (a) houses=[5,8,11,12] with min_status="verified" returns Ch. 24 lord_placement entries for those houses
+    res_a = match_rules(
+        aries_chart,
+        corpus=corpus,
+        filters={"houses": [5, 8, 11, 12], "min_status": "verified"},
+        limit=200,
+    )
+    ch24_a = [r for r in res_a["matched_rules"] if (r.get("source") or {}).get("ch") == 24]
+    assert len(ch24_a) > 0
+    assert all(r["condition_status"] == "verified" for r in ch24_a)
+
+    # (b) subjects=["Rajju Yog"] returns definition with paired effect merged
+    res_b = match_rules(aries_chart, corpus=corpus, filters={"subjects": ["Rajju Yog"]}, limit=50)
+    assert len(res_b["classical_only"]) == 1
+    assert res_b["classical_only"][0]["statement_type"] == "definition"
+    assert res_b["classical_only"][0]["merged_ids"] == ["BPHS_V_035_018"]
+
+    # (c) planets=["saturn"] returns only entries listing saturn in filter-matched buckets
+    res_c = match_rules(aries_chart, corpus=corpus, filters={"planets": ["saturn"]}, limit=50)
+    by_id = {r["id"]: r for r in corpus["rules"]}
+    filtered_c = res_c["direct"] + res_c["classical_only"]
+    assert len(filtered_c) > 0
+    assert all("saturn" in (by_id[r["id"]].get("planets") or []) for r in filtered_c)
+
+    # (d) invalid house 13 returns invalid_filters and no rules
+    res_d = match_rules(aries_chart, corpus=corpus, filters={"houses": [13]})
+    assert res_d["invalid_filters"] == ["invalid_house:13"]
+    assert res_d["matched_rules"] == []
+
+    # (e) filters=None parity for wealth yogas (direct verified/partially_verified first)
+    ch_e = {"ascendant_rashi": 1, "grahas": {"mars": {"rashi": 1, "house": 1}, "venus": {"rashi": 4, "house": 4}}}
+    res_e = match_rules(ch_e, question="wealth yogas", corpus=corpus, limit=15, filters=None)
+    assert len(res_e["matched_rules"]) > 0
+    assert res_e["direct"][0]["condition_status"] in ("verified", "partially_verified")
+
+    # (f) "Lagna lord in 2nd house" no longer detects "property"
+    assert "property" not in detect_domains("Lagna lord in 2nd house")
+
+
+def test_buckets_ranking_caps_dedup_and_context():
+    """Verify buckets, status-first ranking, caps/dropped_counts, pair dedup, and determinism."""
+    corpus = load_rule_corpus("data")
+    aries = {
+        "ascendant_rashi": 1,
+        "grahas": {
+            "mars": {"rashi": 1, "house": 1},
+            "venus": {"rashi": 7, "house": 7},
+            "mercury": {"rashi": 10, "house": 10},
+            "moon": {"rashi": 4, "house": 4},
+            "sun": {"rashi": 10, "house": 10},
+            "jupiter": {"rashi": 5, "house": 5},
+            "saturn": {"rashi": 10, "house": 10},
+        },
+    }
+
+    # (a) filters={"houses":[5,8,11,12]}
+    res_a = match_rules(aries, corpus=corpus, filters={"houses": [5, 8, 11, 12]})
+    assert len(res_a["direct"]) > 0
+    assert all(r["bucket"] == "direct" for r in res_a["direct"])
+    assert all(r["bucket"] == "chart_context" for r in res_a["chart_context"])
+    assert all(r["bucket"] == "classical_only" for r in res_a["classical_only"])
+
+    # (b) subjects=["Rajju Yog"] -> 1 row (definition with merged_ids)
+    res_b = match_rules(aries, corpus=corpus, filters={"subjects": ["Rajju Yog"]}, include_context=False)
+    assert len(res_b["matched_rules"]) == 1
+    assert res_b["matched_rules"][0]["id"] == "BPHS_V_035_007_01"
+    assert res_b["matched_rules"][0]["merged_ids"] == ["BPHS_V_035_018"]
+
+    # (c) include_context=False -> chart_context empty
+    res_c = match_rules(aries, corpus=corpus, filters={"houses": [5, 8, 11, 12]}, include_context=False)
+    assert res_c["chart_context"] == []
+
+    # (d) limits respected and dropped_counts add up
+    res_d = match_rules(
+        aries,
+        corpus=corpus,
+        filters={"houses": [5, 8, 11, 12]},
+        limit_direct=2,
+        limit_context=1,
+        limit_classical=2,
+        limit=25,
+    )
+    assert len(res_d["direct"]) <= 2
+    assert len(res_d["chart_context"]) <= 1
+    assert len(res_d["classical_only"]) <= 2
+    assert (
+        len(res_d["direct"]) + len(res_d["chart_context"]) + len(res_d["classical_only"])
+        + sum(res_d["dropped_counts"].values())
+        == res_d["total_matched"]
+    )
+
+    # (e) determinism
+    res_e1 = match_rules(aries, corpus=corpus, filters={"houses": [5, 8, 11, 12]})
+    res_e2 = match_rules(aries, corpus=corpus, filters={"houses": [5, 8, 11, 12]})
+    assert [r["id"] for r in res_e1["matched_rules"]] == [r["id"] for r in res_e2["matched_rules"]]
+
+    # (f) filters=None, question="wealth yogas" -> direct and classical_only ordered by status first
+    res_f = match_rules(aries, question="wealth yogas", corpus=corpus, filters=None)
+    st_order = {"verified": 0, "partially_verified": 1, "not_evaluated": 2, "unverified_missing_chart_fields": 3}
+    d_ranks = [st_order[r["condition_status"]] for r in res_f["direct"]]
+    c_ranks = [st_order[r["condition_status"]] for r in res_f["classical_only"]]
+    assert d_ranks == sorted(d_ranks)
+    assert c_ranks == sorted(c_ranks)
+
+
+def test_subjects_filter_no_sanskrit_terms_and_query_classical_rules():
+    """Verify subjects filter excludes sanskrit_terms-only hits and test query_classical_rules (a-f)."""
+    from src.astro.rule_engine import GEMINI_RULES_INSTRUCTIONS, query_classical_rules
+
+    assert "Answer only from rules returned by query_classical_rules." in GEMINI_RULES_INSTRUCTIONS
+    corpus = load_rule_corpus("data")
+    aries = {
+        "ascendant_rashi": 1,
+        "grahas": {
+            "mars": {"rashi": 1, "house": 1},
+            "venus": {"rashi": 7, "house": 7},
+            "mercury": {"rashi": 10, "house": 10},
+            "moon": {"rashi": 4, "house": 4},
+            "sun": {"rashi": 10, "house": 10},
+            "jupiter": {"rashi": 5, "house": 5},
+            "saturn": {"rashi": 10, "house": 10},
+        },
+    }
+
+    # Step 1: subjects=["Surya"] must not match entries lacking Surya/sun in subject and planets
+    res_surya = match_rules(aries, corpus=corpus, filters={"subjects": ["Surya"]}, include_context=False, limit=50)
+    by_id = {r["id"]: r for r in corpus["rules"]}
+    for r in res_surya["matched_rules"]:
+        raw = by_id[r["id"]]
+        subj = (raw.get("subject") or "").lower()
+        planets = [p.lower() for p in (raw.get("planets") or [])]
+        assert "surya" in subj or "sūrya" in subj or "sun" in planets
+
+    # (a) filters={"houses":[5,8,11,12]} returns slim rules with citations
+    res_a = query_classical_rules(filters={"houses": [5, 8, 11, 12]}, chart_provider=lambda: aries)
+    assert len(res_a["rules"]) > 0
+    assert res_a["rules"][0]["citation"].startswith("BPHS Ch.")
+
+    # (b) invalid filter returns invalid_filters and no rules
+    res_b = query_classical_rules(filters={"houses": [99]}, chart_provider=lambda: aries)
+    assert res_b["invalid_filters"] == ["invalid_house:99"]
+    assert res_b["rules"] == []
+    assert "invalid filter" in res_b["notice"]
+
+    # (c) chart_provider=None raises
+    with pytest.raises(ValueError):
+        query_classical_rules(filters={"houses": [1]}, chart_provider=None)
+
+    # (d) serialized length under 8000 for a broad query
+    res_d = query_classical_rules(
+        filters={"domains": ["finance"]},
+        limit_direct=50,
+        limit_classical=50,
+        limit_context=50,
+        chart_provider=lambda: aries,
+    )
+    assert len(json.dumps(res_d, ensure_ascii=False)) <= 8000
+
+    # (e) no returned key outside the allowed list
+    allowed_keys = {
+        "id", "citation", "subject", "bucket", "condition_status",
+        "text", "condition_text", "matched_filters", "note", "merged_ids",
+    }
+    for rule in res_a["rules"]:
+        assert set(rule.keys()) == allowed_keys
+
+    # (f) lang="hi" returns Hindi text where effect_text_hi exists
+    res_hi = query_classical_rules(filters={"houses": [5, 8, 11, 12]}, lang="hi", chart_provider=lambda: aries)
+    assert any(ord(c) >= 0x0900 for c in (res_hi["rules"][0]["text"] or ""))

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -154,7 +155,7 @@ DOMAIN_KEYWORDS: dict[str, tuple[str, ...]] = {
         "sehat", "bimari", "rog", "tabiyat",
     ),
     "property": (
-        "property", "house", "land", "real estate", "vehicle", "car", "flat", "plot",
+        "property", "land", "real estate", "vehicle", "car", "flat", "plot",
         "संपत्ति", "मकान", "जमीन", "वाहन", "गाड़ी", "प्रॉपर्टी",
         "makan", "zameen", "jameen", "gadi",
     ),
@@ -444,20 +445,134 @@ def _planet_dignity_matches(
     return False
 
 
+def _eval_moon_anchor(facts: dict[str, Any], mode: str) -> tuple[bool, int, list[str], str]:
+    """Evaluate Sunapha (2nd), Anapha (12th), or Durudhara (both) from Moon."""
+    moon_h = facts["graha_houses"].get("moon")
+    if moon_h is None:
+        return False, 0, [], "contradicted"
+    non_sun = [p for p in facts["graha_houses"] if p not in ("sun", "moon", "rahu", "ketu")]
+    in_2nd = any(facts["graha_houses"][p] == _relative_house(moon_h, 2) for p in non_sun)
+    in_12th = any(facts["graha_houses"][p] == _relative_house(moon_h, 12) for p in non_sun)
+    if mode == "2nd" and in_2nd:
+        return True, 6, ["anchor:2nd_from_moon"], "verified"
+    if mode == "12th" and in_12th:
+        return True, 6, ["anchor:12th_from_moon"], "verified"
+    if mode == "both" and in_2nd and in_12th:
+        return True, 8, ["anchor:2nd_and_12th_from_moon"], "verified"
+    return False, 0, [], "contradicted"
+
+
+def _eval_sun_anchor(facts: dict[str, Any], mode: str) -> tuple[bool, int, list[str], str]:
+    """Evaluate Vesi (2nd), Vosi (12th), or Ubhayachari (both) from Sun."""
+    sun_h = facts["graha_houses"].get("sun")
+    if sun_h is None:
+        return False, 0, [], "contradicted"
+    non_moon = [p for p in facts["graha_houses"] if p not in ("sun", "moon", "rahu", "ketu")]
+    in_2nd = any(facts["graha_houses"][p] == _relative_house(sun_h, 2) for p in non_moon)
+    in_12th = any(facts["graha_houses"][p] == _relative_house(sun_h, 12) for p in non_moon)
+    if mode == "2nd" and in_2nd:
+        return True, 6, ["anchor:2nd_from_sun"], "verified"
+    if mode == "12th" and in_12th:
+        return True, 6, ["anchor:12th_from_sun"], "verified"
+    if mode == "both" and in_2nd and in_12th:
+        return True, 8, ["anchor:2nd_and_12th_from_sun"], "verified"
+    return False, 0, [], "contradicted"
+
+
+def _eval_kusum_036_029(facts: dict[str, Any]) -> tuple[bool, int, list[str], str]:
+    """Evaluate BPHS_V_036_029 Kusum Yog."""
+    if facts["ascendant_rashi"] not in FIXED_SIGNS:
+        return False, 0, [], "contradicted"
+    if facts["graha_houses"].get("venus") not in KENDRA_HOUSES:
+        return False, 0, [], "contradicted"
+    if facts["graha_houses"].get("moon") not in KON_HOUSES:
+        return False, 0, [], "contradicted"
+    if facts["graha_houses"].get("saturn") != 10:
+        return False, 0, [], "contradicted"
+    if _has_yuti(facts, "moon", "jupiter") or _has_yuti(facts, "moon", "venus"):
+        return True, 10, ["yoga:kusum"], "verified"
+    if _has_yuti(facts, "moon", "mercury"):
+        return True, 6, ["yoga:kusum_moon_with_mercury_only"], "partially_verified"
+    return False, 0, [], "contradicted"
+
+
+def _eval_kalanidhi_036_031(facts: dict[str, Any]) -> tuple[bool, int, list[str], str]:
+    """Evaluate BPHS_V_036_031 Kalanidhi Yog (Drishti only, yuti excluded)."""
+    if facts["graha_houses"].get("jupiter") not in (2, 5):
+        return False, 0, [], "contradicted"
+    if not _has_graha_drishti(facts, "mercury", "jupiter"):
+        return False, 0, [], "contradicted"
+    if not _has_graha_drishti(facts, "venus", "jupiter"):
+        return False, 0, [], "contradicted"
+    return True, 10, ["yoga:kalanidhi"], "verified"
+
+
+def _eval_041_003(facts: dict[str, Any]) -> tuple[bool, int, list[str], str]:
+    """Evaluate BPHS_V_041_003: 5th owned by Budh, Budh in 5th, Moon+Mars+Jupiter all in 11th."""
+    if facts["house_lords"].get(5) != "mercury":
+        return False, 0, [], "contradicted"
+    if facts["graha_houses"].get("mercury") != 5:
+        return False, 0, [], "contradicted"
+    if not all(facts["graha_houses"].get(p) == 11 for p in ("moon", "mars", "jupiter")):
+        return False, 0, [], "contradicted"
+    return True, 10, ["yoga:budh_h5_moon_mars_jup_h11"], "verified"
+
+
+def _eval_041_009(facts: dict[str, Any]) -> tuple[bool, int, list[str], str]:
+    """Evaluate BPHS_V_041_009: Simh Lagn, Sun in Simh, Mars & Jupiter yuti/aspect Sun."""
+    if facts["ascendant_rashi"] != 5 or facts["graha_rashis"].get("sun") != 5:
+        return False, 0, [], "contradicted"
+    mars_ok = _has_yuti(facts, "mars", "sun") or _has_graha_drishti(facts, "mars", "sun")
+    jup_ok = _has_yuti(facts, "jupiter", "sun") or _has_graha_drishti(facts, "jupiter", "sun")
+    if not (mars_ok and jup_ok):
+        return False, 0, [], "contradicted"
+    return True, 10, ["yoga:leo_sun_mars_jupiter"], "verified"
+
+
+def _eval_041_010(facts: dict[str, Any]) -> tuple[bool, int, list[str], str]:
+    """Evaluate BPHS_V_041_010: Kark Lagn, Moon in Kark, Mercury & Jupiter yuti/aspect Moon."""
+    if facts["ascendant_rashi"] != 4 or facts["graha_rashis"].get("moon") != 4:
+        return False, 0, [], "contradicted"
+    merc_ok = _has_yuti(facts, "mercury", "moon") or _has_graha_drishti(facts, "mercury", "moon")
+    jup_ok = _has_yuti(facts, "jupiter", "moon") or _has_graha_drishti(facts, "jupiter", "moon")
+    if not (merc_ok and jup_ok):
+        return False, 0, [], "contradicted"
+    return True, 10, ["yoga:cancer_moon_mercury_jupiter"], "verified"
+
+
+def _eval_042_016_04(facts: dict[str, Any]) -> tuple[bool, int, list[str], str]:
+    """Evaluate BPHS_V_042_016_04: Sun in 2nd without Saturn drishti."""
+    if facts["graha_houses"].get("sun") != 2 or _has_graha_drishti(facts, "saturn", 2):
+        return False, 0, [], "contradicted"
+    return True, 8, ["yoga:sun_h2_no_saturn_drishti"], "verified"
+
+
+RULE_EVALUATORS: dict[str, Any] = {
+    "BPHS_V_037_007_01": lambda f: _eval_moon_anchor(f, "2nd"),
+    "BPHS_V_037_007_02": lambda f: _eval_moon_anchor(f, "12th"),
+    "BPHS_V_037_007_03": lambda f: _eval_moon_anchor(f, "both"),
+    "BPHS_V_038_001_01": lambda f: _eval_sun_anchor(f, "2nd"),
+    "BPHS_V_038_001_02": lambda f: _eval_sun_anchor(f, "12th"),
+    "BPHS_V_038_001_03": lambda f: _eval_sun_anchor(f, "both"),
+    "BPHS_V_036_029": _eval_kusum_036_029,
+    "BPHS_V_036_031": _eval_kalanidhi_036_031,
+    "BPHS_V_041_003": _eval_041_003,
+    "BPHS_V_041_009": _eval_041_009,
+    "BPHS_V_041_010": _eval_041_010,
+    "BPHS_V_042_016_04": _eval_042_016_04,
+}
+
+
 def _evaluate_classical_conditions(
     entry: dict[str, Any],
     facts: dict[str, Any],
 ) -> tuple[bool, int, list[str], str]:
-    """Evaluate Ch. 34-42 astrological condition primitives without guessing."""
+    """Evaluate Ch. 34-42 astrological conditions via explicit rule-id registry."""
     cond_raw = entry.get("condition_text") or ""
     if not cond_raw:
-        return True, 0, [], "verified"
+        return True, 0, [], "not_evaluated"
 
     cond = cond_raw.lower()
-    matched_on: list[str] = []
-    bonus = 0
-
-    # 1. Check for optional chart fields not present in chart_data
     if any(tok in cond for tok in ("navāńś", "navamsh", "karakāńś")) and not facts.get("navamsha"):
         return True, 0, [], "unverified_missing_chart_fields"
     if any(tok in cond for tok in ("horā lagn", "hora lagna")) and not facts.get("hora_lagna"):
@@ -469,125 +584,12 @@ def _evaluate_classical_conditions(
     if any(tok in cond for tok in ("atma karak", "ātma kārak")) and not facts.get("atma_karaka"):
         return True, 0, [], "unverified_missing_chart_fields"
 
-    # 2. Anchor-relative yogas from Moon (Sunapha / Anapha / Durudhara) & Sun (Vesi / Vosi / Ubhayachari)
-    moon_h = facts["graha_houses"].get("moon")
-    sun_h = facts["graha_houses"].get("sun")
-    if "from candr" in cond or "from moon" in cond:
-        if moon_h is None:
-            return False, 0, [], "contradicted"
-        non_sun_planets = [
-            p for p in facts["graha_houses"] if p not in ("sun", "moon", "rahu", "ketu")
-        ]
-        h2 = _relative_house(moon_h, 2)
-        h12 = _relative_house(moon_h, 12)
-        in_2nd = any(facts["graha_houses"][p] == h2 for p in non_sun_planets)
-        in_12th = any(facts["graha_houses"][p] == h12 for p in non_sun_planets)
-        if "2nd and the 12th from candr" in cond:
-            if not (in_2nd and in_12th):
-                return False, 0, [], "contradicted"
-            bonus += 8
-            matched_on.append("anchor:2nd_and_12th_from_moon")
-        elif "2nd from candr" in cond:
-            if not in_2nd:
-                return False, 0, [], "contradicted"
-            bonus += 6
-            matched_on.append("anchor:2nd_from_moon")
-        elif "12th from candr" in cond:
-            if not in_12th:
-                return False, 0, [], "contradicted"
-            bonus += 6
-            matched_on.append("anchor:12th_from_moon")
-
-    if "from sūrya" in cond or "from sun" in cond:
-        if sun_h is None:
-            return False, 0, [], "contradicted"
-        non_moon_planets = [
-            p for p in facts["graha_houses"] if p not in ("sun", "moon", "rahu", "ketu")
-        ]
-        h2 = _relative_house(sun_h, 2)
-        h12 = _relative_house(sun_h, 12)
-        in_2nd = any(facts["graha_houses"][p] == h2 for p in non_moon_planets)
-        in_12th = any(facts["graha_houses"][p] == h12 for p in non_moon_planets)
-        if "2nd and the 12th from sūrya" in cond or "2nd and the 12th from sun" in cond:
-            if not (in_2nd and in_12th):
-                return False, 0, [], "contradicted"
-            bonus += 8
-            matched_on.append("anchor:2nd_and_12th_from_sun")
-        elif "2nd from sūrya" in cond or "2nd from sun" in cond:
-            if not in_2nd:
-                return False, 0, [], "contradicted"
-            bonus += 6
-            matched_on.append("anchor:2nd_from_sun")
-        elif "12th from sūrya" in cond or "12th from sun" in cond:
-            if not in_12th:
-                return False, 0, [], "contradicted"
-            bonus += 6
-            matched_on.append("anchor:12th_from_sun")
-
-    # 3. Explicit Yuti (conjunction) between 2+ planets listed on the entry
-    entry_planets = [p.lower() for p in (entry.get("planets") or []) if isinstance(p, str)]
-    if "yuti" in cond and len(entry_planets) >= 2 and "or" not in cond:
-        pa, pb = entry_planets[0], entry_planets[1]
-        if pa in facts["graha_houses"] and pb in facts["graha_houses"]:
-            if not _has_yuti(facts, pa, pb):
-                return False, 0, [], "contradicted"
-            bonus += 6
-            matched_on.append(f"yuti:{pa}+{pb}")
-
-    # 4. Dignity / Sign-in-Lagna checks
-    if "sūrya is in simh identical with lagn" in cond:
-        if facts["ascendant_rashi"] != 5 or facts["graha_rashis"].get("sun") != 5:
-            return False, 0, [], "contradicted"
-        bonus += 8
-        matched_on.append("dignity:sun_own_leo_lagna")
-
-    # 5. Multi-clause Ch. 34-42 yogas & wealth/penury rules
     rule_id = str(entry.get("id") or "")
-    if rule_id == "BPHS_V_036_029" or "fixed lagn" in cond:
-        if facts["ascendant_rashi"] not in FIXED_SIGNS:
-            return False, 0, [], "contradicted"
-        bonus += 8
-        matched_on.append("yoga:kusum_fixed_lagna")
+    evaluator = RULE_EVALUATORS.get(rule_id)
+    if evaluator is None:
+        return True, 0, [], "not_evaluated"
 
-    if rule_id == "BPHS_V_036_031" or "guru is in dhan or putr" in cond:
-        jup_h = facts["graha_houses"].get("jupiter")
-        if jup_h not in (2, 5):
-            return False, 0, [], "contradicted"
-        merc_ok = _has_graha_drishti(facts, "mercury", "jupiter") or _has_yuti(facts, "mercury", "jupiter")
-        ven_ok = _has_graha_drishti(facts, "venus", "jupiter") or _has_yuti(facts, "venus", "jupiter")
-        if not (merc_ok and ven_ok):
-            return False, 0, [], "contradicted"
-        bonus += 10
-        matched_on.append("yoga:kalanidhi")
-
-    if rule_id == "BPHS_V_041_003":
-        merc_ok = facts["graha_houses"].get("mercury") == 5 and _planet_dignity_matches(facts, "mercury", {"own"})
-        eleventh_ok = any(facts["graha_houses"].get(p) == 11 for p in ("moon", "mars", "jupiter"))
-        if not (merc_ok and eleventh_ok):
-            return False, 0, [], "contradicted"
-        bonus += 10
-        matched_on.append("yoga:budh_h5_own_h11")
-
-    if rule_id == "BPHS_V_041_010":
-        moon_ok = facts["ascendant_rashi"] == 4 and facts["graha_houses"].get("moon") == 1
-        benefic_ok = (
-            _has_yuti(facts, "moon", "mercury")
-            or _has_yuti(facts, "moon", "jupiter")
-            or _has_graha_drishti(facts, "mercury", "moon")
-            or _has_graha_drishti(facts, "jupiter", "moon")
-        )
-        if not (moon_ok and benefic_ok):
-            return False, 0, [], "contradicted"
-        bonus += 10
-        matched_on.append("yoga:cancer_moon_benefic")
-
-    if rule_id == "BPHS_V_042_016_04":
-        if facts["graha_houses"].get("sun") != 2 or _has_graha_drishti(facts, "saturn", 2):
-            return False, 0, [], "contradicted"
-        bonus += 8
-        matched_on.append("yoga:sun_h2_no_saturn_drishti")
-
-    return True, bonus, matched_on, "verified"
+    return evaluator(facts)
 
 
 def _resolve_definition_effect(
@@ -615,7 +617,9 @@ def _score_and_match_entry(
 
     score = 0
     reasons: list[str] = []
-    cond_status = "verified"
+    cond_status = "not_evaluated"
+    cond_raw = (entry.get("condition_text") or "").strip()
+    rule_id = str(entry.get("id") or "")
 
     entry_domains = [d.lower() for d in (entry.get("domains") or []) if isinstance(d, str)]
     if target_domains and entry_domains:
@@ -626,7 +630,16 @@ def _score_and_match_entry(
 
     if not facts["has_chart"]:
         if score > 0:
-            if entry.get("condition_text") or entry.get("lord_placement"):
+            if any(
+                tok in cond_raw.lower()
+                for tok in (
+                    "navāńś", "navamsh", "karakāńś",
+                    "horā lagn", "hora lagna",
+                    "ghaṭikā", "ghatika",
+                    "arudh", "arudha",
+                    "atma karak", "ātma kārak",
+                )
+            ):
                 cond_status = "unverified_missing_chart_fields"
             return score, reasons, cond_status
         return 0, [], "no_chart_no_domain"
@@ -638,6 +651,13 @@ def _score_and_match_entry(
             return 0, [], "contradicted"
         score += 10
         reasons.append(f"lord_placement: H{pair[0]} lord in H{pair[1]}")
+        if re.match(
+            r"^Lord of the \d+(?:st|nd|rd|th) house \([^)]+\) is placed in the \d+(?:st|nd|rd|th) house \([^)]+\)\.$",
+            cond_raw,
+        ):
+            cond_status = "verified"
+        else:
+            cond_status = "partially_verified"
 
     entry_signs = [s.lower() for s in (entry.get("signs") or []) if isinstance(s, str)]
     if entry_signs:
@@ -645,20 +665,10 @@ def _score_and_match_entry(
             return 0, [], "contradicted"
         score += 6
         reasons.append(f"lagna_sign: {facts['ascendant_sign']}")
-
-    entry_houses = [int(h) for h in (entry.get("houses") or []) if h is not None]
-    if entry_houses and not lord_pl:
-        matched_houses = [h for h in entry_houses if h in facts["occupied_houses"]]
-        if matched_houses:
-            score += 2 * len(matched_houses)
-            reasons.append(f"houses: {', '.join(f'H{h}' for h in matched_houses)}")
-
-    entry_groups = [g.lower() for g in (entry.get("groups") or []) if isinstance(g, str)]
-    if entry_groups:
-        matched_groups = [g for g in entry_groups if g in facts["active_groups"]]
-        if matched_groups:
-            score += 2 * len(matched_groups)
-            reasons.append(f"groups: {', '.join(matched_groups)}")
+        if re.match(r"^[A-Za-z]+ Lagn\.$", cond_raw):
+            cond_status = "verified"
+        else:
+            cond_status = "partially_verified"
 
     if score > 0 and is_prashna:
         book_name = str((entry.get("source") or {}).get("book", "")).lower()
@@ -666,12 +676,16 @@ def _score_and_match_entry(
             score += 4
             reasons.append("prashna_source")
 
-    if score > 0:
-        cond_ok, cond_bonus, cond_reasons, cond_status = _evaluate_classical_conditions(entry, facts)
+    if score > 0 or rule_id in RULE_EVALUATORS:
+        cond_ok, cond_bonus, cond_reasons, eval_status = _evaluate_classical_conditions(entry, facts)
         if not cond_ok:
             return 0, [], "contradicted"
         score += cond_bonus
         reasons.extend(cond_reasons)
+        if eval_status == "unverified_missing_chart_fields":
+            cond_status = "unverified_missing_chart_fields"
+        elif eval_status in ("verified", "partially_verified"):
+            cond_status = eval_status
 
     return score, reasons, cond_status
 
@@ -683,6 +697,8 @@ def _format_matched_rule(
     reasons: list[str],
     paired_effect: dict[str, Any] | None,
     cond_status: str = "verified",
+    bucket: str = "direct",
+    matched_filters: list[str] | None = None,
 ) -> dict[str, Any]:
     """Format a matched rule with conversational Hindi localization and fallback."""
     en_text = entry.get("effect_text")
@@ -709,11 +725,155 @@ def _format_matched_rule(
         "confidence": entry.get("confidence"),
         "note": entry.get("note"),
         "paired_effect_id": paired_effect.get("id") if paired_effect else None,
+        "merged_ids": [],
+        "bucket": bucket,
+        "matched_filters": matched_filters if matched_filters is not None else [],
         "match_reasons": reasons,
         "matched_on": reasons,
         "condition_status": cond_status,
         "score": score,
     }
+
+
+ALLOWED_FILTER_KEYS = frozenset({"domains", "houses", "planets", "subjects", "statement_types", "min_status"})
+ALLOWED_PLANETS = frozenset({"sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"})
+STATUS_RANK: dict[str, int] = {
+    "verified": 3,
+    "partially_verified": 2,
+    "not_evaluated": 1,
+    "unverified_missing_chart_fields": 0,
+}
+
+
+def _strip_diacritics(text: str) -> str:
+    """Normalize text to lowercase ASCII-folded form for diacritic-insensitive matching."""
+    nfkd = unicodedata.normalize("NFKD", text)
+    return "".join(ch for ch in nfkd if not unicodedata.combining(ch)).lower().strip()
+
+
+def _validate_filters(filters: dict[str, Any]) -> list[str]:
+    """Validate structured filter keys and values, returning a list of error strings."""
+    errors: list[str] = []
+    for k in filters:
+        if k not in ALLOWED_FILTER_KEYS:
+            errors.append(f"unknown_filter_key:{k}")
+    if "domains" in filters:
+        for d in filters["domains"] or []:
+            if str(d).lower() not in CANONICAL_DOMAINS:
+                errors.append(f"invalid_domain:{d}")
+    if "houses" in filters:
+        for h in filters["houses"] or []:
+            if isinstance(h, bool) or not isinstance(h, int) or not (1 <= h <= 12):
+                errors.append(f"invalid_house:{h}")
+    if "planets" in filters:
+        for p in filters["planets"] or []:
+            if str(p).lower() not in ALLOWED_PLANETS:
+                errors.append(f"invalid_planet:{p}")
+    if "min_status" in filters and filters["min_status"] is not None:
+        ms = str(filters["min_status"])
+        if ms not in ("verified", "partially_verified", "not_evaluated"):
+            errors.append(f"invalid_min_status:{ms}")
+    return errors
+
+
+def _match_filters_with_reasons(
+    entry: dict[str, Any],
+    filters: dict[str, Any],
+    cond_status: str,
+) -> tuple[bool, list[str]]:
+    """Return (passed, matched_filters) for structured filter keys (OR within key, AND across keys)."""
+    matched: list[str] = []
+
+    if filters.get("domains"):
+        allowed_d = {str(d).lower() for d in filters["domains"]}
+        entry_d = [str(d).lower() for d in (entry.get("domains") or [])]
+        hits = [d for d in entry_d if d in allowed_d]
+        if not hits:
+            return False, []
+        matched.extend(f"domain {d}" for d in hits)
+
+    if filters.get("houses"):
+        allowed_h = set(filters["houses"])
+        h_reasons: list[str] = []
+        lp = entry.get("lord_placement")
+        if isinstance(lp, dict):
+            lh = lp.get("lord_of_house")
+            ph = lp.get("placed_in_house")
+            if lh is not None and int(lh) in allowed_h:
+                h_reasons.append(f"house {int(lh)}: lord_of")
+            if ph is not None and int(ph) in allowed_h:
+                h_reasons.append(f"house {int(ph)}: placed_in")
+        for h in entry.get("houses") or []:
+            if h is not None and int(h) in allowed_h:
+                tag = f"house {int(h)}: in_houses"
+                if tag not in h_reasons:
+                    h_reasons.append(tag)
+        if not h_reasons:
+            return False, []
+        matched.extend(h_reasons)
+
+    if filters.get("planets"):
+        allowed_p = {str(p).lower() for p in filters["planets"]}
+        entry_p = [str(p).lower() for p in (entry.get("planets") or [])]
+        hits = [p for p in entry_p if p in allowed_p]
+        if not hits:
+            return False, []
+        matched.extend(f"planet {p}" for p in hits)
+
+    if filters.get("subjects"):
+        needles = [(str(s), _strip_diacritics(str(s))) for s in filters["subjects"] if str(s).strip()]
+        haystack = [_strip_diacritics(str(entry.get("subject") or ""))]
+        haystack.extend(_strip_diacritics(str(p)) for p in (entry.get("planets") or []))
+        s_hits = [orig for orig, norm in needles if any(norm in h for h in haystack if h)]
+        if not s_hits:
+            return False, []
+        matched.extend(f"subject {s}" for s in s_hits)
+
+    if filters.get("statement_types"):
+        allowed_st = {str(s).lower() for s in filters["statement_types"]}
+        st = str(entry.get("statement_type") or "").lower()
+        if st not in allowed_st:
+            return False, []
+        matched.append(f"statement_type {st}")
+
+    if filters.get("min_status"):
+        req_rank = STATUS_RANK[str(filters["min_status"])]
+        if STATUS_RANK.get(cond_status, 0) < req_rank:
+            return False, []
+        matched.append(f"min_status {filters['min_status']}")
+
+    return True, matched
+
+
+def _dedupe_definition_effect_pairs(rules: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Drop standalone effect rows when their paired definition row is present, recording merged_ids."""
+    paired_to_drop: set[str] = set()
+    for r in rules:
+        pid = r.get("paired_effect_id")
+        if r.get("statement_type") == "definition" and pid:
+            paired_to_drop.add(str(pid))
+
+    if not paired_to_drop:
+        return rules
+
+    present_ids = {str(r.get("id")) for r in rules if r.get("id")}
+    kept: list[dict[str, Any]] = []
+    for r in rules:
+        rid = str(r.get("id") or "")
+        if rid in paired_to_drop:
+            continue
+        pid = r.get("paired_effect_id")
+        if r.get("statement_type") == "definition" and pid and str(pid) in present_ids:
+            r["merged_ids"] = [str(pid)]
+        kept.append(r)
+    return kept
+
+
+def _rank_key(rule: dict[str, Any]) -> tuple[int, int, str]:
+    """Sort by status (verified first), then matched filter/domain count (desc), then id (asc)."""
+    st = str(rule.get("condition_status") or "not_evaluated")
+    st_order = {"verified": 0, "partially_verified": 1, "not_evaluated": 2, "unverified_missing_chart_fields": 3}
+    return (st_order.get(st, 4), -len(rule.get("matched_filters") or []), str(rule.get("id") or ""))
 
 
 def match_rules(
@@ -723,27 +883,44 @@ def match_rules(
     lang: str = "en",
     limit: int = 25,
     corpus: dict[str, Any] | None = None,
+    filters: dict[str, Any] | None = None,
+    include_context: bool = True,
+    limit_direct: int = 10,
+    limit_classical: int = 5,
+    limit_context: int = 5,
 ) -> dict[str, Any]:
-    """Deterministically match chart facts and question domains against the rule corpus.
-
-    Args:
-        chart_data: Chart dictionary (either ``{"state": {...}}`` or direct state dict).
-        question: Optional user question in English, Devanagari Hindi, or Hinglish.
-        is_prashna: Whether the query is a Prashna (horary) chart query.
-        lang: Output language (``"en"`` or ``"hi"``).
-        limit: Maximum number of matched rules to return.
-        corpus: Optional preloaded corpus from ``load_rule_corpus``.
-
-    Returns:
-        Dictionary containing ``matched_rules``, ``detected_domains``, ``total_matched``,
-        ``lang``, ``is_prashna``, and ``sources_loaded``.
-    """
+    """Deterministically match, bucket, and rank classical rules against chart facts and filters/domains."""
     loaded_corpus = corpus if corpus is not None else load_rule_corpus()
+    if filters is not None:
+        invalid_filters = _validate_filters(filters)
+        if invalid_filters:
+            return {
+                "matched_rules": [],
+                "direct": [],
+                "chart_context": [],
+                "classical_only": [],
+                "dropped_counts": {"direct": 0, "chart_context": 0, "classical_only": 0},
+                "detected_domains": [],
+                "total_matched": 0,
+                "status_counts": {},
+                "applied_filters": filters,
+                "invalid_filters": invalid_filters,
+                "lang": lang,
+                "is_prashna": is_prashna,
+                "sources_loaded": loaded_corpus.get("sources_loaded", []),
+            }
+        target_domains: list[str] = []
+    else:
+        invalid_filters = []
+        target_domains = detect_domains(question)
+
     facts = _extract_chart_facts(chart_data)
-    target_domains = detect_domains(question)
     definition_effects = loaded_corpus.get("definition_effects", {})
 
-    scored_matches: list[tuple[int, dict[str, Any]]] = []
+    direct_all: list[dict[str, Any]] = []
+    classical_all: list[dict[str, Any]] = []
+    context_all: list[dict[str, Any]] = []
+
     for entry in loaded_corpus.get("rules", []):
         score, reasons, cond_status = _score_and_match_entry(
             entry=entry,
@@ -752,33 +929,160 @@ def match_rules(
             is_prashna=is_prashna,
             include_narrative_or_list=False,
         )
-        if score > 0:
-            paired = _resolve_definition_effect(entry, definition_effects)
-            formatted = _format_matched_rule(entry, lang, score, reasons, paired, cond_status)
-            scored_matches.append((score, formatted))
+        if cond_status in ("contradicted", "skipped"):
+            continue
 
-    if not scored_matches:
-        for entry in loaded_corpus.get("rules", []):
-            score, reasons, cond_status = _score_and_match_entry(
-                entry=entry,
-                facts=facts,
-                target_domains=target_domains,
-                is_prashna=is_prashna,
-                include_narrative_or_list=True,
+        rule_id = str(entry.get("id") or "")
+        if filters is not None:
+            passed_filter, matched_filters = _match_filters_with_reasons(entry, filters, cond_status)
+        else:
+            entry_d = [str(d).lower() for d in (entry.get("domains") or [])]
+            matched_domains = [d for d in target_domains if d in entry_d]
+            matched_filters = [f"domain {d}" for d in matched_domains]
+            passed_filter = bool(matched_domains) if target_domains else (score > 0)
+
+        paired = _resolve_definition_effect(entry, definition_effects)
+        if passed_filter:
+            bucket = "direct" if cond_status in ("verified", "partially_verified") else "classical_only"
+            formatted = _format_matched_rule(
+                entry, lang, max(score, 1), reasons, paired, cond_status, bucket, matched_filters
             )
-            if score > 0:
-                paired = _resolve_definition_effect(entry, definition_effects)
-                formatted = _format_matched_rule(entry, lang, score, reasons, paired, cond_status)
-                scored_matches.append((score, formatted))
+            if bucket == "direct":
+                direct_all.append(formatted)
+            else:
+                classical_all.append(formatted)
+        elif include_context and facts["has_chart"] and cond_status == "verified":
+            entry_signs = [s.lower() for s in (entry.get("signs") or []) if isinstance(s, str)]
+            is_lagna_ctx = bool(entry_signs and facts["ascendant_sign"] in entry_signs)
+            is_eval_ctx = rule_id in RULE_EVALUATORS
+            if is_lagna_ctx or is_eval_ctx:
+                formatted = _format_matched_rule(
+                    entry, lang, max(score, 1), reasons, paired, cond_status, "chart_context", []
+                )
+                context_all.append(formatted)
 
-    scored_matches.sort(key=lambda item: (-item[0], str(item[1].get("id") or "")))
-    top_rules = [item[1] for item in scored_matches[: max(0, limit)]]
+    direct_dedup = sorted(_dedupe_definition_effect_pairs(direct_all), key=_rank_key)
+    context_dedup = sorted(_dedupe_definition_effect_pairs(context_all), key=_rank_key)
+    classical_dedup = sorted(_dedupe_definition_effect_pairs(classical_all), key=_rank_key)
+
+    direct_capped = direct_dedup[: max(0, limit_direct)]
+    context_capped = context_dedup[: max(0, limit_context)] if include_context else []
+    classical_capped = classical_dedup[: max(0, limit_classical)]
+
+    dropped_counts = {
+        "direct": max(0, len(direct_dedup) - len(direct_capped)),
+        "chart_context": max(0, len(context_dedup) - len(context_capped)),
+        "classical_only": max(0, len(classical_dedup) - len(classical_capped)),
+    }
+
+    combined = (direct_capped + context_capped + classical_capped)[: max(0, limit)]
+    status_counts: dict[str, int] = {}
+    for rule in combined:
+        st = str(rule.get("condition_status") or "not_evaluated")
+        status_counts[st] = status_counts.get(st, 0) + 1
 
     return {
-        "matched_rules": top_rules,
+        "matched_rules": combined,
+        "direct": direct_capped,
+        "chart_context": context_capped,
+        "classical_only": classical_capped,
+        "dropped_counts": dropped_counts,
         "detected_domains": target_domains,
-        "total_matched": len(scored_matches),
+        "total_matched": len(direct_dedup) + len(context_dedup) + len(classical_dedup),
+        "status_counts": status_counts,
+        "applied_filters": filters,
+        "invalid_filters": invalid_filters,
         "lang": lang,
         "is_prashna": is_prashna,
         "sources_loaded": loaded_corpus.get("sources_loaded", []),
     }
+
+
+GEMINI_RULES_INSTRUCTIONS = (
+    "Answer only from rules returned by query_classical_rules. "
+    "Cite each claim with its citation. "
+    "Make one tool call per sub-question; use one filter key where possible. "
+    "condition_status verified: say it is true in this chart. "
+    "partially_verified: say which part was not checked (condition_text). "
+    "not_evaluated or bucket classical_only: say it is a classical principle, not checked against this chart. "
+    "If no rules return, say none was found; never add rules from memory. "
+    "If a rule has a note, mention that the text is unclear. "
+    "Keep astrological reading separate from advice and never give financial advice."
+)
+
+
+def _format_citation(source: Any) -> str:
+    """Format a rule source dict into a concise citation string like 'BPHS Ch. 24 v. 58'."""
+    if not isinstance(source, dict):
+        return ""
+    book = source.get("book") or "BPHS"
+    ch = source.get("ch")
+    v = source.get("v")
+    if ch is not None and v is not None:
+        return f"{book} Ch. {ch} v. {v}"
+    if ch is not None:
+        return f"{book} Ch. {ch}"
+    return str(book)
+
+
+def query_classical_rules(
+    filters: dict[str, Any],
+    lang: str = "en",
+    limit_direct: int = 8,
+    limit_classical: int = 4,
+    limit_context: int = 4,
+    chart_provider: Any = None,
+) -> dict[str, Any]:
+    """Gemini-facing slim wrapper over match_rules using an app-supplied chart_provider."""
+    if chart_provider is None or not callable(chart_provider):
+        raise ValueError("chart_provider callable must be supplied by the application")
+
+    chart_data = chart_provider()
+    raw = match_rules(
+        chart_data=chart_data,
+        lang=lang,
+        filters=filters,
+        limit_direct=limit_direct,
+        limit_classical=limit_classical,
+        limit_context=limit_context,
+    )
+
+    slim_rules: list[dict[str, Any]] = []
+    for r in raw["matched_rules"]:
+        slim_rules.append({
+            "id": r.get("id"),
+            "citation": _format_citation(r.get("source")),
+            "subject": r.get("subject"),
+            "bucket": r.get("bucket"),
+            "condition_status": r.get("condition_status"),
+            "text": r.get("localized_effect_text"),
+            "condition_text": r.get("condition_text"),
+            "matched_filters": r.get("matched_filters") or [],
+            "note": r.get("note") if r.get("confidence") == "unclear" else None,
+            "merged_ids": r.get("merged_ids") or [],
+        })
+
+    if raw["invalid_filters"]:
+        base_notice = f"invalid filter: {', '.join(raw['invalid_filters'])}"
+    elif not slim_rules:
+        base_notice = "no matching rules"
+    else:
+        base_notice = "Only rules with condition_status 'verified' were checked against the chart; others are partially verified or classical principles."
+    result: dict[str, Any] = {
+        "rules": slim_rules,
+        "invalid_filters": raw["invalid_filters"],
+        "notice": base_notice,
+    }
+
+    dropped_for_size = 0
+    while slim_rules and len(json.dumps(result, ensure_ascii=False)) > 8000:
+        slim_rules.pop()
+        dropped_for_size += 1
+        result["notice"] = (
+            f"{base_notice} (dropped {dropped_for_size} lowest-ranked rules to fit 8000 char cap)"
+        )
+
+    if not slim_rules and dropped_for_size == 0 and not raw["invalid_filters"]:
+        result["notice"] = "no matching rules"
+
+    return result

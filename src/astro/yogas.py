@@ -59,7 +59,8 @@ class YogaResult(BaseModel):
     group: str
     source_text: str
     chapter_verse: str
-    source_quote: str
+    source_quote: Optional[str] = None
+    source_status: str = "unverified"
     confidence_label: str
     claim_label: str = "textual claim, not validated"
     is_active: bool
@@ -67,6 +68,7 @@ class YogaResult(BaseModel):
     cancellation_reason: Optional[str] = None
     planets_involved: List[str] = Field(default_factory=list)
     houses_involved: List[int] = Field(default_factory=list)
+    conditions_met: List[str] = Field(default_factory=list)
     explanation: str
 
 
@@ -101,7 +103,8 @@ class DoshaResult(BaseModel):
     is_present: bool
     source_text: str
     chapter_verse: str
-    source_quote: str
+    source_quote: Optional[str] = None
+    source_status: str = "unverified"
     confidence_label: str  # "explicit text", "commentary", "modern"
     claim_label: str = "textual claim, not validated"
     details: Dict[str, Any] = Field(default_factory=dict)
@@ -175,6 +178,29 @@ def are_planets_mutually_aspecting(
     return p1_aspects_p2 and p2_aspects_p1
 
 
+def is_conjunct(rashi_a: int, rashi_b: int) -> bool:
+    """Return True if two bodies occupy the same rashi."""
+    return rashi_a == rashi_b
+
+
+def has_drishti(p: str, p_rashi: int, target_rashi: int) -> bool:
+    """Return True if planet ``p`` casts true Parashari Graha Drishti (excluding conjunction)."""
+    if p_rashi == target_rashi:
+        return False
+    dist = ((target_rashi - p_rashi) % 12) + 1
+    if dist == 7:
+        return True
+    if p == "mars" and dist in (4, 8):
+        return True
+    if p == "jupiter" and dist in (5, 9):
+        return True
+    if p == "saturn" and dist in (3, 10):
+        return True
+    if p in ("rahu", "ketu") and dist in (5, 9):
+        return True
+    return False
+
+
 def does_planet_aspect_house(p: str, p_rashi: int, target_rashi: int) -> bool:
     """Checks if a planet aspects a given target rashi."""
     if p_rashi == target_rashi:
@@ -242,8 +268,9 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
                 name_hi=y_name_hi,
                 group="Pancha Mahapurusha",
                 source_text="Brihat Parashara Hora Shastra",
-                chapter_verse=citation,
-                source_quote=quote,
+                chapter_verse="source not verified",
+                source_quote=None,
+                source_status="unverified",
                 confidence_label="explicit text",
                 is_active=not is_comb,
                 is_cancelled=is_comb,
@@ -273,7 +300,8 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
             name_hi="गज केसरी योग",
             group="Gaja Kesari",
             source_text="Brihat Parashara Hora Shastra / Phaladeepika",
-            chapter_verse="BPHS Ch. 36 v. 3-4; Phaladeepika Ch. 6 v. 14",
+            chapter_verse="BPHS Ch. 36 v. 3-4",
+            source_status="verified_bphs",
             source_quote="Jupiter occupying a Kendra from Moon produces Gaja Kesari.",
             confidence_label="explicit text",
             is_active=not canc,
@@ -308,8 +336,9 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
                 name_hi=y_name_hi,
                 group="Vipareeta",
                 source_text="Phaladeepika",
-                chapter_verse=citation,
-                source_quote=quote,
+                chapter_verse="source not verified",
+                source_quote=None,
+                source_status="unverified",
                 confidence_label="explicit text",
                 is_active=True,
                 is_cancelled=False,
@@ -334,23 +363,30 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
         if g.rashi == debil_sign:
             # Planet is debilitated in D1! Check 5 canonical cancellation rules
             cancellations_met = []
+            conditions_met = []
 
             # Condition 1: Dispositor of debilitated planet is in Kendra from Lagna or Moon
             dispositor = RASHI_LORDS[debil_sign]
             disp_h_lagna = p_house[dispositor]
             disp_h_moon = ((p_rashi[dispositor] - moon_r) % 12) + 1
             if disp_h_lagna in (1, 4, 7, 10) or disp_h_moon in (1, 4, 7, 10):
-                cancellations_met.append(f"Dispositor ({dispositor.capitalize()}) in Kendra from Lagna (H{disp_h_lagna}) or Moon ({disp_h_moon})")
+                conditions_met.append("cond1_dispositor_kendra")
+                conj_note = f"; Dispositor ({dispositor.capitalize()}) is conjunct debilitated planet" if is_conjunct(p_rashi[dispositor], debil_sign) else ""
+                cancellations_met.append(
+                    f"Dispositor ({dispositor.capitalize()}) in Kendra from Lagna (H{disp_h_lagna}) or Moon ({disp_h_moon}){conj_note}"
+                )
 
             # Condition 2: Lord of planet's exaltation sign in Kendra from Lagna or Moon
             exalt_lord = RASHI_LORDS[exalt_sign]
             exalt_h_lagna = p_house[exalt_lord]
             exalt_h_moon = ((p_rashi[exalt_lord] - moon_r) % 12) + 1
             if exalt_h_lagna in (1, 4, 7, 10) or exalt_h_moon in (1, 4, 7, 10):
+                conditions_met.append("cond2_exalt_lord_kendra")
                 cancellations_met.append(f"Exaltation lord ({exalt_lord.capitalize()}) in Kendra from Lagna (H{exalt_h_lagna}) or Moon ({exalt_h_moon})")
 
-            # Condition 3: Dispositor aspects the debilitated planet
-            if does_planet_aspect_house(dispositor, p_rashi[dispositor], debil_sign):
+            # Condition 3: Dispositor aspects the debilitated planet (true drishti only; conjunction excluded)
+            if has_drishti(dispositor, p_rashi[dispositor], debil_sign):
+                conditions_met.append("cond3_dispositor_drishti")
                 cancellations_met.append(f"Dispositor ({dispositor.capitalize()}) directly aspects debilitated planet")
 
             # Condition 4: The planet that gets exalted in that sign is in Kendra from Lagna or Moon
@@ -363,11 +399,13 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
                 e_h_lagna = p_house[exalted_in_this_sign]
                 e_h_moon = ((p_rashi[exalted_in_this_sign] - moon_r) % 12) + 1
                 if e_h_lagna in (1, 4, 7, 10) or e_h_moon in (1, 4, 7, 10):
+                    conditions_met.append("cond4_exalted_in_sign_kendra")
                     cancellations_met.append(f"Planet exalted in sign ({exalted_in_this_sign.capitalize()}) in Kendra from Lagna or Moon")
 
             # Condition 5: Debilitated planet is exalted in Navamsha (D9)
             d9_sign, _ = calculate_varga_sign(g.sidereal_lon, 9)
             if d9_sign == exalt_sign:
+                conditions_met.append("cond5_navamsha_exalted")
                 cancellations_met.append("Exalted in Navamsha (D9 Uchha)")
 
             if cancellations_met:
@@ -377,13 +415,15 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
                     name_hi=f"नीच भंग राज योग ({p.capitalize()})",
                     group="Neecha Bhanga",
                     source_text="Brihat Parashara Hora Shastra / Phaladeepika",
-                    chapter_verse="BPHS Ch. 34 v. 28-30; Phaladeepika Ch. 6 v. 26-28",
-                    source_quote="Debilitation cancelled when dispositor or exaltation lord occupies Kendra from Lagna or Moon.",
+                    chapter_verse="source not verified",
+                    source_quote=None,
+                    source_status="unverified",
                     confidence_label="explicit text",
                     is_active=True,
                     is_cancelled=False,
                     planets_involved=[p, dispositor],
                     houses_involved=[g.house, p_house[dispositor]],
+                    conditions_met=conditions_met,
                     explanation=f"Debilitation of {p.capitalize()} cancelled by: " + "; ".join(cancellations_met) + ".",
                 )
                 active.append(res)
@@ -434,8 +474,9 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
                     name_hi=y_name_hi,
                     group="Parivartana",
                     source_text="Phaladeepika",
-                    chapter_verse=verse,
-                    source_quote=quote,
+                    chapter_verse="source not verified",
+                    source_quote=None,
+                    source_status="unverified",
                     confidence_label="explicit text",
                     is_active=True,
                     is_cancelled=False,
@@ -461,8 +502,9 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
             name_hi="धर्म-कर्माधिपति योग",
             group="Raja",
             source_text="Brihat Parashara Hora Shastra",
-            chapter_verse="BPHS Ch. 34 v. 23",
-            source_quote="Conjunction or mutual aspect between 9th and 10th lords forms Dharma-Karmadhipati.",
+            chapter_verse="source not verified",
+            source_quote=None,
+            source_status="unverified",
             confidence_label="explicit text",
             is_active=True,
             is_cancelled=False,
@@ -491,7 +533,8 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
                     name_hi=f"केन्द्र-त्रिकोण राज योग ({l_k.capitalize()}-{l_t.capitalize()})",
                     group="Raja",
                     source_text="Brihat Parashara Hora Shastra",
-                    chapter_verse="BPHS Ch. 34 v. 13-14",
+                    chapter_verse="BPHS Ch. 34 v. 11-12",
+                source_status="verified_bphs",
                     source_quote="Mutual association between lords of Kendra and Trikona produces Raja Yoga.",
                     confidence_label="explicit text",
                     is_active=True,
@@ -512,8 +555,9 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
             name_hi="चन्द्र-मंगल योग",
             group="Dhana",
             source_text="Brihat Parashara Hora Shastra",
-            chapter_verse="BPHS Ch. 35 v. 18",
-            source_quote="Moon and Mars together generate wealth through enterprise.",
+            chapter_verse="source not verified",
+            source_quote=None,
+            source_status="unverified",
             confidence_label="explicit text",
             is_active=True,
             is_cancelled=False,
@@ -545,8 +589,9 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
                     name_hi=f"धन योग (H{h1}-H{h2})",
                     group="Dhana",
                     source_text="Brihat Parashara Hora Shastra",
-                    chapter_verse="BPHS Ch. 35 v. 1-8",
-                    source_quote="Mutual association of trine and wealth lords produces Dhana Yoga.",
+                    chapter_verse="source not verified",
+                    source_quote=None,
+                    source_status="unverified",
                     confidence_label="explicit text",
                     is_active=True,
                     is_cancelled=False,
@@ -567,8 +612,9 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
             name_hi="वसुमति योग",
             group="Dhana",
             source_text="Phaladeepika",
-            chapter_verse="Phaladeepika Ch. 6 v. 35",
-            source_quote="Benefics in upachayas from Lagna or Moon confer Vasumathi Yoga.",
+            chapter_verse="source not verified",
+            source_quote=None,
+            source_status="unverified",
             confidence_label="explicit text",
             is_active=True,
             is_cancelled=False,
@@ -592,8 +638,9 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
             name_hi="बुधादित्य योग",
             group="others",
             source_text="Brihat Jataka",
-            chapter_verse="Brihat Jataka Ch. 12 v. 1",
-            source_quote="Sun and Mercury together create intellectual distinction.",
+            chapter_verse="source not verified",
+            source_quote=None,
+            source_status="unverified",
             confidence_label="explicit text",
             is_active=not is_deep_combust,
             is_cancelled=is_deep_combust,
@@ -618,7 +665,8 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
                 name_hi=f"अमल योग ({ref_name})",
                 group="others",
                 source_text="Phaladeepika",
-                chapter_verse="Phaladeepika Ch. 6 v. 21",
+                chapter_verse="BPHS Ch. 36 v. 5-6",
+                source_status="verified_bphs",
                 source_quote="Benefics in tenth house create spotless renown.",
                 confidence_label="explicit text",
                 is_active=True,
@@ -643,7 +691,8 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
             name_hi="दुरुधरा योग",
             group="others",
             source_text="Brihat Parashara Hora Shastra",
-            chapter_verse="BPHS Ch. 37 v. 3",
+            chapter_verse="BPHS Ch. 37 v. 7-10",
+            source_status="verified_bphs",
             source_quote="Planets flanking Moon on both sides form Durdhura.",
             confidence_label="explicit text",
             is_active=True,
@@ -659,7 +708,8 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
             name_hi="सुनफा योग",
             group="others",
             source_text="Brihat Parashara Hora Shastra",
-            chapter_verse="BPHS Ch. 37 v. 1",
+            chapter_verse="BPHS Ch. 37 v. 7-10",
+            source_status="verified_bphs",
             source_quote="Planets in second from Moon form Sunapha.",
             confidence_label="explicit text",
             is_active=True,
@@ -675,7 +725,8 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
             name_hi="अनफा योग",
             group="others",
             source_text="Brihat Parashara Hora Shastra",
-            chapter_verse="BPHS Ch. 37 v. 2",
+            chapter_verse="BPHS Ch. 37 v. 7-10",
+            source_status="verified_bphs",
             source_quote="Planets in twelfth from Moon form Anapha.",
             confidence_label="explicit text",
             is_active=True,
@@ -705,7 +756,8 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
             name_hi="केमद्रुम योग",
             group="others",
             source_text="Brihat Parashara Hora Shastra",
-            chapter_verse="BPHS Ch. 37 v. 4-6",
+            chapter_verse="BPHS Ch. 37 v. 11-13",
+            source_status="verified_bphs_text_unclear",
             source_quote="No planets flanking Moon forms Kemadruma.",
             confidence_label="explicit text",
             is_active=not is_kema_cancelled,
@@ -733,7 +785,8 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
             name_hi="उभयचरी योग",
             group="others",
             source_text="Brihat Jataka",
-            chapter_verse="Brihat Jataka Ch. 13 v. 1",
+            chapter_verse="BPHS Ch. 38 v. 1-3",
+            source_status="verified_bphs",
             source_quote="Planets other than Moon on both sides of Sun form Ubhayachari.",
             confidence_label="explicit text",
             is_active=True,
@@ -749,7 +802,8 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
             name_hi="वेशि योग",
             group="others",
             source_text="Brihat Jataka",
-            chapter_verse="Brihat Jataka Ch. 13 v. 1",
+            chapter_verse="BPHS Ch. 38 v. 1-3",
+            source_status="verified_bphs",
             source_quote="Planets other than Moon in second from Sun produce Vesi.",
             confidence_label="explicit text",
             is_active=True,
@@ -765,7 +819,8 @@ def evaluate_yogas(chart: AstroState) -> Tuple[List[YogaResult], List[YogaResult
             name_hi="वाशि योग",
             group="others",
             source_text="Brihat Jataka",
-            chapter_verse="Brihat Jataka Ch. 13 v. 1",
+            chapter_verse="BPHS Ch. 38 v. 1-3",
+            source_status="verified_bphs",
             source_quote="Planets other than Moon in twelfth from Sun produce Vasi.",
             confidence_label="explicit text",
             is_active=True,
@@ -843,8 +898,9 @@ def evaluate_doshas(
         name_hi="मांगलिक दोष (कुज दोष)",
         is_present=is_manglik,
         source_text="Brihat Parashara Hora Shastra / Muhurta Chintamani",
-        chapter_verse="BPHS Ch. 81; Muhurta Chintamani Vivaha Prakarana v. 15",
-        source_quote="Mars occupying 1, 2, 4, 7, 8, or 12 creates Kuja Dosha.",
+        chapter_verse="source not verified",
+        source_quote=None,
+        source_status="unverified",
         confidence_label="explicit text",
         details={
             "present_from_lagna": from_lagna,
@@ -898,8 +954,9 @@ def evaluate_doshas(
         name_hi="कालसर्प / काल अमृत दोष",
         is_present=is_kalsarpa_present,
         source_text="Bhrigu Samhita / Agni Purana commentary",
-        chapter_verse="Puranic Traditional Commentary",
-        source_quote="All seven visible planets hemmed strictly between Rahu and Ketu form Kalsarpa.",
+        chapter_verse="source not verified",
+        source_quote=None,
+        source_status="unverified",
         confidence_label="commentary",
         details={
             "variant": variant_name,
@@ -948,8 +1005,9 @@ def evaluate_doshas(
         name_hi="पितृ दोष",
         is_present=is_pitru,
         source_text="Brihat Parashara Hora Shastra",
-        chapter_verse="BPHS Ch. 84 v. 1-15",
-        source_quote="Affliction to Sun and ninth house by malefics indicates Pitru Dosha.",
+        chapter_verse="source not verified",
+        source_quote=None,
+        source_status="unverified",
         confidence_label="explicit text",
         details={"afflictions": pitru_afflictions},
         exceptions_triggered=[],
@@ -969,8 +1027,9 @@ def evaluate_doshas(
         name_hi="गुरु चाण्डाल दोष",
         is_present=is_guru_chandala,
         source_text="Phaladeepika / Mansagari",
-        chapter_verse="Phaladeepika Ch. 6; Mansagari",
-        source_quote="Jupiter conjunct nodal axis forms Guru Chandala.",
+        chapter_verse="source not verified",
+        source_quote=None,
+        source_status="unverified",
         confidence_label="commentary",
         details={"node_involved": node_conj},
         exceptions_triggered=[],
@@ -987,8 +1046,9 @@ def evaluate_doshas(
         name_hi="श्रापित दोष",
         is_present=is_shrapit,
         source_text="Ravan Samhita / Bhrigu Samhita",
-        chapter_verse="Traditional Commentary",
-        source_quote="Saturn and Rahu together in one sign create Shrapit Dosha.",
+        chapter_verse="source not verified",
+        source_quote=None,
+        source_status="unverified",
         confidence_label="commentary",
         details={"house": p_house["saturn"] if is_shrapit else None},
         exceptions_triggered=[],
@@ -1016,8 +1076,9 @@ def evaluate_doshas(
         name_hi="गण्ड मूल दोष",
         is_present=is_ganda,
         source_text="Brihat Parashara Hora Shastra / Narada Samhita",
-        chapter_verse="BPHS Ch. 87 v. 1-10; Narada Samhita",
-        source_quote="Birth in junction nakshatras of water and fire signs constitutes Ganda Moola.",
+        chapter_verse="source not verified",
+        source_quote=None,
+        source_status="unverified",
         confidence_label="explicit text",
         details={
             "moon_nakshatra_idx": moon_nak,
