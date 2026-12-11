@@ -1,0 +1,6326 @@
+{
+ "meta": {
+  "book": "Phaladeepika",
+  "schema_version": "2.0",
+  "part": "ch08-12",
+  "chapters": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "source_pdf": "Mantreswara_s__Phaladeeplka_.pdf (English translation, commentary and annotation by Dr. G. S. Kapoor)",
+  "verse_numbering": "Verse numbers as printed in the Kapoor translation (ranges like '1-4' kept; unnumbered gaps merged into the preceding verse). v '0' = chapter introduction.",
+  "text_policy": "source_text = translator's verse text verbatim (whitespace collapsed, OCR typos kept). commentary_text = Kapoor notes and quotations from other authorities, kept separate and NOT part of the Phaladeepika verse.",
+  "confidence_values": {
+   "auto": "text verbatim; houses/planets/signs/domains/statement_type tagged by script, not human-reviewed",
+   "clear": "human-reviewed"
+  },
+  "entry_count": 183
+ },
+ "entries": [
+  {
+   "id": "PD_V_008_001_01",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "1-4"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Sun in house 1",
+   "statement_type": "effect",
+   "source_text": "If the Sun be In the 1st house at birth, the native will have scanty hair. He will be lazy, of hot disposition, impetuous and tall In stature. He will have soiled eyes and a lean and thin body. He will be cruel, impatient and valourous. The Sun in the 1st house with Cancer as the Lagna will give the native cataract in the eyes with the Lagna as Aries, the Sun in the 1st house will cause eye disease. In Leo Lagna the Sun will cause night blindness. If the Lagna be Libra and the Sun occupies it, the native will be devoid of wealth and suffer from loss of children.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [
+    "aries",
+    "cancer",
+    "leo",
+    "libra"
+   ],
+   "groups": [],
+   "domains": [
+    "finance",
+    "children",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_001_02",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "1-4"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Sun in house 2",
+   "statement_type": "effect",
+   "source_text": "When the Sun is in the 2nd house at birth, the person concerned will be without any learning; he will be shameless and will be stammering.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_001_03",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "1-4"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Sun in house 3",
+   "statement_type": "effect",
+   "source_text": "Should the Sun occupy the 3rd house, the native will be powerful, valiant, wealthy and generous. He will have inimical relations with his kinsmen.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_001_04",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "1-4"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Sun in house 4",
+   "statement_type": "effect",
+   "source_text": "If the Sun be in 4th house, the native will be bereft of happiness and comfort, relations, lands, friends and house. He will be in Government service and will squander away his ancestral property.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "relationships",
+    "family",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_001_05",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "1-4"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Sun in house 5",
+   "statement_type": "effect",
+   "source_text": "When the Sun is in the 5th house from the Lagna, the person concerned will be short tempered and will be deprived of happiness, wealth and children. He will be intelligent and wander in forest regions.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "family",
+    "children",
+    "property",
+    "travel"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_001_06",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "1-4"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Sun in house 6",
+   "statement_type": "effect",
+   "source_text": "If the Sun be in the 6th house, the native will become a king. He will earn renown and will be equipped with praiseworthy qualities. He will be wealthy and capable of overcoming his enemies.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_001_07",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "1-4"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Sun in house 7",
+   "statement_type": "effect",
+   "source_text": "When the Sun is in the 7th at birth, the person concerned will suffer from the wrath of the king. He will have deformed body and will have no wife. He will suffer humiliation from others.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "family",
+    "health",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_001_08",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "1-4"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Sun in house 8",
+   "statement_type": "effect",
+   "source_text": "With the Sun in the 8th house, the person born will be deprived of his wealth and friends. He will be short-lived and suffer from defective eyesight. He can be blind also.",
+   "commentary_text": "Notes — From the 8th house the Sun will aspect the 2nd house which represents the right eye. Thus the Sun's placement in 8th house should certainly affect the right eye. The Sun represents light and when he is placed in the 8th the worst dusthana, he can deprive the native of his eyesight.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_001_09",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "1-4"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Sun in house 9",
+   "statement_type": "effect",
+   "source_text": "Should the Sun be In 9th house at birth, the person concerned is likely to suffer from the loss of his father, but he will not be deprived of children and relations. He will have due respect foi gods and Brahmins.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_001_10",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "1-4"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Sun in house 10",
+   "statement_type": "effect",
+   "source_text": "With the Sun in the 10th house, the native will be blessed with sons and will enjoy the comfort of conveyances. He will receive praise for his good conduct and will have Intelligence, wealth, strength and fame. He will be a king.",
+   "commentary_text": "Notes — Sun has Digbala in the 10th. For the above very good effects, the Lagna should be Aries, Taurus, Cancer, Leo, Libra, Scorpio, Sagittarius and Aquarius. In other Lagnas the Sun Will not own any auspicious house and will not be capable of producing the good effects described above.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "education",
+    "family",
+    "children",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_001_11",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "1-4"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Sun in house 11",
+   "statement_type": "effect",
+   "source_text": "The Sun in the 11th house makes the native very wealthy and long lived. He will be a king with ever lasting happiness.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    11
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_001_12",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "1-4"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Sun in house 12",
+   "statement_type": "effect",
+   "source_text": "Should the Sun be in the 12th house at birth the native will have inimical relations with his father. His eyesight will be defective and he will be devoid of wealth and children.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    12
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family",
+    "children",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_005_01",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "5-7"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Moon in house 1",
+   "statement_type": "effect",
+   "source_text": "If at birth the Moon be waxing and be posited in the first house (the lagna), the native will possess a strong constitution and will be longlived. He will be powerful, fearless and wealthy. The effects will be quite reverse if the Moon be waning.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_005_02",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "5-7"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Moon in house 2",
+   "statement_type": "effect",
+   "source_text": "If the Moon be posited in the 2nd house, the person born will be a man of learning, sweet in speech and wealthy. He will have a defective limb and be sensuous.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_005_03",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "5-7"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Moon in house 3",
+   "statement_type": "effect",
+   "source_text": "If the Moon be in the 3rd house at birth the person born will have brothers. He will be lascivious, powerful and strong but very miserfy.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_005_04",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "5-7"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Moon in house 4",
+   "statement_type": "effect",
+   "source_text": "Should the Moon be placed in the 4th house, the person concerned will be happy, will be indulging in sensual pleasures He will be generous in gifts, will have good friends, will have comforts of conveyances and will enjoy a high reputation (Moon gets Digbala in the 4th).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_005_05",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "5-7"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Moon in house 5",
+   "statement_type": "effect",
+   "source_text": "If the Moon be in the 5th house at birth the person will walk gently, will be brilliant and will have good sons. Such a person becomes Minister of a king.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_005_06",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "5-7"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Moon in house 6",
+   "statement_type": "effect",
+   "source_text": "If the Moon be in the sixth house the person born will be short lived, will be stupid and sufferer of stomach ailments. He will aslo face humiliation.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_005_07",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "5-7"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Moon in house 7",
+   "statement_type": "effect",
+   "source_text": "Should the Moon be housed in the 7th at birth, the person concerned will be beautiful in his looks, and will be loved by a faithful and illustrious wife.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "relationships",
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_005_08",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "5-7"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Moon in house 8",
+   "statement_type": "effect",
+   "source_text": "When the Moon occupies the 8th house at birth, the person concerned will be sickly and shortlived.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_005_09",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "5-7"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Moon in house 9",
+   "statement_type": "effect",
+   "source_text": "Should the Moon happen to be in the 9th house, the person born will be wealthy, virtuous and will be blessed with children.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_005_10",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "5-7"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Moon in house 10",
+   "statement_type": "effect",
+   "source_text": "The Moon in 10th house at birth makes the native victorious over his enemies, and achieve success in all his ventures. He will be engaged in pious deeds and will be a supporter of good people.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "property",
+    "spirituality"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_005_11",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "5-7"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Moon in house 11",
+   "statement_type": "effect",
+   "source_text": "Should the Moon occupy the 11th house at birth, the person concerned will be high minded, longlived and wealthy and will be blessed with children. He will also have comforts of servants.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    11
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_005_12",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "5-7"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Moon in house 12",
+   "statement_type": "effect",
+   "source_text": "When the Moon is placed in the 12th house, the native is indolent, humiliated and unhappy. Others have animosity against him.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    12
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_008_01",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "8-10"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mars in house 1",
+   "statement_type": "effect",
+   "source_text": "If Mars occupies the 1st house or the Lagna, the native will be very cruel but valourous. He will be short lived and his body will get bruised.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1
+   ],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_008_02",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "8-10"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mars in house 2",
+   "statement_type": "effect",
+   "source_text": "When Mars is posited in the 2nd house at birth, the native will not be good looking and will not be clever in speaking. He will have tearing and will be devoid of wealth. He will be serving low people.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2
+   ],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_008_03",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "8-10"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mars in house 3",
+   "statement_type": "effect",
+   "source_text": "Should Mars be in the 3rd house at birth, the person concerned will be equipped with qualities, will be powerful, happy and brave. He will be not subdued by others. But he will be deprived of the happiness of brothers.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3
+   ],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_008_04",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "8-10"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mars in houses 4 and 5",
+   "statement_type": "effect",
+   "source_text": "When Mars is placed in the 4th house, the native will be bereft of mother, friends, happiness, conveyances and lands. The person concerned will have no children and will face many disasters, should the Mars happen to occupy the 5th house at birth. The native will be a talebearer and without enough intelligence.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4,
+    5
+   ],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "relationships",
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": "The translator places the 5th-house result for Mars inside the 4th-house paragraph."
+  },
+  {
+   "id": "PD_V_008_008_05",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "8-10"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mars in house 6",
+   "statement_type": "effect",
+   "source_text": "Should Mars happen to occupy the 6th house at birth, the person concerned will be wealthy, generous, capable of vanquishing his enemies and will have splendour like that of a king. Mars in the 6th makes the native very sensuous.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_008_06",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "8-10"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mars in house 7",
+   "statement_type": "effect",
+   "source_text": "When Mars is in the 7th, the person born will indulge in undesirable actions, will be afflicted by diseases and will have a wife who will die prematurely.",
+   "commentary_text": "Note — Mars in the 7th produces very strong Manglik Dosha. If the native is a man he loses his wife. If the native is a woman she becomes a widow. It is, however, widely believed that if both the husband and wife are Manglik, the Dosha gets cancelled. There is Manglik Dosha when Mars occupies the 1st, 2nd, 4th, 7th, 8th and 12th houses.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "family",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_008_07",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "8-10"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mars in house 8",
+   "statement_type": "effect",
+   "source_text": "Mars in the 8th house gives the native a diseased body, deprive him of wealth and makes him shortlived and reviled by others.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_008_08",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "8-10"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mars in house 9",
+   "statement_type": "effect",
+   "source_text": "Should Mars occupy the 9th house, the native will face animosity from others even if he be a favourite of the king. He will not enjoy the happiness of his father (i.e. he will lose his father prematurely), and will oppress other people.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_008_09",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "8-10"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mars in house 10",
+   "statement_type": "effect",
+   "source_text": "If Mars be in the 10th house the person though cruel by nature will be charitable and will be like a king. He will be valiant and will be extolled even by great personalities.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_008_10",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "8-10"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mars in house 11",
+   "statement_type": "effect",
+   "source_text": "When Mars occupies the 11th house the native will be powerful, wealthy, valourous, of good conduct, and happy.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    11
+   ],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_008_11",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "8-10"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mars in house 12",
+   "statement_type": "effect",
+   "source_text": "Mars in the 12th house makes the native a talebearer and cruel. He will be devoid of wife, and mean by nature. He will suffer from eye diseases.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    12
+   ],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_011_01",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "11-13"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mercury in house 1",
+   "statement_type": "effect",
+   "source_text": "Should Mercury be posited in the 1st house or the lagna, the native will be learned in all Shastras, will be soft spoken and longlived.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1
+   ],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_011_02",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "11-13"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mercury in house 2",
+   "statement_type": "effect",
+   "source_text": "If Mercury happens to occupy the 2nd house at birth the person earns his livelihood by his intelligence. He will compose poems and will be cultured in his speech. He will get sweetish preparations to eat.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2
+   ],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "education",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_011_03",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "11-13"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mercury in house 3",
+   "statement_type": "effect",
+   "source_text": "If Mercury be in the 3rd house, the person born will be brave but will have a medium span of life. He will have good brothers and sisters, but he will suffer from fatigue and be dejected.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3
+   ],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_011_04",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "11-13"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mercury in house 4",
+   "statement_type": "effect",
+   "source_text": "When Mercury occupies the 4th house, the person born will be learned and witty. He will be possessed of friends, wealth and happiness.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4
+   ],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_011_05",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "11-13"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mercury in house 5",
+   "statement_type": "effect",
+   "source_text": "With Mercury in the 5th, the native will be learned, happy and courageous. He will be blessed with children and will be well versed in Mantras.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_011_06",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "11-13"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mercury in house 6",
+   "statement_type": "effect",
+   "source_text": "Should Mercury happen to occupy 6th house, the native will be indolent, harsh in speech and will be capable of overcoming his enemies. He will become adament when people enter into arguments with him.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_011_07",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "11-13"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mercury in house 7",
+   "statement_type": "effect",
+   "source_text": "Mercury occupying the 7th house makes the native learned, decently dressed. He will have all greatness and a wealthy woman as his wife.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "marriage",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_011_08",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "11-13"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mercury in house 8",
+   "statement_type": "effect",
+   "source_text": "When Mercury is in the 8th house at birth the person concerned will be widely renowned and longlived. He will be the supporter of his family, a lord and a commander of army.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_011_09",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "11-13"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mercury in house 9",
+   "statement_type": "effect",
+   "source_text": "With the Mercury occupying the 9th house, the native will be learned, wealthy, religious minded and observer of virtuous conduct. He will be well versed in everything and will not be reserved in speaking.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "property",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_011_10",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "11-13"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mercury in house 10",
+   "statement_type": "effect",
+   "source_text": "If Mercury be posited in the 10th house at birth, the native will be learned, powerful, wise, happy, virtuous and will stick to his word. He will be successful from the very beginning in all his ventures.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_011_11",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "11-13"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mercury in house 11",
+   "statement_type": "effect",
+   "source_text": "Should Mercury occupy the 11th house, the person will be longlived. He will keep his word, and will be very wealthy and nappy. He will enjoy the comforts of servants.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    11
+   ],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_011_12",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "11-13"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Mercury in house 12",
+   "statement_type": "effect",
+   "source_text": "Mercury in the 12th makes the native poor and helpless, indolent and cruel and without any education. He will also suffer from humiliation JUPITER",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    12
+   ],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_014_01",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "14-16"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Jupiter in house 1",
+   "statement_type": "effect",
+   "source_text": "If Jupiter be in Lagna at birth, the person concerned will be handsome and attractive, virtuous, longlived and fearless. He will be blessed with the grace of God.",
+   "commentary_text": "Notes — It is said that if Jupiter is in Lagna, the native is blessed with the grace of God because from there he aspects the 5th, 7th and 9th house i.e. houses of children, wife and bhagya. Jupiter is the greatest natural benefic amongst all the planets and by his occupation of the 1st house, he makes the native healthy, happy, wealthy, fortunate and wise.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_014_02",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "14-16"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Jupiter in house 2",
+   "statement_type": "effect",
+   "source_text": "Should Jupiter occupy the 2nd house at birth, the person concerned will be learned and wealthy, will possess a beautiful face and will be eloquent in speech. He will enjoy food of high standard.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_014_03",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "14-16"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Jupiter in house 3",
+   "statement_type": "effect",
+   "source_text": "If Jupiter be placed in the 3rd house, the person born will be sinful, wicked and miserly He will suffer humiliation but one of his brothers will attain a position of honour and will be renowned.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_014_04",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "14-16"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Jupiter in house 4",
+   "statement_type": "effect",
+   "source_text": "With Jupiter posited in the 4th, person will be happy and will live with mother, friends, sons and servants. He will have plenty of grains.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_014_05",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "14-16"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Jupiter in house 5",
+   "statement_type": "effect",
+   "source_text": "Should Jupiter be in the 5th house, the native will suffer from distress from sons (children). He will be learned and a minister of the king.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "family",
+    "children",
+    "property",
+    "government",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_014_06",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "14-16"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Jupiter in house 6",
+   "statement_type": "effect",
+   "source_text": "If Jupiter occupies the 6th house at birth, the native will destroy his enemies but he will be lazy and will be humiliated. He will be clever and well versed in the recitation and utility of Mantras.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_014_07",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "14-16"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Jupiter in house 7",
+   "statement_type": "effect",
+   "source_text": "When Jupiter is posited in 7th house at birth, the native will be blessed with a decent wife and children. He will be handsome and more liberal than his father.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_014_08",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "14-16"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Jupiter in house 8",
+   "statement_type": "effect",
+   "source_text": "With Jupiter in the 8th house at birth, the native will be poor and helpless and earns his livelihood through servants or menials. He will indulge in mean action, but will be longlived.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_014_09",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "14-16"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Jupiter in house 9",
+   "statement_type": "effect",
+   "source_text": "If Jupiter be in 9th house at birth, the native, will be wealthy and will be blessed with sons (children). He will be famous and will be eager to perform virtuous deeds and religious rites. He will become a minister of the king.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "children",
+    "property",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_014_10",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "14-16"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Jupiter in house 10",
+   "statement_type": "effect",
+   "source_text": "Should Jupiter be occupying the 10th house at birth, the native will be very wealthy and a favourite of the king. Be earns a high reputation and is virtuous.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_014_11",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "14-16"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Jupiter in house 11",
+   "statement_type": "effect",
+   "source_text": "Jupiter in 11th house at birth makes the native wealthy, longlived and fearless. He gets few children; but enjoys the comforts of conveyances.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    11
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "children",
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_014_12",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "14-16"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Jupiter in house 12",
+   "statement_type": "effect",
+   "source_text": "When Jupiter occupies the 12th house, the native will earn animosity ol others, and will himself use abusive language. He will be childless , sinful, indolent and a person who serves others.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    12
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_017_01",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "17-19"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Venus in house 1",
+   "statement_type": "effect",
+   "source_text": "If Venus be posited in the lagna at birth, the native will have a beautiful and attractive body, and will be happy and longlived.",
+   "commentary_text": "Notes—Venus is the benefic No. 2. He can never be as beneficial as Jupiter in the Lagna because he possesses one lull aspect only and that will fall on the 7th house only.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_017_02",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "17-19"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Venus in house 2",
+   "statement_type": "effect",
+   "source_text": "Should Venus occupy the 2nd house at birth, the native will be a poet and will enjoy riches of various kinds.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_017_03",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "17-19"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Venus in house 3",
+   "statement_type": "effect",
+   "source_text": "If Venus be In the 3rd house at birth, the native will be miserly, unpopular, devoid of wealth, happiness and wife.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "marriage",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_017_04",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "17-19"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Venus in house 4",
+   "statement_type": "effect",
+   "source_text": "With Venus occupying the 4th house, the person born, the native will be endowed with good conveyances, a decent house, ornaments, clothes and scents.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_017_05",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "17-19"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Venus in house 5",
+   "statement_type": "effect",
+   "source_text": "When Venus be in the 5th house at birth, the native will be endowed with wealth and will be as influential and renowned as a king. He will be learned and will be blessed with the happiness of children.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "children",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_017_06",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "17-19"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Venus in house 6",
+   "statement_type": "effect",
+   "source_text": "With Venus posited in the 6th house at birth, the native will have no enemies, but he will be devoid of wealth. He will develop ilicit relations with several young girls, but will not enjoy happiness.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_017_07",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "17-19"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Venus in house 7",
+   "statement_type": "effect",
+   "source_text": "Should Venus be placed in 7th house at birth, the native will enjoy the company of a faithful and beautiful wife and he may lose his wife. He will be wealthy and will have intrigues with bad women.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "marriage",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_017_08",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "17-19"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Venus in house 8",
+   "statement_type": "effect",
+   "source_text": "Venus posited in the 8th house at birth, will make the native wealthy, longlived and a landlord.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_017_09",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "17-19"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Venus in house 9",
+   "statement_type": "effect",
+   "source_text": "If Venus occupies the 9th house at birth, the native will draw his fortune through the beneficience of the king. He will be blessed with wife, sons and friends.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "relationships",
+    "family",
+    "children",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_017_10",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "17-19"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Venus in house 10",
+   "statement_type": "effect",
+   "source_text": "With Venus occupying the 10th house at birth, the native will perform virtuous deeds. He will enjoy happiness from friends, will be greatly honoured, will enjoy high reputation and will attain a high status.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_017_11",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "17-19"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Venus in house 11",
+   "statement_type": "effect",
+   "source_text": "Should Venus occupy the 11th house at birth, the native will be wealthy, but will have connections with other people's wives. He will enjoy all kinds of happiness.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    11
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_017_12",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "17-19"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Venus in house 12",
+   "statement_type": "effect",
+   "source_text": "If Venus occupies the 12th house at birth, the native will enjoy sexual relationships with many women (bed comforts). He will be rich and prosperous.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    12
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_020_01",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "20-24"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Saturn in house 1",
+   "statement_type": "effect",
+   "source_text": "If at birth Saturn is in the Lagna in his sign of exaltation (Libra) or in his own sign (Capricorn and Aquarius), the person concerned will be equal to the king, a chief or mayor of a city. If Saturn be in the Lagna in any other sign, the native will suffer from sorrow and misery from his very childhood and will be poverty stricken. He will be living shabbily and will be inactive.",
+   "commentary_text": "Notes — According to Brihat Jataka if Saturn occupied the Lagna at a person's birth, he will be poor, sickly, love-stricken, very unclean, Suffering from diseases during his childhood. However, if any of the signs Sagittarius, Pisces, Aquarius, Capricorn and Libra be the Lagna and Saturn should occupy it at birth, the person concerned will be equal to king, the headman of a village or the mayor of a city, a great scholar and will be handsome. Uttarakalamrit and Mansagari have supported this view.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [
+    "libra",
+    "capricorn",
+    "aquarius"
+   ],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "children",
+    "government",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_020_02",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "20-24"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Saturn in house 2",
+   "statement_type": "effect",
+   "source_text": "Should Saturn be in the 2nd house at birth, the face of the native will be unattractive. He will not take the righteous path and will be devoid of wealth but in the latter part of his life he will quit his native place and will then possess wealth, conveyance and all enjoyments of life.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_020_03",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "20-24"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Saturn in house 3",
+   "statement_type": "effect",
+   "source_text": "If Saturn should happen to occupy the 3rd house at birth, the native will be very intelligent, wise and liberal and will live with his wife. However, he will be indolent and unhappy.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "marriage",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_020_04",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "20-24"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Saturn in house 4",
+   "statement_type": "effect",
+   "source_text": "If Saturn be in the 4th house at birth, the native will be bereft of house, respect and mother. He will be sickly in his childhood. He will also be unhappy.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_020_05",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "20-24"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Saturn in house 5",
+   "statement_type": "effect",
+   "source_text": "If Saturn occupied the 5th house the person concerned will be evil minded and wicked. He will be bereft of learning, children, wealth and happiness. He roams about aimlessly.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_020_06",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "20-24"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Saturn in house 6",
+   "statement_type": "effect",
+   "source_text": "Should Saturn occupy the 6th house at birth, the person concerned will be glutton, wealthy and will vanquish his enemies. He will also be arrogant.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_020_07",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "20-24"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Saturn in house 7",
+   "statement_type": "effect",
+   "source_text": "When at birth Saturn is posited in the 7th house, the native develops relations with women of questionable character. He will be poverty stricken, a wanderer and unhappy.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "property",
+    "travel"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_020_08",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "20-24"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Saturn in house 8",
+   "statement_type": "effect",
+   "source_text": "Saturn occupying the 8th house at birth will make the native unclean afflicted with piles, devoid of wealth, of cruel disposition, hungry and will be avoided by his friends.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_020_09",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "20-24"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Saturn in house 9",
+   "statement_type": "effect",
+   "source_text": "Should Saturn occupy the 9th house, the native will be devoid of good fortune, wealth, children father and will be irreligious. He will also be wicked.",
+   "commentary_text": "Notes — A View has been taken that as the 9th house is the house of Dharma, Saturn occupying it will bring about a revolution in this sphere. If there be a Saturn endowed with strength in the 9th house and be aspected byjupiter, the person will follow Dharmic principles strictly and will be a tapasvi. In Ma Ananamayee's birth Saturn is exalted in the 9th (Aquarius Ascendent). In Swami Karpatri's birth chart Saturn is in the 9th and the Sun, Jupiter, Venus and Mercury are in the lagna idnentical with Cancer. This is horoscope of Swami Ramakrishna Paramahamsa. Saturn is exalted in 9th.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "children",
+    "property",
+    "spirituality"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_020_10",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "20-24"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Saturn in house 10",
+   "statement_type": "effect",
+   "source_text": "Saturn in 10th house enables the native to be king or equal to the king. He will be valiant, renowned and will be engaged in agricultural pursuits.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_020_11",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "20-24"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Saturn in house 11",
+   "statement_type": "effect",
+   "source_text": "in the 11th makes the native devoid of ill health and enables him lasting income and wealth.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    11
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_020_12",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "20-24"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Saturn in house 12",
+   "statement_type": "effect",
+   "source_text": "Should Saturn occupy the 12th house at birth, the native will be impudent, poor, childless, defective of some limb, stupid and defeated by his enemies.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    12
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "children",
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_025_01",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "25-27"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Rahu in house 1",
+   "statement_type": "effect",
+   "source_text": "When Rahu is in the occupaton of the 1st house at birth, the native will be shortlived, wealthy and strong and suffer from diseases in the higher limbs (Face, head etc.).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1
+   ],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_025_02",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "25-27"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Rahu in house 2",
+   "statement_type": "effect",
+   "source_text": "The person who has Rahu in the 2nd house at birth, will be insincere in speech and his words will carry double meaning. He will suffer from disease of the mouth or the face. He will be tender hearted and will receive wealth through the beneficence of the king. He will be of an angry disposition and happy.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2
+   ],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "health",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_025_03",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "25-27"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Rahu in house 3",
+   "statement_type": "effect",
+   "source_text": "When Rahu is in the 3rd house at birth, the native will be proud, inimical towards his co-born, wealthy, longlived and strongwilled.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3
+   ],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_025_04",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "25-27"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Rahu in house 4",
+   "statement_type": "effect",
+   "source_text": "With Rahu in the 4th house at birth, the native will have a short span of life and will be seldom happy.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4
+   ],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_025_05",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "25-27"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Rahu in house 5",
+   "statement_type": "effect",
+   "source_text": "When Rahu occupies the 5th house at birth, the native will have nasal touch in his speech. He will be childless, hard hearted and will suffer from pain in the stomach.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_025_06",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "25-27"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Rahu in house 6",
+   "statement_type": "effect",
+   "source_text": "Should Rahu occupy the 6th house at birth, the native will be troubled by the enemies and will be oppressed by malefic planets. He will be wealthy and longlived and will suffer from ulcer in the anus.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "health",
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_025_07",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "25-27"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Rahu in house 7",
+   "statement_type": "effect",
+   "source_text": "Rahu in the 7th house at birth makes the person concerned independent, but without intelligence. He squanders away his money by associating with women. He will become a widower and also impotent.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "marriage",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_025_08",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "25-27"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Rahu in house 8",
+   "statement_type": "effect",
+   "source_text": "If Rahu be posited in the 8th house the native will become miserable, will suffer from rheumatism, will have few children and will indulge in impure actions.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_025_09",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "25-27"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Rahu in house 9",
+   "statement_type": "effect",
+   "source_text": "If Rahu occupies the 9th house at birth, the native will be harsh in speech and will indulge in unrighteous actions but he will become head of a clan, city or a village.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_025_10",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "25-27"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Rahu in house 10",
+   "statement_type": "effect",
+   "source_text": "If Rahu be in the 10th house, the person born will have a limited number of issues, engaged in working for others, will not perform any rightful deeds, will be fearless and famous.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "property",
+    "government",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_025_11",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "25-27"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Rahu in house 11",
+   "statement_type": "effect",
+   "source_text": "With Rahu occupying the 11th house at birth, the native will be wealthy and longlived, will have a limited number of issues, and will suffer from some disease of the ear.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    11
+   ],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "children",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_025_12",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "25-27"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Rahu in house 12",
+   "statement_type": "effect",
+   "source_text": "Rahu in the 12th house at birth makes a man squanderer of money, will indulge in sinful deeds and suffer from diseases like dropsy etc.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    12
+   ],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_028_01",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "28-33"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Ketu in house 1",
+   "statement_type": "effect",
+   "source_text": "When Ketu occupies the 1st house or the Lagna, the person born will be ungrateful, unhappy and tale bearer, will associate with unsociable elements, deformed in his body, fallen from position and outcaste.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1
+   ],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_028_02",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "28-33"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Ketu in house 2",
+   "statement_type": "effect",
+   "source_text": "With Ketu in the 2nd house at birth, the native will be bereft of learning and will have a harsh manner of speaking. He will have a sinister look and be dependent for food on others.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2
+   ],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_028_03",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "28-33"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Ketu in house 3",
+   "statement_type": "effect",
+   "source_text": "Should Ketu occupy the 3rd house at birth, the native will be longlived, powerful and renowned. He will live happily with his wife and will eat good food; but he will be deprived of a brother.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3
+   ],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_028_04",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "28-33"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Ketu in house 4",
+   "statement_type": "effect",
+   "source_text": "With Ketu occupying the 4th house at birth, the native will live in another man's house and will lose his lands, mother and happiness. He will be forced to leave his native land.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4
+   ],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_028_05",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "28-33"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Ketu in house 5",
+   "statement_type": "effect",
+   "source_text": "Ketu in the 5th house at a person's birth deprives the native of his children. He will be evil minded and will be oppressed by goblins (evil spirits).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_028_06",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "28-33"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Ketu in house 6",
+   "statement_type": "effect",
+   "source_text": "If Ketu occupies the 6th house at birth, the native will be magnanimous, full of best qualities, firm, renowned and will be vested with high authority. He will vanquish his enemies and will be successful in obtaining Ishta Siddhi.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "relationships",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_028_07",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "28-33"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Ketu in house 7",
+   "statement_type": "effect",
+   "source_text": "Ketu's occupation of the 7th house at birth will make the native suffer humiliation. He will associate with fallen women and will be separated from his own wife. He will suffer from diseases of the bowels and may lose his potency.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "marriage",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_028_08",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "28-33"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Ketu in house 8",
+   "statement_type": "effect",
+   "source_text": "With Ketu occupying the 8th house at birth, the native will suffer from separation from his nears and dears. He will be quarrelsome and shortlived. He will get injury from some weapon and will be unsuccessful in all his ventures.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_028_09",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "28-33"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Ketu in house 9",
+   "statement_type": "effect",
+   "source_text": "Ketu In the 9th house at birth, makes the native indulge in sinful and unrighteous actions. He will be deprived of his father, will be unfortunate, poverty stricken and will defame others.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_028_10",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "28-33"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Ketu in house 10",
+   "statement_type": "effect",
+   "source_text": "If Ketu occupies the 10th house at a person's birth, he will face obstacles in performing good acts. He will be impure and indulge in wicked actions. He will be very bold and famous for his valor.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_028_11",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "28-33"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Ketu in house 11",
+   "statement_type": "effect",
+   "source_text": "If Ketu should occupy the 11th house, the person born will accumulate wealth and will be equipped with good qualities. He will enjoy himself and all items of luxuries and comforts will be available to him. He will achieve success in all his undertakings.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    11
+   ],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_028_12",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "28-33"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "Ketu in house 12",
+   "statement_type": "effect",
+   "source_text": "When Ketu occupies the 12th house at birth, the native will commit sinful acts secretly. He will squander away all his money for undesirable purposes. He will destroy his wealth and take to forbidden conduct. He will suffer from diseases of the eyes.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    12
+   ],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_034",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "34"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "The effects produced by a planet of the house, will…",
+   "statement_type": "effect",
+   "source_text": "The effects produced by a planet of the house, will be realized in full when he has traversed the number of degrees from the commencement of the Rashi equal to that traversed by the Lagna point in the Lagna Rashi. It is the view of the authorities that Rahu is similar to Saturn and Ketu is similar to Mars in giving effects (Shani-vat Rahu, Kuja-vat Ketu). (2) If the Lagna point is 29 degrees and Saturn's longitude in the 5th house is 1 degree, Saturn will produce very little effect of the same house.",
+   "commentary_text": "Notes—For example (1) if the Lagna point (Lagna Bhava-Madhya) is 1 degree and the longitude of the Saturn posited in the 5th house is also 1 degree, Saturn will give the full effect of the 5th house.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "mars",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_008_035",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 8,
+    "v": "35"
+   },
+   "chapter_title": "Effect of the Sun and other planets in the twelve houses",
+   "subject": "This verse is Intended to further explain the principle laid…",
+   "statement_type": "effect",
+   "source_text": "This verse is Intended to further explain the principle laid down in verse 34. Find out how far away is the planet in the house whose effects are to be assessed, from the Bhavamadhya of that house. The more it is nearer to the Bhava- Madhya, the lesser will be the effects produced.",
+   "commentary_text": "Notes — Described above are the general effects of planets in different houses. These effects get modified by several factors such as the houses they own, aspects on them, conjunction of other planets with them, the signs in which they are posited, the position of their disposition etc. For detailed information in this respect please refer to our English translation of 'Bhrigu Sutras' published by Ranjan Publications. Thus ends the eighth chapter on \"The Effects of the Planets in 12 Bhavas\" In Phaladeepika composed by Mantreswara.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_001",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "1"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "If the Ascendant falls in Aries, the native will have…",
+   "statement_type": "effect",
+   "source_text": "If the Ascendant falls in Aries, the native will have round eyes. His knees will be weak and he will have aggressive temperament but he will be afraid of water. He will be active and will always be moving about. His limbs will be bruised. He will eat sparigly and will be passionate. He will speak falsehoods.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "aries"
+   ],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_002",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "2"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "The person born with Taurus as the Ascendant, will have…",
+   "statement_type": "effect",
+   "source_text": "The person born with Taurus as the Ascendant, will have plumply thighs and a big face. He will be engaged in agricultural ventures. He will be happy in the middle and last portions of his life. He will be fond of enjoying young women. He will be of sacrificing and forgiving nature, will be capable of endowing hardships and will possess cattle. He will have marks or moles on the back, face and sides.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "taurus"
+   ],
+   "groups": [],
+   "domains": [
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_003",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "3"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "When the Ascedant is Gemini, the native will have balck…",
+   "statement_type": "effect",
+   "source_text": "When the Ascedant is Gemini, the native will have balck eyes and curly hair. He will enjoy association with women and will have thick neck and many friends. He will be intelligent and mind reader. His nose will be elevated and he will be fond of music and dancing. He will like to remain indoors.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "gemini"
+   ],
+   "groups": [],
+   "domains": [
+    "education",
+    "relationships",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_004",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "4"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "Person with Cancer as the Ascendant will be henpacked.",
+   "statement_type": "effect",
+   "source_text": "Person with Cancer as the Ascendant will be henpacked. He will have a thick neck and will be fond of making friendships. He will possess many houses and will be wealthy. His waist will be thick but he will be short statured. He will be intelligent and fond of watery sports like swimming etc. He will walk fast and will have few sons. He will be crooked.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "cancer"
+   ],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "relationships",
+    "family",
+    "children",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_005",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "5"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "A person whose Ascendant is Leo will have reddish eyes,…",
+   "statement_type": "effect",
+   "source_text": "A person whose Ascendant is Leo will have reddish eyes, large chin and broad face. He will be arrogant, Powerful valiant, firm minded and obedient to his mother. He will be fond of roaming about in forests and hills. He will get angry on trifles.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "leo"
+   ],
+   "groups": [],
+   "domains": [
+    "family",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_006",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "6"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "The person born with Virgo as the Ascendant, will be…",
+   "statement_type": "effect",
+   "source_text": "The person born with Virgo as the Ascendant, will be truthful and will speak kindly. His eyes will be full of bashfulness and will be immediately liked by others. He will be well versed in Shastras and will take advantage of other people's houses and wealth. His arms and shoulders will be drooped and will possess few sons.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "virgo"
+   ],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "children",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_007",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "7"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "If the Ascendant be Libra, the person born will rever…",
+   "statement_type": "effect",
+   "source_text": "If the Ascendant be Libra, the person born will rever gods, and Brahmins but he will be active and will possess a lean and thin body. He will be tall in stature, deft in trading, patient and intent on being first. He will often have two names. He will have few children and he will be fond of wandering. He will be brave, merciless and impartial In his arguments.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "libra"
+   ],
+   "groups": [],
+   "domains": [
+    "business",
+    "family",
+    "children",
+    "health",
+    "travel"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_008",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "8"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "The person with Scorpio Ascendant at birth, will have rounded…",
+   "statement_type": "effect",
+   "source_text": "The person with Scorpio Ascendant at birth, will have rounded thighs and knees. His chest will be broad and eyes expansive. He will suffer from diseases from an early age. He will beseperated from his parents and preceptor. He will indulge In cruel actions and will be honoured by the king. His feet will bear marks of lotus.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "scorpio"
+   ],
+   "groups": [],
+   "domains": [
+    "career",
+    "family",
+    "health",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_009",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "9"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "The person with Sagittarius Ascendant at birth — His face…",
+   "statement_type": "effect",
+   "source_text": "The person with Sagittarius Ascendant at birth — His face and neck will be long and his nose and ears will be big. He will always keep himself engaged in some work or the other. He will be eloquent in speech and self sacrificing. He will have a short stature. He will be courageous and will overcome his enemies. He will be wealthy and favourite of the king. He can be won over by persuation and kindness.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "sagittarius"
+   ],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "education",
+    "relationships",
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_010",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "10"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "When Capricorn is the Ascendant at birth, his lower limbs…",
+   "statement_type": "effect",
+   "source_text": "When Capricorn is the Ascendant at birth, his lower limbs will be weak. He will have vitality. He will accept other people's advice but will be lazy by nature. He will indulge in affairs with old women of the forbidden category. He will be a religious hypocrite. He will be fond of wandering. He will be fortunate but shameless. He will suffer from wind-diseases.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "capricorn"
+   ],
+   "groups": [],
+   "domains": [
+    "health",
+    "travel",
+    "spirituality"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_011",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "11"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "The person at whose birth Aquarius is the Ascendant, will…",
+   "statement_type": "effect",
+   "source_text": "The person at whose birth Aquarius is the Ascendant, will commit sinful actions secretly. He will have little wealth, will be greedy and eager to usurp or utilise other people's money. He will endure long marches on road and will be clever in causing hurt to others. He will have a body like a water pot. He will be fond of perfumes and flowers. His financial position will be of a fluctuating nature.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "aquarius"
+   ],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_012",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "12"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "The Pisces ascendant native will have a beautiful and symmetrical…",
+   "statement_type": "effect",
+   "source_text": "The Pisces ascendant native will have a beautiful and symmetrical body. His eyes will be very attractive. He will be learned, grateful, satisfied with his wife and fortune. He will have financial gains from selling produce of the seas. He will overcome his enemies.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "marriage",
+    "relationships",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_013",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "13"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "After examining the native place, form, colour etc., of any…",
+   "statement_type": "effect",
+   "source_text": "After examining the native place, form, colour etc., of any particular sign, its effects should be judiciously assessed. Whatever have been declared the effects arising out of a particular Ascendant, the same should also be said to come to pass, if the sign happens to be occupied by the Moon.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_014",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "14"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "If at a birth a planet be in his sign…",
+   "statement_type": "effect",
+   "source_text": "If at a birth a planet be in his sign of exaltation, the person concerned will become a ruler of the Earth and will receive praises from the kings. He will possess valuable treasures. He will be equipped with excellent qualities and will shine like king Vikramaditya in his administrative policies, fame, valour generosity, courage and dexterity.",
+   "commentary_text": "Notes - Our view is that with exaltation of one planet in a birth chart, the native cannot shine like king Vikramaditya or become a ruler of the Earth. The planet in exaltation to give extraordinarily good effect should be placed in an auspicious house saved from any malefic influence and supported by other helpful planetary combinations and dispositions. In this horoscope Sun lord of the 11th is exalted in the 7th house. He is associated with Mercury and Venus and aspected by Jupiter who is posited in his own. The Moon the lord of the 10th is in his own house. According to verse 14, the native should be more than a ruler of the Earth, but he happens an ordinary person belonging to middle class. The reason for this is that the exalted Sun is placed between malefics (Mars and Rahu on one side and Saturn on the other). According to Parasara Sun being lord of the 11th is a papi. According to Jataka Parijata Sun being lord of 11th is Badhaka. He is aspected by Sun lord of the 3rd and the 6th. Therefore the Sun is deprived of auspiciousness. Although the Moon lord of the 10th is in his own sign, she is aspected by Saturn from the 8th house. Thus no good can be expected from the Moon. For these reasons the native could not become a great men equal to a king. . Moon Mars Sat Rahu This is the horoscope of Abraham Lincoln former President of the United States of America. He was a great man, very learned and a political leader with all the name and fame one can achieve. He held the most powerful position of the Head of State of the United States of American. In his horoscope Venus lord of the 4th and 9th (a yoga karaka) is exalted in the 2nd and is associated with Jupiter lord of the 2nd and the 11th in his own house (2nd). There is no malefic aspect on them. Lord of lagna Saturn is in the 10th with evil aspect or influence on him. These planetary combinations and dispositions made him such great and powerful man.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_015",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "15"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "Should a planet occupy his own sign in a birthchart,…",
+   "statement_type": "effect",
+   "source_text": "Should a planet occupy his own sign in a birthchart, the native will during the dasa of such a planet acquire power and strength through the beneficience of a wealthy and high dignitary and he will himself achieve that status. He will remain in his residence, acquire a new house and lands capable of producing every kind of crops. He will receive reverence from the people and may even get back his lost articles.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_016",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "16"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "When a planet happens to be in the house of…",
+   "statement_type": "effect",
+   "source_text": "When a planet happens to be in the house of a friend at birth, the person concerned will achieve success through the help of his friends in all his ventures. His new friends will be blessed with good sons, wealth, grains and other fortunes and will get full support and cooperation from the people.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_017",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "17"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "If a planet gets posited in an inimical sign, the…",
+   "statement_type": "effect",
+   "source_text": "If a planet gets posited in an inimical sign, the person born will have an evil bent of mind. He will live in other people's houses and will eat their food. He will be without any means of livelihood and will be oppressed by enemies. Even his friends will become his enemies in the dasa of such a planet.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "relationships",
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_018",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "18"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "If a planet occupies his sign of debilitation in a…",
+   "statement_type": "effect",
+   "source_text": "If a planet occupies his sign of debilitation in a nativity, the person concerned will, during the dasa of such a planet, be demoted from his position, will suffer actions, will become indebted and will depend on support of low people. He will live in insanitary auditions, will perform menial tasks, will walk long distances on foot and will do disastrous acts.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_019",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "19"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "If a planet be combust (eclipsed by the Sun's rays),…",
+   "statement_type": "effect",
+   "source_text": "If a planet be combust (eclipsed by the Sun's rays), the native will during his Dasa, will die within a short period. His wife, children as well as his wealth will also be destroyed. He involved in quarrels without cause or reason and suffer from the others. He will also be insulted by others. A planet posited in a netural sign will not produce any significant effect and maintain status quo.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "marriage",
+    "relationships",
+    "family",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_009_020",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 9,
+    "v": "20"
+   },
+   "chapter_title": "Effect of different Ascendants",
+   "subject": "When a planet happens to be retrograde in motion, he…",
+   "statement_type": "effect",
+   "source_text": "When a planet happens to be retrograde in motion, he will produce the same effect as if he is posited in exaltation sign, even if he may be in his enemy's sign or in the sign of his debilitation. A planet who is vargottama produces effects as if he is in his own sign.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_001",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "1"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "The 5th and 7th houses from the lagna or the…",
+   "statement_type": "effect",
+   "source_text": "The 5th and 7th houses from the lagna or the Moon be flourished if they are associated with or aspected by benefics or their lords, if it is not so, they will not be fruitful. If there be malefics in the 12th, 4th and 8th houses or if Venus be hemmed in between two malefics or if Venus be associated or aspected by malefics the native will lose his wife (his wife will die).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4,
+    5,
+    7,
+    8,
+    12
+   ],
+   "planets": [
+    "moon",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_002",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "2"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "If the lord of the 7th house occupies the 5th,…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 7th house occupies the 5th, the native will lose his wife or he will become sonless. If the lord of the 5th or the 8th be in the 7th, the wife of the native does not survive. If the weak Moon be in the 5th and the malefics occupy the Ascendant, 7th and 12th houses the person concerned will be without wife and children. If the Sun and Rahu occupy the 7th house, the native will suffer loss of wealth through association with women.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    7,
+    8,
+    12
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "marriage",
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_003",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "3"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "The native loses his wife if there are any of…",
+   "statement_type": "effect",
+   "source_text": "The native loses his wife if there are any of the following disposition of planets present at brith:— (a) Venus in Scorpio in the 7th house. (b) Mercury in Taurus in the 7th house. (c) Jupiter in Capricorn in the 7th house. (d) Saturn in Pisces in the 7th house. (e) Mars in Pisces in the 7th house. However, if Mars and Saturn occupy the 7th house identical with Cancer the native will be blessed with a wife who is beautiful and of good character.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [
+    "taurus",
+    "cancer",
+    "scorpio",
+    "capricorn",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_004",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "4"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "The native is deprived of his wife if the 7th…",
+   "statement_type": "effect",
+   "source_text": "The native is deprived of his wife if the 7th house or its lord be associated with or aspected by malefics, hemmed in beetween malefics, be in his sign of debilition or an inimical sign or be eclipsed by the Sun's rays. The native will lose his wife or will have a crippled wife, when Venus in conjunction with malefic occupies the 7th, 5th or 9th house. The native will have illicit relations with other people's wives if Venus be in the Varga of Mars or Saturn or be aspected by these planets.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    7,
+    9
+   ],
+   "planets": [
+    "sun",
+    "mars",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_005",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "5"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "If Mars and Saturn be in the 7th from the…",
+   "statement_type": "effect",
+   "source_text": "If Mars and Saturn be in the 7th from the Venus and Moon in any nativity, the person concerned will be wifeless and childless. If there be a hermaphrodite planet in the 7th house, and the 11th house is occupied by two planets, the person concerned will have two wives. A person will have two wives in the event of both the lord of the 7th and Venus being posited in a dual sign or amsa. The number of wives should be generally ascertained from the number of planets that are in conjunction with the lord of 7th house and Venus.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7,
+    11
+   ],
+   "planets": [
+    "moon",
+    "mars",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_006",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "6"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "The native will associate with as many women as is…",
+   "statement_type": "effect",
+   "source_text": "The native will associate with as many women as is the number of planets posited in the 7th house. The number of women, who will die, will be equal to the number of malefics, and the number of benefics will represent the number of women who will survive. Should the lord of the 7th house be a benefic endowed will strength, the native will have a wife who will be of good character and will bear children. Even a malefic if he being lord of 7th be posited in the 7th will bless the native with a good wife. Benefics in the 7th house will produce good effects unless they happen to be lords of the 6th, 8th or 12th house.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    7,
+    8,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_007",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "7"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "Loss of wife will result if the 2nd and 7th…",
+   "statement_type": "effect",
+   "source_text": "Loss of wife will result if the 2nd and 7th houses are associated with or aspected by malefics. The result will invariably be untoward in the case of malefic aspects. Similar results may be declared from the wife's nativity if the 7th and 8th houses are similarly afflicted. But should the above two houses be associated with or aspected by benefics, the couple will enjoy good luck and comforts.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2,
+    7,
+    8
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_008",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "8"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "If in a female's birth chart, the Moon and Saturn…",
+   "statement_type": "effect",
+   "source_text": "If in a female's birth chart, the Moon and Saturn be together in the 7th house, the native marries again (after the first marriage). If there be such a planetary disposition in man's nativity, he will be wifeless or childless. If malefics in their signs of debilitation be posited in the 2nd, 7th and 8th, in female's nativity the disposition will make her a widow and in a man's chart, it will render him a widower.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "moon",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "marriage",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_009",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "9"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "If the 7th house from the Ascendant be an even…",
+   "statement_type": "effect",
+   "source_text": "If the 7th house from the Ascendant be an even sign and the lord of the 7th and Venus be also posited in even signs, and if the lord of the 5th and 7th possessed of strength be not eclisped by Sun's rays, the native will be blessed with wife and children.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    7
+   ],
+   "planets": [
+    "sun",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_010",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "10"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "The native will be happy and will be blessed with…",
+   "statement_type": "effect",
+   "source_text": "The native will be happy and will be blessed with wife and children, if the lords of the 2nd, 7th and 12th be posited in kendra or trikona aspected by Jupiter and there be benefics in the 2nd, 7th and 11th to the lord of the 7th wherever he may be.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2,
+    7,
+    11,
+    12
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_011",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "11"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "Note the sign and navamsa in male s nativity.",
+   "statement_type": "effect",
+   "source_text": "Note the sign and navamsa in male s nativity. The signs in which the lords of the ascendant and 7th are posited, the Janma Rashi (Moon sign) of the wife will be triangular to such sign or navamsa, or it may be the exaltation or depression sign of the lords of the 1st and 7th or it be that sign which contains the largest number of benefic dots in the Moon's Ashtakavarga of the husband.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1,
+    7
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_012",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "12"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "The direction of the country of the wife will be…",
+   "statement_type": "effect",
+   "source_text": "The direction of the country of the wife will be indicated by the sign owned by the strongest of the three planets, namely (1) the planet posited in the 7th house, (2) the lord of the 7th house and (3) Venus. The marriage of the native should take place when the Venus or the lord of the 7th transits through a sign which is trine to the sign or navamsa occupied by the lord of the ascendant.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_013",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "13"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "The marriage is likely to take place during the dasha…",
+   "statement_type": "rule",
+   "source_text": "The marriage is likely to take place during the dasha of the planet (1) occupying the 7th house, (2) which aspects the 7th house or (3) the lord of the 7th house. It can also take place when the lord of the ascendant transits through the sign representing the 7th house.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_014",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "14"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "Find out who amongst (1) the lord of the sign…",
+   "statement_type": "rule",
+   "source_text": "Find out who amongst (1) the lord of the sign in which lord of the 7th is posited and the lord of the navamsa which the lord of the 7th occupies and (2) Venus and Moon, is stronger. The marriage will take place in the dasha of this stronger planet when Jupiter in transit passes through the sign triangular to the sign or navamsa occupied by the lord of the 7th.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "moon",
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_010_015",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 10,
+    "v": "15"
+   },
+   "chapter_title": "Matters relating to the 7th house",
+   "subject": "If the lord of the 7th be posited in his…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 7th be posited in his sign of debilitation, be in an inimical sign, be combust or be aspected by a malefic and the 7th house be occupied or aspected by a malefic, there will be loss of wife. So say the men well versed in the science of Astrology. Thus ends the tenth chapter on \"Kalatra Bhava\" in Phaladeepika composed by Mantreswara.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "marriage",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_011_001",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 11,
+    "v": "1"
+   },
+   "chapter_title": "Female Horoscopy",
+   "subject": "Whatever effects have been declared for men, they are entirely…",
+   "statement_type": "effect",
+   "source_text": "Whatever effects have been declared for men, they are entirely appicable to women too, or to their husbands. The woman's prosperity and happiness have to be deducted from the 8th house (from the Lagna or the Moon whichever is stronger). Consideration of children should be made from the 9th house and matters relating to her appearance, looks etc., should be examined from the Langa. It is from the 7th house that her welfare (power of influencing the husband) and the (nature of the husband) should be assessed, while her association with other men and chastity should be assessed from an examination of the 4th house. Benefics in these houses produce good results while malefics in the above houses are productive of evil unless they happen to own the house in which the effect will be good. (1) Whether the effects not applicable to women should be ascertained to their husbands. (2) From which house should we examine matters relating to children. As regards (1) the time have now completely changed and women now enjoy equal opportunities in all fields. Now women are holding high posts in the scientific, engineering, financial and administrative spheres. We are, therefore, of the view that the effects of Raja Yogas, Adhiyogas, etc., present in their horoscopes should be aplicable to them and not to their husbands. They can apply to husbands in case they are entirely dependent on them. As regards (2) the most appropriate and logical house from which the matter of children should be examined, is the 5th house and in this sphere no distinction should be made between male's and female's horoscope. The view of Parasara as given in the Brihat Parasara Hora Shastra should be treated as the most authoritative. Birhat Jataka is silent about this which means that it makes no differentiation between a male's horoscope and female's horoscope about this matter. Saravali has followed the view expressed in Brihat Parasara Hora Shastra.",
+   "commentary_text": "Notes — This is a very important verse of this chapter. It will, therefore, be useful for the readers to know what other authorities have said in this regard. Saravali From the 8th house her widowhood can be deducted while the ascendant deals with her physique, the 7th house with her husband's good fortunes and the 5th house with her offspring. Brihat Jataka Of the effects that have been described till now in the case of male horoscopes, all those that may be found in (female horoscope) suitable to females should be declared as applicable to them alone; the rest should be ascribed to their husbands. Hie death of the husband is to be declared through the 8th place (from the Langa or the Moon whichever is stronger). Matters relating to her appearance, beauty etc., should be determined from the Lagna and the sign occupied by the Moon. It is from the 7th place (from the Lagna or the Moon whichever is stronger) that her welfare (happiness) and the (nature of the husband) should be assertained. Jataka Parijata Whatever effect may accrue from the horoscope of female that is applicable only to men, should be ascribed to the husband. The good and evil affecting their person should be calculated from the Moon and the Lagna whichever of them is stronger. It is from the 7th place from the Lagna or the Moon that all that is worthy or unworthy in the husband should be ascertained and the death of the husband is foretold through the 8th bhava (from the Lagna or the Moon). All this should be well weighted by the strength or weakness of the planets, benefic and malefic, before an announcement is made. Of the Lagna and the Moon, find which is stronger. It is well reference to the luck, beauty and strenght of women should be announced. Children and wealth in abundance should be declared through the 9th bhava therefrom. Wedded happiness or otherwise should be gathered from the 8th bhava; husband's fortune from the 7th. Some astrologers opine that the well being or the reverse of the husband can be determined from the 9th bhava. Some hold that widowhood is found out through the 8th bhava. Beauty, fame and fortune through the Lagna, the son through the 5th, ascertain as well exceeding tranquility of women through the planets occupying the 9th bhava. All else whether due to the bhavas or yogas are the same in regard to both men and women. Brihat Parasara Hora Shastra The physique of the woman should be ascertained from the Lagna, offspring from the 5th, happiness of the husband from the 7th and widowhood from 6th. Those effects which are not applicable to women should be ascertained to their husbands. We would like to comment on two of the various matters described above.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "marriage",
+    "children",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_011_002",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 11,
+    "v": "2"
+   },
+   "chapter_title": "Female Horoscopy",
+   "subject": "If in a female's nativity both the Ascendant and the…",
+   "statement_type": "effect",
+   "source_text": "If in a female's nativity both the Ascendant and the Moon are in even signs and be aspected by benefics, the native will be blessed with good sons and husband will be of good character and will wear ornaments. She will be prosperous and will possess praiseworthy qualities. If, however, both the Ascendant and the Moon be in odd signs and be aspected by malefics, the woman concerned will be masculine in bearing, of wicked disposition, beyond the control of the husband, insincere, wrathful and poor.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "marriage",
+    "family",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_011_003",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 11,
+    "v": "3"
+   },
+   "chapter_title": "Female Horoscopy",
+   "subject": "If the 7th house or the setting navamsa be owned…",
+   "statement_type": "effect",
+   "source_text": "If the 7th house or the setting navamsa be owned by a benefic, the woman born will be blessed with a husband who will be handsome, well reputed, learned and wealthy. If it be otherwise, the husband will be deformed, stupid, deceitful and poor and the native will be separated from her husband. If Mars be posited there, she will become a widow, both benefics and malefics occupy the 7th house, she will remarry. If there be a malefic or malefics in the 8th house, she will get a shortlived husband. If the 2nd house is occupied by malefics, the native dies with her husband.",
+   "commentary_text": "Note-it is believed that if the mischief of Mars, Saturn, Rahu, Ketu and the Sun be similar in the horoscopes of both husband and wife, they are not harmed in any way.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2,
+    7,
+    8
+   ],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "marriage",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_011_004",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 11,
+    "v": "4"
+   },
+   "chapter_title": "Female Horoscopy",
+   "subject": "If in a female's nativity, the Moon is in Taurus,…",
+   "statement_type": "effect",
+   "source_text": "If in a female's nativity, the Moon is in Taurus, Leo, Virgo or Scorpio identical with the 5th house, the native will have a limited number of Issues. If the 7th house or the setting navamsa belongs to Saturn, Mars or the Sun, the native will have a diseased sexual organ. If the 4th house be occupied by malefic planets, the native will be unchaste. If the Ascendant, \"the Moon and Venus beta a sign or navamsa of Saturn or Mars, the native will become a prostitute.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4,
+    5,
+    7
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "venus",
+    "saturn"
+   ],
+   "signs": [
+    "taurus",
+    "leo",
+    "virgo",
+    "scorpio"
+   ],
+   "groups": [],
+   "domains": [
+    "children",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_011_005",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 11,
+    "v": "5"
+   },
+   "chapter_title": "Female Horoscopy",
+   "subject": "If the 7th house or the setting navamsa belongs to…",
+   "statement_type": "effect",
+   "source_text": "If the 7th house or the setting navamsa belongs to be benefic, the female born, will have beautiful hips and will be very fortunate. If the Moon, the Ascendant and the 4th house be connected with benefics (by conjunction, lordship or aspects), the woman concerned will be chaste and will possess excellent qualities. If benefics be posited in trikonas, the native will be happy, will be blessed with sons (children), full of good qualities and wealthy. If there be malefics in the above mentioned houses, she will either be barren or she will give birth to still born children.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4,
+    7
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_011_006",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 11,
+    "v": "6-8"
+   },
+   "chapter_title": "Female Horoscopy",
+   "subject": "Find out which of the Moon and the Lagna is…",
+   "statement_type": "effect",
+   "source_text": "Find out which of the Moon and the Lagna is stronger. The one which is stronger if (i) in Aries or Scorpio and in the trimsamsa of Mars the woman concerned will be ill-behaved. If it be in the trimsamsa of Saturn she will be maid servant. If it be in trimsamsa of Jupiter she will be cultured and wealthy. If it be in the trimsamsa of Mercury, she will be deceitful and if it be in the trimsamsa of Venus she will be of bad character. If the Moon or Lagna. whichever is stronger, is in Taurus or Libra in the trimsamsa of Mars, the woman concerned will be of bad character, in the trimsamsa of Saturn she will resort to another husband, in the trimsamsa of Jupiter, she will be respected, in the trimsamsa of Mercury, she will be learned and in the trisamsa of Venus she will be famous. If the Moon or the Lagna, whichever is stronger, be in Gemini or Virgo, in the trimsamsa of Mars she will be deceitful, in the trimsamsa of Saturn she will be eunuch, in the trimsamsa of Jupiter, she will be chaste, in the trimsamsa of Mercury she will be full of good qualities and in the trimsamsa of Venus she will be repining. If the Moon or Lagna, whichever is stronger, be in Cancer, in the trimsamsa of Mars she will be self willed and uncontrolled, in the trimsamsa of Saturn she will kill her husband, in the trimsamsa of Jupiter, she will be endowed with distinguished qualities, in the trimsamsa of Mercury, she will be skilled in arts and in the trimsamsa of Venus, she will be full of virtues. If the Moon or the Lagna, whichever is stronger, be in Sagittarius or Pisces in the trimsamsa of Mars, she will be maid servant, in the trimsamsa of Saturn she will be enamoured of persons other than her husband. In the trimsamsa of Jupiter she will possess many good qualities, in the trimsamsa of Saturn she will have little desire for sexual intercourse, in the trimsamsa of Jupiter, she will be endowed with many good qualities, in the trimsamsa of Mercury she will be skilled in the arts, and in the trimsamsa of Venus she will be very chaste. If the Moon or the Lagna, whichever is stronger, be in the Capricorn or Aquarius, in the trimsamsa of Mars, she will be a maid servant; in the trimsamsa of Saturn, she will be enamoured of persons other than her husband; in the trimsamsa of Jupiter, she will keep her husband under her control; in the trimsamsa of Mercury she will be unchaste and in the trimsamsa of Venus she will be issueless and poor. If the Moon or the Lagna, whichever is stronger, be in Leo, in the trimsamsa of Mars she will be a wicked wife; in the trimsamsa of Saturn she will be without any character; in the trimsamsa of Jupiter she will be wife of king or landlord; in the trimsamsa of Mercury she will be masculine in her behaviour and in the trimsamsa of Venus she will have attachment for a person other than her husband.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [
+    "aries",
+    "taurus",
+    "gemini",
+    "cancer",
+    "leo",
+    "virgo",
+    "libra",
+    "scorpio",
+    "sagittarius",
+    "capricorn",
+    "aquarius",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "marriage",
+    "family",
+    "children",
+    "property",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_011_009",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 11,
+    "v": "9"
+   },
+   "chapter_title": "Female Horoscopy",
+   "subject": "The elder brother of the husband, the mother-in-law, father-in-law and…",
+   "statement_type": "effect",
+   "source_text": "The elder brother of the husband, the mother-in-law, father-in-law and younger brother will die (soon after the marriage), if the girl is born in Jyestha, Ashlesha, Moola and Vishakha nakshatras respectively. The girls born in Chitra, Ardra, Satabhisha, Jyestha, Moola, Kritika or Pushyami nakshatras will become, barrens, widows, mothers whose children do not survive, cast away by husbands or poor.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "marriage",
+    "relationships",
+    "family",
+    "children",
+    "legal"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_011_010",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 11,
+    "v": "10"
+   },
+   "chapter_title": "Female Horoscopy",
+   "subject": "If the Moon, lords of the Ascendant, the 7th and…",
+   "statement_type": "effect",
+   "source_text": "If the Moon, lords of the Ascendant, the 7th and the 9th house associated with benefics be posited In good houses and be of brilliant rays (not eclipsed), the woman concerned will be held in high esteem by her relations. She will do many good deeds, will be very pretty and be prosperous. She will please her husband, bear good sons and be virtuous in her disposition, the period of this happy life with depending on the strength derived by the eighth house from benefics through association or aspect.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7,
+    8,
+    9
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "marriage",
+    "relationships",
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_011_011",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 11,
+    "v": "11"
+   },
+   "chapter_title": "Female Horoscopy",
+   "subject": "If a woman's menses commences when the Moon is in…",
+   "statement_type": "rule",
+   "source_text": "If a woman's menses commences when the Moon is in an Anupachaya house (1, 2. 4, 5, 7, 8, 9 and 12) and is aspected by Mars, they (menses) become favourable to conception and not otherwise. The husband should sow the seed when the Moon occupies an Upachaya house (3, 6, 10, 11) in respect of the female's nativity and is aspected by Jupiter. This is to be done at an auspicious Lagna with many good points in its favour and unconnected with (Parva) and other objectionable period of time. Thus ends the eleventh chapter on \"Women Horoscopy\" in Phaladeepika composed by Mantreswara.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon",
+    "mars",
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_001",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "1"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "The native will assuredly be blessed with children as an…",
+   "statement_type": "effect",
+   "source_text": "The native will assuredly be blessed with children as an effect of any of the following planetary dispositions: (1) If Jupiter and lords of the 5th with reference to the Lagna and the Moon be well placed and the 5th house has the aspect of a benefic planet or a planet owning an auspicious house (i.e. other than the 6th. 8th or 12th). or (2) If the lords of the Lagna and the 5th house are placed together in a house or have mutual benefic aspect and have interchanged positions amongst themselves.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    12
+   ],
+   "planets": [
+    "moon",
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_002",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "2"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "The native will have no issue in the following circum…",
+   "statement_type": "effect",
+   "source_text": "The native will have no issue in the following circum stances: (1) When the 5th house reclined from Lagna, the Moon and Jupiter are associated with or aspected by malefics without any benefic association or aspect. (2) When the above houses are hemmed in between malefics. (3) When the lords of these houses are in 6th, 8th or 12th.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    6,
+    8
+   ],
+   "planets": [
+    "moon",
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_003",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "3"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "If a malefic lord of the 5th house, occupies it.",
+   "statement_type": "effect",
+   "source_text": "If a malefic lord of the 5th house, occupies it. the native will be blessed with children. When the 5th house is occupied by a malefic, the person concerned will have sons in plenty. If a benefic lord of the 5th house occupies his own house or be in his sign of exaltation in that house, there will be loss of children. The signs Scorpio, Leo and Virgo when they represent the 5th house are termed as childless signs and will give a limited number of children and that also after a long interval.",
+   "commentary_text": "Notes: We find it difficult to believe that a benefic planet as lord of the 5th will destroy the progeny when he happens to occupy his own house. According to Shri Gopesh Kumar Ojha that if a benefic lord of the 5th occupies the 5th alongwith a malefic, there is loss of children. Even this has not been found correct in our experience. Please see in this connection the following horoscope. Here the 5th lord Venus is a benefic. He occupies his own house with Mars and Moon (waning) both malefics. The native is blessed with children.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [],
+   "signs": [
+    "leo",
+    "virgo",
+    "scorpio"
+   ],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_004",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "4"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "The native will have a child late to life after…",
+   "statement_type": "effect",
+   "source_text": "The native will have a child late to life after a great effect under the following circumstances: (1) When the Sun be in the 5th in a childless sign and Saturn and Mars be in the 8th and the Ascendant respectively. (2) When the 5th house falls in a childless sign and Saturn, Jupiter, and Mars be to the Ascendant, the 8th and 12th respectively. (3) When there be the Moon in the 11th, a malefic the 5th from Jupiter be occupied by a malefic and the several planets occupy the Ascendant. (2) When the 5th house falls in a childless sign and Saturn. Jupiter, and Mars be in the Ascendant, the 8th and 12th respectively. (3) When there be the Moon in the 11th. a malefic in the 5th from Jupiter be occupied by a malefic and the several planets occupy the Ascendant.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    11
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "jupiter",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_005",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "5"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "The native will have children after second marriage if Mars…",
+   "statement_type": "effect",
+   "source_text": "The native will have children after second marriage if Mars or Venus alone occupies the 5th house identical with Cancer. Saturn alone in Cancer in the 5th house gives many sons. Mercury alone in Cancer in the 5th house gives very few sons. The Moon alone in his own sign in the 5th house gives a limited number of sons. Jupiter singly in his sign of exaltation gives many daughters.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [
+    "cancer"
+   ],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_006",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "6"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "The following four planetary combinations led to the extinction of…",
+   "statement_type": "rule",
+   "source_text": "The following four planetary combinations led to the extinction of the family:— (1) A malefic in the 4th, Venus in the 7th and the Moon in the 10th. (2) Malefics in the Ascendant, the 5th, 8th and 12th. (3) Mercury and Venus in the 7th, Jupiter in the 5th and malefics in the 4th. (4) The Moon in the 5th and malefics in the Ascendant, the 8th and 12th.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon",
+    "mercury",
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_007",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "7"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "If the malefics occupy the Ascendant, the lord of the…",
+   "statement_type": "effect",
+   "source_text": "If the malefics occupy the Ascendant, the lord of the Ascendant be in the 5th. the lord of the 5th in the 3rd and the Moon in the 4th, the native will be devoid of any issue. Should the Moon occupy the 5th house in an odd sign or an odd navamsa and be aspected by the Sun. the native will either be issuless or will be distressed on account of issues.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3,
+    5
+   ],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children",
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_008",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "8"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "The native will have a son by adoption under the…",
+   "statement_type": "effect",
+   "source_text": "The native will have a son by adoption under the following planetary dispositions:— (1) If the 5th house be identical with Gemini. Virgo, Capricorn or Aquarius and be occupied or aspected by Saturn or Mandi. (2) If the lord of the 5th house be weak and be in no way connected with the lords of the Ascendant and the 7th.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [
+    "gemini",
+    "virgo",
+    "capricorn",
+    "aquarius"
+   ],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_009",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "9"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "The native will have to suffer loss of children in…",
+   "statement_type": "effect",
+   "source_text": "The native will have to suffer loss of children in the following circumstances:— (1) If the lord of the 5th be in his sign of debilitation or in an inimical sign or be associated with any of the lords of the 6th, 8th or 12th. (2) The lord of the 5th is in the 5th without receiving any benefic aspect.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    6,
+    8,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_010",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "10"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "If the lord of the 5th house.",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 5th house. Jupiter. Mars and the Sun (they may be anywhere) are posited in male navamsas, the native will be blessed with many sons. So say the sages. The nature good or otherwise of the sons will depend on the strength of the 5th house.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "sun",
+    "mars",
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_011",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "11"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "If the 5th house or its lord be in a…",
+   "statement_type": "effect",
+   "source_text": "If the 5th house or its lord be in a male sign or navamsa or be associated with and aspected by male planets, the native will have all male issues. There will be birth of daughter if the 5th or its lord be in a female sign or navamsa or be associated with or aspected by female planets.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_012",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "12"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "Conception may take place when the Sun and Venus in…",
+   "statement_type": "rule",
+   "source_text": "Conception may take place when the Sun and Venus in a male's nativity and Mars and Venus in the case of a female's nativity are vested with adequate strength and pass their signs or navamsas identical with an upachaya house.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "mars",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_013",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "13"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "The number of issues is to be ascertained by examining…",
+   "statement_type": "rule",
+   "source_text": "The number of issues is to be ascertained by examining the number of planets in the 5th house and at the sometime that are not (1) inimical (2) in their sign of debilitation and (3) in inimical navamsa. The same could also be ascertained by study of the number of planets similarly situated but in conjunction with the lord of the 5th house. The study of benefic dots of planets in the 5th house from Jupiter or the navamsa occupied by the Sun, also enables one to guess the number of issues. ln this verse is explained the method of ascertaining female and male nativities whettor they are physically capable of producing children.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "sun",
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_014",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "14"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "In the case of a female nativity add the longitudes…",
+   "statement_type": "effect",
+   "source_text": "In the case of a female nativity add the longitudes (spast) of the Moon, Mars and Jupiter. If the result comes to an even sign and even navamsa, the strength of fecundity in the female for producing issues is assured. If it is mixed (i.e. sign male and navamsa female or vice versa), she will be able to produce children after great effort. In the case of a male nativity if the sum total of the longitudes of the Sun, Venus and Jupiter denotes an odd sign and an odd navamsa, it is Indicative of the strong physical capacity of the male to produce children and in case one of the two (sign and navamsa) be even, the result will be mixed.",
+   "commentary_text": "Notes — If in the case of female nativity the sum total denotes odd sign and odd navamsa, and in a male's nativity the result signifies even sign and even navamsa, their physical capacity to produce children will be almost nil or very weak.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_015",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "15"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "Subtract five times the longitude of the Sun from five…",
+   "statement_type": "effect",
+   "source_text": "Subtract five times the longitude of the Sun from five times the longitude of the Moon. If the Tithi represented by the result be an auspicious one in the bright half of the lunar month, the native will definitely have progeny without much effort. But if the resulting Tithi be one of the dark half of the month, the effect will be taken to be negative. It is by close examination of the Tithi-whether it is auspicious or is auspicious in both the Pakshas — bright and dark — that one has to ascertain whether the native will have issues or not. During an Amavasya, a Chidra Tithi, the Vishti karana or any of the Sthlra karanas, there will be no Issue at all.",
+   "commentary_text": "Notes—The Chidra Tithis are (1) Chaturthi, (2) Shasti, (3) Ashtami, (4) Navami, (5) Dwadashi and (6) Chaturdashi. These days are generally avoided for any auspicious function. There are 11 karanas distributed over the 30 Tithis of the lunar month at the rate of 2 karanas for each Tithi. The four of these (1) Chatuspada, (2) Nagava. (3) Kirnstugne and (4) Sakune are called Sthira karanas and are so named as they permanently hold two over the four half Tithis commencing from the second half of Krishna Paksha Chaturdashi. The other seven viz.. (1) Bava (2) Balava, (3) Kailava, (4) Tatthila, (5) Garaya, (6) Vaniya and (7) Vishta or Bhadra are called Char or movable karanas and occur In 8 cycles to preside over the remaining 56 half — to this of the lunar month beginning the later half of Shukla paksha prathama. Remedial Measures",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_016",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "16-18"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "Should, however, the result happen to be one of the…",
+   "statement_type": "effect",
+   "source_text": "Should, however, the result happen to be one of the Chidra Tithis, the Vlshtl Karana or a Sthir Karana, the remedial measure to worship lord Krishna by recitation of Purusha Sukta Mantras to ward off the barrenness threatening the faimty. If the resultant Tlthl comes out to be Shastl, the native ought to offer prayers to God Subramanya. If it be Chaturthi the lord of the Serpents has to be appeased. If It be navami, the recitation of Ramayana and listening to Ramayana is the remedy. If it is Ashtami, the Sravana Vrata by fasting has to be observed. If it be Chaturdasi the native should worship God Rudra (Shiva) by Rudraparayana. If the Tithi be Dwadashi he should appease the gods by feeding the needy. If it be Amavasya or Poornamasi the Manes have to be propitiated. These measures are absolutely essential to be observed with greater care and attention when the Tithi happens to be one among the last five, namely after Krishna paksha Dasami. Generally, In the dark half of a month to which so ever of the three division a Tithi may belong, worship ought to be resorted to: the particular deity to be propitiated being Nagaraja in the first division, namely l-5Tlthi, Skanda in the second (next five Tithis i.e. 6-10) and Hari in the third or last five.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_019",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "19"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "If in any nativity, the lord of the 5th house…",
+   "statement_type": "effect",
+   "source_text": "If in any nativity, the lord of the 5th house be in his inimical or sign of debilitation, be combust or be posited in 6th, 8th or 12th house there is no possibility of native getting an issue. If the planet in the 5th house be in his inimical sign or sign of debilitation or be the lord of the 6th, 8th or 12th. childlessness will be the definite consequence. He ought to divine the source of the same by an examination of the particular deity, tree and animal represented by the sign occupied by the planet.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    6,
+    8,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_020",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "20-22"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "If the obstacle causing planet is the Sun, the person…",
+   "statement_type": "effect",
+   "source_text": "If the obstacle causing planet is the Sun, the person concerned will be sonless due to disrespect shown to God Shiva and Garuda and the consequent curse of the Manes. If such a planet be the Moon, it will be due to displeasure and anger of the mother, Sumangli or other respectful woman owing to her feelings having been hurt. If the planet concerned be Mars, tt will be due to some fault due to the village deity, to God Kartikeya, to an enemy or one's Dayadins. In the case of Mercury, the sonlessness will be due to crimes of youngester or to the killing of spawns (eggs of fishes and similar creatures), or the displeasure of God Vishnu. If the cause of sonlessness be due to Jupiter, it will be due to harm caused to the hereditary Brahma family priest or the destruction of a tree full of fruits. If the childlessness causing be Venus, it will be due to cutting of a tree full of flowers or harm to a virtuous woman or to the cows or a sinful deed to people that ought to be revered. If Saturn be the planet responsible for causing childlessness, it will be due to the destruction of an Aswatha or Peepal tree or on account of wrath of yama or through departed spirits, goblins and the like. If Rahu should occupy the 5th house or be associated with the lord of that house, it will be due to the curse of a serpent. In the case of Ketu, it will be owing to the curse of a serpent. In the case of Ketu, it will be owing to the curse of a Brahmin. If Mandi be the cause of obstruction, it will be due to the curse of departed spirits. If Venus and the Moon in conjunction with Mandi should cause childlessness, it will be on account of the killing of a woman or a cow. If Jupiter or Ketu in conjuction with Mandi be in the 5th house, the sonlessness will be due to the killing of a Brahmin.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "children",
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_023",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "23"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "The sins accured by one's actions in many previous births…",
+   "statement_type": "rule",
+   "source_text": "The sins accured by one's actions in many previous births have been described in nativity which lead to childlessness and to ward off which and to secure a son, the learned in Astrology have recommended particular Japs, Charities and such other good action prescribed for several planets.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "family",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_024",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "24"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "A holy bath in Rameshwaram, engaging oneself in reciting holy…",
+   "statement_type": "rule",
+   "source_text": "A holy bath in Rameshwaram, engaging oneself in reciting holy scriptures, worhsip of God Shiva, observation of holy austerities with reference to (propitiate) God Vishnu, Charities, ceremonies in honour of departed souls, installation of the serpent deity — these are various remedial measures recommended by which one can be blessed with sons (children).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "family",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_025",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "25"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "The birth of a son should possibly take place in…",
+   "statement_type": "rule",
+   "source_text": "The birth of a son should possibly take place in the dasha or antar dasha of any of the following planets:- (1) The lord of the ascendent, (2) the lord of the 7th house, (3) the lord of the 5th house, (4) Jupiter, (5) the planet aspecting the 5th house, (6) the planet occupying the 5th house. When Jupiter passes through in transit the triangular sign to the sign occupied by the lord of the 5th or yama kantaka, birth of a son may also be expected.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    7
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_026",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "26"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "The birth of a son is likely to take place,…",
+   "statement_type": "rule",
+   "source_text": "The birth of a son is likely to take place, when the lord of the ascendant during his transit (1) gets into conjunction with the lord of the 5th house, (2) passes through his sign of exaltation or (3) occupies his own sign passing through in his transit of the ascendant through the 5th house or the sign occupied by the lord of the 5th is also an opportune period for the birth of children.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_027",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "27"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "Add the longitudes of (1) the lord of the ascendant,…",
+   "statement_type": "rule",
+   "source_text": "Add the longitudes of (1) the lord of the ascendant, (2) the lord of the 7th house, and (3) the lord of the 5th house. During the course of the major period represented by the owner of the nakshatra resulting from the sum total of the longitudes of the above plantes and in the sub-period of any of the following planets will the birth of a son (children) take place— (1) The planet occupying the 5th house, (2) the planet aspecting the 5th house and (3) the lord of the 5th.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    7
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_028",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "28"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "Find out which amongst the (1) lord of the 5th…",
+   "statement_type": "rule",
+   "source_text": "Find out which amongst the (1) lord of the 5th house, (2) the lord of the sign occupied by the lord of the 5th house and (3) the lord of the navamsa of the lord of the 5th house (4) the lord of the sign occupied by jupiter and (5) the lord of the navamsa occupied by Jupiter is a strong planet. The birth of a son (children) may be expected in the major or sub-period of this strong planet.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_029",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "29"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "Find out the sign of 5th from Jupiter and the…",
+   "statement_type": "effect",
+   "source_text": "Find out the sign of 5th from Jupiter and the sign and navamsa of its lord. When Jupiter in transit is triangular to that sign or navamsa, the birth of a son (children) may be predicted. According ta other authorities on the subject, a learned man ought to investigate indications of the birth of children from the positions of the planet at the time of the birth of the native.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "family",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_030",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "30"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "Find out the lord of the nakshatra occupied by the…",
+   "statement_type": "rule",
+   "source_text": "Find out the lord of the nakshatra occupied by the Moon and that of the 5th from it. Add the longitudes of the two plantes. When Jupiter passes in transit through the sign represented by this result or through one of its triangular ones, the birth of a son is possible.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "moon",
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_031",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "31"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "The birth of a son (child) is likely to take…",
+   "statement_type": "rule",
+   "source_text": "The birth of a son (child) is likely to take place when the Sun In his transit passes the third sign representing the Nisheka Lagna or transits a sign triangular to the Adhana Lagna.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_032",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "32"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "If the birth of a son takes place In a…",
+   "statement_type": "effect",
+   "source_text": "If the birth of a son takes place In a Lagna which is 5th or 9th to the Adhana, it should be understood that such a birth Is due to virtuous deeds performed in the previous births. If the Adhana Lagna is occupied or aspected by benefics, the person born will be longlived, wealthy and happy.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    9
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_033",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "33"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "Find out the exact Dwadasamsa of the Mars at the…",
+   "statement_type": "rule",
+   "source_text": "Find out the exact Dwadasamsa of the Mars at the time of Adhana and the sign in which he was posited (count from Aries or from this sign as many signs as the number represented by Dwadasamsa in question). When Moon Is In the sign so found in the month of delivery, the birth of the child to the womb may be protected.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon",
+    "mars"
+   ],
+   "signs": [
+    "aries"
+   ],
+   "groups": [],
+   "domains": [
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_012_034",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 12,
+    "v": "34"
+   },
+   "chapter_title": "Birth of children (the 5th house)",
+   "subject": "The prediction should be made from the consideration of the…",
+   "statement_type": "rule",
+   "source_text": "The prediction should be made from the consideration of the positions of the serveral planets with reference to the Moon and the Lagna at the time of a query, adoption of a son. investiture of sacred thread, the gift of a girl, the first maturity or the time of conception, as he would if a birth had taken place at the time. Thus ends the twelfth chapter on \"Progeny \"in Phaladeeplka composed by Mantreswara.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 """FastAPI routes for offline place search and timezone lookup."""
 
-from typing import List, Optional
+from typing import List, Literal, Optional
 from fastapi import APIRouter, Query, HTTPException, Depends
 
 from src.storage.places_db import PlacesDatabase, get_default_places_db_path
@@ -17,11 +17,12 @@ def get_places_db() -> PlacesDatabase:
 def search_places(
     q: str = Query(..., min_length=2, description="Place search query (e.g. 'Kolkata', 'New York')"),
     limit: int = Query(20, ge=1, le=100, description="Max results"),
+    mode: Literal["auto", "local", "online"] = Query("auto", description="Search mode: auto (hybrid), local (offline DB), or online (Photon)"),
     db: PlacesDatabase = Depends(get_places_db),
 ):
-    """Searches offline GeoNames database for cities (pop > 1000)."""
+    """Searches places using offline GeoNames database, online Photon geocoder, or hybrid auto mode."""
     try:
-        return db.search_places(query=q, limit=limit)
+        return db.search_places(query=q, limit=limit, mode=mode)
     except FileNotFoundError as e:
         raise HTTPException(status_code=503, detail=str(e))
 

@@ -1,0 +1,4680 @@
+{
+ "meta": {
+  "book": "Phaladeepika",
+  "schema_version": "2.0",
+  "part": "ch13-17",
+  "chapters": [
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "source_pdf": "Mantreswara_s__Phaladeeplka_.pdf (English translation, commentary and annotation by Dr. G. S. Kapoor)",
+  "verse_numbering": "Verse numbers as printed in the Kapoor translation (ranges like '1-4' kept; unnumbered gaps merged into the preceding verse). v '0' = chapter introduction.",
+  "text_policy": "source_text = translator's verse text verbatim (whitespace collapsed, OCR typos kept). commentary_text = Kapoor notes and quotations from other authorities, kept separate and NOT part of the Phaladeepika verse.",
+  "confidence_values": {
+   "auto": "text verbatim; houses/planets/signs/domains/statement_type tagged by script, not human-reviewed",
+   "clear": "human-reviewed"
+  },
+  "entry_count": 141
+ },
+ "entries": [
+  {
+   "id": "PD_V_013_001",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "1"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "The first thing to be considered after the birth of…",
+   "statement_type": "rule",
+   "source_text": "The first thing to be considered after the birth of the child is the examination of his longevity. The other effects should be judged later. If the nativity indicates some merits like Raja Yoga etc., their effects should be assessed in consultation with those who are proficient in the knowledge of Astrology.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "children",
+    "health",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_002",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "2"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "There is difference of opinion about the actual time of…",
+   "statement_type": "rule",
+   "source_text": "There is difference of opinion about the actual time of birth of the child. The various views are — (1) The time of birth is that when the head (of the infant) emerges. (2) The time of birth is that when the body of the infant emerges and touches the ground. (3) The time of birth is that when the body of the infant is completed, separated from the mother's womb.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_003",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "3"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "In the case of human beings, it is not possible…",
+   "statement_type": "rule",
+   "source_text": "In the case of human beings, it is not possible to determine the longevity of a child within the first twelve years. Even if the nativity shows good longevity, the child meets his death owing to the sinful actions of the parents (during this or previous births).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_004",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "4"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "If the child dies within the first four year it…",
+   "statement_type": "effect",
+   "source_text": "If the child dies within the first four year it will be due to the mother's sins. Death taking place between four to eight year will be due to the sins of the father. If the death takes place between eight and twelve years, it will be due to the native's own sinful actions in the previous births.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "health",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_005",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "5"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "With a view to escape from the evil effects described…",
+   "statement_type": "rule",
+   "source_text": "With a view to escape from the evil effects described above the father should resort to remedial measures mentioned below to promote the longevity of the child and for his protection. The father should arrange for the performance of religious rites preceded by the incantations of mantras and offerings of oblations by the pouring of ghee etc., in the holy fire on every, birth day of the child (according to lunar month) till the 12th year. This should be suppplemented by appropriate medical treatment where necessary.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "health",
+    "spirituality"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_006",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "6"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "The first eight year's period of a man's life is…",
+   "statement_type": "definition",
+   "source_text": "The first eight year's period of a man's life is treated as Balarishta. Thus that afflict him till the 20th year are said to be due to Yogarishta (evils produced by planetary dispositions). When the longevity extends to 32, it is called alpayus or short life. It is called Madhyamayus or middle age when the span of life extends to 70 years. It is Poornayus when the period of life extends to 100 years.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_007",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "7"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "A hundred years is generally recognised as the span of…",
+   "statement_type": "rule",
+   "source_text": "A hundred years is generally recognised as the span of life for human beings. The division of this period Into three portions constitutes respectively the Alpayu, Madhyamayu and Poornayu and this is recognised universally.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_008",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "8"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "If the birth occurs in the evil yogas - Dinamrityu,…",
+   "statement_type": "effect",
+   "source_text": "If the birth occurs in the evil yogas - Dinamrityu, Dinaroga or Vishaghatikala, the child will die immediately after birth.",
+   "commentary_text": "Notes— Described below are the Dinamrityu, Dinaroga and Vishagatikala Yogas. Dina mrityu— There is this yoga when the birth is during the day in the first quarter of Dhanishta and hasta, in the 2nd quarter of Uttarabhadra and Ashlesha, and the fourth quarter of Bharani and Moola. These yogas do not cause any evil effect if the birth is during the night. Dinaroga — There is this yoga when the birth occurs during the day in the first quarter of Ashlesha and Uttarabhadra, in the second quarter of Bharani and Moola, in the third quarter of Uttaraphalguni and Sravana and in the fourth quarter of Swati and Mrigashira. These yogas will cause no evil effects if the birth occurs during the night. Vishagatikala — Every nakshatra has ghatikas of Vishagatikala as under — Aswin 50-54, Bharani 24-28, Krittika 30-34, Rohini 40-44, Mrigashira 14- 18, Aridra 21-25, Punarvasu 30-34, Pushyami 20-24, Ashlesha 32-36, Makha 30- 34, Poorvaphalguni 20-24, Uttaraphalguni 18-22, Hasta 21-25, Chlttra 20-24, Swati 14-18, Visakha 14-18., Anuradha 10-14, Jyestha 14-18, Mcx)la 56-60, Poorvashada 24-281 Uttarashada 20-24, Saravana 10-14, Dhanista 10-14, Shatabhlsha 18-22, Poorvabhadra 16-20, Uttarabhadra 24-28 and Revati 30-34. If the birth occurs in the first quarter of Pushyami, Poorvashada and Chittra, the father of the native dies. If it be in the second quarter, the mother dies. The child will himself die if the birth takes place in the third quarter. The maternal uncle will die if the birth be in the fourth quarter of these nakshatra. If the Ascendant is not connected with benefic planets and birth takes place in Moola or Ashlesha nakshatras the results will be as follows:— Moola first Ashlesha fourth Death of the quarter quarter father Moola second Ashlesha third Death of the quarter quarter mother Moola third Ashlesha Extinction of quarter second quarter the family Moola fourth Ashlesha first Wealthy and quarter quarter prosperous.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_009",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "9"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "If the birth takes place at the time of Sandhi…",
+   "statement_type": "definition",
+   "source_text": "If the birth takes place at the time of Sandhi (junction) of the signs and if the signs be not aspected by or associated with benefics the child born dies soon after birth. If the birth occurs in Gandanta the death takes place either of the parents or the native himself. If, however, the native survives he becomes splendourous like a king (The sandhis between Pisces and Aries, Cancer and Leo and Scorpio and Sagittarius are called gandanta). The person, who is born in Sandhi associated with or aspected by malefics will not see Sunrise. The same result may be expected if the Moon at birth attains tne fateful degree in any sign and is at the same time posited in a Kendra or the 8th house.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [
+    "aries",
+    "cancer",
+    "leo",
+    "scorpio",
+    "sagittarius",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "health",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_010",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "10"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "Jf the degrees attained by the Moon in Aries and…",
+   "statement_type": "rule",
+   "source_text": "Jf the degrees attained by the Moon in Aries and the other sign be respectively 26, 12, 13, 25, 24, 11, 26, 14, 13, 25, 5 and 12, they indicate death.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [
+    "aries"
+   ],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_011",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "11"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "The following are (also) respectively deemed as Mrityubhagas or fateful…",
+   "statement_type": "rule",
+   "source_text": "The following are (also) respectively deemed as Mrityubhagas or fateful degrees of the Lagna in the several signs from Aries onwards 8, 9, 22, 22, 25, 14, 4, 23, 18, 20, 21, and 10.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "aries"
+   ],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_012",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "12"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "The child born dies soon after birth in the following…",
+   "statement_type": "effect",
+   "source_text": "The child born dies soon after birth in the following planetary dispositions :— (1) If malefics be in the Kendra or the 8th. (2) If the Ascendant and the 8th are occupied by malefics. (3) If the Ascendant and the 7th are occupied by malefics. (4) If the Moon and the Ascendant be hemmed in between malefics. (5) If the waning Moon be posited in 6th, 8th or 12th. (6) If the waning Moon alongwith malefics occupies the 1st, 5th, 7th or the 9th house. (7) If the malefics be posited in the 7th and 8th houses. If, however, there be aspect of benefics on the Lagna, the Moon or malefics or there be benefics in Kendra, the evil effects described above do not come to pass.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    7,
+    8,
+    9
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_013",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "13"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "If the lord of the Ascendant or the lord of…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the Ascendant or the lord of the sign occupied by the Moon being weak is placed in 6th, 8th or 12th, the native survives for the number of the years as are indicated by the number of the sign (counted from Aries) in which the Lord of Lagna or the lord of the Moon sign is posited. If the lord of the Lagna decanate or the lord of the Moon decanate being weak be placed in the 6th, 8th or 12th, the number of the sign in which such lord is posited will indicate the number of days of the survival of the child. If the lord of the Lagna Navamsa or the lord of the Moon Navamsa being weak be placed in 6th, 8th or. 12th, the sign of the Lagna Navamsa or the Moon Navamsa will indicate the number of days of the survival of the native. After carefully taking into account which of the above planetary dispositions are more predominant and after considering the nature of the malefics occupying the 5th and 8th house from the Lagna, a final decision should be taken about the longevity of the native.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    6,
+    8,
+    12
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [
+    "aries"
+   ],
+   "groups": [],
+   "domains": [
+    "children",
+    "health",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_014",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "14"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "Note the following 3 pairs (A) the decanate signs of…",
+   "statement_type": "rule",
+   "source_text": "Note the following 3 pairs (A) the decanate signs of the Lagna and the Moon. (B) the Navamsa signs of the lord of the Lagna and lord of the sign occupied by the Moon and (C) the Dwadasasma signs of the lord of the Lagna and of the lord of the 8th house. The life of the child should be pronounced as Deergha, Madhya and Alpa according as (a) when one of the signs in the said 3 pairs is a moveable sign and the other is a moveable fixed or dual sign, (b) when one of the signs is fixed and the other is a dual, moveable or fixed sign and (c) when one of the signs is a dual sign and the other is a fixed, dual or moveable sign respectively. A Lagna Decanate sign Moon Decanate sign B Sign of the Lagna Sign of the Moon's Navamsa Navamsa C Dwadasamsa sign of the Dwadasamsa sign of lord of the Lagna. the lord of 8th. A Moveable Moveable Deergha Moveable Fixed Madhya Moveable Dual Alpa B Fixed Dual Deergha fixed moveable Madhya fixed fixed Alpa C Dual Fixed Deergha Dual Dual Madhya Dual Moveable Alpa",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_015",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "15"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "If the lord of the Lagna and all the benefics…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the Lagna and all the benefics be in Kendra the native will have Deerghayu If they be in Panphara house the native will have Madhyayu. If they be in Apoklima house, the native will have Alpayu. If the lord of the 8th house and all malefics be posited in Kendra house the native will have Alphyu. If they be posited in Panaphara house, the native will have Madhyayu. If they be posited in Apoklima house, the native will enjoy Deerghayu. Find out if the following 3 pairs of planets are mutualy friends, neutrals or enemies:— (a) The lord of the sign in which the Moon is posited and the lord of the 8th house from the Moon sign. (b) The lord of the Lagna and the lord of the 8th house. (c) The lord of the Lagna and the Sun. The native will enjoy Deerghayu if they are mutually friends. He will have Madhyayu if they are mutually neutrals and will have Alpayu if they are mutually enemies.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_016",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "16"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "The native will be longlived (enjoy Deerghayu) if — (1)…",
+   "statement_type": "effect",
+   "source_text": "The native will be longlived (enjoy Deerghayu) if — (1) The lord of the Lagna be stronger than the lord of the 8th house, (2) The lord of the rising Navamsa be stronger than the lord of the 8th from Navamsa Lagna, (3) If the lord of the sign occupied by the Moon be stronger than the lord of the 8th from the Moon, (4) If the lord of the Moon's Navamsa be stronger than Ihe lord of the 8th from it. If otherwise, the reverse will be the result.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_017",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "17"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "If the lord of the 8th house endowed with greater…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 8th house endowed with greater strength than the lord of the lagna, be posited in Kendra and malefics occupy the 8th and the 12th, the native will be shortlived even if he gets medicum life or prolog his life to the full period, his life will be the vicissitudes of happiness and misery.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_018",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "18"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "Add the longitudes of the Sun, the Moon, Jupiter and…",
+   "statement_type": "effect",
+   "source_text": "Add the longitudes of the Sun, the Moon, Jupiter and Saturn. For example the following are the longitudes given in a horoscope. Sun - 7-26, Moon - 11-20, Jupiter - 6-14, Saturn - 0-17, 26 or 2-7 that 7 degrees of Gemini. If the native has alpayu the end of his life will come when Saturn in transit reaches the first cycle of 7 degrees of Gemini.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "jupiter",
+    "saturn"
+   ],
+   "signs": [
+    "gemini"
+   ],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_019",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "19"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "If the lord of the Lagna be associated with a…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the Lagna be associated with a maleifc and be eclipsed by the Sun's rays, or be in his sign of debilitation or in an inimical sign, the death of the native will have to be pronounced, when the same lord in his transit happens to occupy the 6th, 8th or 12th or the Lagna or be some how connected with it. The same event may also be deduced from the Navamsa Lagna, the decanate Lagna or the sign in which the Moon be posited.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8,
+    12
+   ],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_020",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "20"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "If the Moon, the lord of the sign occupied by…",
+   "statement_type": "effect",
+   "source_text": "If the Moon, the lord of the sign occupied by her and the lord of the Lagna be all well placed by being associated with or aspected by benefics and passed many points of strength, the birth at that time should be treated very auspicious and will make* the native happy in every way.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_021",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "21"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "If the lord of the Lagna possesses great strength and…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the Lagna possesses great strength and be unaspected by (or associated with) malefics and be aspected by (or associated with) benefics, occupies a kendra house, the death is warded off and the native secures a long life with good qualities, wealth and an illusttrious or powerful sovereignty",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_022",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "22"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "If Jupiter, the Minister of Gods, possessed of great strength…",
+   "statement_type": "rule",
+   "source_text": "If Jupiter, the Minister of Gods, possessed of great strength and with brilliant rays be posited in Lagna, he can singly ward off many of the evils which otherwise would be difficult to overcome, just as a humble salutation placed with all sincerity before lord Vishnu demolishes all evils.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_023",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "23"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "If the birth be in bright half of the lumar…",
+   "statement_type": "effect",
+   "source_text": "If the birth be in bright half of the lumar month (Shukla Paksha) and the Moon be posited in 1st, 4th, 5th, 7th, 9th, 10th or the 11th in Cancer, Leo, Sagittarius or Pisces Navamsa, many evils endangering life of the native are demolished and the birth becomes very auspicious.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [
+    "cancer",
+    "leo",
+    "sagittarius",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_024",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "24"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "If in any nativity, there be no malefics in kendra,…",
+   "statement_type": "effect",
+   "source_text": "If in any nativity, there be no malefics in kendra, trikona and the 8th house and the lord of Lagna and Jupiter posited in kendra, the native performs virtuous actions, enjoys all kinds of happiness and remains in good health with a life span of 100 years.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_013_025",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 13,
+    "v": "25"
+   },
+   "chapter_title": "Determination of longevity",
+   "subject": "Through the Dasas enunciated by Spripati, through Ashtakavarga, through Kalachakra…",
+   "statement_type": "effect",
+   "source_text": "Through the Dasas enunciated by Spripati, through Ashtakavarga, through Kalachakra Dasa and through the Vimsottari Dasa system, a Wiseman ought to predict the longevity of the native by following suitable rules after a correct calculation of several planetary positions, careful working and minute scrutiny. Thus ends the thirteenth chapter on \"Life Span\" in Phaladeepika composed by Mantreswara.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_000",
+   "type": "commentary",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "0"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "Chapter introduction",
+   "statement_type": "narrative",
+   "source_text": "This chapter deals with planetary dispositions about diseases, death, previous births and future births.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_001",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "1"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "All matters relating to diseases should be ascertained from (a)…",
+   "statement_type": "rule",
+   "source_text": "All matters relating to diseases should be ascertained from (a) the planets in the 6th house, (b) the planets in the 8th house (c) the planets in the 12th house, (d) the lord of the 6th house and (e) the planets associated with the lord of the 6th house. The particular disease may be predicted if the same happens to be indicated by two, three or more independent planetary dispositions.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    8,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_002",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "2"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "The Sun is the significator for following diseases and troubles…",
+   "statement_type": "rule",
+   "source_text": "The Sun is the significator for following diseases and troubles (1) bile, (2) high fever, (3) burning in the body, (4) epilepsy, (5) heart diseases, (6) eye troubles (7) stomach troubles, (8) skin diseases (9) lecorrhea, (10) danger from enemies, (11) danger from wood, fire, weapon and poison, (12) distress from wife and sons, (13) danger from thieves or quadrupeds, (14) danger from snakes (15) danger from the king, the God Yama and God Shiva.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "relationships",
+    "family",
+    "children",
+    "health",
+    "government",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_003",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "3"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "The Moon's significations in this chapter are (1) Excessive sleepiness…",
+   "statement_type": "rule",
+   "source_text": "The Moon's significations in this chapter are (1) Excessive sleepiness or sleeplessness, (2) laziess, (3) phelgmatic affliction, (4) dysentry or diarrhoea, (5) carbuncle, (6) typhoid fever, (7) danger from horned or watery animals or creatures, (8) loss of appetite, (9) indigestion (10) tastelessness, (11) trouble from women (12) jaundice, (13) impurity of blood, (14) danger from water, (15) mental fatigue (16) fear from Balagrahas, the Goddess Durga. kinnaras, the God yama, snakes, and female Yaksha.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_004",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "4"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "Mars can be the cause of following diseases and troubles…",
+   "statement_type": "rule",
+   "source_text": "Mars can be the cause of following diseases and troubles (1) Excessive thirst, (2) morbid irritation due to billious fever, (3) fear or danger from fire, poison or weapon, (4) leprosy, (5) eye trebles, (6) appendicitis, (7) epilepsy, (8) injury to the marrow, (9) itch in the body, (10) roughness of the body, (11) bodily deformities, (12) fear from the king, fire and thieves, (13) quarrels with brothers, sons or enemies, (14) fighting with the enemies, (15) diseases in the upper part of the body and (16) fear from evil spirits, gandharva and frightful demon.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "children",
+    "health",
+    "government",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_005",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "5"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "Mercury is concerned with the following diseases and troubles (1)…",
+   "statement_type": "rule",
+   "source_text": "Mercury is concerned with the following diseases and troubles (1) mental confusion (2) harsh speech or trouble in vocal organs, (3) eye troubles, (4) diseases of the throat, (5) trouble in the nose or nasal affliction, (6) fever caused by imbalance of the three humours — wind, bile and phlagm, (7) ill effects from poisoning (like food poisoning), (8) skin diseases, (9) jaundice, (10) itchning and bad dreams, (11) fear from fire. (12) hard labour, (13) diseases or evil caused by gandharvas etc.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_006",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "6"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "Jupiter is responsible for the following diseases and troubles (1)…",
+   "statement_type": "effect",
+   "source_text": "Jupiter is responsible for the following diseases and troubles (1) Appendicitis, (2) fever due to infection in intestines, (3) fainting, (4) diseases of the ear, (5) troubles in connection with temple matters, (6) Distress due to curse of Brahmin (7) troubles due to hoarded wealth, (8) oppression caused by Vidyadhara, Yakhsa, kinnaras, Gods, Serpents etc. (9) Punishment due to show of disrespect to preceptor, respected and elderly persona and deviation from duty towards them. This is suffered during the Antar Dasa of Jupiter. This is so determined by the Divine.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "health",
+    "legal",
+    "spirituality",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_007",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "7"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "The diseases and troubles caused by Venus are as follows-(1)…",
+   "statement_type": "rule",
+   "source_text": "The diseases and troubles caused by Venus are as follows-(1) Pale complexion due to Anaemia, (2) Eye troubles, urinary obstruction, diabetes, diseases of the generative organs due to imbalance of phlegm and wind, (4) lack of vitality, (5) inability to have sexual inter course (impotency), (6) Pale complexion, lack of lustre and weakness due to excessive indulgence in sexual intercourse, (7) rickets, (8) fear from witches, female ghosts and female deities (9) break in friendship with dear friends.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "health",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_008",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "8"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "Saturn is likely to be the cause of the following…",
+   "statement_type": "rule",
+   "source_text": "Saturn is likely to be the cause of the following diseases and troubles (1) diseases caused by wind and phelgm, (2) Pain in the legs or becoming lame, (3) fatigue due to excessive labour, (4) mental aberration, (5) Stomach ache, (6) Excessive heat in the body, (7) troubles from servants, (8) distress due to wife and children, (9) injury to some part of the body, (10) mental anguish (11) oppression by ignominious goblin and the like, (12) injury from a blow from a piece of wood or stone (13) misfortune.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "children",
+    "health",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_009",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "9"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "The diseases and troubles attributed to Rahu are as follows…",
+   "statement_type": "rule",
+   "source_text": "The diseases and troubles attributed to Rahu are as follows : (1) Heart diseases, (2) theart of burning, (3) leprosy, (4) abarration of mind, (4) diseases caused by poisoning, (5) pain in the legs or injury, (6) distress from wife and children or distress caused on their account, (7) trouble from goblins, serpents or enemies. Ketu is the cause of (1) Trouble through dispute with Brahmins and Kshatriyas. The troubles due to Gulik are (1) fear from seeing dead bodies (2) poison, (3) bodily pain, (4) sorrow due to the death of a near relation, (5) fear from evil spirits.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "relationships",
+    "family",
+    "children",
+    "health",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_010",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "10"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "If the Moon and the Sun occupied the 2nd and…",
+   "statement_type": "effect",
+   "source_text": "If the Moon and the Sun occupied the 2nd and 12th houses associated with or aspected by Mars and Saturn, the native will suffer from eye diseases.",
+   "commentary_text": "Notes - If the planetary disposition described above is concerned with the 12th house, the left eye will be affected. Similarly if any amongst the Sun and the Moon is posited in the 2nd or the 12th house and is aspected by Saturn or Mars, such Sun or Moon is in the 2nd house, the right eye will get afflicted. The left eye will be adversely affected if their disposition be in the 12th house. If the Sun be in the 2nd aspected by or associated with Mars or Saturn and the Moon be in the 12th aspected by or associated with Mars or Saturn, both the eyes will get afflicted and may even make the native blind. If the 3rd and 11th houses and Jupiter be associated with or aspected by Mars or Saturn, the native will suffer from diseases of the ears. The native will suffer from stomach ache if the Mars be posited in the 5th house and be associated with the lord of the 6th or the 8th house. Rectal disease, will be caused to the native if the lords of the 6th or the 8th house be posited in the 7th with a malefic or the lord of the 6th be in the 8th alongwith a malefic. Venus under the above condition will make the native suffer from a disease in the private parts (veneral diseases).",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2,
+    12
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_011",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "11"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "If the 6th or 8th house be occupied by the…",
+   "statement_type": "effect",
+   "source_text": "If the 6th or 8th house be occupied by the Sun, there would be fear of fever, if by Mars or Ketu, the danger will be from injury or ulcer; if by Venus, it will be through a disease in the private parts, if Jupiter should occupy the 6th or the 8th house, the native will be afflicted with consumption; if Saturn be in such a position, the native will suffer from nervous diseases. If Rahu aspected by Mars be in the 6th or the 8th, the person concerned will suffer from carbuncle. Should Saturn alongwith the Moon posited in 6th or the 8th, native will suffer from enlargement of the spleen. If the waning Moon should occupy the 6th or the 8th house identical with watery sign, in conjunction with malefic; the person will suffer from watery diseases or consumption.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    8
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "jupiter",
+    "venus",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "health",
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_012",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "12"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "I now proceed to explain the manner in which a…",
+   "statement_type": "effect",
+   "source_text": "I now proceed to explain the manner in which a person meets with his death and the cause of the same. The death is caused through the diseases caused by the strongest of the planets occupying or aspecting the 8th house. If there be no planet occupying or aspecting the 8th house, the death will be caused by the diseases signified by the 8th house or those indicated by the house in which the lord of the 8th house is placed. If any of the planetary disposition do not exist, it may be declared with certainty that death will be caused by the diseases caused by the lord of the 8th house, or by the lord of the 22nd decanate (counted from the Lagna decanate).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_013",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "13"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "When the 8th house is occupied or aspected by a…",
+   "statement_type": "rule",
+   "source_text": "When the 8th house is occupied or aspected by a planet, death should be declared to be caused by diseases relating to that planet. When there are no planets occupying or aspecting the 8th house, death is caused through diseases arising from the nature of the sign representing the 8th house.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_014",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "14-15"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "The diseases or means through which death is caused by…",
+   "statement_type": "rule",
+   "source_text": "The diseases or means through which death is caused by the various planets are as under :— (1) The Sun — fire, high fever, bile or weapon (2) The Moon — Cholera, watery diseases or pulmonary disease (3) Mars — fire, magical spells, witchcraft and weapons. (4) Mercury—Anaemia, bloodlessness, and similar diseases and giddiness. (5) Juipter — Causes death without much trouble or through phelgm. (6) Venus — Venefal diseases or similar ones caused by association with Women. (7) Saturn — Wind diseases or a dangerous fever like typhoid. (8) Rahu — Leprosy, food poisoning, venomous bites, smallpox and the like. (9) Ketu — Unnatural death like suicide, assassination as a result of hatred of enemies or through worms etc.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "venus",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "health",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_016",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "16"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "The death should be predicted through the evil effect arising…",
+   "statement_type": "rule",
+   "source_text": "The death should be predicted through the evil effect arising from the 8th house reckoned from the Lagna or through the evil effect of the sign representing Navamsa occupied by the lord of the 8th house.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_017",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "17-19"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "The diseases caused by the planets have already been described…",
+   "statement_type": "effect",
+   "source_text": "The diseases caused by the planets have already been described earlier. Now are detailed the diseases and troubles caused by the various signs which may ultimately become the media of death of the native. (1) Aries — fever due to excess of bile, diseases caused by heat like stroke etc., liver or gastric trouble. (2) Taurus — Diseases caused by the imbalance of the three humours bile, phlegm and wind, injury by weapon or fire. (3) Gemini — Catarrah, asthema, or sharp pain such as colic. (4) Cancer — Insanity, windy diseases, loss of appetite etc. (5) Leo — fatal injuries caused by wild animals, fever, boils, enemies. (6) Virgo — Troubles caused by women, veneial diseases, fall from a height. (7) Libra — Brain fever and typhod. (8) Scorpio — Diseases of the spleen, dyspepsia and jaundice. (9) Sagittarius — Injury caused by fall from a tree (or by tree falling of or varga (10) Capricorn— Stomach-ache, loss or appetite or aberation of mind etc. (11) Aquarius — cough, fever, consumption etc. (12) Pisces — Watery diseases such as Jalodara, drowning, etc.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "aries",
+    "taurus",
+    "gemini",
+    "cancer",
+    "leo",
+    "virgo",
+    "libra",
+    "scorpio",
+    "sagittarius",
+    "capricorn",
+    "aquarius",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "health",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_020",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "20"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "If the lord of the 8th house be a malefic…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 8th house be a malefic and 8th house be a malefic the death will be by weapon, fire, tiger or snake. If two malefics posited in kendras aspect each other, the death will be due to displeasure of the king, through a weapon, poison or fire.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "health",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_021",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "21"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "If In any nativity, the lord of the 12th house…",
+   "statement_type": "effect",
+   "source_text": "If In any nativity, the lord of the 12th house be In a sign or Navamsa of a benefic or be associated with a benefic or the 12th house be occupied and owned by a benefic, the native will meet with his death without any anguish or suffering. The death will be painful if the lord of the 12th be posited in the sign or Navamsa of a malefic and be associated with a malefic, or the 12th may'be occupied or owned by a malefic.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_022",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "22"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "If the lord of 12th house be posited in his…",
+   "statement_type": "effect",
+   "source_text": "If the lord of 12th house be posited in his sign of exaltation, a friendly sign or a varga of a benefic planet or be associated with a benefic planet, the native after his death goes upwards to heaven. If he is posited in his sigh of debilition, in an inimical sign or in the varga of a malefic planet, he after his death goes to hell. Some interpret this as a result of the native of the sign (of the 12th house) i.e. heaven if the sign is a shirshodaya one and hell if it be a prishtodaya one.",
+   "commentary_text": "Notes - Gemini, Virgo, Libra, Scorpio and Aquarius are Shirshodaya signs. Aries, Taurus, Cancer, Sagittarius and Capricorn are Prishtodaya signs. Pisces is an Ubhayodaya sign.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_023",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "23"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "The refuge after death is indicated by (1) the planet…",
+   "statement_type": "effect",
+   "source_text": "The refuge after death is indicated by (1) the planet or planets posited in the 12th house, (2) the planet occupying the Navamsa of the 12th house, or the palnet or planets with which the lord of the 12th be connected. If the Sun or the Moon be such planet the abode of the soul after death will be Kailash. If Mars be the planet concerned, the native takes birth on the Earth immediately after death. If Mercury be the planet In question, the next world for the native will be Vaikuntha. Jupiter takes the native's soul to Brahmaloka, Saturn to the abode of Yama, Rahu to other islands and Ketu to hell.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    12
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_024",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "24"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "It is from the lord of the 9th that all…",
+   "statement_type": "effect",
+   "source_text": "It is from the lord of the 9th that all is ascertained about the native's past birth and all information about his future birth is signified by the lord of the 5th house. The particular caste, country and the direction of the person concerned in his past and future births should be deduced from the lords of the 9th and the 5th houses respectively.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    9
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_025",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "25"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "If the planets referred to above be in their sign…",
+   "statement_type": "rule",
+   "source_text": "If the planets referred to above be in their sign of exaltation, the abode should be declared as that of Gods (Devaloka). If they be in their sign of debilitation or in an inimical sign, the abodes of past and future birth should be declared to be foreign islands. If the above patents be in their own sign, friend's sign or a neutral's sign, such place would be India alone.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "property",
+    "foreign"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_026",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "26"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "The parts of India covered by the various planets are…",
+   "statement_type": "rule",
+   "source_text": "The parts of India covered by the various planets are as under:— (1) The Sun — Mountains and forests. (2) The Moon — Tracts watered by the holy rivers (like Ganga, Yamuna, Narmada, Godavari, etc.). (3) Mars — Keekat Desha now known as Bihar. (4) Mercury — All scared places. (5) Jupfler—Aryavarta bordered in the North by Himalayas, in the South by Vindhya, and which extends to oceans in the East and the West (6) Venus —The same places as have been indicated for the Moon. (7) Saturn — Prohibited places like those inhabited by Mlechhas (non- Hindus).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_027",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "27"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "If the planets referred to in verse 24 (lords of…",
+   "statement_type": "effect",
+   "source_text": "If the planets referred to in verse 24 (lords of the 9th and the 5th). are posited in a fixed sign or Navamsa which is Prishtodaya and Adhomukha along with malefics, the past and future briths of the native should be taken as trees, plants and the like. If the lords of the 9th and the 5th houses occupy a Shirshodaya and an Urdhvamukha sign or a moveable sign or navamsa, and be associated with benefics, the past and future birth will be of an animal kind.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    9
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_028",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "28"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "If the lord of the 9th or the 5th be…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 9th or the 5th be in the sign of exaltation or own sign the lord of the Lagna, it would mean that the native's previous or the future birth (as the case may be) will be that of a human being. If the lord of the 9th occupied a sign neutral to the lord of the Lagna, the native in the past birth was born as an animal. If the lord of the 5th be in a sign neutral to the lord of the Lagna. the native in his future birth will be born as an animal. If the lord of the 9th occupies the sign of debilitation of the lord of the Lagna or in an inimical sign, the native was born as a bird in his previous birth. If the lord of the 5th be in such a situation, the native will be born as a bird in his next birth. All these may also be declared with reference to the appearance of the decanates occupied by the lord of the 9th or the 5th.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    9
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_014_029",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 14,
+    "v": "29"
+   },
+   "chapter_title": "Diseases, death and past and future births",
+   "subject": "If the lords of the 9th and the 5th be…",
+   "statement_type": "rule",
+   "source_text": "If the lords of the 9th and the 5th be in the same sign, the past birth was in his own country and the future birth will also take place there. If these two planets be of equal strength, the past and future birth would be in the same caste. The colour and quality will also be similar to these belonging to the lords of the 9th and the 5th houses. Prediction regarding all the rest should be similarly made by a reference to what has been stated in the Samgnadhyaya.",
+   "commentary_text": "Notes — What has been stated about past and future birth in Venus 21-29 are of no practical utility though they make interesting reading because it is impossible to verify the correctness of such conclusions.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    9
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_001",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "1"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "The houses occupied and aspected by benefic planets or their…",
+   "statement_type": "effect",
+   "source_text": "The houses occupied and aspected by benefic planets or their own lords, or planets owning auspicious houses produce completely beneficiary results provided that they are not associated with or aspected by malefics. The same will be the result in the case of malefics if they happen to be lords of such houses. These good effects will be ensured in the case of all the planets when they are in the signs of debilitation, combust and in inimical signs.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_002",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "2"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "It is the view of learned Astrologers that the strength…",
+   "statement_type": "effect",
+   "source_text": "It is the view of learned Astrologers that the strength of a house such as the Lagna should be adequate and the house sufficiently beneficial if the 1st, 2nd, 4th, 5th, 7th, 9th and 10th from that house are occupied by auspicious planets or the lord of the house is free from the occupation by and aspect of malefics. The house concerned should be considered to deteriorate in its effects if the above houses are not so occupied and aspected. The effects will be mixed if such positions are influenced by occupation or aspect by both benefics and malefics.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    7,
+    9,
+    10
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "education",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_003",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "3"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "If the lord of a house be (1) posited in…",
+   "statement_type": "effect",
+   "source_text": "If the lord of a house be (1) posited in the 8th house, (2) eclipsed by the Sun's rays, (3) in his sign of debilitation or (4) in an inimical sign and be devoid of association or aspect of benefics, the effects of that house are totally destroyed. Some are of the view that the house in question will also suffer if its lord is in the 8th from the Lagna also. If any benefic being in his sign of debilitation, is in inimical sign or combust occupied any house, unaspected by any oenefic, he will destroy the good effects of the house owned by him. If a malefic being in his sign of debilitaton, combust or in his inimical sign unaspected by any benefic will harm the effects of that house. For example see the horoscope — Here Mars occupies the 5th in his sign of debilitation. Inspite of the aspect of Jupiter on Mars on the 5th house the native lost two sons and himself suffered from a serious disease Jalodara. . Ketu",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    8
+   ],
+   "planets": [
+    "sun",
+    "mars",
+    "jupiter",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_004",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "4"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "Malefic occupying the 6th, 8th and 12th house with reference…",
+   "statement_type": "rule",
+   "source_text": "Malefic occupying the 6th, 8th and 12th house with reference to the Lagna or other house under examination cause the destruction of that house.",
+   "commentary_text": "Notes—For example we have to assess the effects of the 7th house under examination. They are not capable of producing good effects of that house. X L X X 7th For example, we have the 7th house under consideration. Suppose Jupiter is posited in the 6th or 8th or 12th from the 7th house. In such a position Jupiter will not be capable of any strength to the 7th house as from any of these places he will be unable to aspect the 7th house.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    8,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_005",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "5"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "If the lord of the house under examination is in…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the house under examination is in the 6th, 8th or 12th from the Lagna, that house is destroyed. The same will be the results if that house is occupied by the Lords of the 6th. 8th or 12th. The house concerned will, however, flourish if it is aspected by a benefic.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    8,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_006",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "6"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "A house suffers annihilation in the following circumstances :— (1)…",
+   "statement_type": "effect",
+   "source_text": "A house suffers annihilation in the following circumstances :— (1) If the house, its lord and karaka be bereft of strength. (2) If the house, its lord and karaka are hemmed in between malefics or be associated with or aspected by malefics and be devoid of any influence of benefics. (3) If malefics occupy the 4th, 5th, 8th, 9th and 12th houses from that house. There will be no doubt about the annihilation of the house if any of the two or three conditions' mentioned above synchronise.",
+   "commentary_text": "Notes — For example, in a male's nativity we have to examine the 7th house. If the 7th house be without any strength, the lord of 7th be posited betwixt malefics, and malefics occupy the 4th and 8th house from Venus, the first wife of the native will definitely meet with her death.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    8,
+    9,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_007",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "7"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "If the lord of the 8th house, the lord of…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 8th house, the lord of 22nd decanate and lords of 6th, 7th and 8th from a house be without strength, they will cause harm to the house (its effects) in their dasa, and antar dasa. A house will flourish in the dasa of the following planets :— (1) Malefics posited in the 3rd, 6th and 11th from that house. (2) Benefits posited in the 1st, 4th, 5th, 7th, 9th, and 10th from that house. (3) Planets which are friendly to the lord of that hosue. Provided that the planets mentioned above are not devoid of strength.",
+   "commentary_text": "Notes — For example see the following horoscope — Here if we examine the position of the Lagna we will find that Saturn is an enemy of the Sun (lord of the Lagna). Therefore there will be physical distress in the dasa and antar dasa of Saturn. Jupiter is a friend of the Sun. Therefore there will be physical felicity in the dasa and antar dasa of Jupiter. Sat L Jup Sun",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_008",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "8"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "The following planets in their dasa and antar dasa cause…",
+   "statement_type": "rule",
+   "source_text": "The following planets in their dasa and antar dasa cause destruction of the house. (1) The lord of the 3rd house from the Lagna (2) The lord of the 3rd house from the Moon (3) The planet occupying the 8th house. (4) The planet which aspects the 8th house. (5) Saturn (6) The lord of the 22nd decanate (7) The lord of the house occupied by Mandi, (8) The lord of the sign and navamsa in which the above 7 planets are posited. (9) Rahu, if he be weak by occupying the 8th or 12th house or by being associated with or aspected by madefies.",
+   "commentary_text": "Notes — In this verse it has not been made clear which house will become the victim of destruction but in the previous verse it has been stated that houses occupied by malefics, those surrounded on both sides by malefics, get damaged. The same principle should apply to this verse.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3,
+    8,
+    12
+   ],
+   "planets": [
+    "moon",
+    "saturn",
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_009",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "9"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "Whichever house is occupied by the lord of the Lagna…",
+   "statement_type": "effect",
+   "source_text": "Whichever house is occupied by the lord of the Lagna gains in prosperity and well being i.e. it becomes very beneficient and produces very good effects. The good effects of only such houses are enhanced if their lords are associated with or aspected by the lord of the Lagna. If the lord of any house is posited in dusthana (6th, 8th or 12th), the effects will be reverse. If the planet in the dusthana be weak, the effects will be immensely harmful. If he is strong the damage will be slight.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_010",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "10"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "In spite of the lord of Lagna being malefic, he…",
+   "statement_type": "effect",
+   "source_text": "In spite of the lord of Lagna being malefic, he will improve the prospects of the house occupied by him. In addition to being the lord of the Lagna, if a planet happens to own a dusthana (6th, 8th or 12th), the effects of his ownership of Lagna only will prevail and not that of the other house. For example, Mars owning the Lagna occupy Leo (Aries being the Lagna) or Pisces (Scorpio being the Lagna) identical with the 5th house and be aspected by a benefic, the person concerned will get sons very soon. Jupt Ketu For example see the horoscope. Here Mars as the lord of Lagna and the 8th occupies the 5th house with Jupiter and Ketu. In spite of Ketu the native is blessed with sons and daughters.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    8
+   ],
+   "planets": [
+    "mars",
+    "jupiter",
+    "ketu"
+   ],
+   "signs": [
+    "aries",
+    "leo",
+    "scorpio",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_011",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "11"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "Should a planet own two houses, the effects of the…",
+   "statement_type": "effect",
+   "source_text": "Should a planet own two houses, the effects of the house which is the Moolatrikona will predominate while the effects of his own house will be half.",
+   "commentary_text": "Notes — For example in a nativity of Leo Lagna Jupiter will be lord of the 5th and the 8th house. The 5th is an auspicious house and the 8th house is evil. As Jupiter Moolatrikona (Sagittarius) falls in the 5th house, he will produce the effects of the lord of the 5th predominantly and his effects as the lord of the 8th will be half. In the dasa of such a planet the effects of both the ownerships will come to pass (good and bad both). The effects of first sign counted from the Lagna will be experienced first and the effects of the other sign will be derived later. This is one view. The other view is that a planet posited in an odd sign will produce the effect of that house first while the one that occupies an even sign will have its effect experiened in the second half of the dasa.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_012",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "12"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "The distinction of a house from the Lagna onwards during…",
+   "statement_type": "rule",
+   "source_text": "The distinction of a house from the Lagna onwards during the dasa period of planets which are very inimical (adhishatru) of the lord of that house or which occupy houses where there are no benefic dots in their ashtakavargas.",
+   "commentary_text": "Notes — Suppose, the maha dasa of Saturn is in operation and in the Saturn's ashtakavarga there are no benefic dots in the 5th house. Thus in the dasa and an tar dasda of Saturn, the 5th house will be damaged and produce evil effects. The another view in this regard: Suppose the Lagna is Leo and in the Sun's ashtakavarga there are no benefic dots in Pisces in their dasa and antar dasa will cause physical distress (by damaging the Lagna). According to this view, if in the ashtakavarga of the lord of the house under examination, the planet occupying the sign which has no benefic dots, will harm the house concerned in his dasa and antar dasa.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_013",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "13"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "Even if a planet be posited in his sign of…",
+   "statement_type": "rule",
+   "source_text": "Even if a planet be posited in his sign of exaltation or a friendly sign or be enjoying the six kinds of strength (shadabala), he proves in affliction if he is situated in Bhava-Sandhi (junction of two houses). This must be taken into account while predicting the effects of dasas and antar dasas of planets.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_014",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "14"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "In the case of various houses, the planets occupy the…",
+   "statement_type": "rule",
+   "source_text": "In the case of various houses, the planets occupy the exact degrees (Bhava-Madhya) signified by any particular house, produce the full effects of that house. The planets situated in Bhava-Sandhi produce no effects. In the case of planets occupying intermediate positions, the effects must be ascertained by a method of three processes.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_015",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "15"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "Ascertainment about his ownself, father, influence, health, vitality and fortune…",
+   "statement_type": "effect",
+   "source_text": "Ascertainment about his ownself, father, influence, health, vitality and fortune be made from the Sun. The Moon signifies the native's character of heart, understanding, royal favour, mother and prosperity. From Mars one should ascertain his own courage, disease, characteristic, qualities, younger brothers, lands, enemies and paternal blood relations. Mercury is concerned with learning, relatives in general, discrimination, maternal uncle, friends, and speech.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "relationships",
+    "family",
+    "health",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_016",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "16"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "The native should ascertain about his genius, wealth, physical development,…",
+   "statement_type": "effect",
+   "source_text": "The native should ascertain about his genius, wealth, physical development, sons and knowledge through Jupiter. One should seek the jurisdiction of Venus to know about his wife, vehicles, ornaments, love affairs and pleasures from spouse. Saturn will furnish information about native's span of life, livelihood, the cause of death, his adversity and his servants. Rahu signifies paternal grand-father and Ketu maternal grand-father.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "venus",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "education",
+    "marriage",
+    "relationships",
+    "family",
+    "children",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_017",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "17"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "The signification of the kanaka of the houses commencing from…",
+   "statement_type": "rule",
+   "source_text": "The signification of the kanaka of the houses commencing from the Lagna are (1) the Sun, (2) Jupiter, (3) Mars, (4) the Moon and Mercury, (5) Jupiter, (6) Venus, (7) Saturn, (8) the Sun and Jupiter, (9) Jupiter, the Sun, Mercury and Saturn, (10) Jupiter and (11) Saturn.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_018",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "18"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "If one is to assess the effects of a planet,…",
+   "statement_type": "rule",
+   "source_text": "If one is to assess the effects of a planet, he should carefully note in which of the 12 houses beginning with the Lagna, he is posited and whether it is his own sign, his sign of exaltation, his friend's sign or is an inimical sign. According to Satyacharya, the benefics occupying a house promote its growth and the malefics so posited cause the decay of the house. This is reversed in the case of the 6th, 8th and 12th houses.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    8,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_019",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "19"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "If malefics occupy the 6th, 8th or 12th house from…",
+   "statement_type": "rule",
+   "source_text": "If malefics occupy the 6th, 8th or 12th house from the Lagna, they intensify the evil effects of those houses. Benefics in these houses cause the destruction of these houses. In other words the evil effects arising out of these houses are destroyed.",
+   "commentary_text": "Notes — Although according to Shri Mantreshwara, the benefics destroy or alleviate the evil effects of the 6th, 8th and 12th houses but being posited there they themselves get afflicted and harm the houses they own arid do not produce beneficial results in their dasas and antar dasas.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    8,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_020",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "20"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "In order to assess or judge the effects of a…",
+   "statement_type": "rule",
+   "source_text": "In order to assess or judge the effects of a house in the case of nativity, that house should be treated as the Lagna and the effects of 12 houses reckoned from there such as, (first form, 2nd wealth) should be examined and declared.",
+   "commentary_text": "Notes: According to the principle mentioned above if we have to consider about the wife of the son, we will treat the 5th house as Lagna and the 7th house from it, that is the 11th, will signify the wife of the son. Similarly we have to examine about the wife's wealth, the 7th house should be treated as the Lagna and the 2nd from the 7th, that is, 8th house will be the house of wealth for the wife on the same basis about the younger brother's wife we will have to ascertain from the 9th house.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_021",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "21"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "In the same manner should the effects of the father,…",
+   "statement_type": "rule",
+   "source_text": "In the same manner should the effects of the father, the mother, the brother, the maternal uncle, the son, the husband and the servant be determined by treating the signs occupied by their respective Karakas. The meaning of this is that if the effects of the father are to be determined, the sign occupied by the Sun should be treated as the Lagna and the second from that sign all information of the father's brother and the 3rd about mother's brother and so on. For effects of the mother the sign occupied by the Moon, for the effects of the brother the sign occupied by Mercury, for the effects of the son, the sign occupied by Jupiter, for the effects of wife the sign occupied by Venus, for the effects of servant the sign occupied by Saturn, have to be treated as the Lagna.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "relationships",
+    "family",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_022",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "22-24"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "From the sign occupied by the Sun one ought to…",
+   "statement_type": "effect",
+   "source_text": "From the sign occupied by the Sun one ought to determine the appearance of the father of the native. The father's financial position and renown should be ascertained from the 2nd house from the sign occupied by the Sun. His character, brothers etc., should be examined from the 3rd house from that occupied by the Sun. The 4th house reckoned from the Sun will give information about father's happiness and his mother. The intelligence and tranquility of the father has to be determined from the 5th house, his differences, enemies and disease from the 6th house, his love and passion from the 7th house, his longevity and death from the 8th house, his virtues, wealth, father's father from the 9th house, his professional pursuits from the 10th house, his financial gains from the 11th house and his losses and expenditure from the 12th house from the sign occupied by the Sun. In the same manner, all matters relating to the mother and brother should be determined from the signs respectively occupied by the Moon and Mars. From Mercury and other planets the assessment of the 12th house from the signs occupied by them should be similarly undertaken.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "education",
+    "relationships",
+    "family",
+    "health",
+    "property",
+    "spirituality"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_025",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "25"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "Thus all details about the father, mother, brother, son etc.,…",
+   "statement_type": "rule",
+   "source_text": "Thus all details about the father, mother, brother, son etc., of a house should be determined by a reference to the Bhava concerned, its lord and its Karaka. When any house, its lord and its Karaka are all strong, the prosperity of that house is definite.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_026",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "26"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "But the others say that the Sun in the 9th,…",
+   "statement_type": "effect",
+   "source_text": "But the others say that the Sun in the 9th, the Moon in the 4th, Mars in the third, Jupiter in the 5th, Venus in the 7th, and Saturn in the 8th will cause distress to the houses concerned.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_027",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "27"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "The lord of the Lagna produces effects pertaining to the…",
+   "statement_type": "effect",
+   "source_text": "The lord of the Lagna produces effects pertaining to the house with whose lord he is conjoined or the one occupied by him. If the house and its lord be strong good results may be expected from the house. If they are weak the results will be adverse.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_028",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "28"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "Whatever houses contain longer number of benefic dots in the…",
+   "statement_type": "effect",
+   "source_text": "Whatever houses contain longer number of benefic dots in the Ashtakavarga of the lord of the Lagna and if the lords of the houses concerned were strong and be conjoined with the lord of the Lagna, those house will produce beneficial result. If however, the houses concerned contain lesser number of benefic dotes and their lords be devoid of strength and be associated with the lord of the Lagna, those houses will not produce any benefic results. An Assessment of all the houses should be made in this manner.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_029",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "29"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "If a planet owns two signs one of which falls…",
+   "statement_type": "rule",
+   "source_text": "If a planet owns two signs one of which falls In an asuspicious position from the Lagna and the other in a dusth one (6th, 8th or 12th), and if he occupies the auspicious sign himself he produces good results of the auspicious houses and does not produce any adverse effects of the other signs falling in a dusthana.",
+   "commentary_text": "Notes—For example—Virgo Is the Lagna. Saturn occupies the 5th house Identical with the sign Capricorn. Although Saturn's other sign Aquarius falls in the 6th house (a dusthan), he will produce good results of the 5th house only and the native will be blessed with children.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_015_030",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 15,
+    "v": "30"
+   },
+   "chapter_title": "Assessment of houses",
+   "subject": "The following are the five recognised connections or relations between…",
+   "statement_type": "rule",
+   "source_text": "The following are the five recognised connections or relations between two planets — (1) When they occupy mutually each other's sign. (2) When they are conjoined. (3) When there is mutual aspect between them. (4) When they are in Kendra position with respect to each other. (5) When they are in Trikona position with reference to each other. Thus ends the fifteenth chapter on \"The Effects oJBhavas in Phaladeepika composed by Mantreswara.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_001",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "1"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "The body of the native is built corresponding to the…",
+   "statement_type": "effect",
+   "source_text": "The body of the native is built corresponding to the lord of the Navamsa Lagna or the strongest planet in nativity. His complexion will be according to the lord of the house occupied by the Moon. His body and limbs will be in propotion to the rising sign (Lagna) and other signs which are described as forming the head and other portions of Kalapurusha.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_002",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "2"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the lord of the Lagna occupies a kendra or…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the Lagna occupies a kendra or trikona, be uneclipsed and in his sign of exaltation or own sign and the Lagna be occupied by benefics, while the lord of the 8th be in a house other than kendra, the native will be long lived, wealthy, praiseworthy, equipped with virtues, honoured by the king, fortunate, possesses beautiful limbs and strong body, fearless, religious minded and having a happy family.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "family",
+    "health",
+    "property",
+    "spirituality",
+    "government",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_003",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "3"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the lord of Lagna be related to an auspicious…",
+   "statement_type": "effect",
+   "source_text": "If the lord of Lagna be related to an auspicious planet, the native will reside in a good village and amidst noble associations. If the lord of the Lagna be associated with a planet vested with strength, the native will live under the patronage of a renowned king. When the lord of Lagna be posited in his sign of exaltation, the person will become a king (but he should not be in 6th, 8th, or 12th). If the lord of the Lagna be in a moveable sign, the native will contiune to move from place to place. If the lord of the lagna be in a fixed sign, the native will live permanently at one place. If the lord of the Lagna be in a dual sign, the native will live for some time at one place while at other times he will move from place to place.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_004",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "4"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If at birth, the lord of Lagna be with brilliant…",
+   "statement_type": "effect",
+   "source_text": "If at birth, the lord of Lagna be with brilliant rays, the native becomes famous. If the lord of Lagna occupies an auspicious position, the native will be happy and prosperous. If, however, the lord of Lagna be placed in a dusthana, be in his sign of debilitation or in the sign of a malefic, the native will be miserable and live in an undesirable place. If the lord of Lagna be equipped with strentgth and be posited in an auspicious house, the native will be happy, valiant, prosperous and will come to power and prominence. If the lord of the Lagna be devoid of strength, the native will be constantly overcome by calamities, be unhappy and will lead a sickly life.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "health",
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_005",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "5"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the lord of the 2nd house be posited in…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 2nd house be posited in the Lagna while the 2nd house be occupied by benefics, the native will be equipped with the best of qualities, wealth, with a handsome face and farsighted and will have a prosperous family. If the lord of the 2nd be connectd with or related to the Sun, the native will be wealthy and utilise his wealth for the good of the whole humanity. If the lord of the 2nd be related to Saturn, the person concerned will be bereft of learning or it will be of a very low order.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2
+   ],
+   "planets": [
+    "sun",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_006",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "6"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the lord of the 2nd be connected with Jupiter,…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 2nd be connected with Jupiter, the native will be well versed in the Vedas and the sacred scriptures. If Mercury be the Planet so associated, the native will specialise in economics and allied subjects, with Venus as the associate the native will be expert In amorous topics. When the lord of the 2nd is connected with Moon, the person concerned will be clever in some kinds of arts. When connected with Mars, the native will be adapt in tasks involving cruelty and he will be a back-biter. If the planet asociated with the lord of the 2nd be Rahu, the native will be stammering. If he be Ketu, the person concerned will stammer and speak falsehood. If malefics occupy the 2nd house, the native will be a fool and without wealth.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2
+   ],
+   "planets": [
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_007",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "7"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the lord of the 3rd and the lord of…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 3rd and the lord of the Lagna be connected with each other by mutual exchange of places, the native will be capable of performing daring acts, patient, volorous and will be affectionate towards his brothers.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_008",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "8"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the lord of the 3rd house be equipped with…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 3rd house be equipped with strength, be conjoined with a benefic and the karaka of the 3rd house be also strong and posited in a benefic house, the prosperity of brothers is assured. If, however, the lord of the 3rd and its karaka be weak and be posited in a dusthana, the result will be destruction of brothers.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_009",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "9"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the lord of the 3rd house and its karaka…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 3rd house and its karaka (Mars) be posited in odd signs and be aspected by Jupiter the Sun and Mars and the 3rd house also falling in an odd sign, the native will have as many brothers as revealed by the navamsa of both the karaka and the lord of the 3rd house.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3
+   ],
+   "planets": [
+    "sun",
+    "mars",
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_010",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "10"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "Hie mother of the native dies soon after his birth…",
+   "statement_type": "effect",
+   "source_text": "Hie mother of the native dies soon after his birth if in any nativity, the lord of the 4th and the Moon be posited in dusthana unassociated with and unaspected by any benefics, or be hemmed in between malefics and be associated with or aspected by malefics. Should, however, the above two planets be strong, be associated with or aspected by benefics and a benefic occupies the 4th house, the mother's happiness is assured. Mother will also live happily with benefics be posited in auspicious houses reckoned from the Moon.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_011",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "11"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "The native will certainly perform the funeral rites of his…",
+   "statement_type": "effect",
+   "source_text": "The native will certainly perform the funeral rites of his mother if — (1) The lord of the 4th be in the Lagna and the lord of Lagna be in the 4th. (2) The Moon be aspected by the lord of either the lord of the Lagna or the lord of the 4th house. The native will be unable to perform the funeral rites of his mother if the planetary dispositions be as under — (i) If the lord of the Lagna and the lord of the 4th be in the 6th and the 8th with reference to each other or be in each other's sign of depression or inimical sign. (ii) They may not be connected with each other in any way.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_012",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "12"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "Just as the fourth house and its karate the Moon…",
+   "statement_type": "rule",
+   "source_text": "Just as the fourth house and its karate the Moon have been assessed for Judging the effects of the fourth house, assessment should be made in the same manner in respect of father, brother, sons etc., by taking into account the circumstances of the house concerned, its karaka planets occupying the house, the lord of the house, connection of the planets with the Lagna and the lord of the Lagna.",
+   "commentary_text": "Notes — If the Lagna and the lord of the Lagna be strong, there will be good relations between the 5th house, lord of the 5th house and Jupiter, there will be mutual affection between the native and his sons and the sons will be happy and prosperous. If the lord of the Lagna and the lord of the 5th be mutual enemies and be 6th and 8th to each other and be in each other's inimical sign or sign of debilitation, the effects will be quite the opposite.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "children",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_013",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "13"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the lord of the 4th or Venus be well…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 4th or Venus be well placed in the Lagna or the 4th house (and be uneclipsed in signs of their debilitation), the native enjoys the honour of riding a palanquin, he becomes 4 lord or a king and acquires gold, valuable ornaments, conch, silk, cow, items of luxuries, elephants, horses, etc.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_014",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "14"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the lord of the 4th house be In dusthana…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 4th house be In dusthana (6th, 8th or 12th) or associated with the Sun and Mars or the Sun and Mars be in the 4th house, the house in which the native was born will be burnt. If the lord of 4th be in the 4th with Rahu and Saturn, the house will be old and dilapidated. If there will be an inimical planet in the 4th, native's belongings such as cow s, lands vehicles, etc., will be misappropriated by others.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4,
+    6
+   ],
+   "planets": [
+    "sun",
+    "mars",
+    "saturn",
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_015",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "15"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the 5th house be in a benefic sign and…",
+   "statement_type": "effect",
+   "source_text": "If the 5th house be in a benefic sign and in the navamsa of a benefic, the native will be intelligent and open hearted. The same will be the result if the lord of 5th be posited in an auspicious house and has attained Vaisheishikamsa.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_016",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "16"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "(1) Malefics in the 6th, (2) the lord of the…",
+   "statement_type": "effect",
+   "source_text": "(1) Malefics in the 6th, (2) the lord of the Lagna in association With or aspected by a strong lord of the 6th. (3) the lord of the Lagna posited in the 6th, (4) the lord of the 6th posited in a kendra house and (5) the lord of the 6th in conjunction with or aspected by malefics, will cause the native immense and constant harrassment for which there will be no remedies.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_017",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "17"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the lord of the Lagna be much stronger than…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the Lagna be much stronger than the lord of the 6th, be in the sign or navamsa of a benefic and be aspected by benefics, and a strong lord of 4th occupies a kendra or trikona, the native will be hale and healthy, will not suffer from any disease and will be fortunate.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4,
+    6
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_018",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "18"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the lord of the 6th be in the 6th…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the 6th be in the 6th in his sign of depression, in an inimical sign and eclipsed by Sun's rays, and the lord of the Lagna be stronger than the lord of the 6th with the Sun in the 9th, the native destroys his enemies.",
+   "commentary_text": "Notes — There is another version of this verse according to which, it will read as (...). If this version is adopted it will mean that instead of Sun being in the 9th, there would be benefic in the 6th. We would also like to mention that the lord of the 6th in 6th can never be in a sign of depression or an inimical sign. He will always in his own sign. He can, however, be eclipsed by Sun's rays.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_019",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "19"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "(1) The house, the lord of which is associated with…",
+   "statement_type": "effect",
+   "source_text": "(1) The house, the lord of which is associated with the lord of the 6th. (2) the house occupied by the lord of the 6th. and (3) the house, the lord of which is posited in the 6th. these will always be inimical to the native.",
+   "commentary_text": "Notes — For example if the lord of 6th is posited in the 5th, the lord of the 5th is in the 6th or the lords of the 5th and 6th be together in any house, his son will be inimical towards the native.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_020",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "20"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the 7th house be connected with benefics and the…",
+   "statement_type": "effect",
+   "source_text": "If the 7th house be connected with benefics and the lord of the 7th be well equipped with strength, the wife of the native will be devoted to her husband, will be full of virtues and good qualities and will be blessed with sons (children).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "family",
+    "children",
+    "property",
+    "spirituality"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_021",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "21"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If in any nativity the lord of the 8th house…",
+   "statement_type": "effect",
+   "source_text": "If in any nativity the lord of the 8th house be posited in any house other than a kendra and the lord of the 8th be weaker than the lord of the Lagna, the native will be longlived and will be free from all kinds of anxieties, obstacles and miseries.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_022",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "22"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the Sun or Mars be in the 9th and…",
+   "statement_type": "effect",
+   "source_text": "If the Sun or Mars be in the 9th and the lord of the 9th be in a dusthana (6th, 8th or 12th) or be hemmed in between malefics, the father dies soon after the native's birth.",
+   "commentary_text": "Notes — If the death does not take place immediately, if will take place in the dasa antar dasa of the Sun or Mars.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [
+    "sun",
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_023",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "23"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the Sun in the case of day birth and…",
+   "statement_type": "effect",
+   "source_text": "If the Sun in the case of day birth and Saturn in the event of a night birth, be posited in an auspicious position and be connected with the benefics, and the lord of the 9th be strong, the father of the native will be longlived.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [
+    "sun",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_024",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "24"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the Sun and the Moon be in trine with…",
+   "statement_type": "effect",
+   "source_text": "If the Sun and the Moon be in trine with Saturn and Mars, the native at birth will be abandoned by his parents but if the Sun and the Moon be graced by the aspect of Jupiter, the native will be longlived and happy.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "jupiter",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_025",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "25"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If Saturn being lord of the 9th, be in a…",
+   "statement_type": "effect",
+   "source_text": "If Saturn being lord of the 9th, be in a moveable sign unaspected by benefics and the Sun be in a dusthana, the native (the child born) is brought up by a person other than his father.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [
+    "sun",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_026",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "26"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the 9th house being in a moveable sign is…",
+   "statement_type": "effect",
+   "source_text": "If the 9th house being in a moveable sign is associated with or aspected by Saturn and if the lord of the 12th house be strong, the child born is sure to be adopted by another.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9,
+    12
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_027",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "27"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the 10th house be conjoined with a benefic and…",
+   "statement_type": "effect",
+   "source_text": "If the 10th house be conjoined with a benefic and the lord of 10th with full strength be posited in a kendra or trikora identical with his own sign or his sign of exaltation, or if the lord of the Lagna equipped with strength be posited in the 10th, the native will be fortunate like a king, will be longlived and widely renowned and will perform virtuous actions.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_028",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "28"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If the 10th house is occupied by the Sun and…",
+   "statement_type": "effect",
+   "source_text": "If the 10th house is occupied by the Sun and Mars, the native will be a very influential and mighty personage. If at the same time lord of the 10th be posited in an auspicious position, the person concerned will be capable of accomplishing great undertakings with much valour and heroism. If the 10th house be occupied by benefics he will undertake commendable ventures for the good of the people. But the native will indulge in nefarious activities if the 10th is occupied by Saturn, Rahu or Ketu.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "sun",
+    "mars",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_029",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "29"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "Predict the acquisition or gain of articles connected with the…",
+   "statement_type": "rule",
+   "source_text": "Predict the acquisition or gain of articles connected with the (1) house the lord of which is conjoined with the lord of the 11th, (2) the house in which the lord of the 11th be posited and (3) the houses lords of which occupy the 11th.",
+   "commentary_text": "Notes — For example the lord of the 11th is posited in the 5th, or the Jord of the 5th occupies the 11th, or the lords of the 5th and the 11th are conjoined together, with such disposition of the lords of the 5th and 11th, the prediction should be that there will be gain or acquisition of learning and children and profit in speculation because these are all signified by the 5th house.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    11
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_030",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "30"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "Predict loss of the articles or significations connected with the…",
+   "statement_type": "rule",
+   "source_text": "Predict loss of the articles or significations connected with the (1) house the lord of which occupies the 12th house and (2) the house in which the lord of the 12th be posited.",
+   "commentary_text": "Notes — For example the lord of the 4th occupies the 12th. This will cause loss of vehicles and lands etc. If the 12th lord occupies the 5th, there may be loss of children, or loss in speculation etc. Fructification of the houses",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_031",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "31"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "The acquisition or success of a house should be declared…",
+   "statement_type": "rule",
+   "source_text": "The acquisition or success of a house should be declared in the following situations :— (1) When the lord of the Lagna passes in transit in trikona through the sign or navamsa occupied by the lord of the house. (2) When the lord of the Lagna passes through that house in transit. (3) When the lord of the house transits in the sign which is trikona to the sign or navamsa occupied by the lord of the Lagna. (4) When in course of transit the lord of the Lagna and the lord of the house get conjoined or aspect each other. (5) When the karaka of the house in course of his transit gets conjoined with the lord of the Lagna or the lord of the sign occupied by the Moon. Similar assessment should be made from the sign in which the Moon is posited (Chandra lagna).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_032",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "32"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "Note the position of the sign or navamsa occupied by…",
+   "statement_type": "rule",
+   "source_text": "Note the position of the sign or navamsa occupied by the lord of the house under consideration. When Jupiter, in course of his transit, is in trikona to that sign and navamsa, the derivation of the good effects of the house may be expected.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_033",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "33"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "When in the course of their transit the lord of…",
+   "statement_type": "effect",
+   "source_text": "When in the course of their transit the lord of the Lagna and the 6th house get into conjunction, the native will overcome his enemies, if the lord of the 6th house is weaker than the lord of the lagna. If the lord of the 6th house is stronger than the lord of the Lagna, quite opposite will be the results.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_034",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "34"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "If there be natural or temporal enimity between the lord…",
+   "statement_type": "effect",
+   "source_text": "If there be natural or temporal enimity between the lord of the lagna and the lord of a house or they be posited 6th and 8th to each other, enimity or jealousy will arise to the native with the person signified by that house, whenever the lord of the lagna and the house concerned get conjoined in the course of their transits. But if there is natural and temporal friendship between the lord of the lagna and the lord of the house in.question, there will be new friendships whenever the two lords conjoin in the course of their transits.",
+   "commentary_text": "Notes — See the following horoscope as our example in this horoscope the lord of the Lagna is the Sun and the lord of the 6th is Saturn. Both are natural and temporal enemies and or in the 6th and 8th positions with respect to each other. Whenever the Sun and Saturn conjoin in course of their transits, the native will suffer on account of rivalries and enemities. Also note that the Sun is the lord of the lagna and Jupiter is the lord of the 5th. Both are natural and temporal friends. Good effects of 5th house should be derived when the Sun and Jupiter conjoin in course of their transits. RAHU MOON SAT L SUN MERC MARS JUP VEN",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_016_035",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 16,
+    "v": "35"
+   },
+   "chapter_title": "General effects of the twelve houses",
+   "subject": "The success of the house under examination may be declared…",
+   "statement_type": "effect",
+   "source_text": "The success of the house under examination may be declared when the lord of the lagna gets into conjunction with the lord of that house in course of their transits provided that the lord of the house concerned is strong, otherwise the result will be different. Similar assessment should be made with reference to the sign in which the Moon Is posited (Chandra lagna). Thus ends the 16th Adhyaya on \"the general effect of the 12 Bhavas\" in the work Phaladeeplka composed by Mantreswara.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_001",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "1"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "When Saturn in course of his transit passes through the…",
+   "statement_type": "rule",
+   "source_text": "When Saturn in course of his transit passes through the sign and navamsa of the lord of 8th or the 12th with respect of any house, that house would be treated as having been destroyed. The same will happen when Saturn transits houses that are triangular to these two houses. Saturn as the determinator of death",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8,
+    12
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_002",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "2"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Find out the sign and navamsa occupied by (1) the…",
+   "statement_type": "effect",
+   "source_text": "Find out the sign and navamsa occupied by (1) the lord of the 8th house, (2) Gulika, (3) Saturn or (4) the lord of the 22nd decanate (counted from that of the lagna). When in the course of his transit Saturn passes that sign or navamsa or its trikona position, death may take place of the native.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_003",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "3-4"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "The death of the native may take place when Jupiter…",
+   "statement_type": "effect",
+   "source_text": "The death of the native may take place when Jupiter in course of transit passes through the sign or navamsa occupied by any of the following three planets or their triangular position (1) The lord of the decanate that is rising (2) The lord of the 8th house (3) The lord of the 22nd decanate (4) Find out the position of (i) Dwadasamsa sign of the Sun, (ii) The navamsa of the lord of the 8th house (iii) The .navamsa of the lord of the Lagna. Jupiter or the Sun, when in course of his transit, passes through any of these signs or those triangular to them, the death of the native may take place.",
+   "commentary_text": "Notes — In the above verses it has been indicated that the death may take place when Saturn, Jupiter and the Sun transit certain positions. This does not mean that death will definitely take place at the time specified as Saturn makes a full round of the Zodiac in 30 years, Jupiter in 12 years and the Sun in one year. The intention of indicating the eifects of these transits is that if the time of death may have to be determined during the dasa of a maraka planet, these transits should be taken into account.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "sun",
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_005",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "5"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "The death of the native takes place when the Moon…",
+   "statement_type": "effect",
+   "source_text": "The death of the native takes place when the Moon in course of his transit passes the sign occupied by the lord of the 8th or the Sun or a sign triangular to them. All that has been stated in the above verses should be examined with reference to the Lagna as well as the sign occupied by the Moon (Chandra Lagna).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_006",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "6"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Subtract the longitude of Yamakantaka from the longitude of the…",
+   "statement_type": "effect",
+   "source_text": "Subtract the longitude of Yamakantaka from the longitude of the lord of the Lagna, subtract the longitude of Saturn from that of the Moon. The death of the native will take place when Jupiter in the course of his transit passes through the sign and its navamsa indicated by each of these differences or their trikona position. Subtract the longitude of Mars from that of Rahu. When Jupiter in the course of his transit passes through the navamsa or the sign thus indicate by the difference, the death of the brother may take place.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon",
+    "mars",
+    "jupiter",
+    "saturn",
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_007",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "7"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Subtract the longitude of the Sun from that of the…",
+   "statement_type": "effect",
+   "source_text": "Subtract the longitude of the Sun from that of the Yamakantaka, the remainder may be marked as (A). When Jupiter in the course of his transit passes through the sign and navamsa indicated by (A) and the trikona position from it, the death of the native's father may take place. Subtract the longitude of Mandi or Gulika from the longitude of the Yamakantaka. Mark the difference as (A). When Jupiter in the course of his transit passes the sign or navamsa indication or its trikona position, the death of the native's father may take place. Subtract the longitude of the Moon from that of the Sun and Mark it (B). When Saturn in the course of his transit passes through the sign and or navamsa indicated by (B) or the trikona position from them, the death of the native's mother may take place. Subtract the longitude of Mandi from the longitude of the Moon and mark it (C). When Saturn in the course of his tranist passes through the sign or navamsa indicated by (C) and the trikona position from them, the death of the native's mother may take place.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "jupiter",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_008",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "8"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Subtract the longitude of the lord of the nakshatra fifth…",
+   "statement_type": "effect",
+   "source_text": "Subtract the longitude of the lord of the nakshatra fifth from the Janma nakshatra, the longitude of the Yamakantaka. When Jupiter passes through in course of his transit, the sign or navamsa indicated by the difference or the trikona position from them, the death of the native's son may take place. Determination of Native's Death",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_009",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "9"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Add the longitudes of the Lagna, the Sun and Mandi.",
+   "statement_type": "effect",
+   "source_text": "Add the longitudes of the Lagna, the Sun and Mandi. Find out the location of the lord of the sign indicated by the result. When Jupiter in the course of his transit passes through the sign so occupied by such lord or the trikona position from it, the death of the native may take place.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_010",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "10"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Subtract the longitude of Saturn from that of Mars.",
+   "statement_type": "effect",
+   "source_text": "Subtract the longitude of Saturn from that of Mars. When Saturn in the course of his transit passes through the sign or navamsa indicated by the difference or the trikona position from them, the death of the native may take place. Add the longitudes of the five upagrahas reckoned from Dhuma. When Saturn in the course of his transit passes through the particular drekkana or the sign indicated by the aggregate, the death of the native may take place.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mars",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_011",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "11"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Add the longitudes of the Lagna and Mandi.",
+   "statement_type": "effect",
+   "source_text": "Add the longitudes of the Lagna and Mandi. The rasi and its navamsa indicated by the aggregate will give clue to the particular month and the portion thereof in a year in which the death of the native may be expected to happen (i.e. When the Sun arrives at this particular sign and the particular navamsa thereof, the person will die). Add the longitude of Mandi and the Moon. The Moon will be posited in the sign indicated by the aggregate at the time of death. Add the longitudes of the Lagna, Mandi and the Moon. The sign of the Lagna at the time of death, will be indicated by the sum total of the above three longitudes.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_012",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "12"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Find out the navamsa, the Dwadasmsa and drekkana indicated by…",
+   "statement_type": "effect",
+   "source_text": "Find out the navamsa, the Dwadasmsa and drekkana indicated by the longitude of Mandi. The death of the native takes places when — (1) Jupiter in course of his transit passes through the above navamsa. (2) Saturn in course of the transit passes through the above dwadasamsa. (3) The Sun in course of his transit passes through the above drekkana and the Trikona position from it, and the Lagna is the sign occupied by the lord of the sign denoted by the aggregate of the longitudes of the Lagna (at birth), the Moon and Mandi.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "jupiter",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_013",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "13"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Multiply separately the longitudes of Mandi and Saturn by 9.",
+   "statement_type": "effect",
+   "source_text": "Multiply separately the longitudes of Mandi and Saturn by 9. Add both the results. When Saturn in course of his transit arrives at the Sign or navamsa indicated by the aggregate, the death of the native may take place.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_014",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "14"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Subtract the longitude of Yamakantaka from the Longitude of the…",
+   "statement_type": "effect",
+   "source_text": "Subtract the longitude of Yamakantaka from the Longitude of the Lagna. The death of the native will definitely take place when Jupiter in course of his transit arrives at the sign or navamsa indicated by the difference.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_015",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "15"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Add the longitudes of the lord of the 6th, 8th…",
+   "statement_type": "effect",
+   "source_text": "Add the longitudes of the lord of the 6th, 8th and 12th. The death of the native takes place when Saturn in course of his transit passes through the sign or navamsa indicated by the aggregate or in trikona position to them.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    8,
+    12
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_016",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "16"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Find out the Drekkana of the Lagna and where the…",
+   "statement_type": "effect",
+   "source_text": "Find out the Drekkana of the Lagna and where the lord of that Drekkana is posited. There will be danger to the life of the native when Jupiter in course of his trainsit passes through this position or its trikona. When Saturn transits the house owned by the lord of the Drekkana of the 8th house or its Trikona, the death of the native may take place.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "jupiter",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_017",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "17"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Find the weakness of the following sets of planets— (1)…",
+   "statement_type": "effect",
+   "source_text": "Find the weakness of the following sets of planets— (1) The lord of the 8th house from the Lagna and the lord of the 8th house from the Moon. (2) The lords of the 22nd decanate from the Lagna and the Moon. (3) The Moon and Mandi. When Saturn in the course of his transit passes through the navamsa of the weakest amongst them or his trikona, the death of the native may take place.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "moon",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_018",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "18"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "See the navamsa in which the lord of the Lagna…",
+   "statement_type": "effect",
+   "source_text": "See the navamsa in which the lord of the Lagna is posited. Mark it as (A). Similarly mark the sign of the lord of 8th house as (B). When Saturn in the course of his transit passes through the sign as far away from (B) as is (A) from Aries, the death of the native may take place. This is the view of the learned Astrologers who are also versed in many Shastras.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [
+    "aries"
+   ],
+   "groups": [],
+   "domains": [
+    "education",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_019",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "19"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Death may also take place when the Moon in the…",
+   "statement_type": "rule",
+   "source_text": "Death may also take place when the Moon in the course of her transit passes through the house occupied by the lord of 22nd decanate counted from that of the Moon at the time of birth or its trikona position or through the Lagna sign, the 8th house or the 12th house.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8,
+    12
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_020",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "20"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "The death of the native may take place when (1)…",
+   "statement_type": "effect",
+   "source_text": "The death of the native may take place when (1) The Sun in the course of his transit passes through the sign occupied by the lord of the 8th house. (2) The Moon in the course of her transit passes through thesign occupied by the Sun or through the nakshatra occupied by the lord of the 8th house.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_021",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "21"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "If it is a case of night birth find out…",
+   "statement_type": "effect",
+   "source_text": "If it is a case of night birth find out in which sign Gulika is posited. The death of the native takes place when Saturn in the course of his transit passes through the trikona position of that sign. In the case of day birth the death of the native may take place when Saturn in the course of his transit passes through the sign 7th to that occupied by Gulika.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_022",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "22"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "Add the longitudes of Jupiter and Rahu.",
+   "statement_type": "effect",
+   "source_text": "Add the longitudes of Jupiter and Rahu. The native will face danger of death when Jupiter in the course of his transit passes through the sign denoted by the sum of the two longitudes or its trikona position.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_023",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "23"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "The death of the native takes place when Saturn in…",
+   "statement_type": "effect",
+   "source_text": "The death of the native takes place when Saturn in the course of his transit passes through the house occupied by the lord of the decanate of the 8th house. The death of the native may also take place when Saturn in the course of his transit passes through the navamsa sign occupied by the lord of the 8th house reckoned from the Lagna.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_024",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "24"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "There is likelihood of the death of the native when…",
+   "statement_type": "effect",
+   "source_text": "There is likelihood of the death of the native when Saturn in the course of his transit passes through the sign and navamsa occupied by him at birth or its trines. The same may happen when Saturn in the course of his transit passes through the sign or navamsa occupied by the lord of sign in which the Moon is posited or its trines. Death of the native may also take place when Saturn in the course of his transit passes through the sign or navamsa occupied by the lord of the 6th from the Lagna and its trines.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [
+    "moon",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_025",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "25-26"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "In the case of a night birth death of the…",
+   "statement_type": "effect",
+   "source_text": "In the case of a night birth death of the native may happen when Saturn in the course of his transit passes through the sign or navamsa occupied by the Moon or the Mandi. In the case of a day birth, the death may take place when Saturn in the course of his transit passes through the sign occupied by the Sun or through the 5th, 7th, or 9th from the position occupied by the Sun. 26, Find out how far Mandi is removed from the lord of the 8th house. When Saturn in the course of his transit arrives at the sign so far removed from Mandi, death may take place: So say the revered preceptors.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    7,
+    8,
+    9
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_027",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "27"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "The death will definitely take place when the Sun in…",
+   "statement_type": "rule",
+   "source_text": "The death will definitely take place when the Sun in the course of his transit passes through the 6th, 7th or 12th house reckoned from Venus: this is the verdict of the preceptors.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    7,
+    12
+   ],
+   "planets": [
+    "sun",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_017_028",
+   "type": "result",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 17,
+    "v": "28"
+   },
+   "chapter_title": "Exit from the world",
+   "subject": "The death may take place when Saturn, Jupiter Sun and…",
+   "statement_type": "rule",
+   "source_text": "The death may take place when Saturn, Jupiter Sun and the Moon in course of their transits pass through (1) the house occupied by the lord of the 8th, (2) the house occupied by the lord of the 12th, (3) the house occupied by the lord of the 6th, (4) the house occupied by the 8th house decanate i.e. the 22nd decanate and (5) the house occupied by Mandi. The same may happen when these in the course of their transits pass through the navamsas of the five planets state above or their trikona positions. Thus ends the seventeenth chapter on \"Exit from the World\" in Phaladeepika\" composed by Mantreswara.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    8,
+    12
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "jupiter",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  }
+ ]
+}

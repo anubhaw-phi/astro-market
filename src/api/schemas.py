@@ -170,16 +170,19 @@ class JSONImportResponse(BaseModel):
     kundalis_updated: int = 0
 
 class PlaceResponse(BaseModel):
-    geonameid: int
+    geonameid: Optional[int] = None
     name: str
     asciiname: str
     admin1: Optional[str] = None
+    admin2: Optional[str] = None
+    block_name: Optional[str] = None
     country_code: str
     latitude: float
     longitude: float
     timezone: str
     population: int
     display_name: str
+    source: str = "local"
 
 class TimezoneLookupResponse(BaseModel):
     latitude: float

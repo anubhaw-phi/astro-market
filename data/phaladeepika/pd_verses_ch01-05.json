@@ -1,0 +1,3365 @@
+{
+ "meta": {
+  "book": "Phaladeepika",
+  "schema_version": "2.0",
+  "part": "ch01-05",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "source_pdf": "Mantreswara_s__Phaladeeplka_.pdf (English translation, commentary and annotation by Dr. G. S. Kapoor)",
+  "verse_numbering": "Verse numbers as printed in the Kapoor translation (ranges like '1-4' kept; unnumbered gaps merged into the preceding verse). v '0' = chapter introduction.",
+  "text_policy": "source_text = translator's verse text verbatim (whitespace collapsed, OCR typos kept). commentary_text = Kapoor notes and quotations from other authorities, kept separate and NOT part of the Phaladeepika verse.",
+  "confidence_values": {
+   "auto": "text verbatim; houses/planets/signs/domains/statement_type tagged by script, not human-reviewed",
+   "clear": "human-reviewed"
+  },
+  "entry_count": 96
+ },
+ "entries": [
+  {
+   "id": "PD_V_001_001",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "1"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "May the Supreme Divine Light (the Sun) who once above…",
+   "statement_type": "rule",
+   "source_text": "May the Supreme Divine Light (the Sun) who once above the horizon remains on end in view for six months (solar) to the pole dwelling Celestials, for half a month (Lunar) to the Moon dwelling manes and for 12 hours (entire day time) to the earth dwelling mortals and some times changes his direction to the north (Uttarayan) and some-times to the south (Dakshinayan), bless us with unlimited prosperity, good luck, splendor and beatitude.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_002",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "2"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "I, the astrologer Mantreswara, first offer my respectful obeisance to…",
+   "statement_type": "rule",
+   "source_text": "I, the astrologer Mantreswara, first offer my respectful obeisance to Saraswati, the Goddess of speech and learning, to my family deity, to my preceptors, to the nine planets (the Sun, the Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu and Ketu) to Lord Ganesha and Lord Shiva who bestow knowledge of the past, present and. future, and then give here for the benefit of astrologers a lucid version in a simple manner of the teachings of sages Atri and Parasara.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_003",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "3"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "The first thing is to ascertain the exact time of…",
+   "statement_type": "effect",
+   "source_text": "The first thing is to ascertain the exact time of birth of the native minutely in Ghatikas, Vighatikas etc., on the basis of tool measurement or by the gnomonic shadow and other apparatus. Then the positions of the planets (longitude) in Rasi (sign), amsa (degrees), Kala (minutes), and Vikala should be worked out by actual observation and mathematical instruments. The assessment of results should be made thereafter by taking into account the longitudes of the various houses (Bhavaspast) and the strength of the houses and the planets.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_004",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "4"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "Assuming that the horoscope represents the Kalapurusha, then the parts…",
+   "statement_type": "effect",
+   "source_text": "Assuming that the horoscope represents the Kalapurusha, then the parts of the body beginning with the Ascendant (Lagna) will be as under: First house (Lagna-Ascendant) — the head Second house — the face Third house — the breast Fourth house — the heart Fifth house — the belly Sixth house — the waist Seventh house — the groins Eighth house — the private parts (Sexual organs) Ninth house — the two thighs Tenth house — the two knees Eleventh house — the two calves Twelfth house — the two feet The end portions of the signs Cancer, Scorpio and Pisces are known as Rasi- Sandhisj. There are other learneds who apply this term to the end portions of all signs.",
+   "commentary_text": "Notes — The house which is occupied or aspected by benefits or whose lord is bestowed with strength, the part of the body represented by that house will be strong and well built. If the lord of a house be weak or be occupied or otherwise afflicted by a malefic, the corresponding part of the body will be weak or diseased.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "planets": [],
+   "signs": [
+    "cancer",
+    "scorpio",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [
+    "education",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_005",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "5"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "The dwelling of the twelve signs Aries, Taurus, Gemini, Cancer,…",
+   "statement_type": "rule",
+   "source_text": "The dwelling of the twelve signs Aries, Taurus, Gemini, Cancer, Leo, Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius and Pisces are — (1) forest (2) agricultural land with water (3) bedroom (4) chasm with water (5) mountain (6) land with water and food crops (7) house of a Vaishya (8) cavity or a hole (9) residence of the king (10) watery forests (11) the spot frequented or used by potters and (12) water, in that order.",
+   "commentary_text": "Notes — Generally this information proves useful in queries regarding theft of articles or missing persons etc.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "aries",
+    "taurus",
+    "gemini",
+    "cancer",
+    "leo",
+    "virgo",
+    "libra",
+    "scorpio",
+    "sagittarius",
+    "capricorn",
+    "aquarius",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_006",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "6"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "The lords of the twelve signs are as under:",
+   "statement_type": "rule",
+   "source_text": "The lords of the twelve signs are as under: Aries – Mars Libra - Venus Taurus – Venus Scorpio - Mars Gemini - Mercury Sagittarius - Jupiter Cancer - The Moon Capricorn - Saturn Leo - The Sun Aquarius - Saturn Virgo - Mercury Pisces - Jupiter The signs of exaltation and fall of the seven planets from the Sun onwards are as under — Planet Sign of exaltation Sign of fall The Sun Aries Libra The Moon Taurus Scorpio Mars Capricorn Cancer Mercury Virgo Pisces Jupiter Cancer Capricorn Venus Pisces Virgo Saturn Libra Aries This means that the seventh or the opposite sign from the sign of exaltation of a planet, is the sign of fall or debilitation.",
+   "commentary_text": "Notes— There is great difference of opinion amongst the ancient learneds about the exaltation and debilitation signs of Rahu and Ketu. Mantreswara has expressed no opinion in that regard. According to Sarvarth Chintamani the exaltation sign of Rahu is Gemini and his sign of debilitation is Sagittarius. Reverse is the case with Ketu. According to Brihat Parasara Hora Sastra Taurus and Scorpio are respectively the exaltation signs of Rahu and Ketu and the signs opposite to them are their signs of debilitation. The highest points of exaltation and the lowest points of debilitation of the various planets are as under: Planet Highest points of exaltation Lowest point of debilitation (Deep exaltation) (Deep fall) The Sun Aries 10th degree Libra 10th degree The Moon Taurus 3rd degree Scorpio 3rd degree Mars Capricorn 28th degree Cancer 28th degree Mercury Virgo 15th degree Pisces 15th degree Jupiter Cancer 5th degree Capricorn 5th degree Venus Pisces 27th degree Virgo 27th degree Saturn Libra 20th degree Aries 20th degree Notes — For example Jupiter at the 5th degree of Cancer will be in deep exaltation. Then he moves downwards from that point and gets into deep debilition when he reaches 5th degree of Capricorn.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [
+    "aries",
+    "taurus",
+    "gemini",
+    "cancer",
+    "leo",
+    "virgo",
+    "libra",
+    "scorpio",
+    "sagittarius",
+    "capricorn",
+    "aquarius",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_007",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "7"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "The Moolatrikona signs of the planets the Sun onward are…",
+   "statement_type": "rule",
+   "source_text": "The Moolatrikona signs of the planets the Sun onward are Leo, Taurus, Aries, Virgo, Sagittarius, Libra and Aquarius respectively. Below are given the portions of the own sign and Moolatrikona from the Sun onwards :— Planet Sign Moola trikona portion Own sign portion The Sun Leo 0° - 20° 21° - 30° The Moon Taurus 4° - 30° - Mars Aries 0° - 2° 13° - 30° Mercury Virgo 16° - 20° 21° - 30° Jupiter Sagittarius 0° - 10° 11° - 30° Venus Libra 0° - 5° 6° - 30° Saturn Aquarius 0° - 20° 21° - 30° The various signs have been classified as biped or human signs, reptile or (Keeta) or centipeds, watery or quadruped (Chatuspada) as detailed below : Human Quadruped Centiped Watery Gemini Aries Scorpio Cancer Virgo Taurus Capricorn (later half) Libra Pisces Sagittarius Leo (first half) Sagittarius (later half) Aquarius Capricorn (first half)",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [
+    "aries",
+    "taurus",
+    "gemini",
+    "cancer",
+    "leo",
+    "virgo",
+    "libra",
+    "scorpio",
+    "sagittarius",
+    "capricorn",
+    "aquarius",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_008",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "8"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "The signs which rise with their back (Prishtodaya) are Taurus.",
+   "statement_type": "rule",
+   "source_text": "The signs which rise with their back (Prishtodaya) are Taurus. Cancer, Aries and Capricorn. The signs which rise both from their back and front (Ubhayodaya) are Gemini and Pisces. The rest appear with their heads are called Sirsodaya signs. The Prishtodaya signs Taurus, Cancer, Sagittarius, Aries and Capricorn and the Ubhayodaya sign Gemini fall under the jurisdiction of the Moon and are termed as nocturnal (strong at night). The other signs are governed by the Sun and are known as diurnal signs (strong during day time). Count from the sign last passed by the Sun. The first sign is called Urdhawa (bending upwards) the second sign is known as Adah (beneath), the third sign is termed Sama (even) and the fourth sign is known as Vakra (Crooked). The same order applies for the other eight signs.",
+   "commentary_text": "Notes — For example the Sun has last passed Virgo. Then the signs from Virgo to Leo will be in this order - Kanya - Urdhava, Adah, Even, Vakra, Urdhava, Adah, Even, Vakra, Urdhava, Adah, Even.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [
+    "aries",
+    "taurus",
+    "gemini",
+    "cancer",
+    "sagittarius",
+    "capricorn",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_009",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "9"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "The following are some farther classifications and indications of the…",
+   "statement_type": "rule",
+   "source_text": "The following are some farther classifications and indications of the twelve signs — Aries Moveable Entrance Mineral Fierce Odd East (Chara) (Dwara) (Dhatu) (Krura) (Vlshama) Taurus Fixed Outside Vegetable Auspicious Even South (Sthlra) (Bahih) (Mula) (Saumya) (Sama) Gemini Dual Inside Animal Fierce Odd West (Ubhaya) (Garbha) (Jeeva) Cancer Moveable En trance Mineral Auspicious Even North Leo Fixed Outside Vegetable Fierce Odd East Virgo Dual Inside Animal Auspicious Even South Libra Moveable Entrance Mineral Fierce Odd West Scorpio Fixed Outside Vegetable Auspicious Even North Sagittarius Dual Inside Animal Fierce Odd East Capricorn Moveable Entrance Mineral Auspicious Even South Aquarius Fixed Outside Vegetable Fierce Odd West Pisces Dual Inside Animal Auspicious Even North The six houses from the 7th represent the left side limbs of the Kalapurusha, while the other six houses i.e. those reckoned from the Ascendant represent right side limbs.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [],
+   "signs": [
+    "aries",
+    "taurus",
+    "gemini",
+    "cancer",
+    "leo",
+    "virgo",
+    "libra",
+    "scorpio",
+    "sagittarius",
+    "capricorn",
+    "aquarius",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_010",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "10"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "[In a birth chart there are twelve house.",
+   "statement_type": "rule",
+   "source_text": "[In a birth chart there are twelve house. Each house has been given several names indicating the various subjects it deals with.] The names by which the first house or the Ascendant is known are Lagna, Hora, Kalya, Deha, Udaya, Rupa, Seersha, Vartmana (present) and Janma. The second house deals with Vitta (wealth), Vidya (learning). Swa, Annapana (riches, food and drinks), Bhukti (eating), the right eye, face (Asya), letter or document (Patrika), Speech (Vak) and Kutumba (family) and thus adopts these appellations.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1,
+    2
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "family",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_011",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "11-12"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "— The names given (or the subjects allotted) to third…",
+   "statement_type": "rule",
+   "source_text": "— The names given (or the subjects allotted) to third house are Duschikya, Uras (breast), the right ear, army valour, prowess and brother. The subjects or designations for the fourth house are house, land, maternal uncle, a sister's son, a relation, a friend, conveyance, mother, kingdom, cow, buffalo, perfume, clothes, ornaments, the nadir, hibuka, sukha (happiness), water, bridge and river. The fifth house deals with (and has designations accordingly) the mark of the sovereign, taxes, soul, intelligence, knowledge of the future, life, progeny, belly, Vedic knowledge and other religious scriptures.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3,
+    4,
+    5
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "relationships",
+    "family",
+    "children",
+    "property",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_013",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "13"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "— The sixth house deals with debts, arms, thieves, wounds,…",
+   "statement_type": "rule",
+   "source_text": "— The sixth house deals with debts, arms, thieves, wounds, diseases, enemies, paternal relations, battle, wicked acts, sins, fear and humilialtion. The subjects dealt with by the seventh house are desire, passion, setting, sexual desire, a way, people, husband road and wife.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    7
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "relationships",
+    "health",
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_014",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "14"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "— For the eighth house subjects allotted are Mangalya (the…",
+   "statement_type": "rule",
+   "source_text": "— For the eighth house subjects allotted are Mangalya (the living of the husband during the life time of the wife), Randhra, filthiness, mental pain, defeat or humiliation, longevity, sorrow, blame, death, impurity impediments and slavery. The ninth house deals with preceptor (guru), deity (devta), father, auspiciousness, poorvabhagya (previous luck), worship, penance, virtuous act or virtue, grand son, and noble family. (Some of the learneds in the North are of the view that all about father should be examined from the 10th house, because 10th is 7th to the 4th house dealing with the father. The view of Phaladeepika seems to be based on the logic that the 9th being 5th to 5th house (dealing with progeny) should be the most appropriate house to be connected with father).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "marriage",
+    "family",
+    "children",
+    "health",
+    "property",
+    "spirituality",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_015",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "15"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "The subjects (names) designated for the 10th house are business…",
+   "statement_type": "rule",
+   "source_text": "The subjects (names) designated for the 10th house are business or trade, ranker position, honour, occupation, profession, sky or zenith, conduct, quality, inclination, gait, command and Meshurana (to give orders). The matters to be considered from the eleventh house are gains, income, acquisition, receipt of wealth, accomplishment, splendor and prosperity, profits, veneration, elder brother or sister, left ear, anything juicy, delightful news.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10,
+    11
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "business",
+    "finance",
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_016",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "16"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "The expressions used for the twelfth house are misery, leg,…",
+   "statement_type": "rule",
+   "source_text": "The expressions used for the twelfth house are misery, leg, left eye, loss, spy, last rites, poverty, sins, bad expenditure and imprisonment or confinement. Described above are the designations of the twelve houses or the subject matters to be examined from them. The 3rd, the 6th, the 8th and 12th are known as Leena Sthanas (hidden houses).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3,
+    6,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "health",
+    "property",
+    "legal",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_017",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "17"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "The 6th, the 8th and 12th houses are also called…",
+   "statement_type": "rule",
+   "source_text": "The 6th, the 8th and 12th houses are also called Dusthanas (evil houses). The remaining houses are considered good and auspicious. The 1st, 4th, 7th and the 10th houses are termed as Kendra, Kantaka or Chatushtaya.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4,
+    6,
+    7,
+    8,
+    10,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_001_018",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 1,
+    "v": "18"
+   },
+   "chapter_title": "Description of characteristic features of signs",
+   "subject": "The 2nd, the 5th, the 8th and 11th houses from…",
+   "statement_type": "rule",
+   "source_text": "The 2nd, the 5th, the 8th and 11th houses from the Ascendant are called Panaphara houses. The 3rd, the 6th, the 9th and the 12th are termed as Apoklima houses. The 4th and the 8th are also known as Chaturasra houses. The 3rd, the 6th, the 10th and 11th are Upachaya houses. The 5th and 9th are called trines (Trikona houses). The trines have been considered as very auspicious houses. Thus ends the first chapter on \"Definitions\" in Phaladeepika composed by Mantreswara.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    11
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_000",
+   "type": "commentary",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "0"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "Chapter introduction",
+   "statement_type": "narrative",
+   "source_text": "Before we come to the verses of this chapter it is necessary to explain its objects. In the previous chapter it has been described what each house stands for. It is proposed to state in this chapter what purpose and what object each planet signifies. If a house stands for a certain subject matter, the lord of the house will also be considered to be concerned with it. For example, the 6th house deals with enemies. Naturally the same subject will have to be examined from the lord of the 6th house. This is so because of his lordship of the 6th house. Here we have to consider also the natural or inherent characteristics and functions of that planet. Let us suppose that in ten birth charts, the Sun is lord of the ten different houses. There is doubt that as lord of the Ascendant Sun will function in that capacity and as lord of the 2nd. he will be concerned with wealth; but he will also, in course of its effects, will produce results of his inherent qualities and characteristics. This is what is intended to be explained in this chapter.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2,
+    6
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_001",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "1"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The Sun is the singnificator of the person's collection of…",
+   "statement_type": "effect",
+   "source_text": "The Sun is the singnificator of the person's collection of copper and gold, and of father, patience, valour, victory in war, one's soul (Atman), auspiciousness, happiness, prowess, power, light, any work relating to Lord Shiva, travels in forests and mountains, havans or yajnas, Inclinations for work, temple, acuteness, enthusiasm. Wise men should act according to these significations.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "family",
+    "travel",
+    "spirituality"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_002",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "2"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The Moon is the signiflcator of the welfare of the…",
+   "statement_type": "rule",
+   "source_text": "The Moon is the signiflcator of the welfare of the mother, tranquilityof the mind, bathing in the sea, white chamar, umbrella, good fan, fruits, flowers, tender objects, farming grains, fame, pearls, silver, bell metal, beauty. In other words all about the above matters should be ascertained from the Moon.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_003",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "3"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "All about one's strength (physical and mental), products produced from…",
+   "statement_type": "rule",
+   "source_text": "All about one's strength (physical and mental), products produced from the earth, qualities of the brothers and sisters, cruelty, battle, courage, antagonism, the fire of the kitchen, gold, kinsmen, weapons, thieves, enemies, enthusiasm, sexual intercourse with another man's wife, falsehood, prowess, high thinking, sin, wounds, and acquisition of the position of a commander-in-chief should be ascertained from Mars. In other words Mars is the signiflcator of these matters.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "marriage",
+    "relationships",
+    "family",
+    "health",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_004",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "4"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "From Mercury is to be ascertained all about learning, eloquence,…",
+   "statement_type": "rule",
+   "source_text": "From Mercury is to be ascertained all about learning, eloquence, proficiency in arts, praise by learned people, maternal uncle, dexterity in speech, aptness for acquiring knowledge, expertise in ways of worship, intelligence, religious acts relating to Lord Shiva, truthfulness, oyster, spots of recreation and enjoyment, skill in mechanical arts, kinsmen, heir apparent, friends, sister's sons and daughters etc.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "relationships",
+    "family",
+    "children",
+    "spirituality"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_005",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "5"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "Jupiter is concerned with matters relating to knowledge, noble qualities,…",
+   "statement_type": "rule",
+   "source_text": "Jupiter is concerned with matters relating to knowledge, noble qualities, sons (progeny), minister, good behavior, imparting knowledge or teaching, magnanimity, knowledge of shruties, shastras, smrities, progress in every direction, beautitude, devotion towards gods and Brahmins, sacrifice, penance, religious faith, treasury, mastering the senses, honour, kindness and happiness of the husband.",
+   "commentary_text": "Note — In a female's horoscope Jupiter should be taken as the significator of the husband. In a male's horoscope Jupiter, among other matters, is the significator for progeny (San tan Karaka).",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "education",
+    "marriage",
+    "family",
+    "children",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_006",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "6"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "All about one's wealth, conveyances, clothes, ornaments, treasures (including hidden…",
+   "statement_type": "rule",
+   "source_text": "All about one's wealth, conveyances, clothes, ornaments, treasures (including hidden treasures), amalgam of song, dance and instrumental music, scents, flowers, co-habitation, bed, house, richness, fondness for poetry, Indulgence in all kinds of comforts and luxuries, ministership, soft-spokenness, marriage and other holy deeds, celebrations, etc., should be ascertained through Venus.",
+   "commentary_text": "Note — In a male's horoscope all about the happiness of wife and marital happiness should be considered through Venus. Venus is the significator for wife in such a chart. Significator is of very great importance in assessing a birth chart. For example on a particular case of Aquarius Ascendant, the native was of about 22 years with the Dasa of Venus in operation. Some astrologers predicted that the marriage of the native would take place in his 24th years after the commencement of the Dasa of the Sun lord of the 7th house. The marriage actually took place in the Dasa of Venus.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "marriage",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_007",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "7"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The significations of Saturn are longevity, death, fear, downfall, disgrace,…",
+   "statement_type": "rule",
+   "source_text": "The significations of Saturn are longevity, death, fear, downfall, disgrace, sickness, unhappiness and misery, poverty, humiliation, sins, labour, filth, censure, misfortune, impurity of mind, observance of certain formalities after death in the family, stability, taking shelter from menials, buffaloe, drowsiness, debts, articles of iron, service, slavery, confinement, getting arrested, agricultural implements etc.",
+   "commentary_text": "Notes — In verses 8 to 14 we shall deal with the features and temperament of the planets and their utility in the judgement of a birth chart. A planet in the Ascendant of a nativity bestows his qualities and characteristics to the native. If in a person's chart Mars is in the Ascendant, the native will have an aggressive temperament. He will be courageous and fond of quarrels and fights. The sign in which Mars is posited in the Ascendant will also have its influence. If a Mars with strength is in the Ascendant, the native will fight wars with valour as a commander. If such Mars is weak, the native is likely to pick up petty and mean type of quarrels. If there is no planet in the Ascendant the native assumes the appearance and characteristics of the lord of the Ascendant. The planets who aspect the Ascendant also inject the Influence of their characteristics and temperament in the native. If a planet in any chart becomes the cause of any disease, the nature of the disease will be according to the temperament of that planet. For example, the Sun will cause bilious troubles and Saturn will give windy troubles.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "family",
+    "health",
+    "government",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_008",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "8"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The temperament of the Sun is bilious.",
+   "statement_type": "rule",
+   "source_text": "The temperament of the Sun is bilious. He has strong bones in his body. He has scanty hair. He has a dark red form. His eyes are of reddish-brown color. He is dressed in red colored clothes. His body is square built. He is brave and possesses massive arms.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_009",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "9"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The body of the Moon is huge.",
+   "statement_type": "rule",
+   "source_text": "The body of the Moon is huge. She is young as well as old. She is lean and thin and white. Her eyes are attractive and her hair is black and thin. She has jurisdiction over blood. She is soft-spoken. She is dressed in white colored clothes and possesses fair complexion. She is mild in temperament and has wind and phlegm in her composition.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_010",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "10"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "Mars has lean waist.",
+   "statement_type": "rule",
+   "source_text": "Mars has lean waist. His hair is curly and bright. There is cruelty (fierceness) in his look. He has a cruel nature and is bilious. He is dressed in red clothes and his body has a red hue. He is wrathful but exceedingly generous. He looks youthful and has jurisdiction over marrow in the body.",
+   "commentary_text": "Notes — Mars is said to be youthful in appearance. The implication of this is if Mars is strong in the Ascendant or as lord of the Ascendant, the native will have a youthful appearance even if he is older in age.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_011",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "11"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "Mercury is green like Durva (a kind of grass).",
+   "statement_type": "rule",
+   "source_text": "Mercury is green like Durva (a kind of grass). There is mixture of wind, bile and phlegm in his composition. His body is full of veins. He is soft-spoken by nature. He has a balanced built (that is, his limbs are in even proportion). He is fond of fun and frolic. He governs the skin.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_012",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "12"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "Jupiter has a body with a yellowish hue.",
+   "statement_type": "rule",
+   "source_text": "Jupiter has a body with a yellowish hue. His eyes and hair are brown. His chest is firm and elevated. He has a huge body. Phlegm is predominant in his composition. He is very intelligent. His voice is like that of a lion or the sound of a conch. He is always after wealth (Jupiter has therefore been considered as signiflcator of wealth).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_013",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "13"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "Venus is dressed in clothes of various colors.",
+   "statement_type": "rule",
+   "source_text": "Venus is dressed in clothes of various colors. He possesses curly hair. He has a huge body with similar limbs. Phlegm and wind are predominant in his composition. His body is of the color of Durva sprout. He has a very beautiful appearance. He has broad eyes. He has well maintained his virile power (Venus has jurisdiction over semen in the body).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_014",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "14"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "Saturn is lame.",
+   "statement_type": "rule",
+   "source_text": "Saturn is lame. His eyes are deepset. He has a large but lean body full of veins. He is lazy by nature. The color of his body is black. There is predominance of wind in his composition. He is hard hearted and backbiter. He is dull-headed. His teeth and nails are large. His hair and limbs are stiff. He is impure. He has a fierce appearance and is ill tempered by nature. He is dressed in black clothes. He looks old.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_015",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "15"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The places governed by the Sun are a Shiva temple,…",
+   "statement_type": "rule",
+   "source_text": "The places governed by the Sun are a Shiva temple, open spaces, places where there is light, regions where there is no water and the Eastern quarter. The Moon has jurisdiction over the temple of Goddess Durga, places inhabited by women, places where water, medicinal herbs, honey and wine are available and the North-Western quarter. The places concerned with Mars are the battle field, those where there is fire, those inhabited by thieves and low people and the Southern quarter. The governance of Mercury extends to places where there is a temple of Lord Vishnu, those frequented by men of learning, those of recreation, those where Mathematics is practiced and the Northern quarter.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "property",
+    "spirituality"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_016",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "16"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "Jupiter has jurisdiction over treasury, peepal trees, places, inhabited by…",
+   "statement_type": "rule",
+   "source_text": "Jupiter has jurisdiction over treasury, peepal trees, places, inhabited by gods and Brahmins, and the North-Eastern quarter. The places coming under the administration of Venus are abodes of courtesans, the harem, bed rooms, dining halls, and the South-Eastern quarter. Saturn rules over places inhabited by low class people, temple of Shasta (a deity), those which are full of filth and the Western quarter. The places belonging to Rahu and Ketu are the ant-hills, the dark holes of serpents and the South-Western quarter.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "venus",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "legal",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_017",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "17-20"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "A worshipper of Lord Shiva, a physician (Vaidya), a king,…",
+   "statement_type": "effect",
+   "source_text": "A worshipper of Lord Shiva, a physician (Vaidya), a king, one who performs yajna, a minister, tiger, deer and chako (the ruddy goose) are the significations of the Sun. The Moon rules over worship of Shasta (a deity) females, a washerman, a cultivator, an animal living in water, a hare, an antelope crane, birds known as Bagula and Chakor. Mars has jurisdiction over a cook (in the kitchen), an armed person, a goldsmith, a ram, a cock, a jackal, a monkey, a vulture and a thief. Mercury is concerned with a milkman, a person of learning, an artisan, an expert accountant, a devotee of Lord Vishnu, Garuda, a Chataka, a parrot and a cat. An astrologer, a minister, a Brahmin, a preceptor, a sanyasi, and important personage, a pigeon, a horse and swan belong to Jupiter. A wealthy man, a songster, a Vaishya (businessman), a sensualist, a dancer, a weaver, a prostitute, a peacock, a cow, a buffaloe and a parrot are represented by Venus. Saturn has influence over a seller or buyer of oil. servant, a mean person, a hunter, a blacksmith, an elephant, a crow and a cuckoo. A Buddhist, a snake catcher, a donkey, a wolf, a camel, a serpent or snake, mosquitoes, a bug, insects, an owl and a place of darkness are signified by Rahu and Ketu.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "business",
+    "finance",
+    "education",
+    "family",
+    "legal",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_021",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "21-22"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "In these verses has been described the friendship, enmity and…",
+   "statement_type": "rule",
+   "source_text": "In these verses has been described the friendship, enmity and neutrality of the various planets to each other. This is summarized in the table given below: Planet Friend Neutral Enemy Sun Moon, , ----- Mercury Mercury Venus, Saturn Mars Sun, Moon, Venus, , Venus Mars, , Moon, , Mars, Jupiter Sun, Moon Saturn Saturn Mercury, Jupiter Sun, Moon Venus Mars",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_023",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "23"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "Planets are mutually friendly for the time being when they…",
+   "statement_type": "rule",
+   "source_text": "Planets are mutually friendly for the time being when they occupy the 2nd, 3rd, 4th, 10th, 11th and 12th houses from one another. (This means that planets occupying the 1st, 5th, 6th 7th, 8th, and 9th from one another are mutually inimical). After taking into account the natural friendship and enmity, it should be deduced whether they are friendly, very friendly, neutral, inimical and very inimical to one another.",
+   "commentary_text": "Note — Apart from the neutral or natural friendship and enmity amongst the planets, account is taken of the for the time being (Tatkalik) enmity and friendship amongst the planets as posited in a particular birth chart. The planets posited in the 2nd, 3rd, 4th, 10th, 11th and 12th from a particular planet are his friends for the time being. The 1st, 5th, 6th, 7th, 8th and 9th from him become his enemies for the time being. After taking into account the natural relationship, we come to know what their actual relationship is in a particular birth chart. This is done in the following manner : 1. Natural friend + Temporary friend = Best friend (Naisargik mitra) (Tatkalik Mitra) (Adhimitra) 2. Natural friend + Temporary enemy = Neutral (Naisargik Mitra) (Tatkalik Shatru (Sama) 3. Natural enemy + Temporary enemy = Bitter enemy (Naisargik (Tatakalik Shatru) (Adhishatru) Shatru) 4. Natural enemy + Temporary friend = Neutral (Naisargik (Tatkalik Mitra) (Sama) Shatru) 5. Natural neutral + (Temporary Friend = Friend (Mitra) (Naisargik Sama) (Tatkalik Mitra) 6. Natural neutral + Temporary enemy = Enemy (Naisargik Sama) (Tatkalik Shatru) (Shatru) All planets cast a quarter glance at the 3rd and 10th houses, half a glance at the 5th and 9th houses, three-quarters of a glance at the 4th and 8th houses and full glance at the 7th house. However, the aspects of Saturn on the 3rd and 10th houses from him, of Jupiter on the 5th and 9th houses from him and of Mars on the 4th and 8th houses are also treated as full aspects.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_024",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "24"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The following table shows the periods, castes, gunas (Satwa, Rajas,…",
+   "statement_type": "rule",
+   "source_text": "The following table shows the periods, castes, gunas (Satwa, Rajas, and Tamas) and the seasons governed by the various planets according to this verse. Planet Period Caste Guna Season Sun Half a year Kshatriya Satwik Grishma Moon 2 Ghatikas Vaishya Satwlk Varsha Mars One day Kshatriya Tamsik Grishma Mercury 2 months Sudra Rajsik Sharad Jupiter 1 month Brahmin Satwik Hemanta Venus 15 days Brahmin Rajsik Vasanta Saturn One year Outcaste Tamsik Shishir",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_025",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "25"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The Sun is signiflcator of father if the birth is…",
+   "statement_type": "rule",
+   "source_text": "The Sun is signiflcator of father if the birth is during the day time and uncle if the birth is during night time. He has special influence on the right eye. The Moon is the indicator of mother if the birth is during night time and of maternal aunt if the birth is during day time. She has special influence on the left eye. Mars is the signiflcator of younger brother. Mercury signifies adopted son. Jupiter represents elder brother. Venus is the signiflcator of mother if the birth is during day time and of maternal aunt if the birth takes place at night. Saturn represents the uncle if the birth takes place during the day and of father if the birth is during night time.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "children",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_026",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "26"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The Sun represents the soul and the Moon the body.",
+   "statement_type": "effect",
+   "source_text": "The Sun represents the soul and the Moon the body. Mars and the other four planets denote the five senses. The Sun and Mars govern Teja and have influence over eye sight. The Moon and Venus rule over the generative organs because they govern the watery element. Mercury governs smell (nose). Jupiter governs sound (the capacity to hear). Saturn, Rahu and Ketu govern the touch. Rahu, Ketu and Gulik are enemies of the Sun and will cause distress to the body and the soul.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "health",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_027",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "27"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The waning Moon, the Sun, Mars, Saturn, Rahu and Ketu…",
+   "statement_type": "rule",
+   "source_text": "The waning Moon, the Sun, Mars, Saturn, Rahu and Ketu are classified as malefic planets. Mercury if associated with them becomes malefic.",
+   "commentary_text": "Notes — The waxing Moon and Mercury not associated with malefics will be treated as benefic. Mercury, Ketu and Saturn are eunuchs. The Moon, Rahu and Venus are females. The Sun, Mars and Jupiter are males. The Sun belongs to the fiery element and his ruling deity is Rudra. The Moon belongs to the watery element and her ruling deity is Amba (Parvati). The ruling deities of Mars, Mercury, Jupiter, Venus, Saturn Rahu and Ketu are Kartika, Vishnu, Brahma, Lakshmi and Yama. Serpent Adhishesha and Braham respectively. Fire, water, fire, earth, ether, water and air are the constituents respectively of the planets from Sun to Saturn.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_028",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "28"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The grains ruled by various planets are as under :—…",
+   "statement_type": "rule",
+   "source_text": "The grains ruled by various planets are as under :— Sun - Wheat, Moon – rice, Mars - Dhal, Mercury - Green Gram, Jupiter - Bengal gram, Venus - Cow gram, Saturn – Sesamum, Rahu - Black gram, and Ketu - horse gram. The countries related to the various planets are — Sun Kalinga Moon Yavana Mars Avanti Mercury Magadha Jupiter Sindhu Venus Keekata Saturn Saurashtra Rahu Ambara Ketu Parvata",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_029",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "29"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The gems allotted to the various planets are as under…",
+   "statement_type": "rule",
+   "source_text": "The gems allotted to the various planets are as under - Sun - Ruby, Moon - Pure spotless pearl. Mars - Coral, Mercury - Emerald shaped like Garuda, Jupiter - Yellow sapphire, Venus - Diamond, Saturn - stainless Sapphire, Rahu - Gomedha and Ketu - Cat's eye.",
+   "commentary_text": "Notes — The purpose of indicating the gems ruled by the various planets is to use them for alleviating the miseries caused by their malevolence and to accelerate their good effects. For fuller details in this regard refer to our book \"Gems and Astrology\" published by Rajan Publications.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_030",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "30-32"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The substances assigned to the planets from the Sun to…",
+   "statement_type": "effect",
+   "source_text": "The substances assigned to the planets from the Sun to Saturn, articles of their apparel and their tastes are as follows. The clothes will be of the same color as belongs to the planets. Planet Substances Colors of apparel Tastes Sun Copper Saffron colored Pungent Moon bell-metal White colored Saltish Mars Copper Red Bitter Mercury Ore Green Mixed Jupiter Cold Yellow Sweet Venus Silver White Sour Saturn Iron Black (old) Astringent The clothes of Mars are slightly burnt and those of Saturn are like a rag (old and worn out). Planets Side on which the Ages mark will be found Sun Right side 50 years Moon Left side 70 years Mars Right side 16 years Mercury Right side 20 years Jupiter Right side 30 years Venus Left side 7 years Saturn Left side 100 years Rahu is also to represent the age of 100 years.",
+   "commentary_text": "Notes — The above information is generally useful in queries.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn",
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_033",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "33"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "Rahu is blue colored.",
+   "statement_type": "rule",
+   "source_text": "Rahu is blue colored. He has a huge body. He is of a low caste. He has got skin disease. He is irreligious. He suffers from hic-cough. He speaks falsehood. He is cunning, a leper devoid of Intelligence and defames others.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "education",
+    "health",
+    "spirituality"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_034",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "34"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The eyes of Ketu are reddish with a fierce look.",
+   "statement_type": "rule",
+   "source_text": "The eyes of Ketu are reddish with a fierce look. He has a venomous tongue. His body is elevated. He wears arms and is an outcaste. His body is of smoky color. He is always inhaling smoke (smoking). He has a body marked with bruises. He is lean and brutal by nature.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_035",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "35"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The substance assigned to Rahu is lead and his clothes…",
+   "statement_type": "rule",
+   "source_text": "The substance assigned to Rahu is lead and his clothes are old and worn out. An earthen pot and garments of variegated colors belong to Ketu. Mercury, Saturn and Venus are the friends of Rahu and Ketu. Mars is neutral to them. The rest are enemies.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mars",
+    "mercury",
+    "venus",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_036",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "36"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The planets should be considered adversely disposed, if they are…",
+   "statement_type": "rule",
+   "source_text": "The planets should be considered adversely disposed, if they are eclipsed (by the rays of the Sun), debilitated (be in a sign of debilitation or Navamsa), if they are in any enemy's house or if they occupy the 6th, 8th or the 12th house from the Ascendant. If they occupy other places, they are said to be well disposed. If there be a query whether the water in a reservoir (or in an irrigation project) will increase or decrease, increase in water should be predicted if the Moon be in the 12th 11th, 1st, 6th. 5th or the 7th house at the time of the query.",
+   "commentary_text": "Notes — The Moon is said to be eclipsed if she is 12° away from the Sun. Mars is eclipsed when he is 17° away from the Sun. Mercury in direct motion is eclipsed when he is 14° away from the Sun. Retrograde Mercury is eclipsed when he is 12° away form the Sun. Jupiter, Venus and Saturn are said to be eclipsed if they are 11°, 10° and 15° respectively away from the Sun. A retrograde Venus is eclipsed if he is 8° away from the Sun.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    6,
+    7,
+    8,
+    12
+   ],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_002_037",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 2,
+    "v": "37"
+   },
+   "chapter_title": "Characteristic features of the planets and the matters signified",
+   "subject": "The various kinds of trees and plants signified by the…",
+   "statement_type": "rule",
+   "source_text": "The various kinds of trees and plants signified by the different planets are as follows :— Sun - Strong and tall, Moon and Venus - Creeping plants, Rahu and Ketu - Clump of a tree or bush Mars and Saturn - Thorny trees, Jupiter - Fruit bearing trees. Mercury - Fruitless trees. The trees which blossom and which supply some kind of juice belong to the Moon and Venus. The trees which are juiceless or weak come under the jurisdiction of Saturn. Saal trees are ruled by Rahu. Thus ends the second chapter on \"Planets and their Varieties\" In Phaladeepika composed by Mantreswara.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_001",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "1"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "The ten-fold division of the Zodiac is known as Dasa…",
+   "statement_type": "rule",
+   "source_text": "The ten-fold division of the Zodiac is known as Dasa vargas (Vargas mean divisions). Under the scheme of Dasavarga the various divisions are as Under :— (1) Rasi Each Rasi 30° (2) Hora 2 parts of a Rasi of 15° each. (3) Drekkana 3 parts of a Rasi of 10° each. (4) Trimsamsa 5 parts of 5°, 7° or 8° each. (All parts are not equal) (5) Saptamsa 7 parts of 4°-17\"-8\" each. (6) Navamsa 9 parts of 3°-20 each. (7) Dasmamsa 10 parts of 3°each. (8) Dwadasamsa 12 parts of 2°-30' each. (9) Shodasamsa 16 parts of l°-16'-52\" each. (10) Shastyamsa 60 parts of 30' each. Vargottama is the name given to that particular Navamsa in a Rasi which bears the same sign as that of Rasi itself.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_002",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "2"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "If amongst the ten vargas only the Rasi, Hora, Drekkana,…",
+   "statement_type": "definition",
+   "source_text": "If amongst the ten vargas only the Rasi, Hora, Drekkana, Navamsa, Dwadasamsa and Trimsamsa are taken into consideration, the divisions are known as Shad vargas. If we add Saptamsa division to them, the 7 kinds of divisions are known as Sapta vargas. Some learneds have taken the view that the effect emanating from Navamsa is equal to that of Rasi and Bhava.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_003",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "3"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "In Rasis the effect is full.",
+   "statement_type": "rule",
+   "source_text": "In Rasis the effect is full. In the Shodasamsa, Dasmamsa and Shastyamsa divisions (Vargas) it is one-fourth. In the other vargas it is half. In an odd Rasi, the planets are said to be in 'infancy, in boyhood, youth, in middle age and in very old age (near death), according to first, second, third, fourth and last six degree portions respectively reached by them in a sign. But in an even sign this is in the reverse order.",
+   "commentary_text": "Notes — In Aries, Gemini, Leo, Libra, Sagittarius and Aquarius there is infancy up to 6 degrees, up to 12° boyhood, from there to 18° it is youth and up to 24° it is middle age and the last 6° comprise the very old age. It is reverse in the case of even signs viz., Taurus, Cancer, Virgo, Scorpio, Capricorn and Pisces.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_004",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "4"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "Hora is half of a Rasi.",
+   "statement_type": "rule",
+   "source_text": "Hora is half of a Rasi. In an odd sign, the halves belong, to the Sun and the Moon and to the Moon and the Sun when the sign is an even one. The Drekkana or third portions of a sign belong to the lords of the sign itself, of the 5th house and of the 9th house. The owners of the Dwadasamas or l/12th portion of a sign are counted from that sign. In an odd sign the Trimsamsas or degrees, that is, l/30th portions belonging to Mars, Saturn, Jupiter, Mercury and Venus are respectively 5, 5, 8, 7 and 5. In an even sign it is reversed. Then Venus. Mercury, Jupiter, Saturn and Mars have 5, 7, 8, 5 and 5 degrees respectively. The first Navamsa in the signs from Aries onwards begins respectively with Aries, Capricorn, Libra and Cancer.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    9
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [
+    "aries",
+    "cancer",
+    "libra",
+    "capricorn"
+   ],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_005",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "5"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "In an odd sign in Krura Shastyamsas or inauspicious l/60th…",
+   "statement_type": "rule",
+   "source_text": "In an odd sign in Krura Shastyamsas or inauspicious l/60th portions are 1st. 2nd, 8th, 9th. 10th, 11th. 12th. 15th, 18th, 30th, 31st. 32nd. 33rd. 34th, 35th, 39th. 40th, 42nd, 43rd, 44th. 48th, 51st. 52nd and 59th. The rest are Saumya or auspicious ones. In the case of an even sign it is necessary, that is, the Shastyamsa portions stated Krura in the odd signs are the Saumya ones in the even signs and vice versa.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_006",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "6"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "The Saptamsas or the l/7th portion are in the case…",
+   "statement_type": "rule",
+   "source_text": "The Saptamsas or the l/7th portion are in the case of an odd sign, counted regularly from the sign itself. In the case of an even sign, they are counted from 7th sign onwards. In the case of an odd sign, the Dasamamsas or 1/10th portions are counted from the sign itself. In the case of an even sign, they are counted from the 9th onwards. The lords of the Shodasamsas or the 1/16th portions in the case of an odd sign are those of the 12th sign counted from that sign Brahma, Vishnu, Hora and Ravi. In an even sign this is reversed. If we have to assess the comparative strength of a planet, we should find out whether he is in a kendra, trikona, in his own sign, in his moolatrikona sign, in his sign of exaltation or is vargottama. Then we should scrutinize its portion in Dasavarga or Saptavarga. Some make the assessment only from Dasavarga, others assess the strength and auspiciousness of a planet from thirteen vargas.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7,
+    9,
+    12
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_007",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "7"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "The position of a planet has to be considered with…",
+   "statement_type": "rule",
+   "source_text": "The position of a planet has to be considered with reference to 13 vargas to ascertain whether he is in his friend's house, his own house or in his house of exaltation. The number of such vargas obtained by the planet will result in the attainment of the following kinds of vaiseshikamsas. The combination of 2, 3. 4, 5, 6. 7, 8 and 9 vargas are respectively called Parijat, Uttama, Gopura, Simhasana, Parvata. Devaloka, Suraloka and Airavata. Shri V. Subrahmanya Sastri in his English Translation and Commentary of this work has given the following example. Suppose Jupiter's position is 8-l°-25'-l\" or the 2nd Degree of Dhanus. He occupies his (1) Moolatrikona (2) Drekkana (3) Saptamsa (4) Dasamsa (5) Dwadasamsa and (5) Shodasamsa. Thus Jupiter should be declared to have attained a Parvatamsa.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_008",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "8-9"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "The results of a planet attaining various Vaiseshikamsas are as…",
+   "statement_type": "effect",
+   "source_text": "The results of a planet attaining various Vaiseshikamsas are as follows: Parijat amsa — Respectability, good qualities, wealth, happiness, authority and dignity. Uttamamsa — Modest, clever and well-behaved. Gopuramsa — Intelligence, wealth, acquisition of lands, cows and house. Simhasanamsa — Makes the native friend of a king or equal to him. Paravatamsa — Acquisition of good houses, elephants, vehicles and other princely appendages. Devalokamsa — Kingship, renown for good qualities. Suralokamsa — Endowment with good fortune, acquisition of wealth, grains, and kingship and birth of children.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "education",
+    "relationships",
+    "children",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_010",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "10"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "If in a nativity a planet be weak in all…",
+   "statement_type": "effect",
+   "source_text": "If in a nativity a planet be weak in all the 10 vargas the result will be the death of the native. If the planets be weak in 9, 8, 7, 6, 5, 4, 3, 2, 1 out of the 10 vargas the results will be as follows: — 9 Vargas — Destruction of the native. 8 Vargas — Grief to the native. 7 Vargas — Calamity. 6 Vargas — Unhappiness. 5 Vargas — Love of kinsmen 4 Vargas — Foremost in the family 3 Vargas — Friend of a king 2 Vargas — Wealthy 1 Varga — Kingship If a planet be strong in all the 10 Vargas, the native will be a king of kings. A planet in infancy makes the native progressing. If he is in boyhood the native achieves happiness. If the planet be adolescent, he endows the native with kingship. The native suffers from ill health If the planet be in middle age. The planet in old age causes death of the native.",
+   "commentary_text": "Notes — This means that a planet from infancy to youth gives progressively auspicious results and from middle age to old age the results are inauspicious.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family",
+    "health",
+    "government",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_011",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "11"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "If the benefic planets be endowed with strength in the…",
+   "statement_type": "effect",
+   "source_text": "If the benefic planets be endowed with strength in the Shadvargas, the native will be wealthy and longlived. If the Ascendant falls in the Krura amsas in the Shadvargas, the native will be shortlived, poor and of wicked disposition but if the lord of Amsas in which the Ascendant falls, be strong, the person concerned will become a king (a person with a high status political or administrative). If the lord of the Navamsa of the Ascendant be strong, the native will be lull of happiness. If the lord of the Drekkana of the Ascendant be strong, the person concerned will achieve the status like that of a king. If the lord of the Ascendant itself be strong, the native will become the ruler of the Earth and will enjoy good fortune.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_012",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "12"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "If in any nativity, malefics being in odd signs fall…",
+   "statement_type": "effect",
+   "source_text": "If in any nativity, malefics being in odd signs fall In the Sun's Hora (first 15 degrees), the native will be cruel strong and wealthy. Opposite to this, if the benefics being In even signs occupy the Moon's Hora (first 15 degrees), the native will be lustrous, humble, soft-spoken, graceful and fortunate. If it be otherwise, the results will also be of the same nature. If the dispositions be of mixed nature, the results may be expected accordingly. If in any nativity, the Ascendant and the Moon be both strong and the lords of the Ascendant and the Moon's sign be also equally strong, the native will be long-lived, happy and renowned.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_013",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "13"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "The appearances of the Drekkanas are as under The last…",
+   "statement_type": "rule",
+   "source_text": "The appearances of the Drekkanas are as under The last Drekkanas or decanats of Leo, Aries, Sagittarius, Libra and Gemini, the first decanates of Sagittarius and Aries and second ones of Virgo and Gemini are called Ayudha Drekkanas or 'armed' decanates. The second decanate of Scorpio is called 'Pasa' (noose). The first decanate of Capricorn is called 'Nigala'. The first decanates of Leo and Aquarius and second one of Libra are vulture faced. The first decanate of Taurus is like a 'Pakshi' (bird) and the first decanate of Cancer has a face like a pig.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "aries",
+    "taurus",
+    "gemini",
+    "cancer",
+    "leo",
+    "virgo",
+    "libra",
+    "scorpio",
+    "sagittarius",
+    "capricorn",
+    "aquarius"
+   ],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_014",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "14"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "The first decanate of Scorpio and third ones of Cancer…",
+   "statement_type": "definition",
+   "source_text": "The first decanate of Scorpio and third ones of Cancer and Pisces are called Serpent decanates. The second decanates of Aries and Taurus, the first of Leo and last of Scorpio are named as quadruped decanates. The persons born when these decanates are rising will be poor, cruel and unscrupulous. In a dual sign, the three decanates in their order will be Adhama (bad), Madhyama (moderate) and Uttama (good). In the case of a moveable sign, the order is reversed, that is, the first will be Uttama and the second madhyama and the last Adhama. In a fixed sign the order will be Adhama, Uttama and Madhyama. The effects will be in accordance with the names of the decanates.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [
+    "aries",
+    "taurus",
+    "cancer",
+    "leo",
+    "scorpio",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "children"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_015",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "15"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "If the lord of the Lagna Drekkana be in his…",
+   "statement_type": "effect",
+   "source_text": "If the lord of the Lagna Drekkana be in his own varga, be associated with a benefic or be in his sign of exaltation or friendly house; if the rising Trimsamsa, Dwadasamsa or Hora endowed with strength be in a similar position, the native will be gifted with all noble qualities, will be pure, clever, longlived sympathetic and wealthy, will be blessed with children, will be widely renowned and will enjoy royal comforts.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "children",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_016",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "16"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "Note the Rasi of Mandi at birth and also where…",
+   "statement_type": "effect",
+   "source_text": "Note the Rasi of Mandi at birth and also where the lord of that Rasi is posited. The Ascendant at birth will be in a house 5th or 9th to that of the aforesaid lord or one triangular to the Navamsa occupied by the lord of the Rasi representing the Navamsa occupied by the Mandi. It may be triangular to the Navamsa Rasi occupied by Gulika. But if the Moon be strong, the Ascendant should be ascertained similarly through the Moon and not through Mandi.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    9
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_017",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "17"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "The person concerned will be gifted with attractive appearance and…",
+   "statement_type": "effect",
+   "source_text": "The person concerned will be gifted with attractive appearance and good qualities, if the Moon be in his own Drekkana or a friend's decanate. If the Moon has attained an Uttama varga, the native will be fortunate. If she is posited elsewhere, the native will be endowed with qualities belonging to the planet who is the lord of the Moon's sign. Planets that are in their own Trimsamsa will do all that has ascribed to them as Karakas. The native will be wealthy like a king if there be at least one planet in his own exaltation house aspected by or associated with a friendly planet.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_018",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "18-19"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "A planet is called Pradeepta (blazing) when he is in…",
+   "statement_type": "definition",
+   "source_text": "A planet is called Pradeepta (blazing) when he is in his sign of exaltation. He is Sukhita (happy) when he is in Moolatrikona Rasi. He is called Swastha (healthy) when he is in his own sign. He is Mudita (delighted) in a friendly house. He is Shanta (calm) when he has attained the varga of a benefic planet. He is Shakta (capable) when he shines brightly (not combust by being near the Sun). A planet is Vikala (distressed) when he is combust. He is Nlpidita (troubled-tortured) when he is overcome in the planetary war by another planet. He is Khala (base) when he is in the varga of a malefic. He is Sudukhit (exceedingly unhappy), he is Atibheeta (very afraid) when he is in his sign of debilitation.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "health",
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_003_020",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 3,
+    "v": "20"
+   },
+   "chapter_title": "Divisions of a sign",
+   "subject": "The planet in Pradeepta Avastha gives good effects In full.",
+   "statement_type": "effect",
+   "source_text": "The planet in Pradeepta Avastha gives good effects In full. They will be nil when he is In Vikala Avastha. In the intervening Avasthas the auspicious effects will be decreasing proportionately and the inauspicious effects will correspondingly increase. The Avasthas of the planet will determine the effects according to the names given to them. The good or bad effects in various Avasthas are approximately as given below: — Pradeepta — 100 per cent good. Sukhita — 80 per cent good. Swastha — 75 per cent good. Mudita — 60 per cent good. Shanto — 50 per cent good. Shakta — 40 per cent good. Nipidita—40 per cent bad. Khata—50 per cent bad. Sudukhito— 60 per cent bad. Attbheeta—75 per cent bad. Vikala—100 per cent bad. The planets in good avasthas yield favourable effects in their Dasas and Antardasas. The reverse is the case with planets in adverse avasthas. Thus ends the third chapter on \"Divisions of the Zodiac\" in Phaladeepika composed by Mantreswara.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_000",
+   "type": "commentary",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "0"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "Chapter introduction",
+   "statement_type": "narrative",
+   "source_text": "This Chapter deals with as to how to assess the strength of the planets and houses (bhavas). In this connection before mentioning the view of Shri Mantreswara, it will be useful to know the views of other ancients. Six kinds of strength of planets is an important and very instructive contribution of Hindu Astrology. According to our sapient learneds the six kinds of strengths are (1) Sthan Bala, (2) Drik Bala, (3) Kala Bala, (4) Chesta Bala, (5) Naisargik Bala, and (6) Ayana Bala. Sthan Bala — This is of the following twelve kinds:— (1) Uchcha Bala —A planet at his deep exaltation point, is allotted 1 Rupa (60 Shastayamsa). If he is at his deep debilitation point, his strength is nil. At the intervening positions the strength has to be worked out by the rule of three. This is known as Uchcha Bala. (2) If a planet is in his Moolatrikona Rasi he gets 36 Shastayamsa of strength. In the Rasi of Adhimitra he gets 22.5 Shastayamsa and 15 Shastayamsa if he is in the sign of a friend. He gets 7.5 Shastayamsa in a neutral Rasi, 3.75 in the Rasi of an enemy and 1.875 Shastayamsa in the Rasi of Adhishatru. (3) He gets 30 Shastayamsa in his own Hora, 22.5 Shastayamsa in the Hora of Adhimitra, 15 Shastayamsa in the Hora of a friend, 7.5 Shastayamsa in the Hora of a neutral, 3.75 Shastayamsa in the Hora of an enemy and 1.875 Shastayamsa only in the Hora of a Adhishatru. (4) He gets 30 Shastayamsa strength in his own decanate, 22.5 Shastayamsa in the decanate of an Adhimitra, 15 Shastayamsa in the decanate of a friend, 7.5 Shastayamsa in the decanate of a neutral, 3.75 Shastayamsa in the decanate of an enemy and 1,875 Shastayamsa in the decanate of Adhishatru. (5) He gets 30 Shastayamsa in his own Saptamsa, 22.5 in the Saptamsa of Adhimitra, 15 in the Saptamsa of a friend, 7.5 in the Saptamsa of a neutral, 3.75 in the Saptamsa of an enemy and 1.875 Shastayamsa in the Saptamsa of an Adhishatru. (6) He gets 30 Shastayamsa of strength in his own Navamsa. 22.5 in the Navamsa of an Adhimitra, 15 in the Navamsa of a friend. 7.5 in the Navamsa of a neutral, 3.75 in the Navamsa of an enemy and only 1.875 in the Navamsa of an Adhishatru. (7) A planet gets 30 Shastayamsa of strength if he is in own Dwadasamsa, 22.5 in the Dwadasamsa of his Adhimitra, 15 in the Dwadasamsa of a friend, 7.5 in the Dwadasamsa of his neutral, 3.75 in the Dwadasamsa of his enemy and 1.875 in the Dwadasamsa of his Adhishatru. (8) A planet gets 30 Shastayamsa in his own Trimsamsa, 22.5 in the Trimsamsa of his Adhimitra, 15 in the Trimsamsa of his friend, 7.5 in the Trimsamsa of his neutral, 3.75 in the Trimsamsa of his enemy and 1.875 in the Trimsamsa of his Adhishatru. (9) (a) The Sun, Mars, Mercury and Saturn amongst those five whoever is in an Oja Rasi (viz. Aries, Gemini, Leo, Libra, Sagittarius and Aquarius) gets 15 Shastayamsa. (b) Amongst the Moon and Venus, whoever is in Yugma (Taurus, Cancer, Virgo, Scorpio, Capricorn or Pisces) Navamsa, gets 15 Shastayamsas. (11) A planet in Kendra Rasi gets 1 Rupa (60 Shastayamsa). That in a Panaphara Rasi gets 30 Shastayamsa and on an Apoklima Rasi gets 15 Shastayamsa. (12) (a) Amongst the Sun, Mars and Jupiter whoever is in the first Drekkana gets 15 Shastayamsa of strength. In other Drekkanas they get no strength at all. (b) Amongst Saturn and Mercury, whoever is in the 2nd Drekkana, gets 15 Shastayamsa of strength. (c) Amongst the Moon and Venus, whoever is in the last Drekkana. gets 15 Shastayamsa of strength. These 12 combinations are known as Sthan Bala. In Sanskrit they are called, (1) Uchcha Bala, (2) — (8) Saptavarga Bala, (9) Oja Yugma Rasi Bala. (10) Oja-Yugma navamsa Bala, (11) Kendradi Bala and (12) Dreshtakana Bala. Drik bala (Directional strength) (a) Amongst the Sun and Mars, whoever Is the 10th Bhava madhya (South) gets 1 Rupja strength. Their strength is nil if they are located in the 4th Bhava madhya. In the intervening locations, the strength has to be calculated proportionately. (b) Amongst the Moon and Venus, whoever is in 4th Bhava madhya (North) gets 1 Rupa of strength. Their strength is nil if they are located in the 10th Bhava madhya. In the intervening locations their strength has to be calculated proportionately. (c) Amongst Mercury and Jupiter, whoever is in the Bhava madhya of the 1st Bhava (Lagna) (East) get 1 Rupa of strength. Their strength is nil if located in 7th Bhava madhya (West). (d) If Saturn is in the 7th Bhava madhya, he gets 1 Rupa of strength. In the 1st Bhava madhya his strength is nil. In the intervening locations the strength has to be calculated proportionately. Kala Bala This is admixture of the kinds of strength as described below: — (1) (a) The Sun, Jupiter and Venus get 1 Rupa of strength exactly at mid- noon. Exactly at mid-night they are devoid of any strength. For the intervening periods the strength has to be calculated proportionately. (b) The Moon, Mars and Saturn get one Rupa of strength if the birth is exactly at mid-night. Exactly at mid-noon, their strength is nil. For the intervening periods, the strength has to be calculated proportionately. (c) Mercury gets one Rupa of strength if the birth be at any time during the day time. (2) (a) When the Sun and the Moon are at a distance of 180° from each other, the benefics get one Rupa of strength. When they are together the benefics get no strength at all. For the intervening distances, the strength has to be calculated proportionately. The Moon, Mercury, Jupiter and Venus are benefics. Keshavi Jatak is of the view that Mercury if associated with a malefic becomes a malefic. But some Acharyas are of the view that for determining kala Bala Mercury should be treated as a benefic. We support this view. (b) When the Sun and the Moon are In the same sign and the same degree, the malefics get 60 Shastayamsa (one Rupa of Kala Bala). If they are (the Sun and the Moon) 180° away from each other, the Kala bala of the malefics will be nil In the intervening distances, the strength is to be worked out proportionately. The Sun, Mars and Saturn are malefics. This strength is known as Paksha Bala which comes under the purview of Kala Bala. (c) The Paksha Bala of the Moon should be doubled (the Moon is never retrograde. Therefore it never gets Chesta Bala. Therefore, Paksha Bala of the Moon is doubled). (3) (a) Divide the Dinamana (the time between Sunrise and Sunset) into three parts, if the birth is during the day. If the birth be in the first part Mercury will get one Rupa of Paksha Bala. If the birth be in the second part of Dinamana, the Sun will get one Rupa of Paksha Bala. If the birth be in the 3rd part, Saturn will get one Rupa of this strength. (b) Divide the Ratrimana (the time between Sunset and Sunrise) into three parts, if the birth be during the night. If the birth be in the first part, the Moon will get one Rupa of strength. If the birth be in the second part, Venus will get one Rupa of this strength, and if the birth be in the third part Mars will get similar quantum of strength. (c) Jupiter will get one Rupa of this strength if the birth be at any time during the 24 hours. (4) One year is of 360 days and one month is of 30 days Find out the day of the week from which the year commences, the lord of that day becomes the lord of the year. The lord of the year gets 15 Shastayamsa of strength. (5) Similarly find out the day of the week from which the month commences, the lord of that day gets 30 Shastayamsa of strength. (6) The lord of the day in which birth takes place, gets 45 Shastayamsa of strength. (7) The planet in whose hora the birth takes place gets one Rupa of strength. Ayana Bala (8) From the centre line of the sky some planets are in the north. Then they are said to have northern declination. If they are in the South they are said to have southern declination. One exactly on the centre line has no declination. (a) If the Sun, Moon, Jupiter and Venus have 24° of northern declination they get 1 Rupa of Ayana Bala. This strength is nil if they have 24° of southern declination. For the intervening declinations, the strength has to be looked proportionately. (b) The Moon and Saturn get one Rupa of Ayana Bala when they have 24° of Southern declinations. For the intervening declinations, the strength has to be worked out proportionately. (c) Mercury has been given special consideration in this respect. He gets 30 Shastayamsa of Ayana Bala if his declination is 0 degree. The strength increases with the increase in declination from 0°-24° and he will get one Rupa of Ayana Bala when he has 24° of northern declination. He also gets one Rupa of strength when his southern declination is 24°. For the intervening degrees of northern and southern declinations, the strength has to be calculated proportionately. (d) The Ayan Bala obtained by the Sun is to be doubled because the Sun is always direct and never retrograde. As he does not get any Chesta Bala, his Ayana Bala is doubled. Yudha Bala (9) This is the ninth kind of strength under the heading 'Kala Bala'. Besides the Sun and the Moon if amongst the other planets (Mars, Mercury, Jupiter, Venus and Saturn) any two be in the same Rasi, degree and minute, they are considered to be at war. For the method to work out Yudha Bala, refer to Sripati Padhati, Keshavi Jataka or Brihat Parasara Hora Shastra. Chesta Bala The Sun and the Moon are never retrograde in their motions. The remaining planets viz. Mars, Mercury, Jupiter. Venus and Saturn have both direct and retrograde motions. The strength which the planets obtain by virtue of their motions is called Chesta Bala (Motional strength). To work out this strength the facts regarding Mandoucha, Kshetra and Kendra etc., have to be worked out. This involves lot of arithmetical calculations. It is not possible to give those details here for lack of space. Still some information in this regard is given below — (a) If the planet is retrograde he gets 60 Shastayamsa (one Rupa) of strength. (b) If he is Anuvakra he gets 30 Shastayamsa of strength. (c) If he is Vikala, he gets 15 Shastayamsa of strength. (d) If he is in Samagama, he gets 30 Shastayamsa of strength. (e) If he is Manda (This means motion be increasing but be less than the medium motion) and direct he gets 15 Shastayamsa of strength. (f) If he is Mandatara (The motion be decreasing but be more than the medium motion) and direct, he gets 15 Shastayamsa of strength). (g) If the motion be fast and be direct, he gets 45 Shastayamsa of strength. (h) If motion be faster, and direct, he obtains 30 Shastayamsa of strength. Naisargik Bala (Inherent strength) This strength is inherent in the planet and never changes. The Naisargik Bala of the Sun is 60 Shastayamsa, of the Moon 51.3, of Venus 42.85, of Jupiter 34.28, of Mercury 25.70, of Mars 17.14 and of Saturn 8.57 Shastayamsa. Drig Bala This kind of strength is derived from aspect. If a planet is aspected by benefics, the aspect is considered as benefic (favourable). To work out the strength of aspect, the difference in degrees etc., of the aspecting and aspected planet has to be worked out arithmetically. If any planet is aspected by malefics, the aspect is treated as malefic (unfavourable). The strength of the aspect is to be worked out arithmetically. For details see Sripati Padhati. Bhava Bala (The strength of houses or Bhavas) In working out the strength of houses the strength of the following has to be calculated — (1) The strength of the lord of the house. (2) The Dik Bala of the house (3) The strength of the benefic aspects. Bhava Dik Bala (a) Gemini, Virgo, Libra and first part of Sagittarius are biped signs. If these signs be in the Lagna, they obtain one Rupa of strength. If they be in the 7th, the strength will be nil. For the intervening houses, the strength has to be worked out proportionately. (b) Aries, Taurus, Leo, the latter half of Sagittarius and the first half of Capricorn are quadruped signs. If they represent the 10th house, they achieve one Rupa of strength. In the 4th house, their strength will be nil. In between other houses the strength has to be calculated proportionately. (c) Cancer and Scorpio are Keeta signs. If they represent the 7th house, they get one Rupa of strength. In the first house, their strength will be nil. For the intervening houses, the strength has to be calculated proportionately. (d) Pisces and the latter half of Capricorn are watery signs (Jala Rasis). If they represent the fourth house, they obtain one Rupa of strength. In the 10th house their strength will be nil. For the intervening houses the strength will have to be calculated proportionately. Auspicious and Inauspicious Drishti (as per Bold) If there be more of benefic aspect on a house, deduct quantum of malefic aspect from it and the strength of the lord of the house and add Bhawa Dik Bala to it. The result will be the total strength of the house. If the malefic aspects are more than the benefic aspects, deduct the quantum of the latter from that of the former. Further deduct the result from the total of the strength of the lord of the house and Bhava Dik Bala. The net result will be the strength of the house (Bhava) concerned. Please refer to Jataka Padhati by Bhu Deva for determining the quantums of malefic and benefic aspects. Keshavi Jataka and Sripati Padhati will also be helpful. Now we come to Shri Mantreswara's views on this subject as given in the following verses in Chapter 4 of Phaladeepika.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1,
+    4,
+    7,
+    10
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [
+    "aries",
+    "taurus",
+    "gemini",
+    "cancer",
+    "leo",
+    "virgo",
+    "libra",
+    "scorpio",
+    "sagittarius",
+    "capricorn",
+    "aquarius",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [
+    "career",
+    "education",
+    "relationships",
+    "property",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_001",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "1"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "A planet is said to possess six kinds of strength…",
+   "statement_type": "rule",
+   "source_text": "A planet is said to possess six kinds of strength which are in the following order — (1) Kalay or temporal. (2) Chesta Bala or motional strength. (3) Uchcha or that derived from its exaltation position. (4) Dik or directional strength (5) Ayana or that derived from declination (north or south). (6) Sthana Bala or positional strength. Mars, the Moon and Venus are strong during the night time. Mercury is strong all the 24 hours. The rest viz., the Sun, Jupiter and Saturn are strong during the day time. The benefics are strong during the bright half of the month (Shukla Paksha) and the malefics are strong during the dark half of the month (Krishna Paksha). Planets when they are lords of the year, month, day and house get 1/4, 1/2, 3/4, and 1 Rupa of strength respectively.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_002",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "2"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "The Moon gets Chesta Bala when it is full.",
+   "statement_type": "rule",
+   "source_text": "The Moon gets Chesta Bala when it is full. The Sun gets this strength when he is on the northern course. The other planets get Chesta Bala when they are in retrograde motion. The planets are victorious in the planetary course when they are in the north and are not combust. A planet is said to possess full Uchcha Bala when he is in deep exaltation position. As regards directional strength or Dik Bala the Sun and Mars get this strength when they are in the 10th house. Mercury and Jupiter get directional strength when they are in the 1st house (Lagna), Saturn gets this strength in the 7th house and the Moon and Venus in the 4th house. Mercury, Saturn and the Moon get Ayana bala when they are on the Southern course. The rest are vested with Ayana bala when they are on the northern course.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1,
+    4,
+    7,
+    10
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_003",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "3"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "A planet gets Sthana Bala (positional strength) according to position…",
+   "statement_type": "rule",
+   "source_text": "A planet gets Sthana Bala (positional strength) according to position in his sign of exaltation, in his own sign, in his friend's sign or in the six vargas. A planet obtains one Rupa of strength in a Kendra, 1/2 Rupa in a Panaphara house and 1/4 in an Apoklima house. The hemaphrodite planets are strong in the middle of the sign (11° to 20°), male planets in the first part of a sign (1° to 10°) and female in the last part of the sign (21° to -30°). Saturn, Mars, Mercury, Jupiter, Venus, the Moon and the Sun are in their natural or inherent strength (Nalsarglk Bala). This means Mars is stronger than Saturn, Mercury is stronger than Mars, Jupiter is stronger than Mercury, Venus is stronger than Jupiter; the Moon is stronger than Venus and the Sun is stronger than the Moon. The Sun is the strongest and the Saturn is the weakest in inherent strength or Naisargik Bala.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_004",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "4"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "Even if a planet be in his sign of debilitation…",
+   "statement_type": "effect",
+   "source_text": "Even if a planet be in his sign of debilitation or debilitated Navamsa, he is vested with full strength if he is retrograde and if his rays are full and brilliant. Like the Moon, a planet will be treated as weak if his rays are eclipsed (on account of being near the Sun) even though he may be posited in his sign of exaltation, in his own or a friend's sign or Navamsa. This means that even if the Moon be in Taurus or Cancer, if she is very near or with the Sun, she will be considered weak. A debilitated Moon when she is full (on Pooran masi night) will be treated as strong. This principle applies to other planets also.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [
+    "taurus",
+    "cancer"
+   ],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_005",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "5"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "All planets are strong when they are posited in their…",
+   "statement_type": "effect",
+   "source_text": "All planets are strong when they are posited in their sign of exaltation. The Moon is strong and auspicious when she has her full Paksha Bala. The Sun has his full Dik Bala when he is in the 10th house. The other five non-luminous planets are strong when they are retrograde. Rahu is strong in Cancer, Taurus, Aries, Aquarius and Scorpio and Ketu is strong in Pisces, Virgo, Taurus and the latter half of Sagittarius and in Partvesha and Indrachapa when the Sun and the Moon are together in the same sign. (1) Add 4 Rasis 13 degrees and 20 minutes to the longitude of the Sun (Surya) Spasta. The result will be Dhooma. (2) By deducting 12 Rasis from Dhooma we get Vyatipata. (3) Add 6 Rasis to the longitude of Vyatipata, we will get Partvesha. (4) By deducting 12 Rasis from the longitude of Parivesha, we will get Indrachapa. For example at birth the Sun's longitude is 7-26°-ll'-38\". (1) Longitude of the Sun 7-26-11-38 + 4-13-20 Dhooma 0-9-31-38 (-) 12-0-0-0 0-9-31-38 Vyatipata 11-20-28-22 (-) 11-20-28-32 6-0-0-0 Partvesha 5-20-28-22 (-) 12-0-0-0 5-20-28-22 Indrachapa 6-9-31-38",
+   "commentary_text": "Notes. It will be useful to know at this stage now the position of Partvesha and Indrachapa is worked out.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [
+    "aries",
+    "taurus",
+    "cancer",
+    "virgo",
+    "scorpio",
+    "sagittarius",
+    "aquarius",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_006",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "6"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "The first house gets one Rupa of strength if it…",
+   "statement_type": "effect",
+   "source_text": "The first house gets one Rupa of strength if it is a triped sign. If it be Vrischika it gets 1 /4 Rupa as its strength. In any other sign the strength will be 1/2 Rupa. The strength of the Ascendant (Lagna) is equal to that of its Lord and is very powerful when the lord occupies an Upachaya house (3, 6, 10, 11). It is also very powerful when it .is aspected by its lord Jupiter or Mercury or when it is occupied by Venus and is at the same time without the conjunction or aspect of any other planet. The day signs are strong in births during day time and the night signs in birth during night time.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1
+   ],
+   "planets": [
+    "mercury",
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_007",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "7"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "If a planet is in his sign of exaltation he…",
+   "statement_type": "rule",
+   "source_text": "If a planet is in his sign of exaltation he gets one Rupa of positional strength (Sthana Bala). He gets 3/4 of this strength in his Moolatrikona Rasi, 1/2 Rupa in his own sign and 1/4 Rupa in his friend's sign. He gets very little strength when he is in his enemy's sign. If a planet is in his sign of depression or is combust, he gets no positional strength at all.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_008",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "8"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "The planets are vested with full positional strength in the…",
+   "statement_type": "rule",
+   "source_text": "The planets are vested with full positional strength in the Ascendant (first house), 3/4th strength in the 7th house, 1/2 in the 10th house and 1/4 in the 4th house. This is how a distinction has been drawn by the astrologers amongst the four kendras.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1,
+    4,
+    7,
+    10
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_009",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "9"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "The aspect from the 7th house is the only one…",
+   "statement_type": "rule",
+   "source_text": "The aspect from the 7th house is the only one that should be considered as most effective in all cases. But some learneds are of the view that the special aspects of Jupiter (to the 5th and the 9th), of Mars (to the 4th and the 8th) and of Saturn (to the 3rd and the 10th) are equally competent in producing effects in all Yogas and the like.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "mars",
+    "jupiter",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_010",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "10"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "The Naisargik or natural friendship and enmity etc.",
+   "statement_type": "rule",
+   "source_text": "The Naisargik or natural friendship and enmity etc. of the planets is more fully effective and preferable to their corresponding Tatkalik or temporal ones as the latter is only of changing nature and not of permanent one.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_011",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "11"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "In warding off evil and in promoting auspicious effects Jupiter…",
+   "statement_type": "effect",
+   "source_text": "In warding off evil and in promoting auspicious effects Jupiter is the most powerful of all planets. Venus possesses half of the auspicious effects of Jupiter and Mercury possesses only half of that of Venus. But the Moon's strength is the foundation of the strength of all the planets. Chandrakriya etc. Now we will be demonstrating the method to work Chandrakriya, Chandra Avastha and Chandravelas specify their effects. In the assessment of a birth chart, query chart and for Muhurta, full consideration should be given to Chandrakriya, Chandra Avastha and Chandravelas. Chandrakriyas are 60 in number, Chandra Avasthas 12 and Chandravelas 36.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon",
+    "mercury",
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_012",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "12"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "Note the Nakshatra at birth, query or Muhurta.",
+   "statement_type": "rule",
+   "source_text": "Note the Nakshatra at birth, query or Muhurta. The Ghatikas and Vighatikas which have elapsed may be converted into Vighatikas. Divide this result by (1) 60, (2) 300 and (3) 100. The three resulting quotients are named (1) Chandrakriya, (2) chandra Avastha and (3) Chandravela respectively. Their effects are described below. Effects of Chandrakriyas The following are the effects of the 60 Chandrakriyas:",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_013",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "13-15"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "(1) Loss of position, (2) One practising austerities, (3) One…",
+   "statement_type": "effect",
+   "source_text": "(1) Loss of position, (2) One practising austerities, (3) One who has bad intentions towards other persons' wives, (4) Gambler, (5) One who is mounted on a prominent elephant, (6) One who is installed on a throne, (7) A king, (8) Destroyer of enemies, (9) Commander of an army, (10) Equipped with good qualities, (11) One that is dead or without any energy, (12) One whose head is severed, (13) One who has injured head and feet, (14) One who is captured (imprisoned), (15) One who is spoilt, (16) A king. (17) One who studies the Vedas, (18) One who sleeps, (19) Virtuous, (20) One who acts according to Dharma, (21) One who belongs to a good family, (22) One who unearths a treasure, (23) One who belongs to a family of renowned and learned persons, (24) One clever in exposition, (25) Destroyer of enemies, (26) Sickly, (27) Conquered by enemies, (28) One who has left his native land, (29) A servant, (30) One whose all wealth has been destroyed, (31) A number of royal assemblies, (32) A good minister or adviser, (33) One who has become lord of other persons lands. (34) One who is faithful to his wife, (35) One who is afraid of elephants, (36) Coward, (37) One who Is very afraid, (38) One who lives in hiding. (39) One who feeds others, (40) One who falls down in a Ore, (41) One who is hungry, (42) One who is eating, (43) Wanderer, (44) Non-vegetarian, (45) One who is wounded by a weapon, (46) Married, (47) One with a ball in his hand, (48) A gambler. (49) A king, (50) One who is unhappy, (51) One who has lying on a couch, (52) One who is served by his enemies, (53) One who has friends, (54) A Yogi, (55) One who is with his wife, (56) One who is fond of sweets, (57) One who drinks milk, (58) One who performs pious deeds, (59) Healthy and (60) Happy. Effects of Chandra Avasthas",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "marriage",
+    "relationships",
+    "family",
+    "children",
+    "health",
+    "property",
+    "travel",
+    "legal",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_016",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "16-19"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "The following are declared by the wise as the effects…",
+   "statement_type": "effect",
+   "source_text": "The following are declared by the wise as the effects of the 12 Avasthas the Moon: (1) Absent from one's home, (2) Favourite of a prominent king, (3) Loss of life in slavery, (4) Distinguished for becoming a ruler, (5) Equipped with qualities appropriate for his family, (6) Sickly, (7) Becoming member of a royal assembly, (8) Fear, (9) Bitten with hunger, (10) Marriage with a young maiden, (11) Ambitious to have a luxurious bed and (12) Eating good and delicious food. Effects of Chandravelas 17-10. The following are the effects of 36 Chandravelas as declared by the wise: (1) Headache, (2) happiness, (3) performing a yagna, (4) sitting delighted and comfortably, (5) eye diseases, (6) to be happy, (7) amusement with young damsels, (8) high fever, (9) gold ornaments, (10) having tears in the eyes, (11) taking poison, (12) cohabitation, (13) stomache ailments, (14) amusing oneself in water, merriment and painting, (15) anga. (16) dancing, (17) rating gftee, (18) sleeping, (19) to offer charities, (20) dental troubles, (21) quarrel, (22) travelling. (23) intoxication or insanity, (24) swimming, (25) opposition, (26) bathing according to will, (27) hunger, (28) fear. (29) studying shastras, (30) acting according to own will, (31) meeting friends and gossiping with them, (32) fighting, (33) sacred deeds, (34) indulging in sinful deeds, (35) perfect in cruel action, and (36) exaltation. (1) 0-13-20 (16) 3-33-20 (31) 6-53-20 (46) 10-13-20 (2) 0-26-40 (17) 3-46-40 (32) 7-6-40 (47) 10-26-40 (3) 0-40-0 (18) 4-0-0 (33) 7-20-0 (48) 10-40-0 (4) 0-53-20 (19) 4-13-20 (34) 7-33-20 (49) 10-53-20 (5) 1-6-40 (20) 4-26-40 (35) 7-46-40 (50) 11-6-40 (6) 1-20-0 (21) 4-40-0 (36) 8-0-0 (51) 11-20-0 (7) 1-33-20 (22) 4-53-20 (37) 8-13-20 (52) 11-33-20 (8) 1-46-40 (23) 5-6-40 (38) 8-26-40 (53) 11-46-40 (9) 2-0-0 (24) 5-20-0 (39) 8-40-0 (54) 12-0-0 (10) 2-13-20 (25) 5-33-20 (40) 8-53-20 (55) 12-13-20 (11) 2-26-40 (26) 5-46-40 (41) 9-6-40 (56) 12-26-40 (12) 2-40-0 (27) 6-0-0 (42) 9-20-0 (57) 12-40-0 (13) 2-53-20 (28) 6-13-20 (43) 9-33-20 (58) 12-53-20 (14) 3-6-40 (29) 6-26-40 (44) 9-46-40 (59) 13-6-40 (15) 3-20-0 (30) 6-40-0 (45) 10-0-0 (60) 13-20-0 For example in a nativity the longitude of the Moon (Chandraspasta) is 11- 20-37-21 and the stretch of Revti Nakshatra being from 11-16-40 to 12-0-0: Longitude of the Moon 11-20-37 Commencement of Revti 11-16-40 Elapsed portion of Revti 3-57-21 By referring to the above table we will find that the 17th part ended at 3-46- 40 and the 18th part will end at 4-0-0. Therefore by the elapsing of 17th part the effect of its Chandrakriya viz one. Who studies vedas' will be taken into account which means that the native will be a learned person. Chandra Avastha For finding out Chandra Avastha the stretch of a Nakshatra has to be divided into 12 parts. Thus one part will come to 1-6-40. DMS DMS DMS (1) 1-6-40 (5) 5-33-20 (9) 10-0- 0 (2) 2-13-20 (6) 6-40-0 (10) 11-6- 40 (3) 3-20-0 (7) 7-46-40 (11) 12-13-20 (4) 4-26-40 (8) 8-53-20 (12) 13-20- 0 For example the elapsed portion of Revti Nakshatra Is 3°-57'-21\". The third part ends at 3°-20-0 The 4th part will end at 4°-26'-40\". Therefore the effect of 4th part will be taken into account which is 'distinguished for becoming a ruler'. Chandravela For finding out the Chandravela the stretch of a Nakshatra viz 13°-20' has to be divided into 36 parts. One part will thus come to 13'-13\"-20\" DMS DMS DMS (1) 0-22-13-20 (13) 4-48-53-20 (25) 9- 15-33-20 (2) 0-44-26-40 (14) 5-11-6-40 (26) 9-37-46-40 (3) 1-6-40- 0 (15) 5-13-20-0 (27) 10-0-0-0 (4) 1-28-53-20 (16) 5-55-13-20 (28) 10-22-13-20 (5) 1-57-6-40 (17) 6-17-46-40 (29) 10-49-26-40 (6) 2-13-20- 0 (18) 6-40-0- 0 (30) 11-6-40-0 (7) 2-35-33-20 (19) 6-2-13-20 (31) 11-28-53-20 (8) 2-57-46-40 (20) 7-24-26-40 (32) 11-51-6-40 (9) 3-20-0-0 (21) 7- 46-40- 0 (33) 12-13-20-0 (10) 3-42-13-20 (22) 8-8-53-20 (34) 12-35-33-20 (11) 4-4-26-40 (23) 8-31-6-40 (35) 12-57-46-40 (12) 4-26-40-0 (24) 8-53-20-0 (36) 13-20-0-0 For example if the elapsed portion of Revati Nakshatra is 3°-57'-21\". Part 10 ends 3°-42'-13\"-20\". Part 11 ends 4°-4'-26\"-40\". Therefore it falls in 11th part. The effects of this 'taking poison' which means the nature is fed up with life and wants to get rid of it.",
+   "commentary_text": "Notes: Now we give below ready made tables for finding out the Chandrakriyas, Chandra avasthas and Chandravelas. Chandrakriya 60 parts of a Nakshatra to find out Chandrakriya The stretch of a Nakshatra is 13°-20'. One sixtieth part of which will be 13'-20\" DMS DMS DMS DMS",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "marriage",
+    "relationships",
+    "family",
+    "health",
+    "travel",
+    "government",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_020",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "20"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "The Chandrakriya, Chandra Avastha and Chandravela described above will be…",
+   "statement_type": "effect",
+   "source_text": "The Chandrakriya, Chandra Avastha and Chandravela described above will be found very useful and effective in the case of a birth, muhurta and a quary. One ought therefore to pay particular attention to them before making any prediction.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_021",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "21"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "Paksha Bala (fortnightly strength) is of special importance to the…",
+   "statement_type": "rule",
+   "source_text": "Paksha Bala (fortnightly strength) is of special importance to the Moon and Sthana Bala is of some importance to the other planets. When this strength added to other kinds of strength of a planet, it will add more strength to that planet. There are many such types of strength. Number of Bala Pinda",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_022",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "22"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "The Sun is said to be strong where he obtains…",
+   "statement_type": "rule",
+   "source_text": "The Sun is said to be strong where he obtains 6.5 Rupas of strength. The Moon is strong with 6 Rupas, Mars with 5 Rupas, Mercury with 7 Rupas, Jupiter with 8.5 Rupas, Venus with 5.5 Rupas.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_023",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "23"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "Saturn is declared strong with 5 Rupas of strength.",
+   "statement_type": "effect",
+   "source_text": "Saturn is declared strong with 5 Rupas of strength. If Shadbala Pinda of planet be less than the strength number given above, he will be considered weak. In this manner the strength of each planet should be taken into account before making prediction.",
+   "commentary_text": "Notes: It has already been indicated above what should be the strength of a planet under Shad Bala scheme, to be declared strong. Now we consider it useful to describe the views of other authorities as to when he should be declared strong on the basis of the five kinds of strength viz. (1) Sthan Bala, (2) Dik Bala, (3) Chesta Bala, (4) Kala Bala and (5) Ayana Bala. We have not mentioned Naisargika Bala because it is always the same in every birth chart. The following table shows how much strength is required for the various planets to be declared strong: Planet Sthan Dik Chesta Kala Ayana Total RS RS RS RS RS RS Sun 2-45 0-35 0-50 1-52 0-30 6-32 Moon 2-13 0-50 0-30 1-40 0-40 5-53 Mars 1-16 0-30 0-40 1-7 0-20 4-13 Mercury 2-45 0-35 0-50 1-52 0-30 6-32 Jupiter 2-45 0-35 0-50 1-52 0-30 6-32 Venus 2-13 0-50 0-30 1-40 0-40 5-53 Saturn 1-36 0-30 0-40 1-7 0-20 4-13",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_004_024",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 4,
+    "v": "24"
+   },
+   "chapter_title": "The strength of planets and houses",
+   "subject": "To ascertain the strength of the Lagna and other house…",
+   "statement_type": "rule",
+   "source_text": "To ascertain the strength of the Lagna and other house add one Rupa to the strength of the lord of the Bhava concerned. Further add to them the Dik Bala and Drig Bala of that house. The sum total would be the Bhava Bala required.",
+   "commentary_text": "Notes: If the Bhava is aspected or associated with its lord, Jupiter. Venus or Mercury or be aspected by Jupiter or Mercury, the strength so obtained should also be taken into account in determining the strength of a house (See verse 6 of this Chapter). Thus ends the fourth chapter on \"Determination of Shadabalas\" in Phaladeeplka composed by Mantreswara.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_005_001",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 5,
+    "v": "1"
+   },
+   "chapter_title": "Source of livelihood",
+   "subject": "Which planet helps to acquire wealth? Which planet is in…",
+   "statement_type": "effect",
+   "source_text": "Which planet helps to acquire wealth? Which planet is in the 10th to the Lagna or Moon whoever is stronger? The source of acquisition of wealth will be father if the planet be the Sun. mother if the planet be the Moon, an enemy in case of Mars, a friend in case of Mercury, a brother in case of Jupiter, a wife in case of Venus and a servant in case of Saturn. The profession of the native will be that assigned to the lord of the Navamsa occupied by the lord of the 10th house from the Lagna, from the Moon and the Sun (severally) whoever is the strongest.",
+   "commentary_text": "Notes — It will be seen in the verse that the source of acquisition of wealth has been limited to relations and some other persons. In ancient times when this work was written, the sources of income were limited. In modern times the situation is quite different. For example, it is stated that in case of the Sun the accrual of wealth could be from father. No doubt, the Sun governs and is significator should be taken into consideration for determining the source of income. The same could apply to other planets. For example, if there be a strong Moon in the 10th from the lagna. the income can be predicted from white coloured articles (milk, pearls, silk, white clothes etc.), from articles coming out of water, from silver, from business with foreign lands etc. For the other part of the verse we will try to explain its meaning through a chart. The Lagna is Leo. The Sun is in Scorpio. The Moon is in Pisces. Taurus is the sign 10th to the Lagna. Suppose the lord of this house Venus is in Libra 5 degrees. Then Venus would be in Scorpio Navamsas in Libra. The Navamsa of Scorpio falls between 3°-30' to 6°-40'. The lord of Scorpio Navamsa is Mars. Therefore, we will take that the source of livelihood (profession) would be in any of the significations of Mars. Moon Lag. Sun Merc. Jup. If the Sun be the strongest Leo will be the 10th sign and its lord is the Sun. Suppose the Sun is in Scorpio-26 degrees, he will be in Aquarius navamsa (because Aquarius Navamsa falls in 23°-20' to 26°-40' of Aquarius). Saturn will, thus, be the lord of the Navamsa of the Sun. Therefore the sources of livelihood will be in accordance with any of the characteristics and significations of Saturn. If the Moon be stronger than the Lagna and the Sun, Sagittarius will be the sign 10th to the Moon whose lord is Jupiter. If Jupiter is in 15 degrees of Virgo, he will be in Taurus Navamsa (because in Virgo, Taurus Navamsa falls in 13°-20' to 16°-40'). The lord of this Navamsa is Venus. Therefore, the sources of livelihood will be in accordance with the characteristics and significations of Venus. A question arises why should only the lord of the 10th house from the Lagna, the Sun and the Moon Whoever be the strongest, should be considered and why not assessment should be made from all the three Vis., the lord of the Lagna, lord of the Moon sign and the lord of the Sun sign. Many learneds are of the view that equal importance should be given to all the three lords because there are some who have only one source of income while others have varied sources of income.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "marriage",
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_005_002",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 5,
+    "v": "2"
+   },
+   "chapter_title": "Source of livelihood",
+   "subject": "The sources of livelihood of the native will be through…",
+   "statement_type": "effect",
+   "source_text": "The sources of livelihood of the native will be through fruit bearing trees, by the recitation of mantras, by fraud and cunningness, by gambling, by speaking lies, through wool, medicines and the like, by working on metals or through service under a king or respectable person, if the lord of the 10th house be placed in the Navamsa of the Sun.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "family",
+    "health",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_005_003",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 5,
+    "v": "3"
+   },
+   "chapter_title": "Source of livelihood",
+   "subject": "The sources of income or livelihood will be through trade…",
+   "statement_type": "effect",
+   "source_text": "The sources of income or livelihood will be through trade in water- products (pearls, corals etc.), agriculture and cattle breeding, pilgrimage to holy places, service under a woman and trade in drapery. If the Navamsa occupied by the lord of the 10th house is that of the Moon.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "property",
+    "travel"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_005_004",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 5,
+    "v": "4"
+   },
+   "chapter_title": "Source of livelihood",
+   "subject": "The sources of income or livelihood will be through metals,…",
+   "statement_type": "effect",
+   "source_text": "The sources of income or livelihood will be through metals, serving for fighting battles, cooking, lands, gold, causing troubles to others, weapons, adventure, association with wicked men, spying or through theft if the lord of the 10th house occupies the Navamsa of Mars.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "property",
+    "legal",
+    "government",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_005_005",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 5,
+    "v": "5"
+   },
+   "chapter_title": "Source of livelihood",
+   "subject": "In a nativity where the lord of the 10th house…",
+   "statement_type": "effect",
+   "source_text": "In a nativity where the lord of the 10th house is posited in the Navamsa owned by Mercury, the earning will be through composition of poem, study of sacred scripture, by being a writer, or through clerical work or through tricks, through the knowledge of astrology, through the study of Vedas, by recitation of Mantras, through priesthood or by some pretext.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "education",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_005_006",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 5,
+    "v": "6"
+   },
+   "chapter_title": "Source of livelihood",
+   "subject": "If the Navamsa be that of Jupiter, the sources of…",
+   "statement_type": "effect",
+   "source_text": "If the Navamsa be that of Jupiter, the sources of livelihood or earning will be through dependence on Brahmins, or through dependence on temples (serving as priests etc.) or religious Ashramas, through the beneficience of the king (Government), through study of Puranas, Shastras, or Vedas, through practicing of righteous paths and actions, or by religious instruction.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "education",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_005_007",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 5,
+    "v": "7"
+   },
+   "chapter_title": "Source of livelihood",
+   "subject": "If the Navamsa be that of Venus, the sources of…",
+   "statement_type": "effect",
+   "source_text": "If the Navamsa be that of Venus, the sources of earning will be through dependence, serving a woman (she may be wife, prostitute, queen, a film actress or any other woman), through cows, buffaloes, elephants, horses, etc., through teaching music or through musical performances, by singing or dancing, through silver (sale and purchase), scents, milk, curd etc., ornaments, through silken and other expensive dress materials, by being a companion or aides of a lady of high standing, or by his poetic talents.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_005_008",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 5,
+    "v": "8"
+   },
+   "chapter_title": "Source of livelihood",
+   "subject": "If the Navamsa be that of Saturn, the sources of…",
+   "statement_type": "effect",
+   "source_text": "If the Navamsa be that of Saturn, the sources of income or livelihood, will be through dealing in roots and fruits, by hard physical labour, through servants or menials, rogues and through the earnings of men of low morality, through grains of bad quality, by carrying loads, by following low kind of professions, through sculpture, wooden materials, and by serving under a butcher.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_005_009",
+   "type": "principle",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 5,
+    "v": "9"
+   },
+   "chapter_title": "Source of livelihood",
+   "subject": "If the lord of Navamsa be strong, there will be…",
+   "statement_type": "effect",
+   "source_text": "If the lord of Navamsa be strong, there will be accrual of wealth without any obstacle or exertion. If it be weak, very little earning may be expected. The country from which the accrual of wealth will be Indicated by the sign representing the 10th house or the Navamsa occupied by the lord of the 10th house. If the sign be occupied or aspected by its lord, the source of income will be found in his own country. The same will happen when the Navamsa occupied by the lord of the 10th house by a fixed sign. If the sign of the 10th house be occupied or aspected by planet other than its lord, the person concerned will earn in the place other than his native land. Thus ends the fifth chapter an \"Profession & Livelihood\" in Phaladeepika composed by Mantreswara.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "family",
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  }
+ ]
+}

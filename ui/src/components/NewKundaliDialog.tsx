@@ -5,14 +5,17 @@ import { formatDateDDMMYYYY } from '../utils/timezone';
 import { DateDDMMYYYYInput, SegmentedTimeInput } from './DateInputs';
 
 interface PlaceItem {
-  geonameid: number;
+  geonameid: number | null;
   name: string;
   admin1?: string;
+  admin2?: string;
+  block_name?: string;
   country_code: string;
   latitude: number;
   longitude: number;
   timezone: string;
   display_name: string;
+  source?: 'local' | 'online';
 }
 
 interface Props {
@@ -41,6 +44,7 @@ export const NewKundaliDialog: React.FC<Props> = ({
   const [timeKnown, setTimeKnown] = useState(true);
   const [gender, setGender] = useState('unspecified');
   const [notes, setNotes] = useState('');
+  const [placeSearchMode, setPlaceSearchMode] = useState<'auto' | 'local' | 'online'>('auto');
   const [pre1906Setting, setPre1906Setting] = useState('local_mean_time');
   const [timeSource, setTimeSource] = useState('');
   const [ayanamsaId, setAyanamsaId] = useState('lahiri_chitra_paksha');
@@ -125,7 +129,7 @@ export const NewKundaliDialog: React.FC<Props> = ({
 
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(`${API_BASE}/places?q=${encodeURIComponent(placeQuery.trim())}&limit=8`);
+        const res = await fetch(`${API_BASE}/places?q=${encodeURIComponent(placeQuery.trim())}&limit=8&mode=${placeSearchMode}`);
         if (res.ok) {
           const data = await res.json();
           setPlaceResults(data);
@@ -134,10 +138,10 @@ export const NewKundaliDialog: React.FC<Props> = ({
       } catch (err) {
         console.error('Error fetching places:', err);
       }
-    }, 250);
+    }, 350);
 
     return () => clearTimeout(timer);
-  }, [placeQuery]);
+  }, [placeQuery, placeSearchMode]);
 
   // Click outside to close dropdown
   useEffect(() => {
@@ -422,6 +426,37 @@ export const NewKundaliDialog: React.FC<Props> = ({
                   style={{ position: 'absolute', left: '8px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }}
                 />
               </div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', marginTop: '4px', flexWrap: 'wrap' }}>
+                <div style={{ display: 'inline-flex', border: '1px solid var(--border)', borderRadius: '4px', overflow: 'hidden' }}>
+                  {([
+                    { id: 'auto', label: lang === 'hi' ? 'ऑटो (हाइब्रिड)' : 'Auto (Hybrid)' },
+                    { id: 'local', label: lang === 'hi' ? 'ऑफ़लाइन DB' : 'Offline DB' },
+                    { id: 'online', label: lang === 'hi' ? 'ऑनलाइन' : 'Online' },
+                  ] as const).map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setPlaceSearchMode(m.id)}
+                      style={{
+                        padding: '2px 7px',
+                        fontSize: '10px',
+                        border: 'none',
+                        cursor: 'pointer',
+                        background: placeSearchMode === m.id ? 'var(--accent, #d97706)' : 'var(--surface-2)',
+                        color: placeSearchMode === m.id ? '#fff' : 'var(--text-muted)',
+                        fontWeight: placeSearchMode === m.id ? 600 : 400,
+                      }}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+                <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
+                  {placeSearchMode === 'auto' && (lang === 'hi' ? 'स्थानीय DB पहले, ज़रूरत पर ऑनलाइन' : 'Uses local DB first, online fallback')}
+                  {placeSearchMode === 'local' && (lang === 'hi' ? 'केवल ऑफ़लाइन GeoNames DB' : 'Offline GeoNames DB only')}
+                  {placeSearchMode === 'online' && (lang === 'hi' ? 'ऑनलाइन खोज (इंटरनेट आवश्यक)' : 'Online Photon search (internet)')}
+                </span>
+              </div>
 
               {/* Autocomplete Dropdown */}
               {showDropdown && placeResults.length > 0 && (
@@ -441,10 +476,10 @@ export const NewKundaliDialog: React.FC<Props> = ({
                     boxShadow: '0 4px 10px rgba(0,0,0,0.15)',
                   }}
                 >
-                  {placeResults.map((p) => (
+                  {placeResults.map((p, idx) => (
                     <div
-                      key={p.geonameid}
-                      data-testid={`place-option-${p.geonameid}`}
+                      key={`${p.geonameid ?? idx}-${p.name}-${p.latitude}`}
+                      data-testid={`place-option-${p.geonameid ?? idx}`}
                       onMouseDown={(e) => {
                         e.preventDefault();
                         skipPlaceSearchRef.current = true;
@@ -464,10 +499,31 @@ export const NewKundaliDialog: React.FC<Props> = ({
                     >
                       <div>
                         <strong>{p.name}</strong>
+                        {p.block_name && <span style={{ color: 'var(--text-muted)' }}>, {p.block_name}</span>}
+                        {p.admin2 && p.admin2.toLowerCase() !== (p.block_name || '').toLowerCase() && (
+                          <span style={{ color: 'var(--text-muted)' }}>, {p.admin2}</span>
+                        )}
                         {p.admin1 && <span style={{ color: 'var(--text-muted)' }}>, {p.admin1}</span>}
                         <span style={{ color: 'var(--text-muted)' }}> ({p.country_code})</span>
+                        <span style={{ color: 'var(--text-muted)', fontSize: '10px', marginLeft: '6px' }}>
+                          {p.latitude.toFixed(2)}°, {p.longitude.toFixed(2)}°
+                        </span>
                       </div>
-                      <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{p.timezone}</span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--text-muted)' }}>
+                        <span
+                          style={{
+                            fontSize: '9px',
+                            padding: '1px 4px',
+                            borderRadius: '3px',
+                            background: p.source === 'online' ? 'rgba(59, 130, 246, 0.15)' : 'rgba(16, 185, 129, 0.15)',
+                            color: p.source === 'online' ? '#60a5fa' : '#34d399',
+                            fontWeight: 600,
+                          }}
+                        >
+                          {p.source === 'online' ? 'Online' : 'Local'}
+                        </span>
+                        {p.timezone}
+                      </span>
                     </div>
                   ))}
                 </div>

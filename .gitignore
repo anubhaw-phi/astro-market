@@ -43,10 +43,7 @@ data/places.db*
 *.sqlite*
 data/corpus/owned/
 data/vector_store/
-data/BhriguNandi_Nadi.txt
-data/Phaldipika.txt
 data/nadi/
-data/phaladeepika/
 data/prashna/
 
 # Personal Config (Private)

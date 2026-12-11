@@ -92,6 +92,21 @@ If your network blocks GitHub/astro.com, the script prints the exact mirror URLs
 
 ---
 
+### Step 5b: Build Offline Places Database (`data/places.db`, Optional)
+
+`data/places.db` is gitignored (too large for git), so fresh clones can reproduce it locally using `scripts/build_places_db.py`. City autocomplete (`GET /api/v1/places`) supports three modes: `auto` (hybrid: local DB first, Photon online fallback when `< 3` local matches or DB missing), `local` (offline `data/places.db` only), and `online` (Photon geocoder only).
+
+1. For full Indian + global city/town coverage, download `IN.zip`, `cities500.zip`, `admin1CodesASCII.txt`, and `admin2Codes.txt` from [GeoNames Dump](https://download.geonames.org/export/dump/) and unzip `IN.txt` and `cities500.txt`.
+2. Build `data/places.db` (filters `IN.txt` to populated places `feature_class == 'P'`, resolves district via `admin2Codes.txt` or nearest `PPLA3`/`PPLA4`/`ADM3` block/tehsil within 35 km, and deduplicates by `geonameid`):
+```bash
+uv run python scripts/build_places_db.py --inputs IN.txt cities500.txt --admin1 admin1CodesASCII.txt --admin2 admin2Codes.txt --output data/places.db
+```
+3. **Deduplication & Disambiguation:** At query time, `PlacesDatabase` deduplicates entries with identical `(name, admin1, country_code)` within a **10 km** radius, and the UI displays `(lat°, lon°)` coordinates so distinct villages/towns sharing the same name remain distinguishable.
+
+*(If `data/places.db` is omitted, `auto` and `online` modes still resolve places via Photon, and manual latitude/longitude entry + `GET /api/v1/places/timezone` work via `timezonefinder`.)*
+
+---
+
 ### Step 6: Verify Checksums
 
 `download_ephemeris.py` automatically verifies every `.se1` file against the git-tracked `data/ephe/CHECKSUMS.txt`. You can also verify directly with OS tools:

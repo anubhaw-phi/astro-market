@@ -1,0 +1,2921 @@
+{
+ "meta": {
+  "book": "Phaladeepika",
+  "schema_version": "2.0",
+  "part": "ch06-07",
+  "chapters": [
+   6,
+   7
+  ],
+  "source_pdf": "Mantreswara_s__Phaladeeplka_.pdf (English translation, commentary and annotation by Dr. G. S. Kapoor)",
+  "verse_numbering": "Verse numbers as printed in the Kapoor translation (ranges like '1-4' kept; unnumbered gaps merged into the preceding verse). v '0' = chapter introduction.",
+  "text_policy": "source_text = translator's verse text verbatim (whitespace collapsed, OCR typos kept). commentary_text = Kapoor notes and quotations from other authorities, kept separate and NOT part of the Phaladeepika verse.",
+  "confidence_values": {
+   "auto": "text verbatim; houses/planets/signs/domains/statement_type tagged by script, not human-reviewed",
+   "clear": "human-reviewed"
+  },
+  "entry_count": 85
+ },
+ "entries": [
+  {
+   "id": "PD_V_006_001",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "1"
+   },
+   "chapter_title": "Yogas",
+   "subject": "If Mars occupies Aries or Scorpio (his own signs), or…",
+   "statement_type": "definition",
+   "source_text": "If Mars occupies Aries or Scorpio (his own signs), or Capricorn (his sign of exaltation), identical with a kendra, the yoga so formed is known as Ruchaka. If Mercury occupies Gemini (his own sign) or Virgo (his sign of exaltation) identical with a kendra, the Yoga so formed is called Bhadra Yoga. If Jupiter occupies Sagittarius or Pisces (his own sign) or Cancer (his sign of exaltation) identical with a kendra, the Yoga arising from such a disposition is known as Hamsa Yoga. If Venus occupies Taurus or Libra (his own sign) or Pisces (his sign of exaltation) identical with a kendra, the Yoga so formed is called Malavya Yoga. If Saturn occupies Capricorn or Aquarius (his own sign) or Libra (his sign of exaltation), the Yoga so formed is known as Sasa Yoga. Nates - These five Yogas have been named as Pancha Mahapurusha Yogas.",
+   "commentary_text": "Jataka Parijata has defined these Yogas as under :- \"According as Mars, Mercury, Jupiter, Venus or Saturn possessing the greatest strength and occupying a kendra is in Moolatrikona, Swakshetra or Swochcha, the resulting Rajayogas will be named Ruchaka, Bhadra, Hamsa, Malavya and Sasa the beautiful\" According to Saravali \"Venus, Mars, Saturn, Jupiter and Mercury remaining in their respective own houses or exaltation signs, identical with kendra cause Malavya, Ruchaka, Sasa, Hamsa and Bhadra Yogas respectively\" But it is imperative that Yogas will give the promised effects only when the Lagna or the Moon and the Yoga forming planets are without blemish. In other words they are vested with strength and are not associated with or in conjunction with malefics, are not combust and not placed between malefics. As the names of Yogas denote the presons with such Yogas at birth become Mahapurushas or illustrious persons. We have also found that the many of the noted politicians and administrators had one or more of such yogas present in their birth charts, some illustrative birth charts are given below :",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [
+    "aries",
+    "taurus",
+    "gemini",
+    "cancer",
+    "virgo",
+    "libra",
+    "scorpio",
+    "sagittarius",
+    "capricorn",
+    "aquarius",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_002",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "2"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person born in Ruchaka Yoga has a long face.",
+   "statement_type": "effect",
+   "source_text": "The person born in Ruchaka Yoga has a long face. He acquires wealth by performing courageous deeds. He will be full of valour and powerful, will conquer his enemies and will be arrogant. He will become famous by virtue of merits and will be commander of an army and will be successful in all his ventures. The person with Bhadra Yoga at birth will be longlived. He will be intelligent, will be clean (pure thoughts and clean body), praised by learned persons, very rich and prosperous and eloquent in his speeches. Moon Mars Ketu Saturn Stalin Jupiter Ruchaka and Malavya Yogas",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon",
+    "mars",
+    "jupiter",
+    "saturn",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "relationships",
+    "family",
+    "children",
+    "health",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_003",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "3"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person born with Hamsa Yoga at birth, will be…",
+   "statement_type": "effect",
+   "source_text": "The person born with Hamsa Yoga at birth, will be a king, a high political or gvernment dignitary respected by good people. He will have in his hands and feet marks of Conch, Lotus, Fish and Ankusha. His body will be beautiful, will eat delicious food and will be virtuous. The person born in MaJavya Yoga will have strong limbs, will be very rich, blessed with wife and children and good fortune. He will be prosperous, will enjoy pleasures of life, will possess good vehicles and become renowned and learned. He will have imperturbed senses.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "marriage",
+    "family",
+    "children",
+    "health",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_004",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "4"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Sasa Yoga at birth will be acclaimed…",
+   "statement_type": "effect",
+   "source_text": "The person with Sasa Yoga at birth will be acclaimed by all, have good servants, will be strong, will be the head of a village or a king. He will be wicked by nature and will associate with women not his own. He will be inclined to use other's wealth and will be happy. These five yogas reckoned from the Lagna as well as from the Moon and will be found effective from both the places. They bestow on the native an empire and perfection. The person with one such yoga will be fortunate, with two such yogas will be equal to a king, with three he will be a king, four such yogas will make him a sovereign of sovereigns (Emperor) and with five such yogas the person will be superior to an Emperor. Rahu Dr. Radha Venus Krishnan Moti Lal Nehru Lagna Jupiter Hamsa Yoga Saturn Rahu",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon",
+    "jupiter",
+    "venus",
+    "saturn",
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_005",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "5"
+   },
+   "chapter_title": "Yogas",
+   "subject": "Three yogas, viz, Sunapha, Anapha and Durudhara are formed when…",
+   "statement_type": "effect",
+   "source_text": "Three yogas, viz, Sunapha, Anapha and Durudhara are formed when the planets occupy the 2nd and 12th houses reckoned from the Moon. There will be Kemadruma yoga if the above three Yogas are absent. Some learneds are of the opinion that there will be Kemadruma Yoga if (1) When a Kendra or the Moon is associated with a planet (2) When there is a planet in a Kendra from the Moon. (1) The Moon in Lagna or the 7th but not aspected by Jupiter. (2) All the planets devoid of strength and less Bindus in Ashtakavarga. (3) The Moon in case of a night birth if in fall or in enemy's Rasi/Navamsa and aspected by the 10th lord. (4) The Moon in Scorpio Navamsa joining a malefic and aspected by Lagna lord. (5) The waning Moon in Neecha Rasi for a night birth. As regards Anapha, Sunapha and Durudhara Yogas according to Saravali by all possible permutations and transmutations, one can see 30 kinds of Sunapha yoga, 30 kinds of Anapha and 180 kinds of Durudhara yogas. For details please consult English translation and commentary of Saravali published by Ranjan Publications.",
+   "commentary_text": "Notes — According to Saravali Kemadruma Yoga is formed if at least one of the said three yogas (viz., Sunapha, Anapha and Durudhara) is not present or if the Moon's angles (Kendras) are devoid of angles or if she is unaspected by all the planets. Such yoga causes extreme difficulties. Rahu Jawahar Lal Nehru Moon Malavya Yoga According to Hora Sara (an ancient treatise on Astrology by Prithuyasas) the Anapha, Sunapha and Durudhara Yogas will not put to effect if the Moon's or Lagna's angles are not occupied. In such case, the Yoga arising is called Kemadruma which makes even a king beg. To explain this further it may be said that for obtaining Kemadruma, the Moon should not have a planet on either side or with it. The Sun's presence and of course that of nodes, will not nullify the Kemadruma Yoga. But if there is a planet in any of the Moon angles or from the angles of Lagna, or if the Moon herself angular to the Lagna, the Kemadruma Yoga does not exist. Rahu Lagna Moon Sardar Patel Sasa and Ruchaka Yogas Mars Saturn Sun Merc. Ketu Jup.Ven There are other kinds of Kemadruma Yogas mentioned in Jataka Parijata which are as follows :-",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2,
+    7,
+    10,
+    12
+   ],
+   "planets": [
+    "moon",
+    "jupiter"
+   ],
+   "signs": [
+    "scorpio"
+   ],
+   "groups": [],
+   "domains": [
+    "education",
+    "relationships"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_006",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "6"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Sunapha Yoga at birth will be a…",
+   "statement_type": "effect",
+   "source_text": "The person with Sunapha Yoga at birth will be a monarch or his equal with self acquired property and respected and renounced for his intellectual ability and riches. The person born with Anapha Yoga will be powerful, will enjoy good health and will have sweet temperament. He will be famous and all worldly comforts will be available to him. He will be well dressed contented and happy.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "health",
+    "property",
+    "spirituality"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_007",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "7"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The native with Durudhara Yoga will enjoy all comforts of…",
+   "statement_type": "effect",
+   "source_text": "The native with Durudhara Yoga will enjoy all comforts of life as may become available to a ruler and will own abundant wealth and vehicles. He will be generous and will be attended to by faithful servants. One born under Kemadruma Yoga even if he belongs to a royal family, will become unknown and will lead a miserable life. He will be addicted to immoral ways, will face poverty, will be a menial and will be wickedly disposed.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_008",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "8"
+   },
+   "chapter_title": "Yogas",
+   "subject": "If benefic planets other than the Moon (and the nodes)…",
+   "statement_type": "definition",
+   "source_text": "If benefic planets other than the Moon (and the nodes) are posited in the 2nd, the 12th and both the Bhavas from the Sun, the Yogas so formed are known as Subhavesi, Subhavasi and Subhobhayachari respectively. But if the planets forming the Yogas are malefics, the yogas so formed are called Papavesi, Papavasi, and Papobhayachari respectively. When the 12th and 2nd from the Lagna are occupied by benefics, the Yoga so formed is called Subhakartari. If these houses are occupied by malefics the resultant yoga is called Papakartari. If benefics without being aspected by malefics occupy the 2nd house from the Lagna, the Yoga so arising is known as Susubha. (1) The yoga is called Subhavesi if amongst Mars, Mercury, Jupiter, Venus and Saturn, any of them is in the 2nd to the Sun. (2) The Yoga is known as Subhavasi if any amongst the planets mentioned above is in the 12th to the Sun. (3) If any or more of the above planets are in the 2nd and 12th the Yoga is known as Ubhayachari Yoga. But as will be seen from verse 8, Shri Mantreswara has made a definite and clear distinction between the Yogas formed by benefics and those formed by malefics. We feel that Mantreswara's views are very logical and therefore correct.",
+   "commentary_text": "Notes — In most of the authoritative works of Hindu Astrology differendation lias been made between malefics and benefics in forming Subhavesi, Subhavasi and Subhobhayachari Yogas. According to them —",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2,
+    12
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_009",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "9"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Subhavesi Yoga at birth will be very…",
+   "statement_type": "effect",
+   "source_text": "The person with Subhavesi Yoga at birth will be very good looking, happy, meritorious, valiant, a king and virtuous. The person with Subhavasi Yoga will be renowned, dear to all, and very rich and prosperous. He will be governed and will be liked by the king. The native having Subhobhayachari Yoga in his birth chart will have an attractive body, will be soft spoken, will delight the world, will be eloquent, renowned and wealthy.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "family",
+    "health",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_010",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "10"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Asubhavesi Yoga at birth will unfairly defame…",
+   "statement_type": "effect",
+   "source_text": "The person with Asubhavesi Yoga at birth will unfairly defame others, will not be beautiful and will move in the company of low and wicked people. The person with Asubhavasi Yoga will be dishonest, harsh and abusive in speech and will associate with wicked people. He will be unvirtuous though he will have knowledge of Shastras and Scriptures. The person born in Asubhobhayachari yoga will suffer mentally due to dishonour in public and will be devoid of wealth and fortune.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "education",
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_011",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "11"
+   },
+   "chapter_title": "Yogas",
+   "subject": "Subhakartari Yoga at birth will make a person longlived, fearless,…",
+   "statement_type": "effect",
+   "source_text": "Subhakartari Yoga at birth will make a person longlived, fearless, healthy and without enemies. Papakartari Yoga will make the person miserable, bereft of wife and children. He will have defective limbs and will have a short life.",
+   "commentary_text": "Notes — Saravali which makes no differences between Subhavesi and Subhavasi and Asubhavesi and Asubhavasi Yogas has given effects of different planets forming Vesi and Vasi and Ubhayachari Yogas. According to Saravali should Jupiter cause Vesi Yoga, the native will accumulate money, be learned and be good-treated. If Venus produces this yoga, the person will be timid, will face obstacles in his missions, will have pleasant (swift) movements and will be defeated. Mercury's participation Indicates that native will be a servant, will suffer penury, be soft-spoken and be modest. He will be bashful. Mars denotes that native will resort to base means but will be helpful to others. If it is Saturn that causes vesi yoga, one will join others' wives, will be wicked, will resemble an old person in appearence, will be fraudulent in disposition and be contemptuous. He will, however, have wealth. If Jupiter should cause vasi yoga, the native will possess courage, strength and wisdom. He keeps up his word. In the case of Venus, the person will be valorous, famous, virtuous and reputed. Mercury emanating this Yoga will make one speak sweetly. He will be beautiful and will obey other's orders. The Vasi Yoga caused by Mars indicates that the subject will be victorious in war, will be famous and will own fortunes. If the Yoga is caused by Saturn, the native will be businessman, wicked, will steel others' money, will hate elders and will be husband of a pious woman.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "relationships",
+    "family",
+    "children",
+    "health",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_012",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "12"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person born with Amala Yoga at birth will be…",
+   "statement_type": "effect",
+   "source_text": "The person born with Amala Yoga at birth will be virtuous, will have faith in religion, will be happy, fortunate, will be honoured by the king, have an amiable nature and will always have a smile on his face.",
+   "commentary_text": "Notes — Amala Yoga is formed when there is a benefic planet in the 10th. house from the Lagna or the Moon.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "family",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_013",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "13"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The effects of Susubha, Subha Kartari and Subha Vest and…",
+   "statement_type": "rule",
+   "source_text": "The effects of Susubha, Subha Kartari and Subha Vest and other Yogas would be the same as they are caused by benefics in case of Suhapha and other Yogas. The reverse would be the effects in case of Asubha, Papakartari and other Yogas caused by malefics.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_014",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "14"
+   },
+   "chapter_title": "Yogas",
+   "subject": "Mahabhagya Yoga is caused In the case of a male…",
+   "statement_type": "effect",
+   "source_text": "Mahabhagya Yoga is caused In the case of a male if the birth is during the day (between sunrise and sunset). If the Ascendant, the Sun and the Moon are In odd signs (viz., Aries, Gemini, Leo. Libra, Sagittarius, and Aquarius). Mahabhagya Yoga will arise in the case of a female if the birth is during the night time (after sunset and before sunrise) when the Ascendant, the Sun and the Moon are in even signs (viz., Taurus, Cancer, Virgo, Scorpio. Capricorn and Pisces). In this connection see the horoscope of Indira Gandhi who was born at night. Kesari Yoga is caused when in a birth chart the Moon is in a Kendra position to Jupiter. The Moon in the 12th, 8th or 6th house from Jupiter causes Sakata Yoga. The Sakata Yoga is cancelled if the Moon be in a Kendra position from the Ascendant (lagna). The Adhama, Sama and Varishtha Yogas are formed when the Moon is respectvely in a Kendra, a Panaphara and an Apoklima house reckoned from the Sun.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    8,
+    12
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "jupiter"
+   ],
+   "signs": [
+    "aries",
+    "taurus",
+    "gemini",
+    "cancer",
+    "leo",
+    "virgo",
+    "libra",
+    "scorpio",
+    "sagittarius",
+    "capricorn",
+    "aquarius",
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_015",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "15"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Mahabhagya Yoga will be immensely popular In…",
+   "statement_type": "effect",
+   "source_text": "The person with Mahabhagya Yoga will be immensely popular In the public, will be very generous in giving gifts and will possess a very high reputation. He will be a ruler of the earth, will have a life span of 80 years and will be of spotless character. A female born with this Yoga will be exceedingly fortunate and possess sweet manners.",
+   "commentary_text": "Notes — In the case of Shrimati Indira Gandhi whose horoscope we have given above, all the above effects were experienced by her in her life time except that her husband was longlived. That was due to other adverse planetary dispositions in her horoscope.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_016",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "16"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Kesari Yoga will destroy his enemies like…",
+   "statement_type": "effect",
+   "source_text": "The person with Kesari Yoga will destroy his enemies like a lion. He will address assembly with wisdom and in a noble manner. He will be passionate and emotional in his behaviour. He will enjoy a long life and will attain a high reputation and will be intelligent. He will achieve every thing by his own valour.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "relationships",
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_017",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "17"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Sakata Yoga at birth will be unhappy…",
+   "statement_type": "effect",
+   "source_text": "The person with Sakata Yoga at birth will be unhappy and unfortunate. He will be unable to achieve any fame and will lead an ordinary life. Sometimes his luck dawns and at other times it fades away. This is the horoscope of Pt. Jawahar Lal Nehru. There is Sakata Yoga as the Moon is in the 6th house from Jupiter but Sakata Yoga gets concelled as the Moon is in a Kendra from the Lagna (in the Lagna itself).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6
+   ],
+   "planets": [
+    "moon",
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_018",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "18"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person born with Varishta Yoga, will be wealthy, will…",
+   "statement_type": "effect",
+   "source_text": "The person born with Varishta Yoga, will be wealthy, will possess vehicles, will achieve fame, will enjoy happiness, will acquire knowledge and will have intellectual equipment, modesty, ability, learning and will be generous. The effects will be of a medium nature in Sama Yoga and very little in Adhama Yoga.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "education",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_019",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "19"
+   },
+   "chapter_title": "Yogas",
+   "subject": "Vasumati Yoga is formed when all the benefic planets occupy…",
+   "statement_type": "definition",
+   "source_text": "Vasumati Yoga is formed when all the benefic planets occupy upachaya houses (3, 6, 10, 11) from the Lagna or the Moon. Amala yoga is formed when benefics occupy the 10th house reckoned from the Lagna or the Moon. If the lords of the signs occupied by the Lagna and the Moon be together in a Kendra or be in the house of an Adhimitra and a planet endowed with strength aspects the Lagna, the planetary disposition so formed is known as Pushkala yoga.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_020",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "20"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person born with Vasumati yoga will always remain at…",
+   "statement_type": "effect",
+   "source_text": "The person born with Vasumati yoga will always remain at his house (perhaps this means that he will not go out of his native land) and he will be very wealthy. The person born with Amala yoga will possess lands, will be wealthy, will be blessed with sons and will be famous, prosperous and wise. The native of Pushkala yoga will be reverred by kings, will be renowned and wealthy and will wear expensive clothes and ornaments. He will be fortunate, will be a lord of many men and achieve a high status.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "children",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_021",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "21"
+   },
+   "chapter_title": "Yogas",
+   "subject": "If all the planets in regular order are in the…",
+   "statement_type": "definition",
+   "source_text": "If all the planets in regular order are in the 5th, 6th and 7th houses, the yoga is known as Subnamala. If the planets should occupy the 8th, 6th and 12th houses, the yoga will become Asubhamala. If Venus and the lord of 9th occupy their own or exaltation houses identical with Trikona or Kendra, the yoga so formed is called Lakshmi Yoga. If the Moon be in his own or exaltation house identical with Kendra or Trikona and be aspected by Jupiter, the resulting Yoga is called Gouri Yoga.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    12
+   ],
+   "planets": [
+    "moon",
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_022",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "22"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Sumala Yoga at birth will be an…",
+   "statement_type": "effect",
+   "source_text": "The person with Sumala Yoga at birth will be an administrator or high official, will be reverred by king and will indulge in pleasures of life. He will be generous, will be helpful to others and will be devoted to his kinsmen. He will be brave and will be blessed with a virtuous wife and sons.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "relationships",
+    "family",
+    "children",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_023",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "23"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Asubhamala Yoga at birth will be way…",
+   "statement_type": "effect",
+   "source_text": "The person with Asubhamala Yoga at birth will be way ward, will be unhappy, will torture or kill others, will be timid and ungrateful, will not pay respect to Brahmins, will be unpopular and quarrelsome.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_024",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "24"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The native with Lakshmi Yoga will be constantly engaged in…",
+   "statement_type": "effect",
+   "source_text": "The native with Lakshmi Yoga will be constantly engaged in enjoyment with a woman of noble temperament. He will be brilliant. He will be capable of providing protection to his men and will be a favourite of Goddess Lakshmi (very wealthy). He will be free from diseases. He will enjoy rides in beautiful palanquines, horses or elephants (He will have the privilege of travelling in luxurious conveyances). He will be generous in gifts and will be a capable ruler favourite of his subjects.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "health",
+    "property",
+    "travel",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_025",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "25"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The native with Gouri Yoga will have a beautiful body…",
+   "statement_type": "effect",
+   "source_text": "The native with Gouri Yoga will have a beautiful body and will be a friend of the king. He will possess good qualities and will be blessed with sons. He will belong to an illustrious family. His face will be like a lotus. He will be praised for his successes (over enemies).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "children",
+    "health",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_026",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "26-27"
+   },
+   "chapter_title": "Yogas",
+   "subject": "If Mercury, Jupiter and Venus be in Kendra or Trikona…",
+   "statement_type": "definition",
+   "source_text": "If Mercury, Jupiter and Venus be in Kendra or Trikona from the lagna or be in the 2nd house and Jupiter be in his own sign, friend s sign or in his sign of exaltation, the planetary combination so formed is called Saraswati yoga. The horoscope of Moti Lai Nehru illustrates Saraswati Yoga. In this Jupiter, Mercury and Venus are in Kendra and Jupiter with Digbala is exalted in Lagna, forming a perfect Saraswati Yoga. The Native with Saraswati Yoga at bith will be highly Intelligent. He will be very competent in composing prose, drama, poetry and will be learned in Alankar Shastra and Mathematics. He will be skilled in poetry, in narrative composition and in the exposition of sacred texts'. His fame will spread over the three worlds. He will be extremely wealthy and will be blessed with wife and children. He will be fortunate and will be reverred by the greatest of the kings.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2
+   ],
+   "planets": [
+    "mercury",
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "education",
+    "marriage",
+    "relationships",
+    "children",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_028",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "28"
+   },
+   "chapter_title": "Yogas",
+   "subject": "If the Lord of the Lagna.",
+   "statement_type": "definition",
+   "source_text": "If the Lord of the Lagna. the Sun and the Moon being in their sign of exaltation, own sign or a friend's sign, occupy kendra or trikona, the yoga so formed is called Srikantha Yoga. If Venus, the lord of the 9th and Mercury be in similar position, the yoga formed is known as Srinatha Yoga. If Jupiter, the lord of the 5th and Saturn be similarly disposed, the yoga so formed is termed as Virinrhi Yoga.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5,
+    9
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_029",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "29"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Srikantha Yoga at birth will wear Rudraksha…",
+   "statement_type": "effect",
+   "source_text": "The person with Srikantha Yoga at birth will wear Rudraksha rosaries and his body will look white shining by besmearing the sacred ashes. He will be very liberal and will be constantly in meditation of Lord Shiva. He will regularly and rigidly perform the prescribed rites and will submerge himself in the worship of Lord Shiva. He will be a friend of the virtuous and will have no animosity against any other religious belief. He will become influential and his heart will be enlightened by the worship of Lord Shiva.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family",
+    "health",
+    "spirituality"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_030",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "30"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The native of Srinatha Yoga will be wealthy, splendorous and…",
+   "statement_type": "effect",
+   "source_text": "The native of Srinatha Yoga will be wealthy, splendorous and soft spoken. His Manner of speaking will be pleasant and witful. He will have in his body marks of Lord Narayana (such as conch, chakra, etc.). He will, along with other devotees or virtuous persons, be engaged in the recitations of religious songs about greatness of Narayana. He will be devotee of Vishnu. He will be respected by other persons. He will be very handsome and attractive and others are pleased in coming in contact with him. He will be blessed with a virtuous wife and noble sons (children).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "marriage",
+    "family",
+    "children",
+    "health",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_031",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "31"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Virinchi Yoga at birth will be extremely…",
+   "statement_type": "effect",
+   "source_text": "The person with Virinchi Yoga at birth will be extremely intelligent. He will be fully absorbed in the knowledge of Brahm. He will never deviate from the code of conduct prescribed by the Vedas. He will be full of good qualities and will always be happy at heart. He will have many distinguished disciples. He will be sweet and noble in his speech and will be blessed with much wealth, wife and children. He will shine with spiritual luster. He will be long-lived, will have complete control over his senses and will be revered by kings.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "marriage",
+    "family",
+    "children",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_032",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "32"
+   },
+   "chapter_title": "Yogas",
+   "subject": "When two lords of different houses mutually interchange places, that…",
+   "statement_type": "definition",
+   "source_text": "When two lords of different houses mutually interchange places, that is, they occupy the house of each other, such a disposition of planets is known as Parivartana yoga. The interchanges of the pairs of the bhava lords will number 66 beginning from the Lagna and ending with the 12th. Out of these 66 parivartana Yogas, 30 are caused by the lords of the 6th, 8th and 12th and are called Dalnya yogas. 8 such Parivartana Yogas are caused by the lord of the 3rd and are termed as Kahala yogas. The remaining 28 are known as Maha Yogas. (1) The lord of the 6th in the Lagna and the lord of Lagna in the 6th, (2) the lord of the 6th in the 2nd and the lord of the 2nd in the 6th, (3) the lord of the 6th in the 3rd and lord of the 3rd in the 6th, (4) the lord of the 6th in the 4th and the lord of the 4th in the 6th, (5) the lord of the 6th in the 5th and the lord of the 5th in the 6th, (6) the lord of the 6th in the 7th and the lord of the 7th in the 6th, (7) the lord of the 6th in the 8th and the lord of the 8th in the 6th, (8) the lord of the 6th in the 9th and the lord of the 9th in the 6th, (9) the lord of the 6th in the 10th and the lord of 10th in the 6th, (10) the lord of 6th in the 11th and the lord of the 11th in the 6th, (11) the lord of the 6th in the 12th and the lord of the 12th in the 6th. (12) The lord of the 8th in Lagna and the lord of Lagna in the 8th. (13) the lord of the 8th (14) the lord of the 8th in 3rd and the lord of the 3rd in the 8th, (15) the lord of the 8th in the 4th and the lord of the 4th In the 8th, (16) the lord of the 8th in the 5th and the lord of the 5th In the 8th. (17) the lord of 8th In the 7th and the lord of 7th in the 8th, (18) the lord of the 8the In the 9th and the lord of the 9th in the 8th, (19) the lord of the 8th in the 10th and the lord of the 10th in the 8th, (20) the lord of the 8th in 11th and the lord of the 11th in the 8th, (21) the lord of the 8th in the 12th and the lord of 12th in the 8th, (22) the lord of the 12th in the Lagna and the lord of the Lagna in the 12th, (23) the lord of the 12th in the 2nd and the lord of the 2nd in the 12th, (24) the lord of the 12th in the 3rd and the lord of the 3rd in the 12th. (25) the lord of the 12th in the 4th and the lord of the 4th in the 12th, (26) the lord of the 12th in the 5th and the lord of the 5th in the 12th (27) the lord of the 12th in the 7th and the lord of the 7th in the 12th, (28) the lord of 12th, (29) the lord of 12th in the 10th.and lord of the 10th in the 12th, (30) the lord of the 12th in the 11th and the lord of the 11th in the 12th. 8. Kahala Togas: (1) The Lord of the Lagna in the 3rd and the lord of the 3rd in the Lagna, (2) the lord of the 2nd in the 3rd and the lord of the 3rd in the 2nd. (3) the lord of the 4th in the 3rd and the lord of the 3rd in the 4th (4) the lord of the 5th in the 3rd and the lord of the 3rd in the 5th, (5) the lord of the 7th in the 3rd and the lord of the 3rd in the 7th. (6) the lord of the 9th in the 3rd and the lord of the 3rd in the 9th, (7) the lord of the 10th in the 3rd and the lord of the 3rd in the 10th. and (8) the lord of the 11th in the 3rd and the lord of the 3rd in the 11th.",
+   "commentary_text": "Notes — Following are the details of the yogas mentioned above. 28. Maha Yogas: (1) The lord of the Lagna in the 2nd and the lord of the 2nd in Lagna, (2) the lord of the Lagna in the 4th and the lord of the 4th in Lagna, (3) the Lord of the Lagna in the 5th and the lord of the 5th in Lagna, (4) the lord of the Lagna in the 7th and the Lord of the 7th in Lagna, (5) the Lord of the Lagna in the 10th. and the Lord of the 10th in the Lagna, (7) the lord of the Lagna in the 11th and the lord of the 11th in the Lagna, (8) the lord of the 2nd in the 4th and the lord of the 4th in the 2nd, (9) the lord of the 2nd in the 5th and the lord of the 5th in the 2nd, (10) the lord of the 2nd in the 7th and the lord of the 7th in the 2nd, (11) the lord of the 2nd in the 9th and the lord of the 9th in the 2nd. (12) the lord of the 2nd in the 10th and the lord of the 10th in the 2nd, (13) the lord of the 2nd in the 11th and the lord of the 11th the 2nd, (14) the lord of the 4th in the 5th and the lord of the 5th in the 4th (15) the lord of 4th in the 7th and the lord of the 7th in the 4th. (16) the lord of the 4th in the 9th and the lord of the 10th in the 4th, (17) the lord of 4th in the 11th and the lord of 11th in the 4th, (19) the lord of the 5th in the 7th and the lord of the 7th in the 5th, (20) the lord of the 5th in the 9th and the lord of the the 9th in the 4th, (17) the Lord of the 4th in the 10th and the lord of 9th in the 5th, (21) the lord of the 5th in the 10th and the lord of the 10th in the 5th. (22) the lord of the 5th in the 11th and the lord of the 11th in the 5th. (23) the lord of the 7th in the 9th and the lord of 9th in the 7th. (24) the lord of the 7th in the 10th and the lord of 10th in the 7th. (25) the lord of 7th in the 11th and the lord of the 11th in the 7th, (20) the lord of the 9th in the 10th and the lord of the 10th in the 9th, (27) the lord of the 9th in the 11th and the lord of the 11th in the 9th (28) the lord of the 10th in the 11th and the lord of the 11th in the 10th. 30. Dainya Yogas:",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_033",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "33"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Dainya Yoga at birth will be a…",
+   "statement_type": "effect",
+   "source_text": "The person with Dainya Yoga at birth will be a fool, will revile others and indulge in sinful deeds. He is always in trouble from his enemies. He will speak harshly and will not have a stable mind. He will encounter obstacles in all his ventures. The native with Kahala Yoga will occasionally be haughtly and sometimes sweet in his speech. There will be occasions when he will be very prosperous and then will be driven to poverty, unhappiness and misery.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_034",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "34"
+   },
+   "chapter_title": "Yogas",
+   "subject": "Person born with Mahayoga will have the beneficence of the…",
+   "statement_type": "effect",
+   "source_text": "Person born with Mahayoga will have the beneficence of the Goddess Sri and will be adorned with expensive and beautiful clothes and ornaments. He is reverred and honoured by the king. He will hold a high position and will be rewarded of authority by the king, He will be blessed with sons and fully enjoy wealth and conveyances. Here is the horoscope of Smt. Indira Gandhi. Here there are interchanges of houses: — (1) The lord of the Lagna is in the 7th and the lord of the 7th is in the Lagna. (2) The lord of the 2nd is in the 5th and the lord of the 5th is in the 2nd. (3) The lord of the 11th is in the 6th and the lord of the 6th is in the 11th. (1) and (2) are Maha Yogas and (3) is Dainya Yoga The effects of these Yogas were fully realised by the native in her life.",
+   "commentary_text": "Notes - Here it would be relevant to mention that in khand 4 sloka 22 in Uttarakalamrit, the exalted results given for mutual interchange of lords of the 6th, 8th and 12th houses are quite reverse of the effects given in Phaladeepika. The sloka in Uttarakalamrit is as under. This means that (1) If the lord of the 8th is in the 12th or 6th, (2) if the lord of the 6th is in the 8th or 12th. (3) if the lord of the 12th is in the 8th or 6th. (4) the three lords may be in the signs of each other or be aspected by each other and (5) if they are not associated with or aspected by the lords of any other houses (in other words they may have nothing to do with the lords of any other houses), the person born in such a Yoga will be very prosperous and a king of kings. This is known as Vipareeta Raja Yoga which means that the planets who normally give adverse effect, give excellent results. However, there is some difference between the Yogas given above and those mentioned in Phaladeepika. In Phaladeepika Dainya Yogas (by the lords of the 6th, 8th and 12th) are caused by interchanges of two planets only amongst the lords of the 6th, 8th and 12th, while in Uttarkalamrita the effects are given of the placement of the lords of the 6th, 8th and 12th in Dusthanas or of their association with or aspect by each other and be unrelated top lords of any other houses. Lagna Sun Mars Saturn",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2,
+    5,
+    6,
+    7,
+    11
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "family",
+    "children",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_035",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "35"
+   },
+   "chapter_title": "Yogas",
+   "subject": "Note in the birth chart where the lord of the…",
+   "statement_type": "definition",
+   "source_text": "Note in the birth chart where the lord of the Lagna is posited, and where the lord of the sign occupied by the lord of Lagna is placed. If the lord of this sign is in his sign of exaltation or own identical with kendra or trikona, the Yoga so formed is termed as Kahala Yoga See this birth chart as an example. In this example horoscope lord of the Lagna is Mars. He is in Leo (5th house) Lord of 5th house (Leo) the Sun is in the 1 It in Aquarius. Saturn, the lore, of Aquarius, is in 7th a kendra, in his own sign of exaltation. This is how Kahala Yoga is formed. If the lord of the sign in which the Lord of Lagna is posited, be in his sign of exaltation, of own sign identical with kendra or trikona, the Yoga so arising is known as Parvata Yoga. In this example horoscope the lord of the Lagna. Mars is posited in Sagittarius (9th house). Lord of the 9th house Jupiter is in the 4th (a Kendra) in his sign of exaltation causing Parvata Yoga. Lagna Jupiter Mars",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    4,
+    5,
+    7,
+    9
+   ],
+   "planets": [
+    "sun",
+    "mars",
+    "jupiter",
+    "saturn"
+   ],
+   "signs": [
+    "leo",
+    "sagittarius",
+    "aquarius"
+   ],
+   "groups": [],
+   "domains": [
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_036",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "36"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Kahala Yoga at birth will be prosperous,…",
+   "statement_type": "effect",
+   "source_text": "The person with Kahala Yoga at birth will be prosperous, noble, benevolent, kind and propitious. He will be very popular in the public. The person born with Parvata Yoga will always be wealthy and happy. He Will perfrom acts which will afford by lasting benefit to others (like construction of Dharmashalas, hospitals, temples, reservoirs, etc.). He will become the ruler of the Earth. This is the horoscope of Shri Morarji Desai former Prime Minister of India. The Lord of the Lagna Mercury is in Capricorn (8th House). The Lord of the 8th house Saturn is exalted in the 5th causing Parvata Yoga.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    8
+   ],
+   "planets": [
+    "mercury",
+    "saturn"
+   ],
+   "signs": [
+    "capricorn"
+   ],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "property",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_037",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "37"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The conjunction or association of the lords of 9th and…",
+   "statement_type": "definition",
+   "source_text": "The conjunction or association of the lords of 9th and the 10th house in any auspicious house consitutes Raja Yoga. If the lords of a Kendra and Trikona are similarly placed (that is, they occupy together an auspicious house), the Yoga so formed is called Shankha Yoga.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9,
+    10
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_038",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "38"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Raja yoga will be a king or…",
+   "statement_type": "effect",
+   "source_text": "The person with Raja yoga will be a king or equal to a king. When sets out on a journey he will be greeted by bands like Bheri and sounds of Conch etc. He will have a Royal Umbrella over his head and will be accompanied by elephants, horses, and palanquins etc. Bards and minstrels will recite poems in his praise, He will be presented gifts by eminent persons. The person born with Shankha Yoga will enjoy all comforts in the company of many beautiful women.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "travel",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_039",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "39-41"
+   },
+   "chapter_title": "Yogas",
+   "subject": "(1) When the seven planets from Sun to Saturn occupy…",
+   "statement_type": "definition",
+   "source_text": "(1) When the seven planets from Sun to Saturn occupy seven separate signs the Yoga so arising is known as Vallaki. This is also called Veena Yoga. The person born in this Yoga is fond of dancing, singing and playing on musical instrumets and is wealthy. (2) When all the seven planets are in six signs, they form Dharma Yoga. The person born with this Yoga will be generous, a king and benefactor. (3) When all the seven Planets are confined to five signs only, they give rise to Hasha Yoga. The person born with this Yoga indulges in enjoyment of life, is wealthy and of good conduct and has relatives. (4) When all the seven planets are placed in four signs only, they form Kendra Yoga. The person with this yoga at birth will acquire wealth and agricultural lands. (5) When all the planets are disposed in three signs only, the resulting yoga is known as Shula Yoga. The person with this yoga at birth is wrathful, of violent disposition and poor. (6) If all the seven planets are posited in two signs only, they give rise to Yuga Yoga. The person with this Yoga In his birth chart will be heretical and without wealth. (7) If all the seven planets are disposed in one sign, they form Gola Yoga. The person born with this Yoga will be Indolent, shortlived, without wealth, sinful and will associate with low type of persons. Such a person will not be a skillful artisan.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "children",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_042",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "42"
+   },
+   "chapter_title": "Yogas",
+   "subject": "When the benefic planets occupy the 6th, 7th and 8th…",
+   "statement_type": "definition",
+   "source_text": "When the benefic planets occupy the 6th, 7th and 8th places from the Lagna or the Moon, the Yoga so formed is called Adhiyoga. The person born with Adhiyoga is a commander (Superintendent of Police or Commander of an army), a minister or a ruler (of a District or State). He will be renowned, prosperous, wealthy, longlived and large souled. This is the horoscope of Sardar Patel. In this Mercury, Jupiter and Venus are in the 7th from the Lagna and in the 6th from the exalted Moon. There is both Lagnadhiyoga and Chandradhiyoga.",
+   "commentary_text": "Notes— Some authors are of the view that for the Adhiyoga (from the Moon or the Lagna) all the three houses viz.,'the 6th, 7th and 8th should be occupied by Mercury, Jupiter or Venus. None of them should be vacant but this is not correct. Shruti Kirti has pronounced that according to Vyas and other ancient sages Mercury, Jupiter and Venus may be separately In the three houses or two may be in one house and the third may be in any other house (amongst 6,7 and 8) and all the three may be together in any of these three houses to meet the requirements of these three houses to form this yoga.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    7,
+    8
+   ],
+   "planets": [
+    "moon",
+    "mercury",
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_043",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "43"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The further effects of the Adhiyoga are that the native…",
+   "statement_type": "effect",
+   "source_text": "The further effects of the Adhiyoga are that the native will become lord of men, will always be wealthy, will have a large number of kinsmen and whom he will feed and will be victorious over his enemies.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_044",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "44-56"
+   },
+   "chapter_title": "Yogas",
+   "subject": "(1) benefics occupy or aspect the Lagna and the lord…",
+   "statement_type": "definition",
+   "source_text": "(1) benefics occupy or aspect the Lagna and the lord of Lagna not being combust be posited in an auspicious house in his sign of exaltation or own sign, the resulting planetary disposition is called Chamara Yoga. The person with this yoga at birth grows (progresses) in prosperity like the Moon of the bright half of the month and well behaved. He is wealthy, renowned, longlived and lord of men. (2) If the 2nd house is occupied or aspected by benefic planet and the lord of 2nd house not being combust is posited in an auspicious house in his sign of exaltation or in his own sign, the resulting Yoga is Dhenu Yoga, the person born with this yoga will be well equipped with gold, wealth, grains, and precious stones, and will be equal to king of kings. (3) If the third house is occupied or aspected by benefic planets and the lord of the third house not being combust, is in an auspicious house, in his sign of exaltation or in his own sign, the yoga so formed is known as Shaurya yoga. The person born with Shaurya Yoga has younger brothers devoted to him. The younger brothers will attain glory and will be brave and valiant and will be endowed with admiration of others. His nature will be adorned like Shri Rama, he will be engrossed in state affairs, will be loved by everybody and will be very renowned. (4) If the fourth house is similarly disposed the Yoga formed is known as Jaladhi. The person born with this Yoga will be rich in cattle wealth and grains. He will own a beautifully constructed mansion full of relatives. He will have an excellent wife, gems, clothes, ornaments and will attain a high and respectable status. He will be blessed with everlasting happiness. He will own elephants, horses, palanquins etc., and will be reverred by the king. He will be devoted to Brahmins and gods and construct wells and reservoirs by the road side for the benefit of others. (5) Similar disposition of the 5th house gives rise to Chhattra Yoga. The person born with Chhattra yoga will lead a very happy family life, will be very fortunate and will enjoy happiness from children, will be wealthy and renowned with eloquent speech. He will possess a sharp intellect and will become a minister of the king. He will be honoured by the king and will be respected by others. (6) Similar disposition of the 6th house causes Astra yoga. The person born with Astra yoga will be capable of conquering very powerful enemies. He will be cruel in his disposition and arrogant. He will have bruised limbs but a strong body. He will be quarrelsome. (7) If there be similar disposition of the 7th house, the Yoga arising is called Kama yoga. The person with Kama yoga at birth will have nothing to do with other people's wives. His good qualities will enable him to surpass his father and he will be very prosperous. (8) With similar disposition of the 8th house, the yoga-formed is known as Astra yoga. The person with this yoga will disturb others in their work and will become a talebearer. He will be selfish, poor and have forbidden cravings. He will indulge in mean doings and will untimately suffer for his unwanted doings. (9) The 9th house disposed in the same manner gives rise to Bhagya Yoga. The person who has his birth in the Bhagya yoga will move in palanquins (excellent vehicles) in the midst of sounds of musical instruments (bands, drums etc.) and with chowries waving to and fro. He will always be equipped with wealth and will observe a righteous code of conduct. Gods and Brahmins will be pleased with him for his devotion and virtues. He win make his family illustrious and will have a lowering disposition. (10) The disposition in similar manner in the 10th will cause Khyati Yoga. The person born with Khayti yoga at his birth will become a king who will protect his good subjects by following a code of conduct approved by all. He will have sons, friends, wife and will be very wealthy, prosperous and famous. (11) The disposition in the same way of the 11th will give rise to Parijata Yoga. The person born with the Parijata Yoga will always be celebrating on some account or other. He will become a king and will also be the owner of much hoarded wealth. He will have a large family and will be fond of hearing songs of great people. He will be learned and always engaged in performing auspicious functions. (12) The 12th house so disposed will cause Musala Yoga. The person born with Musala Yoga will accumulate wealth with great difficulty. He will suffer humiliation. His wealth will be tnstable. His expenditure will be only for legitimate purposes. He will be stupid and of unsteady mind and he will go to heaven after his death.",
+   "commentary_text": "Notes — Normally the 6th house is treated as Dusthana (bad house); but if the lord of the sixth be in the sixth, he improves the effects of the 6th house. It is generally said by the astrological pandits that malefics do good if they are posited in the 6th house. The reason for this can be that the 6th house is 'Shatru sthana'. Malefics will destroy the enemies. It is also believed that Mars, Saturn and Rahu are good in the 3rd, 6th and 11th. The reason for this is also the same, namely, the malefic will destroy enemies and diseases. Now we come to Shri Mantreshwarar's views. According to him the lord of a house gives good effects when he is vested with strength. This is unobjectionable but he has also expressed the opinion that if lord of a Dusthana is posited in another dustnana he does good. This has been described in Verse 57 of this very chapter. Another thing is that benefics do good to the house where they are posited. Similarly the aspect of benefics improves the effects of the aspected house.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "education",
+    "marriage",
+    "relationships",
+    "family",
+    "children",
+    "health",
+    "property",
+    "spirituality",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_057",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "57"
+   },
+   "chapter_title": "Yogas",
+   "subject": "If the lords of the houses from the Lagna onwards…",
+   "statement_type": "rule",
+   "source_text": "If the lords of the houses from the Lagna onwards are in the 6th, 8th or the 12th. or If the houses are occupied or aspected by malefics, 12 kinds of yogas are formed from the houses commencing from the Lagna. They are respectively— (1) Ava Yoga, (2) Nisswa Yoga, (3) Mriti Yoga, (4) Kuhu Yoga, (5) Pamara Yoga, (6) Harsha Yoga, (7) Dushkriti Yoga, (8) Sarala Yoga, (9) Nirbhagya Yoga, (10) Duryoga, (11) Daridra Yoga, and (12) VimalaYoga.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_058",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "58"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person born with Ava yoga will be of no…",
+   "statement_type": "effect",
+   "source_text": "The person born with Ava yoga will be of no significance (He will be unknown and will be of no importance to others). He will be exceedingly poor and will have a short life (Alpa ayu). He will suffer humiliations, will remain in company of the wicked and will Be deformed and of ill behaviour. His position will remain unsteady.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_059",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "59"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Nisswa yoga at birth will be harsh…",
+   "statement_type": "effect",
+   "source_text": "The person with Nisswa yoga at birth will be harsh in speaking. His wife will not bear children. He will remain in bad company and will have ill formed teeth and eyes. He will be bereft of intelligence, children, learning and power. His wealth will be taken away by his enemies.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "marriage",
+    "relationships",
+    "family",
+    "children",
+    "health",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_060",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "60"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with Mriti Yoga will be annihilated by his…",
+   "statement_type": "effect",
+   "source_text": "The person with Mriti Yoga will be annihilated by his enemies, will be devoid of brothers, shame, strength and wealth. He will get tired by indulging in unseemly actions and will be of excitable temperament.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_061",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "61"
+   },
+   "chapter_title": "Yogas",
+   "subject": "Kuhu Yoga will make the native be bereft of mother,…",
+   "statement_type": "effect",
+   "source_text": "Kuhu Yoga will make the native be bereft of mother, conveyances, friends, happiness, ornaments, relations. He will be unemployed and without a place of living having lost the one already owned by him and will have association with women of low caste.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "relationships",
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_062",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "62"
+   },
+   "chapter_title": "Yogas",
+   "subject": "Pamara Yoga which affects the 5th house, will give the…",
+   "statement_type": "effect",
+   "source_text": "Pamara Yoga which affects the 5th house, will give the native a miserable living and he will be indiscriminate. He will be liar and a cheat. He will suffer from loss of children or will be childless. He will associate with mean and wicked persons. He will have no faith in God or religion and will be a glutton.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    5
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "children",
+    "property",
+    "spirituality"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_063",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "63"
+   },
+   "chapter_title": "Yogas",
+   "subject": "Harsha Yoga concerns the 6th house.",
+   "statement_type": "effect",
+   "source_text": "Harsha Yoga concerns the 6th house. According to this yoga if the lords of the 6th, 8th and 12th occupy the 6th house, the native will be blessed with happiness and good fortune and a strong constitution. He will conquer his enemies and will hesitate in indulging in sinful deeds. He will become a friend of illustrious and men with class. He will be wealthy, splendourous, famous and will have friends and sons.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    8,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "family",
+    "children",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_064",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "64"
+   },
+   "chapter_title": "Yogas",
+   "subject": "Dushkriti Yoga involves the 7th house.",
+   "statement_type": "effect",
+   "source_text": "Dushkriti Yoga involves the 7th house. The person with this yoga at birth, will be deprived of his own wife and will indulge with other persons' wives. He will wander about to and fro unnoticed and will suffer from venereal diseases. He will be punished by the king (Government). He will be hated by his relations and will remain unhappy in consequence.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage",
+    "relationships",
+    "family",
+    "children",
+    "health",
+    "property",
+    "travel",
+    "legal",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_065",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "65"
+   },
+   "chapter_title": "Yogas",
+   "subject": "Sarala Yoga concerns the 8th house.",
+   "statement_type": "effect",
+   "source_text": "Sarala Yoga concerns the 8th house. The yoga is formed if the lords of the 6th, 8th or 12th are posited in the 8th house. This yoga inspite of the house being a Dusthana gives excellent results. The yoga enables the native to be longlived. resolute, fearless, prosperous, learned, blessed with children and wealth. The native with this yoga will achieve success in all his ventures, will be victorious over his enemies and will be a great celebrity.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    8,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "education",
+    "relationships",
+    "children",
+    "property",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_066",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "66"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The Nirbhagya Yoga which concerns the 9th house (the house…",
+   "statement_type": "effect",
+   "source_text": "The Nirbhagya Yoga which concerns the 9th house (the house of Bhagya) causes the native to lose all his paternal property such as lands, house etc. He will have no regard for good people and elders and will be irreligious. He will be dressed in old and worn out clothes, will be poor and miserable.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property",
+    "spirituality"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_067",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "67"
+   },
+   "chapter_title": "Yogas",
+   "subject": "All the physical efforts will prove fruitless for the person…",
+   "statement_type": "effect",
+   "source_text": "All the physical efforts will prove fruitless for the person born with Duryoga involving the 10th house. He will be of no importance, a traitor and very selfish only earning to satisfy his own hunger. He will be constantly away from his home and live abroad.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "property",
+    "foreign"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_068",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "68"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The yoga involving the 11th house is known as Daridrya…",
+   "statement_type": "effect",
+   "source_text": "The yoga involving the 11th house is known as Daridrya Yoga. Incoming debts constantly will be the way of life for the person with this yoga. He suffers from diseases of the ear. He will be deprived of good brotherhood and will be engaged in cruelly and sins. He will be indecent in speech and work like a menial.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    11
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "relationships",
+    "family",
+    "health",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_069",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "69"
+   },
+   "chapter_title": "Yogas",
+   "subject": "The person with his birth in Vlmla Yoga (which concerns…",
+   "statement_type": "effect",
+   "source_text": "The person with his birth in Vlmla Yoga (which concerns the 12th house) will be frugal in his expenses and clever in saving money. He will be equipped with good behaviour towards others, will enjoy happiness, will be independent, will follow a respectable profession or conduct and will be well known for his good qualities. (1) 6th lord in the 6th - The native will have enmity with the group of his kinsmen but. he will be friendly to others and will enjoy mediocre happiness in matters like wealth. (2) 6th lord in the 8th - The native will be sickly, inimical, will desire others' wealth, be interested in other's wives and be impure (or degraded). (3) 6th lord in the 12th - The native will always spend on vices, be hostile to learned people and will torture living beings. (4) 8th lord in the 6th - The native will win over his enemies, be afflteted by diseases and during childhood, will incure danger through snakes and water. (5) 8th lord in the 8th - The native will be longlived. If the said planet be weak being in the 8th the native's longevity will be medium, he will be a thief, be blameworthy and will blame others as well. (6) 8th lord in the 12th - The native will spend on evil deeds and will have a short life. More so, if there be additionally a malefic in the said house. (7) 12th lord in the 6th - The native will incur enmity with his own men, be given to anger, be sinful and, miserable. (8) 12th lord in 8th - The native will always gain, will speak affably, will enjoy a medium span of life and be endowed with qualities. (9) 12th lord in the 12th - The native will face heavy expenditure, and will not have physical felicity, be irritable and spiteful. It will be seen from the above that according to Parasara the lords of the 6th, 8th and 12th are not good enough even when they occupy their own houses. According to him only the 12th lord in the 8th produces some good effects. Dr. B.V. Raman also has not been kindly to the Harsha, Sarala and Vimala yogas laid down by Shri Mantreswara. In his book Three Hundred Important Combinations while commenting on these three yogas he says boldly, \"These three yogas furnish us with a clue as to how lords of Dusthanas by occupying another Dusthana can overcome the evil due to such malefic ownership. Even though the author of the above yogas has ascended very pleasant results to these three combinations yet in actual practice, quite contrary have been the results. Parashara and Lomasa do not seem to favour the conception that the sting arising from an evil lordship can disappear entirely as a result of the lord occupying another Dusthana. On the other hand, the intensity will be somewhat modified. This is evident from the fact that according to Parashara, when the 6th lord is in the 6th, the native's relatives become enemies while he would be friend of the outsiders; and when the 6th lord is in 8th or 12th, the person becomes sick, hates learned men,, goes after others' women and takes pleasure in causing violence. Therefore, in interpreting the three yogas given above, one should have an eye on the intrinsic evil nature of the ownership\" It is also stated in verse 57 of Phala Deepika that Harsha, Sarala and Vimala Yogas will also be formed if the 6th, 8th or 12th houses be associated with or aspected by malefics. In the context of the general principles of Hindu Astrology, we find it difficult to believe that such dispositions or combinations can yield any auspicious effects. We have not found mention of any such yogas In Brihat Jataka, Saravali and",
+   "commentary_text": "Notes — We would like to make some comments on the three yogas vis., Harsha, Sarala and Vimala involving the 6th, 8th, and 12th, the three Dusthanas or inauspicious houses of a horoscope. As will be seen irom verses 63, 65 and 69, if the lords of these three houses are posited in their own houses or in any of the other two houses, they produce excellent results. Every planet In his own house is deemed to be good and strong even if the house concerned is 6th, 8th or 12th; but how is it that lord of an inauspicious house produces good resultes when he is posited in another inauspicious house. The reason given for such an opposite effect is that the lord of an inauspicious when disposed in another inauspicious becomes so weak that it loses its evil character and assumes the role of a strong benefic to enable him to produce excellent opposite results. Why these three yogas have been called as Vipareeta Raja Yogas? As stated in our notes on verses 33-35 Uttarakalamrit supports this view; but Parashara in his Brihat Parashara Bora Shastra has accorded no recognition to this yoga. The effects given there of disposition of the lords of the 6th, 8th and 12th in each other's houses are described below :- Jataka Parijata.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    6,
+    8,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "finance",
+    "education",
+    "relationships",
+    "family",
+    "children",
+    "health",
+    "property",
+    "legal",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_006_070",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 6,
+    "v": "70"
+   },
+   "chapter_title": "Yogas",
+   "subject": "If the lords of the 6th, 8th and 12th houses…",
+   "statement_type": "definition",
+   "source_text": "If the lords of the 6th, 8th and 12th houses vested with strength are posited in Kendra or Trikona and the lords of 1st, 10th, 4th and 9th houses be weak or combust, and occupy the 6th, 8th and 12th houses, the yoga so arising is named Duryoga. If, however, the above dispositions are in the reverse order, viz., the lords of the 6th, 8th and 12th houses being weak or combust occupy those houses and the lords of the 1st, 4th, 9th and 10th being strong are posited in the kendra or trikona house, the native will become a king, fortunate, wealthy, happy and virtuous. Thus ends the sixth chapter on \"Yogas\" in Phaladeepika composed by Mantreswara.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    1,
+    4,
+    6,
+    8,
+    9,
+    10,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_001",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "1"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "The native becomes a widely renowned king if at birth…",
+   "statement_type": "effect",
+   "source_text": "The native becomes a widely renowned king if at birth he has three or more planets in their signs of exaltation or in their own signs posited in a kendra. Even one born in an ordinary family becomes a ruler of the earth possessing bands of elephants and horses, if five or more planets be posited in a kendra in their signs of exaltation or in their own sign*.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_002",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "2"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "A person born in a royal family becomes a king…",
+   "statement_type": "effect",
+   "source_text": "A person born in a royal family becomes a king if he is not born under any Duryoga nor any planets at the time of his birth are eclipsed by the Sun's rays. A person born in a royal family becomes a king if in his nativity three or more planets posited in a kendra are in their signs of exaltation or in their own signs but if such a yoga exists in the nativity of a person born in an ordinary family, he becomes influended and prosperous like a king. He can also become a king.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_003",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "3"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "Even a single planet, even if he be in debilitation,…",
+   "statement_type": "effect",
+   "source_text": "Even a single planet, even if he be in debilitation, is capable of making a person equal to a king, if not being posited in Dusthana (6th. 8th or 12th) or combust and be possessed of brilliant rays and be in retrograte motion. If three or more planets be so disposed, the native becomes a king. If there are many planets posited in auspicious houses and Navamsas. the native will become a king endowed with the inslgnias of royalty such as crown, umbrella and waving chowries.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_004",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "4"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "The native belonging to royal family becomes victorious every where…",
+   "statement_type": "effect",
+   "source_text": "The native belonging to royal family becomes victorious every where if at his birth two or more planets are endowed with Digbala.",
+   "commentary_text": "Notes — The Sun and Mars have full Dlgbala in the Bhava madhya of the 10th house. The Moon and Venus have full Digbala in the Bhava Madhya of the 4th house. Mercury and Jupiter have full Digbala in the Bhava madhya of the first house. Saturn has full Dlgbala in the Bhava madhya of the first house. Saturn has lull Digbala in the Bhava madhya of the 7th house. Should there be five such planets (excepting Saturn) or at least 4 planets possessing Digbala, even the person born in an ordinary family, becomes a king.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_005",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "5"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "When the Lagna and the Moon both be In Vargottama…",
+   "statement_type": "effect",
+   "source_text": "When the Lagna and the Moon both be In Vargottama Navamsas and when the Lagna be aspected by four planets other than the Moon, the person belonging even to a low family becomes a king.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_006",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "6"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "Should at birth the lord of the Langa being Vargottama…",
+   "statement_type": "effect",
+   "source_text": "Should at birth the lord of the Langa being Vargottama be posited in a kendra or Trikona and the lord being Vargottama be posited in a kendra or the 9th in his own sign or his sign of exaltation, the native will become a king who will occupy a beatiful golden vehicle on the back of an elephant, with chowries adorning the two sides.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_007",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "7"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "When at birth the Moon is brilliant with white luster…",
+   "statement_type": "effect",
+   "source_text": "When at birth the Moon is brilliant with white luster and is aspected by planet disposed in his own sign or his sign of exaltation, even the person whose legitimacy is questionable, will become a king. When the full Moon is placed in Kendra other than the Lagna the native will become a king owning elephants and horses.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_008",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "8"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "When at birth Venus being placed in Aswini Nakshatra occupies…",
+   "statement_type": "effect",
+   "source_text": "When at birth Venus being placed in Aswini Nakshatra occupies the Lagna and is aspected by three planets, the person concerned becomes a powerful king capable of overcoming his enemies. When the lord of Lagna is powerful and occupies the 2nd house with Venus in a sign which is not his sign of depression nor an enemy's sign, the person concerned will become a king.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2
+   ],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_009",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "9"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "Should Mars be in Aries or Sagittarius identical with the…",
+   "statement_type": "effect",
+   "source_text": "Should Mars be in Aries or Sagittarius identical with the lagna and be aspected by a friendly planet, the person concerned becomes a king. Should the lord of the 9th be in the 10th and vice versa, the person born becomes a king who is extolled by all (This is a very powerful Raja Yoga).",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    9
+   ],
+   "planets": [
+    "mars"
+   ],
+   "signs": [
+    "aries",
+    "sagittarius"
+   ],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_010",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "10"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "Should the Sun in conjunction with the Moon be posited…",
+   "statement_type": "effect",
+   "source_text": "Should the Sun in conjunction with the Moon be posited in the middle of Sagittarius, Saturn be occupying the Lagna and a very powerful Mars be in his sign of exaltation, the native will become an extremely valourous king who will be offered solutations out of fear by his enemies from a distance.",
+   "commentary_text": "Notes - It will be relevant to quote here Varahamihir who in his great work Brihat Jataka has specified that Saturn is capable of conferring royalty if were to rise with the ascendant identical with Libra, Sagittarius, Capricorn, Aquarius or Pisces.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "saturn"
+   ],
+   "signs": [
+    "sagittarius"
+   ],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "government",
+    "obstacles"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_011",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "11"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "If the Moon brilliant with disc resembling nectar and lotus…",
+   "statement_type": "effect",
+   "source_text": "If the Moon brilliant with disc resembling nectar and lotus stalk in color (i.e. the full Moon) occupies a Navamsa owned by the Sun and benefics unassociated with malefics occupy kendra, the person born will become a king owning many elephants.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_012",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "12"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "Should the Moon be brilliant and as white as milk…",
+   "statement_type": "effect",
+   "source_text": "Should the Moon be brilliant and as white as milk or conch (i.e. full) and three other planets not being in depression sign or vargas or inimical sign or inimical vargas, be in their own Navamsas and be receiving the aspect of benefics, the person born becomes lord of the Earth (king) and Vanquishes his enemies.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_013",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "13"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "Should the Moon having attained Vargottamsa be aspected by a…",
+   "statement_type": "effect",
+   "source_text": "Should the Moon having attained Vargottamsa be aspected by a strong planet and no malefic be posited in the Lagna the person will become an emperor and possess a well formed body.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "health"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_014",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "14"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "When Jupiter, Mercury and Venus or the Moon are posited…",
+   "statement_type": "effect",
+   "source_text": "When Jupiter, Mercury and Venus or the Moon are posited in 9th with brilliant rays uneclipsed and are also aspected by or associated with friendly planets, the person born will become a great king and will be worshipped by his subjects like a deity.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon",
+    "mercury",
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships",
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_015",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "15"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "Should Jupiter and Venus be in Meena, Saturn be exalted,…",
+   "statement_type": "effect",
+   "source_text": "Should Jupiter and Venus be in Meena, Saturn be exalted, the full Moon be aspected by Mars and the Sun be in Aries identical with the Lagna, the native concerned will become a king owning a vast army by whose marching so much dust is raised that Sun becomes invisible and as a consequence the lotus flowers begin to contract under the impression that the Sun has set.",
+   "commentary_text": "Notes — This verse appears to be somewhat confusing and complicated and has led to commentators to interpret it in more than one way. The translation given above is that based on the interpretation by Shri V. Subrahmanya Shastri. According to him this is the only possible combination the author could have had in view as otherwise a full Moon in exaltation with the Sun in Aries is an impossibility, the Moon to be in exaltation, she should be placed in Taurus. If the Sun were to be in Aries the Moon cannot be full. In further explaining the combination Shri Shastri has said that planetary position as per his translation will be as follows: Venus and Jupiter are in Pisces. Aries is rising with the Sun in it, the Moon is in Libra and Saturn is exalted there. Mars placed in Cancer aspects the Moon (This is in view of the phrase Teevravilochana Mars Is strong in his 4th glance). The reader should see for himself that in the above combination, Venus, the Sun and Saturn are exalted Jupiter is In his own sign. The Sun, Mars and Saturn are in Kendra. Saturn has got full Digbala. Mars thougn devoid of Digbala has got Neechabhanga Raja Yoga, as per verses 27 to 30 of this Chapter with the above combination, the lord of Ascendant with Neechabhanga Raja Yoga through the Moon definitely confers kingship on the native. However, according to the interpretation of the well known author and commentator Pt. Gopesh Kumar Qjha, the disposition of planets should be as under :— Venus, Jupiter and Saturn are in Pisces. The Moon is full and is placed in Taurus in her sign of exaltation. The Sun is aspected by Mars and the Lagna is identical with Aries. The Sun has to be in Scorpio for the Moon to be full and Mars has been in Taurus or Leo to be able to aspect the Sun. We feel that Shri Ojha's interpretation is not correct as the combination formed according to it is not strong enough to form a Raja Yoga and confer kingship on the native.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [
+    "aries"
+   ],
+   "groups": [],
+   "domains": [
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_016",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "16"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "(a) The birth be at night (b) the Moon be…",
+   "statement_type": "effect",
+   "source_text": "(a) The birth be at night (b) the Moon be in Cancer identical with 10th house, (c) benefics being in depression or inimical signs be posited in the 3, 6, 11 houses or be in deep exaltation or be all posited in kendras uneclipsed. When the native has such a disposition of planets at birth, he becomes, a great king ruling the three worlds under one umbrella.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    10
+   ],
+   "planets": [
+    "moon"
+   ],
+   "signs": [
+    "cancer"
+   ],
+   "groups": [],
+   "domains": [
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_017",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "17"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "If the full Moon be in Vargottamamsa, the person born…",
+   "statement_type": "effect",
+   "source_text": "If the full Moon be in Vargottamamsa, the person born becomes a powerful King of the Earth and is highly renowned. He will possess an army with horses, the dust raised by whose hoofs overshadows the light of the Sun and it resembles that of the Moon in the morning.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_018",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "18"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "Should Jupiter and the Moon be in kendra aspected by…",
+   "statement_type": "effect",
+   "source_text": "Should Jupiter and the Moon be in kendra aspected by Venus with no planet in his sign of debilitation, the person born becomes king with unequalled fame.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon",
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career",
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_019",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "19"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "If at birth the Moon be in a watery sign…",
+   "statement_type": "effect",
+   "source_text": "If at birth the Moon be in a watery sign and Navamsa identical with Lagna and also be in his own or benefic Varga, with no malefics in Kendra. the native becomes a King owning many elephants.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_020",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "20"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "Five Yogas are described in this Verse which are as…",
+   "statement_type": "effect",
+   "source_text": "Five Yogas are described in this Verse which are as follows — (a) If Venus is aspected by Jupiter a person born in a royal family becomes a King. (b) If Jupiter occupies a sign other than Capricorn identical with Lagna, the native becomes a King with many elephants under his charge. (c) A King will be born if in a nativity the lord of the Lagna vested with full strength occupies a Kendra. (4) If at birth Mercury with full strength is posited in Kendra and is aspected by Jupiter, the native becomes so influential that the Kings act according to his advice.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mercury",
+    "jupiter",
+    "venus"
+   ],
+   "signs": [
+    "capricorn"
+   ],
+   "groups": [],
+   "domains": [
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_021",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "21"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "Two Yogas are described in this Verse as described below…",
+   "statement_type": "effect",
+   "source_text": "Two Yogas are described in this Verse as described below — (1) Even one planet posited in his sign of exaltation aspected by a friendly planet enables the native to become a king. If such a planet be also associated with a friendly planet, the native will become extremely rich and prosperous. (2) If the Sun be in his own Navamsa and the Moon be in his own sign, the native becomes a King possessing many horses and elephants.",
+   "commentary_text": "Note — In the Yoga mentioned at (2) above, it should be necessary for the Rasi of the Sun and the Navamsa of the Moon to be strong. The strength of a horoscope depends to a great extent on the strength of the Sun and the Moon.",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_022",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "22"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "There are again two Raja Yogas in this verse as…",
+   "statement_type": "effect",
+   "source_text": "There are again two Raja Yogas in this verse as described below: — (1) Should the Moon with full rays be in Pisces aspected by a friendly planet, the native will become a king with pre-eminent position and delighting the world. (2) Should the Moon be full and be in his sign of exaltation the native will become a very generous, charitable and praiseworthy King.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [
+    "pisces"
+   ],
+   "groups": [],
+   "domains": [
+    "finance",
+    "relationships",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_023",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "23"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "Should the Moon be in the Navamasa of an Adhimitra…",
+   "statement_type": "effect",
+   "source_text": "Should the Moon be in the Navamasa of an Adhimitra aspected fully by Venus. The native will become a very wealthy King. Should the Moon in the above position be aspected by Jupiter, the person born will become a King reigning over the entire Earth.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon",
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_024",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "24"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "The following are 4 Raja yogas declared by those versed…",
+   "statement_type": "rule",
+   "source_text": "The following are 4 Raja yogas declared by those versed in the science of Astrology — (1) Malefics posited in the 3rd, 6th and 11th house counted from The house occupied by the lord of Lagna, Moon or from the Lagna. (2) Mars and Mercury occupying the 2nd house from the Lagna. (3) The Sun and Venus located together in the 4th house. (4) Mars, Saturn and Jupiter be housed respectively in the 10th, 11th and the Lagna.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2,
+    3,
+    4,
+    6,
+    10,
+    11
+   ],
+   "planets": [
+    "sun",
+    "moon",
+    "mars",
+    "mercury",
+    "jupiter",
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education",
+    "property",
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_025",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "25"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "Should one out of the lords of the 11th, the…",
+   "statement_type": "definition",
+   "source_text": "Should one out of the lords of the 11th, the 9th and the 2nd houses occupies a Kendra with reference to the Moon and should Jupiter own the 2nd, the 5th or the 11th house, the Yoga so formed enables the person born to become the lord of a full fledged empire.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [
+    2,
+    5,
+    9,
+    11
+   ],
+   "planets": [
+    "moon",
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "property"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_026",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "26"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "A planet in debilitation is considered adverse in effect.",
+   "statement_type": "effect",
+   "source_text": "A planet in debilitation is considered adverse in effect. But there arise circumstances when the debilitation of such a planet is cancelled giving rise to Neechabhang Raja Yoga. These circumstances are explained below. I at birth a planet is posited in sign of debilitation and the lord of the sign of debilitation be in Kendra from the Moon or Lagna or the planet that is exalted in the sign be in Kendra to the Moon or the Lagna, the debilitation of the Planet concerned gets cancelled and a Raja Yoga is formed enabling the native to become a very powerful King.",
+   "commentary_text": "Note — There is some difference of opinion about the interpretation of the word Uchchanatha. Suppose Saturn is in the Aries in debilitation who will be Uchchanatha of Saturn? According to one view Saturn is exalted in Libra. Therefore lord of Libra, namely, Venus is the Uchchanatha. Another view is that Saturn being in Aries and the Sun is exalted in Aries. Therefore the Sun is the Uchchanatha. In our view the second view is more appropriate. There is also difference of opinion whether the conditions mentioned above have to be fulfilled before debilitation gets cancelled. Shri V. Subrahmanaya Shastri has taken the view that any of the two conditions should be enough for the cancellation of the debilitation. Pt. Gopesh Kumar Ojha has taken the view that both the conditions have to be fulfilled. We are of the view that it should be enough for any of the two conditions to be fulfilled for the cancellation of the debilitation. Our view and that of Shri Shastri is supported by Jataka Parijata. is in his sign of debilitation. His debilitation gets cancelled as Mars the lord of the sign in which Saturn is posted, in Kendra to the Lagna and the Moon. Sun who is exalted in Aries is also in Kendra to the Lagna. Illustration",
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_027",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "27"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "Should at birth a planet be posited in his sign…",
+   "statement_type": "definition",
+   "source_text": "Should at birth a planet be posited in his sign of debilitation, and the lord of that depression sign and the lord of the planet's exaltation sign are in Kendra positions mutually, the debilitation gets cancelled The Neechabhanga Raja Yoga so formed produces a powerful King of Kings.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_028",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "28"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "If a planet is in his sign of debilitation, and…",
+   "statement_type": "definition",
+   "source_text": "If a planet is in his sign of debilitation, and is aspected by the lord of that sign, the debilitation gets cancelled and by the Neechabhanga Raja Yoga so formed the native becomes a ruler of the Earth and famous. And if in the above Yoga if the planet be placed in an auspicious case still better effects may be expected.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_029",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "29"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "When the planet is posited in his sign of debilitation,…",
+   "statement_type": "effect",
+   "source_text": "When the planet is posited in his sign of debilitation, if the lord of the sign so occupied or the lord of the planet's exaltation sign be in a Kendra position with reference to the Lagna or the Moon, the person so born will become very wealthy emperor. He will perform virtuous actions and will be very powerful, famous and affluent.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance",
+    "family"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  },
+  {
+   "id": "PD_V_007_030",
+   "type": "yoga",
+   "source": {
+    "book": "Phaladeepika",
+    "ch": 7,
+    "v": "30"
+   },
+   "chapter_title": "Raja yogas",
+   "subject": "If a planet in his sign of debilitation be in…",
+   "statement_type": "definition",
+   "source_text": "If a planet in his sign of debilitation be in a Kendra position with reference to the Moon or the Lagna, the debilitation gets cancelled and the Neechabhanga Raja Yoga so formed will produce an emperor revered by other Kings. Nates — Thus there are five kinds of Neechabhanga Raja Yogas as described below:— (1) The lord of the depression sign or the planet that is exalted in that sign, is in a Kendra position from the Lagna or the Moon. (2) The lord of the sign of debilitation and the lord of the exaltation sign of the debilitation planet are mutually in Kendra positions. (3) The planet in the sign of debilitation is aspected by the lord of that sign. (4) The lord of the sign of debilitation or the lord of the exaltation sign of the planet in debilitation, is in Kendra from the Lagna or the Moon. (5) The planet in his sign of debilitation is in Kendra with reference to the Lagna or the Moon. Thus ends the seventh chapter on \"Maharaja Yogas\" in Phaladeepika composed by Mantreswara.",
+   "commentary_text": null,
+   "condition_text": null,
+   "effect_text": null,
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "government"
+   ],
+   "sanskrit_terms": [],
+   "software_use": null,
+   "confidence": "auto",
+   "note": null
+  }
+ ]
+}
