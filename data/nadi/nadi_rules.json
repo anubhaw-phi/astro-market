@@ -1,0 +1,4215 @@
+{
+ "meta": {
+  "book": "Nadi (Vol 1 + Vol 2)",
+  "schema_version": "2.0",
+  "part": "rules",
+  "purpose": "Curated Nadi rules (karakatva, combinations, progression, principles). source_quote is a verbatim extract from the verse/sutra entry named in verse_ids (checked by script). condition_text and effect_text are short paraphrases.",
+  "source_type": "modern author's study - NOT a classical Nadi text; cite as 'Jitender Kumar, Nadi Jyotisha Vol 1/Vol 2'.",
+  "type_values": [
+   "combination",
+   "dosha",
+   "karaka",
+   "principle",
+   "progression"
+  ],
+  "polarity_values": [
+   "benefic",
+   "malefic",
+   "mixed"
+  ],
+  "evaluability_values": {
+   "direct": "computable from signs/houses/conjunctions/aspects alone",
+   "needs_rule_detail": "source is vague; exact rule must be fixed first"
+  },
+  "confidence_values": {
+   "clear": "human-authored, quote verified verbatim"
+  },
+  "entry_count": 107
+ },
+ "entries": [
+  {
+   "id": "ND_R_001",
+   "type": "karaka",
+   "name": "Sun karakatva (relations)",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 1,
+    "v": "7"
+   },
+   "verse_ids": [
+    "ND1_V_01_007"
+   ],
+   "chapter_title": "Vol 1 - Karkatva of the Nine Planets",
+   "subject": "Sun karakatva (relations)",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "1. Sun Father, Son (also 1st Son), Father-in-Law",
+   "effect_quote": null,
+   "condition_text": "Reading any chart in Nadi style.",
+   "effect_text": "Sun signifies: father, son, father-in-law.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "relationships"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": "Vol 1 Ch.1 table; relations only."
+  },
+  {
+   "id": "ND_R_002",
+   "type": "karaka",
+   "name": "Moon karakatva (relations)",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 1,
+    "v": "8"
+   },
+   "verse_ids": [
+    "ND1_V_01_008"
+   ],
+   "chapter_title": "Vol 1 - Karkatva of the Nine Planets",
+   "subject": "Moon karakatva (relations)",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "2. Moon Mother, Elder Sister, Elder Sister-in-Law, Mother-in-Law, Maternal Uncle's Wife, Mother side relations, 3rd Wife",
+   "effect_quote": null,
+   "condition_text": "Reading any chart in Nadi style.",
+   "effect_text": "Moon signifies: mother, elder sister, mother-in-law, maternal relations, 3rd wife.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "relationships"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": "Vol 1 Ch.1 table; relations only."
+  },
+  {
+   "id": "ND_R_003",
+   "type": "karaka",
+   "name": "Mars karakatva (relations)",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 1,
+    "v": "9"
+   },
+   "verse_ids": [
+    "ND1_V_01_009"
+   ],
+   "chapter_title": "Vol 1 - Karkatva of the Nine Planets",
+   "subject": "Mars karakatva (relations)",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "3. Mars Husband (in case of Female Nativity), Brother (2nd), also 2nd Son, Younger Brother-in-Law, Younger Paternal Uncle, Son-in-law, All Paternal side Relations",
+   "effect_quote": null,
+   "condition_text": "Reading any chart in Nadi style.",
+   "effect_text": "Mars signifies: husband (female native), brothers, 2nd son, paternal relations.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "relationships"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": "Vol 1 Ch.1 table; relations only."
+  },
+  {
+   "id": "ND_R_004",
+   "type": "karaka",
+   "name": "Mercury karakatva (relations)",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 1,
+    "v": "10"
+   },
+   "verse_ids": [
+    "ND1_V_01_010"
+   ],
+   "chapter_title": "Vol 1 - Karkatva of the Nine Planets",
+   "subject": "Mercury karakatva (relations)",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "4. Mercury 2nd Wife, Younger Brother (3rd), Younger Sister (3rd), Friends, Close Friends, Girl/Boy Friend, Lover, Maternal Uncle, Father-in-Law*, Younger Daughter-in-Law",
+   "effect_quote": null,
+   "condition_text": "Reading any chart in Nadi style.",
+   "effect_text": "Mercury signifies: 2nd wife, younger siblings, friends, lover, maternal uncle.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "relationships"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": "Vol 1 Ch.1 table; relations only."
+  },
+  {
+   "id": "ND_R_005",
+   "type": "karaka",
+   "name": "Jupiter karakatva (relations)",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 1,
+    "v": "11"
+   },
+   "verse_ids": [
+    "ND1_V_01_011"
+   ],
+   "chapter_title": "Vol 1 - Karkatva of the Nine Planets",
+   "subject": "Jupiter karakatva (relations)",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "5. Jupiter Jeeva Karka for Male Nativity (i.e. Self), Guru, Guide, Eminent Person , 2nd Husband,",
+   "effect_quote": null,
+   "condition_text": "Reading any chart in Nadi style.",
+   "effect_text": "Jupiter signifies: Jeeva karaka of a male native, guru, guide, 2nd husband.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "relationships"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": "Vol 1 Ch.1 table; relations only."
+  },
+  {
+   "id": "ND_R_006",
+   "type": "karaka",
+   "name": "Venus karakatva (relations)",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 1,
+    "v": "12"
+   },
+   "verse_ids": [
+    "ND1_V_01_012"
+   ],
+   "chapter_title": "Vol 1 - Karkatva of the Nine Planets",
+   "subject": "Venus karakatva (relations)",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "6. Venus Jeeva Karka of Female Nativity (i.e. Self), Wife, Daughter, Younger Sister (2nd), Elder Daughter-in-Law, Sister-in-law, Younger Paternal Aunt, Prostitute**",
+   "effect_quote": null,
+   "condition_text": "Reading any chart in Nadi style.",
+   "effect_text": "Venus signifies: Jeeva karaka of a female native, wife, daughter, younger sister.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "relationships"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": "Vol 1 Ch.1 table; relations only."
+  },
+  {
+   "id": "ND_R_007",
+   "type": "karaka",
+   "name": "Saturn karakatva (relations)",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 1,
+    "v": "13"
+   },
+   "verse_ids": [
+    "ND1_V_01_013"
+   ],
+   "chapter_title": "Vol 1 - Karkatva of the Nine Planets",
+   "subject": "Saturn karakatva (relations)",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "7. Saturn Elder Brother, Father's Elder Brother, Servant, 3rd Husband",
+   "effect_quote": null,
+   "condition_text": "Reading any chart in Nadi style.",
+   "effect_text": "Saturn signifies: elder brother, father's elder brother, servant, 3rd husband.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "relationships"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": "Vol 1 Ch.1 table; relations only."
+  },
+  {
+   "id": "ND_R_008",
+   "type": "karaka",
+   "name": "Rahu karakatva (relations)",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 1,
+    "v": "14"
+   },
+   "verse_ids": [
+    "ND1_V_01_014"
+   ],
+   "chapter_title": "Vol 1 - Karkatva of the Nine Planets",
+   "subject": "Rahu karakatva (relations)",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "8. Rahu Grandfather ~ Pitrus (Paternal)",
+   "effect_quote": null,
+   "condition_text": "Reading any chart in Nadi style.",
+   "effect_text": "Rahu signifies: paternal grandfather, paternal pitrus.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "relationships"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": "Vol 1 Ch.1 table; relations only."
+  },
+  {
+   "id": "ND_R_009",
+   "type": "karaka",
+   "name": "Ketu karakatva (relations)",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 1,
+    "v": "15"
+   },
+   "verse_ids": [
+    "ND1_V_01_015"
+   ],
+   "chapter_title": "Vol 1 - Karkatva of the Nine Planets",
+   "subject": "Ketu karakatva (relations)",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "9. Ketu Grandmother ~ Pitrus (Maternal)",
+   "effect_quote": null,
+   "condition_text": "Reading any chart in Nadi style.",
+   "effect_text": "Ketu signifies: maternal grandmother, maternal pitrus.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family",
+    "relationships"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": "Vol 1 Ch.1 table; relations only."
+  },
+  {
+   "id": "ND_R_010",
+   "type": "karaka",
+   "name": "Jupiter and Venus are the Jeeva karakas",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 6,
+    "v": "5"
+   },
+   "verse_ids": [
+    "ND1_V_06_005"
+   ],
+   "chapter_title": "Vol 1 - Micro Progression",
+   "subject": "Jupiter and Venus are the Jeeva karakas",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "As per Nadi Astrology, Jupiter is Karka of Male Nativity and Venus is Karka of Female Nativity.",
+   "effect_quote": null,
+   "condition_text": "Native is male (Jupiter) or female (Venus).",
+   "effect_text": "Matters of a male native are checked through Jupiter, of a female native through Venus.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_011",
+   "type": "principle",
+   "name": "Sun, Mars, Jupiter are unconditional male planets; Venus unconditional female",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 1,
+    "v": "19"
+   },
+   "verse_ids": [
+    "ND1_V_01_019"
+   ],
+   "chapter_title": "Vol 1 - Karkatva of the Nine Planets",
+   "subject": "Sun, Mars, Jupiter are unconditional male planets; Venus unconditional female",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Sun, Mars and Jupiter are unconditional male planets.",
+   "effect_quote": null,
+   "condition_text": "Planet is Sun, Mars or Jupiter (male) or Venus (female).",
+   "effect_text": "These planets keep fixed gender; Moon, Saturn and Mercury act according to their condition in the chart.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "mars",
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_012",
+   "type": "principle",
+   "name": "Mercury acts female when away from the Sun",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 1,
+    "v": "26"
+   },
+   "verse_ids": [
+    "ND1_V_01_026"
+   ],
+   "chapter_title": "Vol 1 - Karkatva of the Nine Planets",
+   "subject": "Mercury acts female when away from the Sun",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Mercury without Sun (i.e. out of Combust Range/Degrees) acts as Female!",
+   "effect_quote": null,
+   "condition_text": "Mercury is outside combust range of the Sun.",
+   "effect_text": "Mercury behaves as a female planet.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mercury",
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_013",
+   "type": "principle",
+   "name": "Mercury combust range 14 degrees",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 1,
+    "v": "26"
+   },
+   "verse_ids": [
+    "ND1_V_01_026"
+   ],
+   "chapter_title": "Vol 1 - Karkatva of the Nine Planets",
+   "subject": "Mercury combust range 14 degrees",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Within range of 14 Degrees with respect to Sun is considered as combust.",
+   "effect_quote": null,
+   "condition_text": "Mercury within 14 degrees of the Sun.",
+   "effect_text": "Mercury is treated as combust.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mercury",
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_014",
+   "type": "principle",
+   "name": "East direction signs",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 2,
+    "v": "2"
+   },
+   "verse_ids": [
+    "ND1_V_02_002"
+   ],
+   "chapter_title": "Vol 1 - Signs & their ruling Directions",
+   "subject": "East direction signs",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "East Direction: Aries, Leo & Sagittarius",
+   "effect_quote": null,
+   "condition_text": "Grouping signs by direction.",
+   "effect_text": "Aries, Leo & Sagittarius belong to the east direction.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_015",
+   "type": "principle",
+   "name": "South direction signs",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 2,
+    "v": "3"
+   },
+   "verse_ids": [
+    "ND1_V_02_003"
+   ],
+   "chapter_title": "Vol 1 - Signs & their ruling Directions",
+   "subject": "South direction signs",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "South Direction: Taurus, Virgo & Capricorn",
+   "effect_quote": null,
+   "condition_text": "Grouping signs by direction.",
+   "effect_text": "Taurus, Virgo & Capricorn belong to the south direction.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_016",
+   "type": "principle",
+   "name": "West direction signs",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 2,
+    "v": "4"
+   },
+   "verse_ids": [
+    "ND1_V_02_004"
+   ],
+   "chapter_title": "Vol 1 - Signs & their ruling Directions",
+   "subject": "West direction signs",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "West Direction: Gemini, Libra & Aquarius",
+   "effect_quote": null,
+   "condition_text": "Grouping signs by direction.",
+   "effect_text": "Gemini, Libra & Aquarius belong to the west direction.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_017",
+   "type": "principle",
+   "name": "North direction signs",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 2,
+    "v": "5"
+   },
+   "verse_ids": [
+    "ND1_V_02_005"
+   ],
+   "chapter_title": "Vol 1 - Signs & their ruling Directions",
+   "subject": "North direction signs",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "North Direction: Cancer, Scorpio & Pisces",
+   "effect_quote": null,
+   "condition_text": "Grouping signs by direction.",
+   "effect_text": "Cancer, Scorpio & Pisces belong to the north direction.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_018",
+   "type": "principle",
+   "name": "Same-direction (trine) planets influence at 75%",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 2,
+    "v": "6"
+   },
+   "verse_ids": [
+    "ND1_V_02_006"
+   ],
+   "chapter_title": "Vol 1 - Signs & their ruling Directions",
+   "subject": "Same-direction (trine) planets influence at 75%",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Same Direction/Trines Planets influence each other with 75% Strength as they share same Elementary Nature.",
+   "effect_quote": null,
+   "condition_text": "Planets in signs of the same direction (trines).",
+   "effect_text": "Mutual influence strength 75%.",
+   "effect_text_hi": null,
+   "houses": [
+    1,
+    5,
+    9
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_019",
+   "type": "principle",
+   "name": "Planet in 7th and its trines influence at 50%",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 3,
+    "v": "13"
+   },
+   "verse_ids": [
+    "ND1_V_03_013"
+   ],
+   "chapter_title": "Vol 1 - Aspect & Conjunction",
+   "subject": "Planet in 7th and its trines influence at 50%",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "1 (c): Planet in 7th house (also Planets in its Trine Planet/s) influences the Source Planet (i.e. the Planet~House/Sign in consideration) as with 50% Strength",
+   "effect_quote": null,
+   "condition_text": "Planet in the 7th sign from the source planet, or in its trine.",
+   "effect_text": "Influence strength 50%.",
+   "effect_text_hi": null,
+   "houses": [
+    7,
+    3,
+    11
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_020",
+   "type": "principle",
+   "name": "Conjunction influences at 75% to 100%",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 3,
+    "v": "15"
+   },
+   "verse_ids": [
+    "ND1_V_03_015"
+   ],
+   "chapter_title": "Vol 1 - Aspect & Conjunction",
+   "subject": "Conjunction influences at 75% to 100%",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "2 (a): Two or more Planets within a Sign are termed \"Planets in Conjunction\". Both influence each other with 75 % to 100% Strength.",
+   "effect_quote": null,
+   "condition_text": "Two or more planets in one sign.",
+   "effect_text": "Mutual influence 75% to 100%; 100% in general.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_021",
+   "type": "principle",
+   "name": "Adjacent-sign planets influence at 20% to 90%",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 3,
+    "v": "18"
+   },
+   "verse_ids": [
+    "ND1_V_03_018"
+   ],
+   "chapter_title": "Vol 1 - Aspect & Conjunction",
+   "subject": "Adjacent-sign planets influence at 20% to 90%",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "4 (d): Planets in Adjacent House/Sign are known as \"Adjacent Planets\". These Planets influence each other with 20% to 90% Strength.",
+   "effect_quote": null,
+   "condition_text": "Planets in adjacent signs.",
+   "effect_text": "Influence 20% to 90%, depending on direction and speed of motion.",
+   "effect_text_hi": null,
+   "houses": [
+    2,
+    12
+   ],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "needs_rule_detail",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_022",
+   "type": "principle",
+   "name": "Strength of aspects depends on motion and speed",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 3,
+    "v": "14"
+   },
+   "verse_ids": [
+    "ND1_V_03_014"
+   ],
+   "chapter_title": "Vol 1 - Aspect & Conjunction",
+   "subject": "Strength of aspects depends on motion and speed",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Rule 2: The Strength & Applicability of Mutual Placement, Conjunction and Aspect are dependent of Direction of Motion and Speed of Planet/s in consideration.",
+   "effect_quote": null,
+   "condition_text": "Any mutual placement, conjunction or aspect.",
+   "effect_text": "Check direct/retrograde/stationary state and speed before judging.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "needs_rule_detail",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_023",
+   "type": "principle",
+   "name": "Retrograde planet = fast execution of karma phala",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 4,
+    "v": "10"
+   },
+   "verse_ids": [
+    "ND1_V_04_010"
+   ],
+   "chapter_title": "Vol 1 - Retrogression",
+   "subject": "Retrograde planet = fast execution of karma phala",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "A Retrograde Planet indicates Fast execution of Karma Phala*.",
+   "effect_quote": null,
+   "condition_text": "Planet retrograde.",
+   "effect_text": "Results of its karakatvas are executed faster.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_024",
+   "type": "principle",
+   "name": "Sun and Moon never retrograde",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 4,
+    "v": "16"
+   },
+   "verse_ids": [
+    "ND1_V_04_016"
+   ],
+   "chapter_title": "Vol 1 - Retrogression",
+   "subject": "Sun and Moon never retrograde",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Sun & Moon never go Retrograde.",
+   "effect_quote": null,
+   "condition_text": "-",
+   "effect_text": "Sun and Moon are never retrograde.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_025",
+   "type": "principle",
+   "name": "Rahu and Ketu always retrograde",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 4,
+    "v": "16"
+   },
+   "verse_ids": [
+    "ND1_V_04_016"
+   ],
+   "chapter_title": "Vol 1 - Retrogression",
+   "subject": "Rahu and Ketu always retrograde",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Rahu & Ketu always remains Retrograde.",
+   "effect_quote": null,
+   "condition_text": "-",
+   "effect_text": "Rahu and Ketu always move retrograde.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_026",
+   "type": "principle",
+   "name": "Mercury retrograde duration",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 4,
+    "v": "16"
+   },
+   "verse_ids": [
+    "ND1_V_04_016"
+   ],
+   "chapter_title": "Vol 1 - Retrogression",
+   "subject": "Mercury retrograde duration",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Mercury ~ Approx. 3 times a year goes Retrograde",
+   "effect_quote": null,
+   "condition_text": "Mercury retrograde.",
+   "effect_text": "Typical retrograde duration of Mercury as given in Vol 1 Ch.4.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_027",
+   "type": "principle",
+   "name": "Venus retrograde duration",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 4,
+    "v": "16"
+   },
+   "verse_ids": [
+    "ND1_V_04_016"
+   ],
+   "chapter_title": "Vol 1 - Retrogression",
+   "subject": "Venus retrograde duration",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Venus ~ She goes less Retrograde",
+   "effect_quote": null,
+   "condition_text": "Venus retrograde.",
+   "effect_text": "Typical retrograde duration of Venus as given in Vol 1 Ch.4.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_028",
+   "type": "principle",
+   "name": "Mars retrograde duration",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 4,
+    "v": "16"
+   },
+   "verse_ids": [
+    "ND1_V_04_016"
+   ],
+   "chapter_title": "Vol 1 - Retrogression",
+   "subject": "Mars retrograde duration",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Mars ~ He goes Retrograde for Approx 2",
+   "effect_quote": null,
+   "condition_text": "Mars retrograde.",
+   "effect_text": "Typical retrograde duration of Mars as given in Vol 1 Ch.4.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_029",
+   "type": "principle",
+   "name": "Jupiter retrograde duration",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 4,
+    "v": "16"
+   },
+   "verse_ids": [
+    "ND1_V_04_016"
+   ],
+   "chapter_title": "Vol 1 - Retrogression",
+   "subject": "Jupiter retrograde duration",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Jupiter ~ He goes Retrograde for 4 Months",
+   "effect_quote": null,
+   "condition_text": "Jupiter retrograde.",
+   "effect_text": "Typical retrograde duration of Jupiter as given in Vol 1 Ch.4.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_030",
+   "type": "principle",
+   "name": "Saturn retrograde duration",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 4,
+    "v": "16"
+   },
+   "verse_ids": [
+    "ND1_V_04_016"
+   ],
+   "chapter_title": "Vol 1 - Retrogression",
+   "subject": "Saturn retrograde duration",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Saturn ~ He goes Retrograde for 4",
+   "effect_quote": null,
+   "condition_text": "Saturn retrograde.",
+   "effect_text": "Typical retrograde duration of Saturn as given in Vol 1 Ch.4.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_031",
+   "type": "principle",
+   "name": "Sign exchange definition",
+   "aliases": [
+    "Parivartana (Nadi use)"
+   ],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 5,
+    "v": "3"
+   },
+   "verse_ids": [
+    "ND1_V_05_003"
+   ],
+   "chapter_title": "Vol 1 - Sign-Exchange",
+   "subject": "Sign exchange definition",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Whenever Planet \"A\" sits in the Sign of Planet \"B\" and Planet \"B\" sits in the Sign of Planet \"A\" ~ this condition is known as \"Sign-Exchange\" between Two Planets.",
+   "effect_quote": null,
+   "condition_text": "Two planets occupy each other's signs.",
+   "effect_text": "Strong connection between both planets' karakatvas through karmic bondage; each is treated as sitting in its own sign.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_032",
+   "type": "principle",
+   "name": "Nakshatra exchange",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 5,
+    "v": "4"
+   },
+   "verse_ids": [
+    "ND1_V_05_004"
+   ],
+   "chapter_title": "Vol 1 - Sign-Exchange",
+   "subject": "Nakshatra exchange",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "*This rule can also be applied to Exchange among Planets at Nakshatra Level",
+   "effect_quote": null,
+   "condition_text": "Two planets in each other's nakshatras.",
+   "effect_text": "Called Nakshatra-Exchange; works like sign exchange.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_033",
+   "type": "principle",
+   "name": "Sign exchange works for 7 planets; nakshatra exchange for all",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "1"
+   },
+   "verse_ids": [
+    "ND2_S_001"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Sign exchange works for 7 planets; nakshatra exchange for all",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Sign Exchange is effective only for 7 Planets (not to Rahu & Ketu), while at Nakshatra Level...Planetary Exchange is effective for all Planets.",
+   "effect_quote": null,
+   "condition_text": "Exchange involving Rahu or Ketu.",
+   "effect_text": "Sign exchange excludes Rahu and Ketu; nakshatra exchange includes all nine.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_034",
+   "type": "principle",
+   "name": "Planet in own sign changes least in life",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "13"
+   },
+   "verse_ids": [
+    "ND2_S_013"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Planet in own sign changes least in life",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "A planet is considered strong and benefic in own sign",
+   "effect_quote": null,
+   "condition_text": "Planet in own sign.",
+   "effect_text": "Strong in its karakatvas and gives minimum changes in life.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_035",
+   "type": "dosha",
+   "name": "Exalted planet whose own/exaltation sign holds its dreaded enemy loses a karakatva",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "24"
+   },
+   "verse_ids": [
+    "ND2_S_024"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Exalted planet whose own/exaltation sign holds its dreaded enemy loses a karakatva",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Whenever a Planet (say: Planet \"A\") is exalted and its own Sign is occupied its dreaded enemy Planet (say Planet \"B\"), then there will be strong chances that One Karkatva of Planet \"A\" will get spoiled.",
+   "effect_quote": null,
+   "condition_text": "Planet A exalted and its own sign holds its dreaded enemy B.",
+   "effect_text": "At least one karakatva of A gets spoiled.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "obstacles"
+   ],
+   "polarity": "malefic",
+   "software_use": {
+    "evaluability": "needs_rule_detail",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_036",
+   "type": "principle",
+   "name": "Past life check: shift Jupiter back one sign",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "17"
+   },
+   "verse_ids": [
+    "ND2_S_017"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Past life check: shift Jupiter back one sign",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Simply, shift the planet ~ Jupiter in its immediate previous House from its present natal position.",
+   "effect_quote": null,
+   "condition_text": "Reading previous life.",
+   "effect_text": "Jupiter moved one sign back shows the past life.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "spirituality"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_037",
+   "type": "combination",
+   "name": "Saturn with Moon, in trine or adjacent: water/liquid in profession",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "19"
+   },
+   "verse_ids": [
+    "ND2_S_019"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Saturn with Moon, in trine or adjacent: water/liquid in profession",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Such native have major role of Water or Liquid in his/her Professional life.",
+   "effect_quote": null,
+   "condition_text": "Saturn with Moon, or both in trine, or Moon in a house adjacent to Saturn.",
+   "effect_text": "Water or liquid plays a major role in the profession.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_038",
+   "type": "combination",
+   "name": "Sun-Rahu relation shows grandfather's role",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "31"
+   },
+   "verse_ids": [
+    "ND2_S_031"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Sun-Rahu relation shows grandfather's role",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Sun ~ Rahu Conjunction/Relation in a Sign indicates special role of Grandfather/Grandparents in native's life.",
+   "effect_quote": null,
+   "condition_text": "Sun and Rahu conjunct or related by sign.",
+   "effect_text": "Special role of grandparents; may hint snake-related influence, adoption or grandfather's death.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_039",
+   "type": "combination",
+   "name": "Mars + Sun close conjunction",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "38"
+   },
+   "verse_ids": [
+    "ND2_S_038"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Mars + Sun close conjunction",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Such Native/Father/Brother may be Straight-Forward in nature, Arrogant or may also develop a \"Do or Die Mentality\".",
+   "effect_quote": null,
+   "condition_text": "Mars closely combust by Sun with no other influence.",
+   "effect_text": "Straight-forward, arrogant, \"do or die\" attitude.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mars",
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_040",
+   "type": "principle",
+   "name": "Nadi gives importance mainly to karakas",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "39"
+   },
+   "verse_ids": [
+    "ND2_S_039"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Nadi gives importance mainly to karakas",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Only the Karkas (Significators) are given utmost importance.",
+   "effect_quote": null,
+   "condition_text": "Using Nadi method.",
+   "effect_text": "Houses, house lords and ascendant are not the main tool; karakas drive the reading.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_041",
+   "type": "combination",
+   "name": "Venus + Sun: nature of wife",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "51"
+   },
+   "verse_ids": [
+    "ND2_S_051"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Venus + Sun: nature of wife",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Venus + Sun ~ Talented Wife",
+   "effect_quote": null,
+   "condition_text": "Venus + Sun linked (conjunction or relation) in a male chart.",
+   "effect_text": "Wife is described as: Talented Wife.",
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "venus",
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_042",
+   "type": "combination",
+   "name": "Venus + Moon: nature of wife",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "51"
+   },
+   "verse_ids": [
+    "ND2_S_051"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Venus + Moon: nature of wife",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Venus + Moon ~ Beautiful Lovely Wife",
+   "effect_quote": null,
+   "condition_text": "Venus + Moon linked (conjunction or relation) in a male chart.",
+   "effect_text": "Wife is described as: Beautiful Lovely Wife.",
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "venus",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_043",
+   "type": "combination",
+   "name": "Venus + Mars: nature of wife",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "51"
+   },
+   "verse_ids": [
+    "ND2_S_051"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Venus + Mars: nature of wife",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Venus + Mars ~ Learned Wife with Good sense of humour",
+   "effect_quote": null,
+   "condition_text": "Venus + Mars linked (conjunction or relation) in a male chart.",
+   "effect_text": "Wife is described as: Learned Wife with Good sense of humour.",
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "venus",
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_044",
+   "type": "combination",
+   "name": "Venus + Mercury: nature of wife",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "51"
+   },
+   "verse_ids": [
+    "ND2_S_051"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Venus + Mercury: nature of wife",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Venus + Mercury ~ a Caring Wife",
+   "effect_quote": null,
+   "condition_text": "Venus + Mercury linked (conjunction or relation) in a male chart.",
+   "effect_text": "Wife is described as: a Caring Wife.",
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "venus",
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_045",
+   "type": "combination",
+   "name": "Venus + Guru: nature of wife",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "51"
+   },
+   "verse_ids": [
+    "ND2_S_051"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Venus + Guru: nature of wife",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Venus + Guru ~ Wife... a Well-wisher",
+   "effect_quote": null,
+   "condition_text": "Venus + Guru linked (conjunction or relation) in a male chart.",
+   "effect_text": "Wife is described as: Wife... a Well-wisher.",
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "venus",
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_046",
+   "type": "combination",
+   "name": "Venus + Saturn: nature of wife",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "51"
+   },
+   "verse_ids": [
+    "ND2_S_051"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Venus + Saturn: nature of wife",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Venus + Saturn ~ a Hardworking/Professional Wife",
+   "effect_quote": null,
+   "condition_text": "Venus + Saturn linked (conjunction or relation) in a male chart.",
+   "effect_text": "Wife is described as: a Hardworking/Professional Wife.",
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_047",
+   "type": "combination",
+   "name": "Venus + Rahu: nature of wife",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "51"
+   },
+   "verse_ids": [
+    "ND2_S_051"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Venus + Rahu: nature of wife",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Venus + Rahu ~ Wife of luxurious Nature/Desires",
+   "effect_quote": null,
+   "condition_text": "Venus + Rahu linked (conjunction or relation) in a male chart.",
+   "effect_text": "Wife is described as: Wife of luxurious Nature/Desires.",
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "venus",
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_048",
+   "type": "combination",
+   "name": "Venus + Ketu: nature of wife",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "51"
+   },
+   "verse_ids": [
+    "ND2_S_051"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Venus + Ketu: nature of wife",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Venus + Ketu ~ Wife.... interested in Spirituality!",
+   "effect_quote": null,
+   "condition_text": "Venus + Ketu linked (conjunction or relation) in a male chart.",
+   "effect_text": "Wife is described as: Wife.... interested in Spirituality!.",
+   "effect_text_hi": null,
+   "houses": [
+    7
+   ],
+   "planets": [
+    "venus",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_049",
+   "type": "combination",
+   "name": "Saturn + Venus: wealth",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "79"
+   },
+   "verse_ids": [
+    "ND2_S_079"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Saturn + Venus: wealth",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Saturn + Venus: Richness, Wealth either continuing from Parents or native will earn & enjoy in 2nd half.",
+   "effect_quote": null,
+   "condition_text": "Saturn with Venus.",
+   "effect_text": "Wealth from parents or earned and enjoyed in the second half of life.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_050",
+   "type": "combination",
+   "name": "Venus + Moon: spending",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "79"
+   },
+   "verse_ids": [
+    "ND2_S_079"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Venus + Moon: spending",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Venus + Moon: Whatever one earns or gets, same will get spent in evening.",
+   "effect_quote": null,
+   "condition_text": "Venus with Moon.",
+   "effect_text": "Earnings get spent quickly.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "venus",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_051",
+   "type": "combination",
+   "name": "Venus + Sun: show-off expenses",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "79"
+   },
+   "verse_ids": [
+    "ND2_S_079"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Venus + Sun: show-off expenses",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Venus + Sun: More Expenses to maintain status and to show off.",
+   "effect_quote": null,
+   "condition_text": "Venus with Sun.",
+   "effect_text": "High expenses for status.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "venus",
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_052",
+   "type": "combination",
+   "name": "Saturn + Mercury: hard earning",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "79"
+   },
+   "verse_ids": [
+    "ND2_S_079"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Saturn + Mercury: hard earning",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Saturn + Mercury: Earning with hardship.",
+   "effect_quote": null,
+   "condition_text": "Saturn with Mercury.",
+   "effect_text": "Income comes with hardship.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn",
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_053",
+   "type": "combination",
+   "name": "Saturn + Ketu: professional obstacles",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "79"
+   },
+   "verse_ids": [
+    "ND2_S_079"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Saturn + Ketu: professional obstacles",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Saturn + Ketu: Obstacle in Professional Success.",
+   "effect_quote": null,
+   "condition_text": "Saturn with Ketu.",
+   "effect_text": "Obstacles to professional success.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_054",
+   "type": "combination",
+   "name": "Sun + Rahu: teeth gap",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "82"
+   },
+   "verse_ids": [
+    "ND2_S_082"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Sun + Rahu: teeth gap",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Sun + Rahu: Wide/Gap in Teeth.",
+   "effect_quote": null,
+   "condition_text": "Sun with Rahu.",
+   "effect_text": "Wide gap in teeth.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_055",
+   "type": "combination",
+   "name": "Sun + Ketu: narrow teeth gap",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "82"
+   },
+   "verse_ids": [
+    "ND2_S_082"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Sun + Ketu: narrow teeth gap",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Sun + Ketu: No/Narrow Gap in Teeth.",
+   "effect_quote": null,
+   "condition_text": "Sun with Ketu.",
+   "effect_text": "No or narrow gap in teeth.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_056",
+   "type": "combination",
+   "name": "Sun + Saturn: teeth problems",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "82"
+   },
+   "verse_ids": [
+    "ND2_S_082"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Sun + Saturn: teeth problems",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Sun + Saturn: Teeth related issues.",
+   "effect_quote": null,
+   "condition_text": "Sun with Saturn.",
+   "effect_text": "Teeth-related issues.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "health"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_057",
+   "type": "combination",
+   "name": "Venus + Mars: couple",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "78"
+   },
+   "verse_ids": [
+    "ND2_S_078"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Venus + Mars: couple",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Venus + Mars: Couple ~ Made for Each Other.",
+   "effect_quote": null,
+   "condition_text": "Venus with Mars.",
+   "effect_text": "Couple made for each other (not simply a \"sex yoga\" in Nadi).",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "venus",
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_058",
+   "type": "combination",
+   "name": "Sun + Mercury + Venus",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "83"
+   },
+   "verse_ids": [
+    "ND2_S_083"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Sun + Mercury + Venus",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Sun + Mercury + Venus = Excellent combination for Luxury and Luxurious Life Style.",
+   "effect_quote": null,
+   "condition_text": "Sun, Mercury and Venus together.",
+   "effect_text": "Excellent combination for luxury and a luxurious life style.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "mercury",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_059",
+   "type": "combination",
+   "name": "Sun + Venus: luxury and ego",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "83"
+   },
+   "verse_ids": [
+    "ND2_S_083"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Sun + Venus: luxury and ego",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Sun + Venus = Good combination for Luxurious Life Style but creates Ego and health issues for Female.",
+   "effect_quote": null,
+   "condition_text": "Sun with Venus.",
+   "effect_text": "Luxurious life style but ego and health issues for a female.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_060",
+   "type": "combination",
+   "name": "Venus + Ketu: spirit vs matter",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "83"
+   },
+   "verse_ids": [
+    "ND2_S_083"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Venus + Ketu: spirit vs matter",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Venus + Ketu = Confusion between Spiritualism and Materialism, Intuitive, Independent Nature & More expenses.",
+   "effect_quote": null,
+   "condition_text": "Venus with Ketu.",
+   "effect_text": "Confusion between spirituality and materialism, intuitive, independent, more expenses.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "venus",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "spirituality"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_061",
+   "type": "combination",
+   "name": "Venus + Saturn: insecurity",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "83"
+   },
+   "verse_ids": [
+    "ND2_S_083"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Venus + Saturn: insecurity",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "Venus + Saturn = Insecurity, Conflicts in personal, Intuitive, Self Employment.",
+   "effect_quote": null,
+   "condition_text": "Venus with Saturn.",
+   "effect_text": "Insecurity, personal conflicts, intuitive, self-employment.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_062",
+   "type": "combination",
+   "name": "Moon + Venus: spending / frustration (Hindi sutra 40)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "40"
+   },
+   "verse_ids": [
+    "ND2_S_040"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Moon + Venus: spending / frustration (Hindi sutra 40)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "* चंद्रमा + शुक्र = धन की बर्बादी, रोक-टोक, असंतुष्टि।",
+   "effect_quote": null,
+   "condition_text": "Moon with Venus.",
+   "effect_text": "Waste of money, restrictions and dissatisfaction.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance"
+   ],
+   "polarity": "malefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": "Sutra 40 first line calls Moon + Venus \"rajyogakaraka\" (राजयोगकारक) when wealth is used wisely, then lists this adverse result; both are in the source."
+  },
+  {
+   "id": "ND_R_063",
+   "type": "combination",
+   "name": "Moon + Venus: raja-yoga-like (Hindi sutra 40)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "40"
+   },
+   "verse_ids": [
+    "ND2_S_040"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Moon + Venus: raja-yoga-like (Hindi sutra 40)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "चंद्रमा + शुक्र = राजयोगकारक !!",
+   "effect_quote": null,
+   "condition_text": "Moon with Venus, wealth used wisely.",
+   "effect_text": "Native may become a king or equal; full happiness from wife and children.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "government"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": "Conflicts with the adverse reading in the same sutra; owner to decide how software should present."
+  },
+  {
+   "id": "ND_R_064",
+   "type": "combination",
+   "name": "Female chart: Sun + Mars (Hindi sutra 65)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "65"
+   },
+   "verse_ids": [
+    "ND2_S_065"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Female chart: Sun + Mars (Hindi sutra 65)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "१. सूर्य + मंगल } ~ एक तरफ मंगल ग्रह पति का कारक ग्रह माना जाता है, तो दूसरी ओर सूर्य ग्रह को पिता/ससुर का कारक माना जाता है।",
+   "effect_quote": null,
+   "condition_text": "Female native: Sun with Mars.",
+   "effect_text": "Husband karaka meets father/father-in-law karaka; trouble in married life.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "polarity": "malefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_065",
+   "type": "combination",
+   "name": "Female chart: Saturn + Mars (Hindi sutra 65)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "65"
+   },
+   "verse_ids": [
+    "ND2_S_065"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Female chart: Saturn + Mars (Hindi sutra 65)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "२. शनि+ मंगल } ~ मंगल ग्रह पति का कारक और शनि ग्रह असंतुष्टि कारक होता है।",
+   "effect_quote": null,
+   "condition_text": "Female native: Saturn with Mars.",
+   "effect_text": "Dissatisfaction in marriage.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn",
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "polarity": "malefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_066",
+   "type": "combination",
+   "name": "Female chart: Rahu + Mars (Hindi sutra 65)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "65"
+   },
+   "verse_ids": [
+    "ND2_S_065"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Female chart: Rahu + Mars (Hindi sutra 65)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "३. राहु + मंगल } ~ संबंधों में तनाव और लड़ाई-झगड़ा।",
+   "effect_quote": null,
+   "condition_text": "Female native: Rahu with Mars.",
+   "effect_text": "Tension and quarrels in the relationship.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "rahu",
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "polarity": "malefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_067",
+   "type": "combination",
+   "name": "Female chart: Ketu + Mars (Hindi sutra 65)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "65"
+   },
+   "verse_ids": [
+    "ND2_S_065"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Female chart: Ketu + Mars (Hindi sutra 65)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "४. केतु + मंगल } ~ सम्बन्ध विच्छेद की संभावना।",
+   "effect_quote": null,
+   "condition_text": "Female native: Ketu with Mars.",
+   "effect_text": "Possibility of separation.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "ketu",
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "marriage"
+   ],
+   "polarity": "malefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_068",
+   "type": "combination",
+   "name": "Sun + Ketu: spirituality (Hindi sutra 72)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "72"
+   },
+   "verse_ids": [
+    "ND2_S_072"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Sun + Ketu: spirituality (Hindi sutra 72)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "१. सूर्य + केतु: राजऋषि",
+   "effect_quote": null,
+   "condition_text": "Sun with Ketu.",
+   "effect_text": "Royal-sage type.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "spirituality"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_069",
+   "type": "combination",
+   "name": "Moon + Ketu: spirituality (Hindi sutra 72)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "72"
+   },
+   "verse_ids": [
+    "ND2_S_072"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Moon + Ketu: spirituality (Hindi sutra 72)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "२. चंद्र + केतु: भक्ति-भाव (द्रवित), भ्रमित",
+   "effect_quote": null,
+   "condition_text": "Moon with Ketu.",
+   "effect_text": "Devotion, melting heart, confusion.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "moon",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "spirituality"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_070",
+   "type": "combination",
+   "name": "Mars + Ketu: spirituality (Hindi sutra 72)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "72"
+   },
+   "verse_ids": [
+    "ND2_S_072"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Mars + Ketu: spirituality (Hindi sutra 72)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "३. मंगल + केतु: धार्मिक कट्टरता, हथियार प्रदर्शन, शक्तिपात",
+   "effect_quote": null,
+   "condition_text": "Mars with Ketu.",
+   "effect_text": "Religious fanaticism, display of weapons, shaktipat.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mars",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "spirituality"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_071",
+   "type": "combination",
+   "name": "Mercury + Ketu: spirituality (Hindi sutra 72)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "72"
+   },
+   "verse_ids": [
+    "ND2_S_072"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Mercury + Ketu: spirituality (Hindi sutra 72)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "४. बुध + केतु: तर्कवाद",
+   "effect_quote": null,
+   "condition_text": "Mercury with Ketu.",
+   "effect_text": "Rationalism.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mercury",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "spirituality"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_072",
+   "type": "combination",
+   "name": "Jupiter + Ketu: spirituality (Hindi sutra 72)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "72"
+   },
+   "verse_ids": [
+    "ND2_S_072"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Jupiter + Ketu: spirituality (Hindi sutra 72)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "५. गुरु + केतु: ज्ञान और विज्ञान, कुंडलिनी, योग, दक्षिण-मार्ग",
+   "effect_quote": null,
+   "condition_text": "Jupiter with Ketu.",
+   "effect_text": "Knowledge and science, kundalini, yoga, right-hand path.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "spirituality"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_073",
+   "type": "combination",
+   "name": "Venus + Ketu: spirituality (Hindi sutra 72)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "72"
+   },
+   "verse_ids": [
+    "ND2_S_072"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Venus + Ketu: spirituality (Hindi sutra 72)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "६. शुक्र + केतु: संशय, मन्त्रिक-यांत्रिक, व्याकुल-कुंडलिनी, वाम-मार्ग में रूचि",
+   "effect_quote": null,
+   "condition_text": "Venus with Ketu.",
+   "effect_text": "Doubt, mantra/yantra interest, restless kundalini, interest in the left-hand path.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "venus",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "spirituality"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_074",
+   "type": "combination",
+   "name": "Saturn + Ketu: spirituality (Hindi sutra 72)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "72"
+   },
+   "verse_ids": [
+    "ND2_S_072"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Saturn + Ketu: spirituality (Hindi sutra 72)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "७. शनि + केतु: क्षुद्र-देवता उपासक, विपरीत-धर्म (तंत्र में रूचि) अथवा स्वयं-पीड़ित",
+   "effect_quote": null,
+   "condition_text": "Saturn with Ketu.",
+   "effect_text": "Worship of minor deities, opposite-dharma/tantra interest, or self-afflicted.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "spirituality"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_075",
+   "type": "combination",
+   "name": "Saturn + Moon: cold storage work (Hindi sutra 73)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "73"
+   },
+   "verse_ids": [
+    "ND2_S_073"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Saturn + Moon: cold storage work (Hindi sutra 73)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "शनि + चंद्र: कोल्डस्टोरेज, डीपफ्रीज़ आदि से संबंधित कार्य",
+   "effect_quote": null,
+   "condition_text": "Saturn with Moon.",
+   "effect_text": "Work in cold storage, deep freeze, milk plants, ice plants, refrigeration, air conditioning.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_076",
+   "type": "combination",
+   "name": "Sun + Rahu: serpent dosha and progeny (Hindi sutra 94)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "94"
+   },
+   "verse_ids": [
+    "ND2_S_094"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Sun + Rahu: serpent dosha and progeny (Hindi sutra 94)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "सर्प दोष (ग्रह योग): सूर्य + राहु",
+   "effect_quote": null,
+   "condition_text": "Sun with Rahu in one sign or trine, no other planet between; stronger if linked to 5th house; Sun not exchanged with another planet.",
+   "effect_text": "Serpent dosha: loss of or defect in progeny, attributed to past-life violence towards a snake; father's life struggling, grandfather influential.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children"
+   ],
+   "polarity": "malefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": "Hindi sutra 94; source text states this as Nadi view."
+  },
+  {
+   "id": "ND_R_077",
+   "type": "principle",
+   "name": "Jupiter transit in own trine (Hindi sutra 98)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "98"
+   },
+   "verse_ids": [
+    "ND2_S_098"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Jupiter transit in own trine (Hindi sutra 98)",
+   "statement_type": "definition",
+   "language": "hi",
+   "source_quote": "१. स्वयं के त्रिकोण में: सन्तानोत्तपत्ति, धन-लाभ, शुभ-कार्य, मांगलिक उत्सव आदि।",
+   "effect_quote": null,
+   "condition_text": "Transit Jupiter in the trine of natal Jupiter.",
+   "effect_text": "Birth of children, wealth gain, auspicious events.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "children"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "needs_rule_detail",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_078",
+   "type": "principle",
+   "name": "Jupiter transit in Saturn's trine (Hindi sutra 98)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "98"
+   },
+   "verse_ids": [
+    "ND2_S_098"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Jupiter transit in Saturn's trine (Hindi sutra 98)",
+   "statement_type": "definition",
+   "language": "hi",
+   "source_quote": "२. शनि के त्रिकोण में: सरकारी पक्ष से लाभ, पदोन्नति, मान-सम्मान में वृद्धि आदि।",
+   "effect_quote": null,
+   "condition_text": "Transit Jupiter in the trine of natal Saturn.",
+   "effect_text": "Government benefit, promotion, honour.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "needs_rule_detail",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_079",
+   "type": "principle",
+   "name": "Jupiter transit in Rahu's trine (Hindi sutra 98)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "98"
+   },
+   "verse_ids": [
+    "ND2_S_098"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Jupiter transit in Rahu's trine (Hindi sutra 98)",
+   "statement_type": "definition",
+   "language": "hi",
+   "source_quote": "३. राहु के त्रिकोने में: मुकद्दमे आदि वाद-विवाद में विजय, निम्न-वर्ग से लाभ और शुभ कार्य आदि।",
+   "effect_quote": null,
+   "condition_text": "Transit Jupiter in the trine of natal Rahu.",
+   "effect_text": "Victory in disputes and cases, gain from lower classes.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "legal"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "needs_rule_detail",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_080",
+   "type": "principle",
+   "name": "Progressing planet behaves like the natal planet (Hindi sutra 97)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "97"
+   },
+   "verse_ids": [
+    "ND2_S_097"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Progressing planet behaves like the natal planet (Hindi sutra 97)",
+   "statement_type": "definition",
+   "language": "hi",
+   "source_quote": "\"प्रोग्रेस्सिन्ग ग्रह स्वयं को उसी तरीके से अभिव्यक्त करता है जो रैडिकल प्लैनेट (जन्मकालिक ग्रह) प्रदान करता है।\"",
+   "effect_quote": null,
+   "condition_text": "Planet progressed to a natal planet.",
+   "effect_text": "Progressing planet expresses itself the way the natal (radical) planet allows.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "needs_rule_detail",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_081",
+   "type": "principle",
+   "name": "Malefic-influenced 6, 8, 12 lords in own signs (Hindi sutra 76)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "76"
+   },
+   "verse_ids": [
+    "ND2_S_076"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Malefic-influenced 6, 8, 12 lords in own signs (Hindi sutra 76)",
+   "statement_type": "definition",
+   "language": "hi",
+   "source_quote": "यदि ६, ८ और १२ भाव के स्वामी स्वराशिस्थ हो, तो ऐसी स्थिति में जातक स्वयं का नुकसान होने के बाद जागता है।",
+   "effect_quote": null,
+   "condition_text": "Lords of the 6th, 8th and 12th in their own signs.",
+   "effect_text": "Native wakes up only after self-caused loss (viparita raja yoga remark).",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "finance"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "needs_rule_detail",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": "Source ends with an invitation to share experience; treat as an observation."
+  },
+  {
+   "id": "ND_R_082",
+   "type": "combination",
+   "name": "Jupiter + Rahu (Hindi sutra 100)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "100"
+   },
+   "verse_ids": [
+    "ND2_S_100"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Jupiter + Rahu (Hindi sutra 100)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "* बृहस्पति + राहु = सांसारिक भोग में मोह और बाद में कष्ट, 'व्यक्तिगत' विवेक की हानि।",
+   "effect_quote": null,
+   "condition_text": "Jupiter with Rahu.",
+   "effect_text": "Attachment to worldly enjoyment, later suffering, loss of personal discretion.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "spirituality"
+   ],
+   "polarity": "malefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_083",
+   "type": "combination",
+   "name": "Jupiter + Ketu (Hindi sutra 100)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "100"
+   },
+   "verse_ids": [
+    "ND2_S_100"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Jupiter + Ketu (Hindi sutra 100)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "* बृहस्पति + केतु = सांसारिक भोग से मोह भंग और बाद में मुक्ति, आत्म नियंत्रित, 'व्यक्तिगत' विवेक की जाग्रति।",
+   "effect_quote": null,
+   "condition_text": "Jupiter with Ketu.",
+   "effect_text": "Disillusion with worldly enjoyment, later liberation, self-control.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "spirituality"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_084",
+   "type": "combination",
+   "name": "Jupiter + Sun (Hindi sutra 100)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "100"
+   },
+   "verse_ids": [
+    "ND2_S_100"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Jupiter + Sun (Hindi sutra 100)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "* बृहस्पति + सूर्य = अधिकार, संतुष्टि और वृद्धि/ उन्नति।",
+   "effect_quote": null,
+   "condition_text": "Jupiter with Sun.",
+   "effect_text": "Authority, contentment and growth.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "government"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_085",
+   "type": "combination",
+   "name": "Jupiter + Moon (Hindi sutra 100)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "100"
+   },
+   "verse_ids": [
+    "ND2_S_100"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Jupiter + Moon (Hindi sutra 100)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "* बृहस्पति + चन्द्रमा = बेचैनी, आरम्भिक उन्नति/वृद्धि, अधिकार लेकिन असंतुष्टि।",
+   "effect_quote": null,
+   "condition_text": "Jupiter with Moon.",
+   "effect_text": "Restlessness, early growth, authority but dissatisfaction.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_086",
+   "type": "combination",
+   "name": "Jupiter + Mars (Hindi sutra 100)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "100"
+   },
+   "verse_ids": [
+    "ND2_S_100"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Jupiter + Mars (Hindi sutra 100)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "* बृहस्पति + मंगल = आक्रमकता, प्रभावशाली, प्रतिष्ठित, नियंत्रक।",
+   "effect_quote": null,
+   "condition_text": "Jupiter with Mars.",
+   "effect_text": "Aggression, influence, reputation, controlling nature.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "mars"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_087",
+   "type": "combination",
+   "name": "Jupiter + Mercury (Hindi sutra 100)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "100"
+   },
+   "verse_ids": [
+    "ND2_S_100"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Jupiter + Mercury (Hindi sutra 100)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "* बृहस्पति + बुध = प्रसिद्ध ज्योतिषी, गणितज्ञ, नीति विचारक, लेखक।",
+   "effect_quote": null,
+   "condition_text": "Jupiter with Mercury.",
+   "effect_text": "Famous astrologer, mathematician, ethics thinker, writer.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education"
+   ],
+   "polarity": "benefic",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_088",
+   "type": "combination",
+   "name": "Jupiter + Venus (Hindi sutra 100)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "100"
+   },
+   "verse_ids": [
+    "ND2_S_100"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Jupiter + Venus (Hindi sutra 100)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "* बृहस्पति + शुक्र = स्नेही, कामुक, ज्ञानवान लेकिन आत्मनियंत्रण कमजोर।",
+   "effect_quote": null,
+   "condition_text": "Jupiter with Venus.",
+   "effect_text": "Affectionate, sensual, knowledgeable but weak self-control.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_089",
+   "type": "combination",
+   "name": "Jupiter + Saturn (Hindi sutra 100)",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "100"
+   },
+   "verse_ids": [
+    "ND2_S_100"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Jupiter + Saturn (Hindi sutra 100)",
+   "statement_type": "effect",
+   "language": "hi",
+   "source_quote": "* बृहस्पति + शनि = धर्म-कर्म।",
+   "effect_quote": null,
+   "condition_text": "Jupiter with Saturn.",
+   "effect_text": "Dharma and karma.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "spirituality"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_090",
+   "type": "principle",
+   "name": "Class note: Sun + Saturn and the father's profession",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "class note 3"
+   },
+   "verse_ids": [
+    "ND2_N_003"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Class note: Sun + Saturn and the father's profession",
+   "statement_type": "definition",
+   "language": "hi",
+   "source_quote": "सूर्य-शनि की युति में जातक पिता के व्यवसाय में सहायक होता है",
+   "effect_quote": null,
+   "condition_text": "Sun with Saturn.",
+   "effect_text": "Native helps in or builds on the father's business.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_091",
+   "type": "principle",
+   "name": "Class note: Sun + Saturn and government work",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "class note 4"
+   },
+   "verse_ids": [
+    "ND2_N_004"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Class note: Sun + Saturn and government work",
+   "statement_type": "definition",
+   "language": "hi",
+   "source_quote": "सूर्य शनि की युति में जातक सरकारी नौकरी या सरकार के माध्यम से आजीविका प्राप्ति के कार्य भी करता है।",
+   "effect_quote": null,
+   "condition_text": "Sun with Saturn.",
+   "effect_text": "Government job or livelihood through government.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "sun",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "government"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_092",
+   "type": "principle",
+   "name": "Class note: strong Saturn works independently",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "class note 5"
+   },
+   "verse_ids": [
+    "ND2_N_005"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Class note: strong Saturn works independently",
+   "statement_type": "definition",
+   "language": "hi",
+   "source_quote": "यदि शनि अधिक बली है तो ऐसी स्थिति में जातक दूसरे के अधीन कार्य नहीं कर सकता",
+   "effect_quote": null,
+   "condition_text": "Saturn stronger than Sun.",
+   "effect_text": "Cannot work under others; independent work.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "needs_rule_detail",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_093",
+   "type": "principle",
+   "name": "Class note: Rahu or Ketu between Jupiter and Saturn",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "class note 6"
+   },
+   "verse_ids": [
+    "ND2_N_006"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Class note: Rahu or Ketu between Jupiter and Saturn",
+   "statement_type": "definition",
+   "language": "hi",
+   "source_quote": "यदि गुरु और शनि के मध्य राहु अथवा केतु है ऐसी स्थिति में जातक की शिक्षा और व्यवसाय में भिन्नता हो सकती है।",
+   "effect_quote": null,
+   "condition_text": "Rahu or Ketu between Jupiter and Saturn.",
+   "effect_text": "Education and profession may differ.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "saturn",
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "education"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "needs_rule_detail",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_094",
+   "type": "principle",
+   "name": "Class note: Saturn first transit over natal Rahu",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "class note 7"
+   },
+   "verse_ids": [
+    "ND2_N_007"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Class note: Saturn first transit over natal Rahu",
+   "statement_type": "definition",
+   "language": "hi",
+   "source_quote": "ट्रांजिट में शनि जब भी पहली बार जन्मकालीन राहु से गुजरता है, ऐसी स्थिति में जातक नौकरी या व्यवसाय शुरू करता है।",
+   "effect_quote": null,
+   "condition_text": "Transit Saturn crosses natal Rahu for the first time.",
+   "effect_text": "Native starts a job or business.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn",
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "needs_rule_detail",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_095",
+   "type": "principle",
+   "name": "Class note: Saturn aspected by Ketu",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "class note 8"
+   },
+   "verse_ids": [
+    "ND2_N_008"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Class note: Saturn aspected by Ketu",
+   "statement_type": "definition",
+   "language": "hi",
+   "source_quote": "यदि केतु ग्रह शनि ग्रह की तरफ दृष्टि रखता है। व्यवसाय में अनेक बाधायें आती है और 30 वर्ष की उम्र के बाद ही सफलता प्राप्त होती है।",
+   "effect_quote": null,
+   "condition_text": "Ketu aspecting Saturn.",
+   "effect_text": "Many business obstacles; success only after age 30.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career"
+   ],
+   "polarity": "malefic",
+   "software_use": {
+    "evaluability": "needs_rule_detail",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_096",
+   "type": "principle",
+   "name": "Class note: Venus + Saturn in service sectors",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "class note 9"
+   },
+   "verse_ids": [
+    "ND2_N_009"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Class note: Venus + Saturn in service sectors",
+   "statement_type": "definition",
+   "language": "hi",
+   "source_quote": "शुक्र और शनि की युति सर्विस प्रोवाइडर सेक्टर में सफलता दायक होती है।",
+   "effect_quote": null,
+   "condition_text": "Venus with Saturn.",
+   "effect_text": "Success in service-provider work such as lawyer, astrologer, chartered accountant; slow growth in jobs.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "venus",
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "career"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_097",
+   "type": "progression",
+   "name": "Planet progression cycles: Jupiter 12 years",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "2"
+   },
+   "verse_ids": [
+    "ND2_S_002"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Planet progression cycles: Jupiter 12 years",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Jupiter takes 12 years (approx.) to transit among 12 Signs, Saturn takes 30 years (approx.) and Rahu takes 18 years (approx.).",
+   "effect_quote": null,
+   "condition_text": "Choosing progression period.",
+   "effect_text": "Jupiter 12, Saturn 30, Rahu 18 years per zodiac cycle; Sun 1 year.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "saturn",
+    "rahu",
+    "sun"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_098",
+   "type": "progression",
+   "name": "Moon co-rules the first 12-year cycle",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "3"
+   },
+   "verse_ids": [
+    "ND2_S_003"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Moon co-rules the first 12-year cycle",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Also, 1st cycle of 12 years (from Birth to age of 12 years) is ruled by Moon.",
+   "effect_quote": null,
+   "condition_text": "Native aged 0 to 12.",
+   "effect_text": "Jupiter and Moon jointly rule the first cycle; Moon's condition is vital.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "moon"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "family"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_099",
+   "type": "progression",
+   "name": "Progress a planet 1 degree per year",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "6"
+   },
+   "verse_ids": [
+    "ND2_S_006"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Progress a planet 1 degree per year",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Check events... Year/Month wise by Progressing each Planet for 1 Degree per year.",
+   "effect_quote": null,
+   "condition_text": "Planet A at lower degree, Planet B ahead.",
+   "effect_text": "Years to reach planet B = degree gap; check events in that year linked to both planets' karakatvas.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_100",
+   "type": "progression",
+   "name": "Jupiter/Venus macro progression 12 years per sign",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 6,
+    "v": "10"
+   },
+   "verse_ids": [
+    "ND1_V_06_010"
+   ],
+   "chapter_title": "Vol 1 - Micro Progression",
+   "subject": "Jupiter/Venus macro progression 12 years per sign",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Jupiter takes 12 years (approx) to complete one Cycle Transit of Whole Zodiac. So, Jupiter's Progression per Cycle is of 12 Years duration.",
+   "effect_quote": null,
+   "condition_text": "Computing progression.",
+   "effect_text": "Jupiter/Venus macro progression 12 years per sign.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "jupiter",
+    "venus"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_101",
+   "type": "progression",
+   "name": "Saturn progression 30 years per cycle",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 7,
+    "v": "3"
+   },
+   "verse_ids": [
+    "ND1_V_07_003"
+   ],
+   "chapter_title": "Vol 1 - Saturnine Progression",
+   "subject": "Saturn progression 30 years per cycle",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Saturn takes 30 years (approx.) to complete one cycle of Zodiac. So, Saturn is Progressed for 30 Degrees in 30 Years duration.",
+   "effect_quote": null,
+   "condition_text": "Computing progression.",
+   "effect_text": "Saturn progression 30 years per cycle.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "saturn"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_102",
+   "type": "progression",
+   "name": "Rahu progression 18 years per cycle",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 8,
+    "v": "9"
+   },
+   "verse_ids": [
+    "ND1_V_08_009"
+   ],
+   "chapter_title": "Vol 1 - Rahu's Progression",
+   "subject": "Rahu progression 18 years per cycle",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Rahu takes 18 years (approx) to complete one Cycle \"Transit\" of Whole Zodiac. So, Rahu's Progression per Cycle is of 18 Years duration.",
+   "effect_quote": null,
+   "condition_text": "Computing progression.",
+   "effect_text": "Rahu progression 18 years per cycle.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_103",
+   "type": "progression",
+   "name": "Ketu progression 18 years per cycle",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 9,
+    "v": "10"
+   },
+   "verse_ids": [
+    "ND1_V_09_010"
+   ],
+   "chapter_title": "Vol 1 - Ketu's Progression",
+   "subject": "Ketu progression 18 years per cycle",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Ketu takes 18 years (approx) to complete one Cycle \"Transit\" of Whole Zodiac. So, Ketu's Progression per Cycle is of 18 Years duration.",
+   "effect_quote": null,
+   "condition_text": "Computing progression.",
+   "effect_text": "Ketu progression 18 years per cycle.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_104",
+   "type": "progression",
+   "name": "Rahu/Ketu micro progression 1 deg 40 min per year",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 8,
+    "v": "16"
+   },
+   "verse_ids": [
+    "ND1_V_08_016"
+   ],
+   "chapter_title": "Vol 1 - Rahu's Progression",
+   "subject": "Rahu/Ketu micro progression 1 deg 40 min per year",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Rahu is Progressed 1 Deg 40 Min per Year for total duration of 18 Years i.e. 1 Deg 40 Min * 18 = 30 Degs.",
+   "effect_quote": null,
+   "condition_text": "Progressing Rahu within a sign.",
+   "effect_text": "1 degree 40 minutes per year; 30 degrees in 18 years.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "rahu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_105",
+   "type": "principle",
+   "name": "Progression is not transit",
+   "aliases": [],
+   "source": {
+    "book": "Nadi Jyotisha Vol 1",
+    "ch": 6,
+    "v": "14"
+   },
+   "verse_ids": [
+    "ND1_V_06_014"
+   ],
+   "chapter_title": "Vol 1 - Micro Progression",
+   "subject": "Progression is not transit",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Caution: Do not Mix Progression with Transit. Both are different.",
+   "effect_quote": null,
+   "condition_text": "Any progression work.",
+   "effect_text": "Keep progression and transit separate.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [],
+   "signs": [],
+   "groups": [],
+   "domains": [],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_106",
+   "type": "karaka",
+   "name": "Mercury: karaka of friends and lovers",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "66"
+   },
+   "verse_ids": [
+    "ND2_S_066"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Mercury: karaka of friends and lovers",
+   "statement_type": "effect",
+   "language": "en",
+   "source_quote": "As per Nadi Jyotisha, Mercury is Karka of \"Friendship\" as well of \"Lover (both~ Male & Female)\".",
+   "effect_quote": null,
+   "condition_text": "Reading friendship or love.",
+   "effect_text": "Mercury governs friends and lovers.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "mercury"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "relationships"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  },
+  {
+   "id": "ND_R_107",
+   "type": "principle",
+   "name": "Rahu through real means, Ketu through supernatural means",
+   "aliases": [],
+   "source": {
+    "book": "100 Nadi Sutras (Vol 2)",
+    "ch": 2,
+    "v": "75"
+   },
+   "verse_ids": [
+    "ND2_S_075"
+   ],
+   "chapter_title": "100 Nadi Sutras (Vol 2)",
+   "subject": "Rahu through real means, Ketu through supernatural means",
+   "statement_type": "definition",
+   "language": "en",
+   "source_quote": "Rahu affects/influence through physical or real means, while Ketu affects/influence through supernatural means.",
+   "effect_quote": null,
+   "condition_text": "Reading Rahu or Ketu.",
+   "effect_text": "Rahu works through physical means, Ketu through supernatural ones.",
+   "effect_text_hi": null,
+   "houses": [],
+   "planets": [
+    "rahu",
+    "ketu"
+   ],
+   "signs": [],
+   "groups": [],
+   "domains": [
+    "spirituality"
+   ],
+   "polarity": "mixed",
+   "software_use": {
+    "evaluability": "direct",
+    "detect_in": "src/astro/yogas.py"
+   },
+   "confidence": "clear",
+   "note": null
+  }
+ ]
+}
