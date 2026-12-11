@@ -43,7 +43,6 @@ data/places.db*
 *.sqlite*
 data/corpus/owned/
 data/vector_store/
-data/nadi/
 data/prashna/
 
 # Personal Config (Private)
